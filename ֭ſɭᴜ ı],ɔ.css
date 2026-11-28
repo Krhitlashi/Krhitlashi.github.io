@@ -20,6 +20,38 @@
 	font-family: "ɭʃⲝ ɭʃᴜ oͮſɭᴜ";
 	src: url("j͐ʃᴜ ſ͔ɭᴜ/ɭʃⲝ ɭʃᴜ oͮſɭᴜ.ttf");
 }
+@font-face {
+	font-family: "ſɟɹ ɭʃᴜ";
+	src: url("j͐ʃᴜ ſ͔ɭᴜ/ſɟɹ ɭʃᴜ.ttf");
+}
+@font-face {
+	font-family: "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ";
+	src: url("j͐ʃᴜ ſ͔ɭᴜ/ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ.ttf");
+}
+
+[data-font="j͑ʃꞇȝ"] {
+	font-family: "j͑ʃꞇȝ";
+}
+[data-font="ı],ᴜ }ʃᴜ"] {
+	font-family: "ı],ᴜ }ʃᴜ";
+}
+[data-font="ʃɹ ı],ɔ ꞁȷ̀ɔ ꞁȷ̀ɹ ſɭˬꞇᴜ"] {
+	font-family: "ʃɹ ı],ɔ ꞁȷ̀ɔ ꞁȷ̀ɹ ſɭˬꞇᴜ";
+}
+[data-font="ꞁȷ̀ɹ ſɭˬꞇᴜ ſ͔ɭɹ"] {
+	font-family: "ꞁȷ̀ɹ ſɭˬꞇᴜ ſ͔ɭɹ";
+	font-size: x-large;
+}
+[data-font="ſɟɹ ɭʃᴜ"] {
+	font-family: "ſɟɹ ɭʃᴜ";
+}
+[data-font="ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ"] {
+	font-family: "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ";
+}
+[data-font="ɭʃⲝ ɭʃᴜ oͮſɭᴜ"] {
+	font-family: "ɭʃⲝ ɭʃᴜ oͮſɭᴜ";
+	font-size: x-large;
+}
 
 /* ⟪ ꞁȷ̀ɔ j͑ʃƽɔƽ 🔢 ⟫ */
 
