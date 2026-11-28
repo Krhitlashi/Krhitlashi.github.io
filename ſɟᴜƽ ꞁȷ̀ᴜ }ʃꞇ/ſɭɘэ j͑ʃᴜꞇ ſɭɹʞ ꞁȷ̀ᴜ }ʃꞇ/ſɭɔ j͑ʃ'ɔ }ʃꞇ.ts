@@ -101,8 +101,13 @@ async function b6tem2Kp6(): Promise<void> {
 function s2Xez(xez: string): string[] {
 	const s2Ca1ara: string[] = [];
 	let ruva = 0o0;
+	let kp6N2k = 0o0;
 
 	for ( const kp6k2p2 of quqKp6k2p2Ca1ara(xez) ) {
+		const saxeN2k = kp6N2k;
+		kp6N2k += kp6k2p2.length;
+		if ( saxeN2k < ruva ) continue;
+
 		let xekox2q = false;
 		for ( const ksaka of htakaKsakaCa1ara ) {
 			if ( xez.startsWith(ksaka, ruva) ) {

@@ -465,8 +465,6 @@ summary:active {
 }
 .c2w2qkuba img,
 .c2w2qkuba iframe {
-	inline-size: auto;
-	max-block-size: 512px;
 	flex: 0 0 auto;
 	display: inline-block;
 	scroll-snap-align: center;
