@@ -3,6 +3,82 @@
 const KOTASAKASUKP6 = ["(", ")", "[", "]", "<", ">", "-", "≺⧼", "⧽≻", "⟪", "⟫", "≺", "≻", "⧼", "⧽", "⟨", "⟩"];
 const KOTASAKASUXEHATE = ["SCRIPT", "STYLE", "OPTION", "TITLE", "TEXTAREA"];
 
+const tboCa1ara = {
+  "ſן": "ſꞁ",
+  "֭ſɭ": "ſͅɭ",
+  "ͷ̗": "ᴎ̗",
+  "ⰱ": "w̮",
+  "ⱷ̮̀": "ɛ̀",
+  "п́": "ń",
+  "э": "ꜿ",
+  "ц": "𝼐",
+  "ԏ͕": "ɿ͕",
+  "ⲝ": "ᵶ"
+};
+
+const p2saCa1ara = {
+  "\uF000": "ſן",
+  "\uF001": "֭ſɭ",
+  "ſꞁ": "ſן",
+  "ſͅɭ": "֭ſɭ",
+  "\uF002": "ͷ̗",
+  "\uF003": "ⰱ",
+  "\uF004": "ⱷ̮̀",
+  "ᴎ̗": "ͷ̗",
+  "w̮": "ⰱ",
+  "ɛ̀": "ⱷ̮̀",
+  "ń": "п́",
+  "ꜿ": "э",
+  "𝼐": "ц",
+  "ɿ͕": "ԏ͕",
+  "ᵶ": "ⲝ"
+};
+
+const htakaKsakaCa1ara = Object.keys(tboCa1ara).sort((saxeKsaka, araqKsaka) => araqKsaka.length - saxeKsaka.length);
+const htakaP2saCa1ara = Object.keys(p2saCa1ara).sort((saxeKsaka, araqKsaka) => araqKsaka.length - saxeKsaka.length);
+
+function tbo(k61e) {
+  let sunta = "";
+  let ruva = 0o0;
+  while ( ruva < k61e.length ) {
+    let xekox2q = false;
+    for ( const ksaka of htakaKsakaCa1ara ) {
+      if ( k61e.startsWith(ksaka, ruva) ) {
+        sunta += tboCa1ara[ksaka];
+        ruva += ksaka.length;
+        xekox2q = true;
+        break;
+      }
+    }
+    if ( !xekox2q ) {
+      sunta += k61e[ruva];
+      ruva += 0o1;
+    }
+  }
+  return sunta;
+}
+
+function tboP2sa(k61e) {
+  let sunta = "";
+  let ruva = 0o0;
+  while ( ruva < k61e.length ) {
+    let xekox2q = false;
+    for ( const ksaka of htakaP2saCa1ara ) {
+      if ( k61e.startsWith(ksaka, ruva) ) {
+        sunta += p2saCa1ara[ksaka];
+        ruva += ksaka.length;
+        xekox2q = true;
+        break;
+      }
+    }
+    if ( !xekox2q ) {
+      sunta += k61e[ruva];
+      ruva += 0o1;
+    }
+  }
+  return sunta;
+}
+
 function vacepu(s2haxe) {
   const hakek = document.querySelectorAll(`.${s2haxe}`);
   if ( !hakek.length ) return;
@@ -83,7 +159,7 @@ function quqalEq2kN2kSwaraq(han2k) {
 function kf2MaxemaSaxez(xez) {
   const maxemaSaxez = document.createElement("span");
   maxemaSaxez.className = "cepufalxez";
-  maxemaSaxez.textContent = xez;
+  maxemaSaxez.textContent = tbo(xez);
   return maxemaSaxez;
 }
 
@@ -134,6 +210,33 @@ function a3esoza(sozanu) {
 }
 
 // ⟪ j͑ʃᴜ ı],ɔ j͑ʃw ſɭɔ j͑ʃ'ɔ 📃 ⟫
+
+if ( typeof document !== "undefined" ) {
+  document.addEventListener("copy", qucal => {
+    const s2Quq = window.getSelection();
+    if ( !s2Quq || s2Quq.isCollapsed || !qucal.clipboardData ) return;
+    qucal.clipboardData.setData("text/plain", tboP2sa(s2Quq.toString()));
+    qucal.preventDefault();
+  });
+  document.addEventListener("paste", qucal => {
+    if ( !qucal.clipboardData ) return;
+    const k61e = qucal.clipboardData.getData("text/plain");
+    if ( !k61e ) return;
+    const kek = qucal.target?.closest?.("[contenteditable]");
+    const s2Quq = window.getSelection();
+    if ( !kek || !s2Quq || !s2Quq.rangeCount ) return;
+    qucal.preventDefault();
+    const quqK61e = s2Quq.getRangeAt(0o0);
+    quqK61e.deleteContents();
+    const xez = document.createTextNode(k61e);
+    quqK61e.insertNode(xez);
+    quqK61e.setStartAfter(xez);
+    quqK61e.collapse(true);
+    s2Quq.removeAllRanges();
+    s2Quq.addRange(quqK61e);
+    kek.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   vacepu("cepufal");

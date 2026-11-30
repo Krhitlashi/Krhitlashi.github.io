@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 
+declare function tbo(k61e: string): string;
+
 // ≺⧼ ſɭɘэ j͑ʃᴜꞇ ſɭɹʞ ꞁȷ̀ᴜ }ʃꞇ - j͑ʃɹ ɭʃᴜɔ˞ 🎨 ⧽≻
 
 
@@ -205,6 +207,7 @@ function kubaXez(xez: string): string[] {
 */
 // ⟨ ſɟɔ ŋᷠɔ ʌ ſɟᴜ ſȷᴜɔ˞ 📃 ⟩
 	function v3ak2Sunta(k61e: string, sunta: HTMLPreElement, kemafiN2k: number): void {
+	k61e = tbo(k61e);
 	if ( !k61e ) {
 		sunta.textContent = "";
 		return;

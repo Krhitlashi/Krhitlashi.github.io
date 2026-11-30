@@ -143,7 +143,7 @@ interface TboSukf2q {
  * @returns ſɭc̗ᴜ ſɭɹ ֭ſɭɹ
  */
 function eq2k(kp6k2p2: string): boolean {
-    return !kp6k2p2 || /^[ ʌ-]*$/.test(kp6k2p2);
+    return !kp6k2p2 || /^[ ʌv-]*$/.test(kp6k2p2);
 }
 
 /**
@@ -1060,7 +1060,7 @@ function n2kNejeqana(xezNejeqana: string): boolean {
 function tboGawekiifVeracel2f(kp6k2p2: string, veracel2f: Veracel2f, sukf2q: TboSukf2q = {}): string {
     const { kaj2xa = false, puf2 = false, xezKp6catasai = " ", k2K2fe = true } = sukf2q;
 
-    const kefCa1ara = String(kp6k2p2).split("ʌ");
+    const kefCa1ara = String(kp6k2p2).split(/[ʌv]/u);
 
     const tboKefCa1ara = kefCa1ara.map(kef => {
         const xezCa1ara = kaltokKp6catasai(kef);
@@ -1400,7 +1400,7 @@ function tboGawekiifKme(kp6k2p2: string, sukf2q: TboSukf2q = {}): string {
         }
         return nejeqana;
     };
-    return String(kp6k2p2).split("ʌ").map((kef, n2k) => {
+    return String(kp6k2p2).split(/[ʌv]/u).map((kef, n2k) => {
         const kmeKef = kef.split(/\s+/).filter(Boolean).map(tboCaxef2Kme).join("");
         return n2k ? ` ${kmeKef}` : kmeKef;
     }).join("");

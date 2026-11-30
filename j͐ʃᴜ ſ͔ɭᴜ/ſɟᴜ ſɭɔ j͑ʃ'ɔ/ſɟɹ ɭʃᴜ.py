@@ -8,8 +8,8 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 
-def b6tem2Kp6(k6h6S2):
-    k6h6Ca1ara = list(k6h6S2.rglob("*.txt")) + list(k6h6S2.rglob("*,txt"))
+def b6tem2Kp6(k6h6Kuba):
+    k6h6Ca1ara = list(k6h6Kuba.rglob("*.txt")) + list(k6h6Kuba.rglob("*,txt"))
     kp6Ca1ara = {}
     for k6h6 in sorted(k6h6Ca1ara, key=lambda k6h6Kek: str(k6h6Kek)):
         ksaka = k6h6.name[:-0o4] if k6h6.name.endswith(",txt") else k6h6.stem
@@ -52,10 +52,14 @@ def ss01Ksaka(kek):
     return f"ss01_{ord(kek):04X}"
 
 
+def kubaKp6Ksaka(kp6Ksaka, kubaK2fe):
+    return f"kuba{kubaK2fe:o}_{kp6Ksaka}"
+
+
 def tboC2h2Kp6(kek, c2h2LagaKp6, c2ta):
     c2h2Tahaq = Image.new("L", (0o40, 0o40), 0o0)
-    c2h2Sunta = ImageDraw.Draw(c2h2Tahaq)
-    c2h2Sunta.text((0o10, 0o20), kek, font=c2h2LagaKp6, fill=0o377, anchor="ls")
+    c2h2K2fK21a = ImageDraw.Draw(c2h2Tahaq)
+    c2h2K2fK21a.text((0o10, 0o20), kek, font=c2h2LagaKp6, fill=0o377, anchor="ls")
     kp6K21a = TTGlyphPen(None)
     for n2kK2fe in range(0o40):
         for kekK2fe in range(0o40):
@@ -94,46 +98,46 @@ def tboKp6(han2k, c2ta, p2foKp6=False):
     p2foL6da = (0o7 - len(han2k)) * n2kL6da
     kp6K21a = TTGlyphPen(None)
 
-    def v3ak2C2ta(kekW, kekL):
-        if not (0o0 <= kekW < sefini and 0o0 <= kekL < kp6L6da):
+    def kf2C2ta(kekSefini, kekL6da):
+        if not (0o0 <= kekSefini < sefini and 0o0 <= kekL6da < kp6L6da):
             return
-        saxeW = kekW * c2ta
-        saxeL = (kp6L6da - kekL - 0o1) * c2ta
-        kp6K21a.moveTo((saxeW, saxeL))
-        kp6K21a.lineTo((saxeW + c2ta, saxeL))
-        kp6K21a.lineTo((saxeW + c2ta, saxeL + c2ta))
-        kp6K21a.lineTo((saxeW, saxeL + c2ta))
+        saxeSefini = kekSefini * c2ta
+        saxeL6da = (kp6L6da - kekL6da - 0o1) * c2ta
+        kp6K21a.moveTo((saxeSefini, saxeL6da))
+        kp6K21a.lineTo((saxeSefini + c2ta, saxeL6da))
+        kp6K21a.lineTo((saxeSefini + c2ta, saxeL6da + c2ta))
+        kp6K21a.lineTo((saxeSefini, saxeL6da + c2ta))
         kp6K21a.closePath()
 
     for n2kK2fe, n2k in enumerate(han2k):
         for kekK2fe, kek in enumerate(n2k):
             if kek == " ":
                 continue
-            saxeL = n2kK2fe * n2kL6da + p2foL6da
+            saxeL6da = n2kK2fe * n2kL6da + p2foL6da
             if not p2foKp6:
-                v3ak2C2ta(kekK2fe, saxeL)
+                kf2C2ta(kekK2fe, saxeL6da)
             elif kek == "_":
-                v3ak2C2ta(kekK2fe, saxeL + 0o1)
+                kf2C2ta(kekK2fe, saxeL6da + 0o1)
             elif kek == "|":
-                v3ak2C2ta(kekK2fe, saxeL)
-                v3ak2C2ta(kekK2fe, saxeL + 0o1)
+                kf2C2ta(kekK2fe, saxeL6da)
+                kf2C2ta(kekK2fe, saxeL6da + 0o1)
             elif kek == "/":
-                v3ak2C2ta(kekK2fe, saxeL)
-                v3ak2C2ta(kekK2fe - 0o1, saxeL + 0o1)
+                kf2C2ta(kekK2fe, saxeL6da)
+                kf2C2ta(kekK2fe - 0o1, saxeL6da + 0o1)
             elif kek == "\\":
-                v3ak2C2ta(kekK2fe, saxeL)
-                v3ak2C2ta(kekK2fe + 0o1, saxeL + 0o1)
+                kf2C2ta(kekK2fe, saxeL6da)
+                kf2C2ta(kekK2fe + 0o1, saxeL6da + 0o1)
     return kp6K21a.glyph()
 
 
-def tboPua(k61e, puaCa1ara, htakaKsakaCa1ara):
+def tbo(k61e, tboCa1ara, htakaKsakaCa1ara):
     sunta = []
     ruva = 0o0
     while ruva < len(k61e):
         xekox2q = False
         for ksaka in htakaKsakaCa1ara:
             if k61e.startswith(ksaka, ruva):
-                sunta.append(puaCa1ara.get(ksaka, ksaka))
+                sunta.append(tboCa1ara.get(ksaka, ksaka))
                 ruva += len(ksaka)
                 xekox2q = True
                 break
@@ -143,10 +147,10 @@ def tboPua(k61e, puaCa1ara, htakaKsakaCa1ara):
     return "".join(sunta)
 
 
-def v3ak2Laga(kp6Ca1ara, k6h6Ttf, p2foKp6=False):
+def kf2Laga(kp6Ca1ara, k6h6Ttf, p2foKp6=False, kubaKp6=False):
     c2ta = 0o200
     p2saKsakaCa1ara = list(kp6Ca1ara)
-    kekCa1ara = sorted({kek for ksaka in p2saKsakaCa1ara for kek in ksaka}, key=ord)
+    kekCa1ara = sorted({kek for ksaka in p2saKsakaCa1ara for kek in ksaka} | {"ͅ", "n", "ꜿ", "𝼐", "ᵶ"}, key=ord)
     kp6KsakaCa1ara = {ksaka: tboKp6Ksaka(ksaka) for ksaka in p2saKsakaCa1ara}
     kp6Csara = [".notdef", "space"] + [kp6KsakaCa1ara[ksaka] for ksaka in p2saKsakaCa1ara]
     kp6Csara += [c2h2Ksaka(kek) for kek in kekCa1ara]
@@ -169,8 +173,8 @@ def v3ak2Laga(kp6Ca1ara, k6h6Ttf, p2foKp6=False):
         "space": (0o600, 0o0),
     }
     bal2Ca1ara = {0o40: "space", 0o240: "space"}
-    puaCa1ara = {}
-    puaK2fe = 0o170000
+    tboCa1ara = {}
+    tboK2fe = 0o170000
     c2h2Laga = TTFont(k6h6Ttf.parent / "j͑ʃꞇȝ.ttf")
     c2h2Bal2 = c2h2Laga.getBestCmap()
     c2h2LagaKp6 = ImageFont.truetype(str(k6h6Ttf.parent / "j͑ʃꞇȝ.ttf"), 0o14)
@@ -211,16 +215,32 @@ def v3ak2Laga(kp6Ca1ara, k6h6Ttf, p2foKp6=False):
         if len(ksaka) == 0o1:
             bal2Ca1ara[ord(ksaka)] = kp6Ksaka
         else:
-            puaCa1ara[ksaka] = chr(puaK2fe)
-            bal2Ca1ara[puaK2fe] = kp6Ksaka
-            puaK2fe += 0o1
+            tboCa1ara[ksaka] = chr(tboK2fe)
+            bal2Ca1ara[tboK2fe] = kp6Ksaka
+            tboK2fe += 0o1
+
+    kemafiKuba = 0o20
+    m2KsakaCa1ara = [ksaka for ksaka in p2saKsakaCa1ara if len(kp6Ca1ara[ksaka]) == 0o4]
+    kubaKp6Ca1ara = [kp6KsakaCa1ara[ksaka] for ksaka in m2KsakaCa1ara]
+    kubaSefini = 0o6 * c2ta
+    if kubaKp6:
+        for kp6Ksaka in kubaKp6Ca1ara:
+            hmtxCa1ara[kp6Ksaka] = (kubaSefini, hmtxCa1ara[kp6Ksaka][0o1])
+        for kubaK2fe in range(0o1, kemafiKuba):
+            for kp6Ksaka in kubaKp6Ca1ara:
+                kubaKsaka = kubaKp6Ksaka(kp6Ksaka, kubaK2fe)
+                kp6Csara.append(kubaKsaka)
+                glyfCa1ara[kubaKsaka] = deepcopy(glyfCa1ara[kp6Ksaka])
+                hmtxCa1ara[kubaKsaka] = hmtxCa1ara[kp6Ksaka]
 
     kp6L6da = 0o2 if p2foKp6 else 0o1
     saxeL6da = max(0o1600 * kp6L6da, c2h2Saxe)
     araqL6da = min(0o0, c2h2Araq)
     kp6Fani = "ſɟɹ ɭʃᴜ" if p2foKp6 else "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ"
+    if kubaKp6:
+        kp6Fani += " ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"
     kp6Laga = FontBuilder(0o2000 * kp6L6da, isTTF=True)
-    kp6Laga.font["head"].fontRevision = 0o3
+    kp6Laga.font["head"].fontRevision = 0o4 if kubaKp6 else 0o3
     kp6Laga.setupGlyphOrder(kp6Csara)
     kp6Laga.setupCharacterMap(bal2Ca1ara)
     kp6Laga.setupGlyf(glyfCa1ara)
@@ -231,7 +251,7 @@ def v3ak2Laga(kp6Ca1ara, k6h6Ttf, p2foKp6=False):
         "styleName": "Regular",
         "uniqueFontIdentifier": f"{kp6Fani} Regular 0o3",
         "fullName": f"{kp6Fani} Regular",
-        "psName": "Ciita-Regular" if p2foKp6 else "Ciita-Nnt-Nnt",
+        "psName": ("Ciita-Regular" if p2foKp6 else "Ciita-Nnt-Nnt") + ("-Kuba" if kubaKp6 else ""),
         "version": "Version 0o3",
         "manufacturer": "Krhitlashi",
         "designer": "Krhitlashi",
@@ -261,15 +281,37 @@ def v3ak2Laga(kp6Ca1ara, k6h6Ttf, p2foKp6=False):
     for ksaka in sorted((ksakaKek for ksakaKek in p2saKsakaCa1ara if len(ksakaKek) > 0o1), key=len, reverse=True):
         kp6KekCa1ara = " ".join(bal2Ca1ara[ord(kek)] for kek in ksaka)
         feaHan2k.append(f"sub {kp6KekCa1ara} by {kp6KsakaCa1ara[ksaka]};")
+    for tboKsaka, tboKp6Kek in [("ſꞁ", "ſן"), ("ſͅɭ", "֭ſɭ"), ("ᴎ̗", "ͷ̗"), ("w̮", "ⰱ"), ("ɛ̀", "ⱷ̮̀"), ("ń", "п́"), ("ꜿ", "э"), ("𝼐", "ц"), ("ɿ͕", "ԏ͕"), ("ᵶ", "ⲝ")]:
+        feaHan2k.append("sub " + " ".join(bal2Ca1ara[ord(kek)] for kek in tboKsaka) + " by " + kp6KsakaCa1ara[tboKp6Kek] + ";")
     feaK61e = "feature ss01 {\n" + "\n".join(feaC2h2) + "\n} ss01;\n"
     feaK61e += "feature ccmp {\n" + "\n".join(feaHan2k) + "\n} ccmp;\n"
     feaK61e += "feature liga {\n" + "\n".join(feaHan2k) + "\n} liga;\n"
+    if kubaKp6:
+        feaK61e += "@kubaP2sa = [" + " ".join(kubaKp6Ca1ara) + "];\n"
+        for kubaK2fe in range(0o1, kemafiKuba):
+            kubaKsakaCa1ara = [kubaKp6Ksaka(kp6Ksaka, kubaK2fe) for kp6Ksaka in kubaKp6Ca1ara]
+            feaK61e += f"@kuba{kubaK2fe:o} = [" + " ".join(kubaKsakaCa1ara) + "];\n"
+        feaK61e += "feature ccmp {\n"
+        for kubaK2fe in range(0o1, kemafiKuba):
+            p2saKuba = "@kubaP2sa" if kubaK2fe == 0o1 else f"@kuba{kubaK2fe - 0o1:o}"
+            for kp6Ksaka in kubaKp6Ca1ara:
+                kubaKsaka = kubaKp6Ksaka(kp6Ksaka, kubaK2fe)
+                feaK61e += f"sub {p2saKuba} {kp6Ksaka}' by {kubaKsaka};\n"
+        feaK61e += "} ccmp;\n"
+        feaK61e += "feature ccmp {\n"
+        kubaN2kL6da = 0o4 * kp6L6da * c2ta
+        kubaP2fo = 0o3 * kp6L6da * c2ta
+        feaK61e += f"pos @kubaP2sa <0 {kubaP2fo} 0 0>;\n"
+        for kubaK2fe in range(0o1, kemafiKuba):
+            kubaL6da = kubaP2fo - kubaK2fe * kubaN2kL6da
+            feaK61e += f"pos @kuba{kubaK2fe:o} <{-kubaSefini} {kubaL6da} {-kubaSefini} 0>;\n"
+        feaK61e += "} ccmp;\n"
     addOpenTypeFeaturesFromString(kp6Laga.font, feaK61e)
     kp6Laga.save(k6h6Ttf)
-    return puaCa1ara
+    return tboCa1ara
 
 
-def v3ak2Png(kp6Ca1ara, puaCa1ara, k6h6Ttf, k6h6Png):
+def kf2Png(kp6Ca1ara, tboCa1ara, k6h6Ttf, k6h6Png):
     kp6Ca1ara = p2saKp6(kp6Ca1ara)
     htakaKsakaCa1ara = sorted(kp6Ca1ara, key=len, reverse=True)
     kp6Laga = ImageFont.truetype(str(k6h6Ttf), 0o200)
@@ -284,50 +326,68 @@ def v3ak2Png(kp6Ca1ara, puaCa1ara, k6h6Ttf, k6h6Png):
     kp6L6da = (len(kp6Ca1ara) + han2kSefini - 0o1) // han2kSefini
     l6da = p2foL6da + kp6L6da * kp6Sefini
     kp6Png = Image.new("RGB", (sefini, l6da), "#000000")
-    kp6Sunta = ImageDraw.Draw(kp6Png)
+    kp6K2fK21a = ImageDraw.Draw(kp6Png)
     kp6Fani = TTFont(k6h6Ttf)["name"].getDebugName(0o1)
-    kp6Sunta.text((0o100, 0o40), tboPua(kp6Fani, puaCa1ara, htakaKsakaCa1ara), font=kp6Laga, fill="#FFFFFF")
-    kp6Sunta.text((0o100, 0o240), tboPua("ſɭˬɔ ꞁȷ̀ɹ ʌ ꞁȷ̀ɔ", puaCa1ara, htakaKsakaCa1ara), font=kp6Saxe, fill="#98c0b0")
-    kp6Sunta.text((0o100, 0o320), tboPua("ᶅſɔ ſ͔ɭᴜ ſɭɹ ʌ j͐ʃɹʞ ſɟɔ", puaCa1ara, htakaKsakaCa1ara), font=kp6N2k, fill="#FFFFFF")
+    kp6K2fK21a.text((0o100, 0o40), tbo(kp6Fani, tboCa1ara, htakaKsakaCa1ara), font=kp6Laga, fill="#FFFFFF")
+    kp6K2fK21a.text((0o100, 0o240), tbo("ſɭˬɔ ꞁȷ̀ɹ ʌ ꞁȷ̀ɔ", tboCa1ara, htakaKsakaCa1ara), font=kp6Saxe, fill="#98c0b0")
+    kp6K2fK21a.text((0o100, 0o320), tbo("ᶅſɔ ſ͔ɭᴜ ſɭɹ ʌ j͐ʃɹʞ ſɟɔ", tboCa1ara, htakaKsakaCa1ara), font=kp6N2k, fill="#FFFFFF")
 
     for k2fe, ksaka in enumerate(kp6Ca1ara):
-        saxeW = (k2fe % han2kSefini) * kp6Sefini
-        saxeL = p2foL6da + (k2fe // han2kSefini) * kp6Sefini
-        kp6Sunta.rectangle((saxeW, saxeL, saxeW + kp6Sefini - 0o1, saxeL + kp6Sefini - 0o1), outline="#182820")
-        kp6Sunta.text((saxeW + 0o40, saxeL + 0o10), puaCa1ara.get(ksaka, ksaka), font=kp6Kek, fill="#FFFFFF")
-        kp6Sunta.text((saxeW + 0o20, saxeL + 0o160), f"0o{k2fe + 0o1:03o}", font=kp6K2fe, fill="#98c0b0")
+        saxeSefini = (k2fe % han2kSefini) * kp6Sefini
+        saxeL6da = p2foL6da + (k2fe // han2kSefini) * kp6Sefini
+        kp6K2fK21a.rectangle((saxeSefini, saxeL6da, saxeSefini + kp6Sefini - 0o1, saxeL6da + kp6Sefini - 0o1), outline="#182820")
+        kp6K2fK21a.text((saxeSefini + 0o40, saxeL6da + 0o10), tboCa1ara.get(ksaka, ksaka), font=kp6Kek, fill="#FFFFFF")
+        kp6K2fK21a.text((saxeSefini + 0o20, saxeL6da + 0o160), f"0o{k2fe + 0o1:03o}", font=kp6K2fe, fill="#98c0b0")
     kp6Png.save(k6h6Png)
 
 
 def keve():
-    k6h6S2 = Path(__file__).resolve().parent
-    k6h6Kp6 = k6h6S2.parent / "ſɟᴜƽ ꞁȷ̀ᴜ }ʃꞇ" / "ſɭɘэ j͑ʃᴜꞇ ſɭɹʞ ꞁȷ̀ᴜ }ʃꞇ" / "ſ͔ɭɔ ſɭɹʞ"
-    k6h6Ttf = k6h6S2 / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ.ttf"
-    k6h6Png = k6h6S2 / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ.png"
-    k6h6P2foTtf = k6h6S2 / "ſɟɹ ɭʃᴜ.ttf"
-    k6h6P2foPng = k6h6S2 / "ſɟɹ ɭʃᴜ.png"
+    k6h6Kuba = Path(__file__).resolve().parent
+    k6h6Kp6 = k6h6Kuba.parent.parent / "ſɟᴜƽ ꞁȷ̀ᴜ }ʃꞇ" / "ſɭɘэ j͑ʃᴜꞇ ſɭɹʞ ꞁȷ̀ᴜ }ʃꞇ" / "ſ͔ɭɔ ſɭɹʞ"
+    k6h6Ttf = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ.ttf"
+    k6h6Png = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ.png"
+    k6h6P2foTtf = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ.ttf"
+    k6h6P2foPng = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ.png"
+    k6h6KubaTtf = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ.ttf"
+    k6h6P2foKubaTtf = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ.ttf"
     kp6Ca1ara = b6tem2Kp6(k6h6Kp6)
-    puaCa1ara = v3ak2Laga(kp6Ca1ara, k6h6Ttf)
-    v3ak2Png(kp6Ca1ara, puaCa1ara, k6h6Ttf, k6h6Png)
-    p2foPuaCa1ara = v3ak2Laga(kp6Ca1ara, k6h6P2foTtf, True)
-    v3ak2Png(kp6Ca1ara, p2foPuaCa1ara, k6h6P2foTtf, k6h6P2foPng)
+    tboCa1ara = kf2Laga(kp6Ca1ara, k6h6Ttf)
+    kf2Png(kp6Ca1ara, tboCa1ara, k6h6Ttf, k6h6Png)
+    p2foTboCa1ara = kf2Laga(kp6Ca1ara, k6h6P2foTtf, True)
+    kf2Png(kp6Ca1ara, p2foTboCa1ara, k6h6P2foTtf, k6h6P2foPng)
+    kf2Laga(kp6Ca1ara, k6h6KubaTtf, False, True)
+    kf2Laga(kp6Ca1ara, k6h6P2foKubaTtf, True, True)
     kp6Laga = TTFont(k6h6Ttf)
     p2foLaga = TTFont(k6h6P2foTtf)
+    kubaLaga = TTFont(k6h6KubaTtf)
+    p2foKubaLaga = TTFont(k6h6P2foKubaTtf)
     assert len(kp6Ca1ara) == 0o166
     assert list(p2saKp6(kp6Ca1ara))[:0o10] == ["ᶅſ", "п́", "ſן", "ɘ", "ſȷ", "ʞ", "ʃ", "ɀ"]
-    assert len(puaCa1ara) + sum(len(ksaka) == 0o1 for ksaka in kp6Ca1ara) == len(kp6Ca1ara)
+    assert len(tboCa1ara) + sum(len(ksaka) == 0o1 for ksaka in kp6Ca1ara) == len(kp6Ca1ara)
     assert "GSUB" in kp6Laga and "GSUB" in p2foLaga
-    kekCa1ara = {kek for ksaka in kp6Ca1ara for kek in ksaka}
+    kekCa1ara = {kek for ksaka in kp6Ca1ara for kek in ksaka} | {"ͅ", "n", "ꜿ", "𝼐", "ᵶ"}
     assert kp6Laga["maxp"].numGlyphs == len(kp6Ca1ara) + 0o2 * len(kekCa1ara) + 0o2
     assert p2foLaga["maxp"].numGlyphs == len(kp6Ca1ara) + 0o2 * len(kekCa1ara) + 0o2
     assert kp6Laga["head"].unitsPerEm == 0o2000
     assert p2foLaga["head"].unitsPerEm == 0o4000
     assert kp6Laga["head"].fontRevision == 0o3
     assert p2foLaga["head"].fontRevision == 0o3
+    assert "GPOS" in kubaLaga and "GPOS" in p2foKubaLaga
+    kp6K2fe = kp6Laga["maxp"].numGlyphs
+    m2K2fe = sum(len(han2k) == 0o4 for han2k in kp6Ca1ara.values())
+    kubaK2fe = kp6K2fe + (0o20 - 0o1) * m2K2fe
+    assert kubaLaga["maxp"].numGlyphs == kubaK2fe
+    assert p2foKubaLaga["maxp"].numGlyphs == kubaK2fe
+    assert kubaLaga["head"].fontRevision == 0o4
+    assert p2foKubaLaga["head"].fontRevision == 0o4
+    assert kubaLaga["name"].getDebugName(0o1) == "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"
+    assert p2foKubaLaga["name"].getDebugName(0o1) == "ſɟɹ ɭʃᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"
     print(f"( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) {k6h6Ttf}")
     print(f"( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) {k6h6Png}")
     print(f"( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) {k6h6P2foTtf}")
     print(f"( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) {k6h6P2foPng}")
+    print(f"( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) {k6h6KubaTtf}")
+    print(f"( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) {k6h6P2foKubaTtf}")
 
 
 if __name__ == "__main__":
