@@ -79,6 +79,35 @@ function tboP2sa(k61e) {
   return sunta;
 }
 
+function tboKek(kek) {
+  if ( kek.nodeType === Node.TEXT_NODE ) {
+    if ( kek.parentElement?.closest("script, style, option, title, textarea, pre, code, [contenteditable]") ) return;
+    const k61e = tbo(kek.textContent);
+    if ( kek.textContent !== k61e ) kek.textContent = k61e;
+    return;
+  }
+  if ( kek.closest?.("script, style, option, title, textarea, pre, code, [contenteditable]") ) return;
+  for ( const xez of kek.childNodes || [] ) tboKek(xez);
+}
+
+function vacepuTbo() {
+  if ( !document.body ) return;
+  tboKek(document.body);
+  if ( typeof MutationObserver === "undefined" ) return;
+  const qucal = new MutationObserver(sab2Ca1ara => {
+    for ( const sab2 of sab2Ca1ara ) {
+      if ( sab2.type === "characterData" ) {
+        tboKek(sab2.target);
+      } else {
+        for ( const xez of sab2.addedNodes ) tboKek(xez);
+      }
+    }
+  });
+  qucal.observe(document.body, { childList: true, characterData: true, subtree: true });
+}
+
+document.addEventListener("DOMContentLoaded", vacepuTbo);
+
 function vacepu(s2haxe) {
   const hakek = document.querySelectorAll(`.${s2haxe}`);
   if ( !hakek.length ) return;
@@ -211,11 +240,35 @@ function a3esoza(sozanu) {
 
 // ⟪ j͑ʃᴜ ı],ɔ j͑ʃw ſɭɔ j͑ʃ'ɔ 📃 ⟫
 
+function quqalK61e(kek) {
+  let k61e = "";
+  for ( const xez of kek.childNodes ) {
+    if ( xez.nodeType === Node.TEXT_NODE ) {
+      k61e += xez.textContent;
+    } else if ( xez.nodeName === "BR" ) {
+      k61e += "\n";
+    } else {
+      k61e += quqalK61e(xez);
+    }
+  }
+  return k61e;
+}
+
+function quqalSunta(s2Quq) {
+  let k61e = "";
+  for ( let k2fe = 0o0; k2fe < s2Quq.rangeCount; k2fe++ ) {
+    k61e += quqalK61e(s2Quq.getRangeAt(k2fe).cloneContents());
+  }
+  return k61e;
+}
+
 if ( typeof document !== "undefined" ) {
   document.addEventListener("copy", qucal => {
     const s2Quq = window.getSelection();
     if ( !s2Quq || s2Quq.isCollapsed || !qucal.clipboardData ) return;
-    qucal.clipboardData.setData("text/plain", tboP2sa(s2Quq.toString()));
+    const k61e = quqalSunta(s2Quq);
+    const tboSunta = document.querySelector("[data-tbo-pu10ni]:checked");
+    qucal.clipboardData.setData("text/plain", tboSunta ? k61e : tboP2sa(k61e));
     qucal.preventDefault();
   });
   document.addEventListener("paste", qucal => {

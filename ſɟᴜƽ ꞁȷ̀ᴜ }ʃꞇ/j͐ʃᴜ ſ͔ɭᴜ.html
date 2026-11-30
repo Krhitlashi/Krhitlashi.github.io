@@ -26,6 +26,13 @@
   <p class="saxesukef" data-oskakefani="ꞁȷ̀ɹ ſɭˬɔ"></p>
 
   <thala>
+    <label>
+      <span data-oskakefani="ı],ɔ ŋᷠᴜ j͐ʃ ſɭw ı],ᴜ ſᶘɔⅎ }ʃꞇ"></span>
+      <input type="checkbox" id="tbo-pu10ni" data-tbo-pu10ni>
+    </label>
+  </thala>
+
+  <thala>
     <p class="ksakap2sa" vop2-haga="j͑ʃꞇȝ" data-oskakefani="j͑ʃꞇȝ"></p>
     <p contenteditable="plaintext-only" role="textbox" aria-multiline="true" vop2-haga="j͑ʃꞇȝ" aria-label="j͑ʃɹ ʃᴜ }ʃᴜ"></p>
     <a href="/j͐ʃᴜ ſ͔ɭᴜ/j͑ʃꞇȝ.ttf" vop2-haga="j͑ʃꞇȝ" data-oskakefani="ſ͕ɭwc̭ ſɭɹ"></a>
@@ -114,6 +121,7 @@
 			"j͐ʃᴜ ſ͔ɭᴜ": "j͐ʃᴜ ſ͔ɭᴜ",
 
       "ſ͕ɭwc̭ ſɭɹ": "ſ͕ɭwc̭ ſɭɹ",
+      "ı],ɔ ŋᷠᴜ j͐ʃ ſɭw ı],ᴜ ſᶘɔⅎ }ʃꞇ": "ı],ɔ ŋᷠᴜ j͐ʃ ſɭw ı],ᴜ ſᶘɔⅎ }ʃꞇ",
 
 			"ꞁȷ̀ɹ ſɭˬɔ": "ꞁȷ̀ɹ ſɭˬɔ 🧊",
       "ꞁȷ̀ꞇ j͑ʃᴜ ᶅſᴜƽ": "ꞁȷ̀ꞇ j͑ʃᴜ ᶅſᴜƽ 🍍",
@@ -138,6 +146,7 @@
       "j͐ʃᴜ ſ͔ɭᴜ": "hagas",
 
       "ſ͕ɭwc̭ ſɭɹ": "Download",
+      "ı],ɔ ŋᷠᴜ j͐ʃ ſɭw ı],ᴜ ſᶘɔⅎ }ʃꞇ": "Copy exact output",
 
 			"ꞁȷ̀ɹ ſɭˬɔ": "Iikrhia 🧊",
       "ꞁȷ̀ꞇ j͑ʃᴜ ᶅſᴜƽ": "Isawat 🍍",
@@ -154,20 +163,6 @@
 			"oͮſɭᴜ ɭʃᴜ ɭʃⲝ": "Kwatate"
     }
 	};
-
-  function quqalK61e(kek) {
-    let k61e = "";
-    for ( const xez of kek.childNodes ) {
-      if ( xez.nodeType === Node.TEXT_NODE ) {
-        k61e += xez.textContent;
-      } else if ( xez.nodeName === "BR" ) {
-        k61e += "\n";
-      } else {
-        k61e += quqalK61e(xez);
-      }
-    }
-    return k61e;
-  }
 
   function quqalN2k(kek) {
     const qucal = window.getSelection();
