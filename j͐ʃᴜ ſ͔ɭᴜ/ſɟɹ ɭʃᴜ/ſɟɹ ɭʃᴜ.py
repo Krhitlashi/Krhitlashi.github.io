@@ -345,9 +345,9 @@ def keve():
     k6h6Kuba = Path(__file__).resolve().parent
     k6h6Kp6 = k6h6Kuba.parent.parent / "ſɟᴜƽ ꞁȷ̀ᴜ }ʃꞇ" / "ſɭɘэ j͑ʃᴜꞇ ſɭɹʞ ꞁȷ̀ᴜ }ʃꞇ" / "ſ͔ɭɔ ſɭɹʞ"
     k6h6Ttf = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ.ttf"
-    k6h6Png = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ.png"
+    k6h6Png = k6h6Kuba / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ.png"
     k6h6P2foTtf = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ.ttf"
-    k6h6P2foPng = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ.png"
+    k6h6P2foPng = k6h6Kuba / "ſɟɹ ɭʃᴜ.png"
     k6h6KubaTtf = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ ŋᷠɹ ŋᷠɹ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ.ttf"
     k6h6P2foKubaTtf = k6h6Kuba.parent / "ſɟɹ ɭʃᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ.ttf"
     kp6Ca1ara = b6tem2Kp6(k6h6Kp6)
