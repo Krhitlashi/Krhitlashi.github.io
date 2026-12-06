@@ -15,6 +15,7 @@ const P2SE = "⺓";
 const CEZ = "ſɟɔƴ";
 const TACE = "ɭʃᴜ ſɟɔ";
 const KAL = "ſɭᴜͷ̗";
+const KAL_SKAKEFANI = "Marks separation ( Complete ) or closure";
 const QU = "ſ͕ɭw";
 const MU = "ŋᷠw";
 const KEF_PUK2FE = "ʌ";
@@ -34,12 +35,16 @@ const S2WENI_KALTOL = "\u{103D0}";
  */
 const KEF_THAWE = "ɭʃᴜ̩ᴜ ᶅſɔ";
 const KEF_KASA = "ſɭᴜ j͑ʃᴜ";
+const KEF_KZIIFII = "ſɭˬɹ ſȷɹ";
+const KEF_SAKFAA = "j͑ʃᴜ ſɭʞэ";
 const KEF_SHOK = "j͑ʃᴜ̩ɜƽ";
 const KEF_SHOK_HAT = "⸙";
 const KEF_NUS = "}ʃwɔ˞";
 const KEF_MORE = "ŋᷠɜ ɽ͑ʃ'ɔ";
 const KEF_A1A = "ꞁȷ̀ᴜ";
 const KEF_A1A_O = "ꞁȷ̀ɔ";
+const KEF_A1A_SKAKEFANI = "Marks a proper noun ( Animate )";
+const KEF_A1A_O_SKAKEFANI = "Marks a proper noun ( Inanimate nonlife )";
 const KEF_S2WENI = "ı],ɹ ſןᴜ";
 
 /*
@@ -56,9 +61,24 @@ const QA1A_KEF_CA1ARA = [
 const KP6_CA1ARA = [ P2SE, CEZ, TACE, KAL, QU, MU, KEF_NUS, KEF_MORE ];
 const KP6_KSAKA = [ "P2SE", "CEZ", "TACE", "TOPIC", "FOCUS", "NUS", "MORE" ];
 const QU_MU_HAT = "֭ſɭᴜ";
-const KP6_KEK = [ ...KP6_KSAKA, "KAL", "T", "THAWE", "KASA", "SHOK", "EVI", "MOD", "NAME" ];
+const KP6_KEK = [ ...KP6_KSAKA, "KAL", "T", "THAWE", "KASA", "SHOK", "EVI", "MOD", "NAME", "A", "E", "KSOZ", "KZIIFII", "SAKFAA" ];
 const KALTOL_SAXE_ARAQ = "｜";
 
+/*
+ * ⟨ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ AL ʌ ⺓ ʌ j͑ʃ'ɜ ſןɹ 📃 ⟩
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ AL ʌ ⺓ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜ j͑ʃᴜ ʌ EVI ʌ ſɭˬɹ ſȷɹ ʌ j͑ʃᴜ ſɭʞэ ⟅ ( EVI ʌ KSOZ ʌ KZIIFII ʌ AL )
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ AL ʌ ⺓ ʌ ſɭᴜ ŋᷠw ʌ ſɭᴜ ſ͕ɭw ⟅ ( HAMU ʌ HAQU ʌ ⺓ ʌ AL )
+ * ſɭᴜͷ̗ ʌ ſɭ,ɔ ſɭc̗ᴜ ɭʃᴜ ʌ AL ʌ ſɭᴜ ſɭᴜ j͑ʃᴜ ʌ j͑ʃᴜ̩ɜƽ ⟅
+ */
+const AL_EK_KSAKA = [ ...KP6_KSAKA, "THAWE", "KASA", "SHOK", "A", "E", "SAKFAA", "HAMU", "HAQU" ];
+
+/*
+ * ⟨ ſɭᴜ ŋᷠw ʌ ſɭᴜ ſ͕ɭw ʌ ꞁȷ̀ɹ ſȷᴜ 📃 ⟩
+ * ſɭᴜ ŋᷠw ʌ ꞁȷ̀ᴜ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſ͕ȷᴜ ｡ ſ͕ɭɜ ⟅ ( HAMU )
+ * ſɭᴜ ſ͕ɭw ʌ ꞁȷ̀ᴜ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſ͕ȷᴜ ｡ ſ͕ɭɜ ⟅ ( HAQU )
+ */
+const KEF_HAMU = `${ QU_MU_HAT } ${ MU }`;
+const KEF_HAQU = `${ QU_MU_HAT } ${ QU }`;
 const AIH_AWA = "ꞇɹɔᴜwɜэⅎ";
 const KSAKA_CA1ARA = [
     "п́", "ɘ", "ʞ", "ɀ", "c̭", "ƣ̋", "ⰱ", "ƨ", "ԏ͕", "ꝛ̗",
@@ -173,10 +193,13 @@ const KNOCAL_BAL2XA: Record<string, number> = {
     shok: 0o1 / 0o10,
     nus: 0o4 / 0o5,
     more: 0o4 / 0o5,
+    ksozKef: 0o1 / 0o10,
+    kziifiiKef: 0o1 / 0o10,
+    kasaKef: 0o1 / 0o10,
+    sakfaaKef: 0o1 / 0o10,
     a1a: 0o4 / 0o5,
     a1aKefLuj2: 0o1 / 0o2,
     a1aKef: 0o1 / 0o2,
-    a1aAraq: 0o1 / 0o2,
     zeniKefVasakaZeniS2tas: 0o1 / 0o2,
     zeniKefVasakaQuqXema: 0o1 / 0o2,
     zeniKefVasakaKoz: 0o1 / 0o2,
@@ -481,7 +504,6 @@ function ekAwaAraq(kef: string): boolean {
 
 interface A1aKefEskek {
     a1aKef: string;
-    ekAraq: boolean;
     kef: KefEskek;
 }
 
@@ -1049,13 +1071,22 @@ const _kefBal2xa = new Map<string, KefEskek[]>();
  * @returns k61e
  */
 function quqNe1aSkakefani(ne1anesai: string, jexeNe1anesai: string | null = null): string {
-    const jexeCa1ara = ( jexeNe1anesai || "" ).split("｡").map(kef => kef.trim()).filter(kef => kef);
+    /*
+     * ⟨ j͑ʃ'ɜ ſןɹ ʌ j͐ʃэ ſɭɔʞ ⟅ 📃 ⟩
+     * ſᶘᴜ j͑ʃᴜ ſ͔ɭɔ ſןɹ j͑ʃᴜꞇ ⟅ ( ſᶘᴜ j͑ʃᴜ ｡ ſ͔ɭɔ ſןɹ - j͑ʃᴜꞇ )
+     * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( j͐ʃэ ſɭɔʞ ≠ j͑ʃ'ɜ ſןɹ )
+     */
     const ca1ara = ne1anesai.split("｡").map(kef => kef.trim()).filter(kef => kef);
-    const kaltolCa1ara = jexeCa1ara.length > 0o0 && jexeCa1ara.length === ca1ara.length
-        ? jexeCa1ara
-        : ca1ara;
+    if ( ca1ara.length > 0o0 ) {
+        /*
+         * ⟨ ſɭɔ ſ͕ȷᴜ ʌ ᶅſɔ ｡ English 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ꞁȷ̀ᴜ ſɭɔʞ ⟅
+         */
+        return sukf2qNe1aAihSkakefani(ca1ara);
+    }
 
-    return sukf2qNe1aAihSkakefani(kaltolCa1ara);
+    const jexeCa1ara = ( jexeNe1anesai || "" ).split("｡").map(kef => kef.trim()).filter(kef => kef);
+    return sukf2qNe1aAihSkakefani(jexeCa1ara);
 }
 
 /**
@@ -1176,7 +1207,15 @@ function quqJexeV(jexeNe1anesai: string, kef: string, jexeK2fe: number): string 
  const jexeHatCa1ara = ( jexeNe1anesai.split("｡")[0o0] || "" )
  .split(/\s+/)
  .filter(kef => kef && kef !== "-" && kef !== "x");
- if ( jexeHatCa1ara[ jexeK2fe ] !== "v" ) return kef;
+
+ /*
+  * ⟨ j͐ʃэ ſɭɔʞ ʌ ꞁȷ̀ɹ ſȷᴜ 📃 ⟩
+  * ſᶘᴜ j͑ʃᴜ ſ͔ɭɔ ſןɹ j͑ʃᴜꞇ ⟅ ( j͐ʃэ ſɭɔʞ = ſᶘᴜ j͑ʃᴜ ｡ ſ͔ɭɔ ſןɹ - j͑ʃᴜꞇ )
+  * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſᶘᴜ j͑ʃᴜ ʌ v ʌ ſ͔ɭɔ ſןɹ j͑ʃᴜꞇ ⟅
+  */
+ const ekJexeHat = jexeHatCa1ara.length === jexeK2fe &&
+  jexeHatCa1ara.every(( kefHat, n2k ) => kefCa1ara[ n2k ] === kefHat);
+ if ( jexeHatCa1ara[ jexeK2fe ] !== "v" && !ekJexeHat ) return kef;
 
  kefCa1ara.splice( jexeK2fe, 0o0, "v" );
  return kefCa1ara.join(" ");
@@ -1488,6 +1527,10 @@ class Ox2pewaKek {
     thaweKef = false;
     nusKef = false;
     moreKef = false;
+    ksozKef = false;
+    kziifiiKef = false;
+    kasaKef = false;
+    sakfaaKef = false;
     s2weniAraqKxesu = false;
     shok: ShokK61e | null = null;
     xezHtakaKsaka = "";
@@ -1612,21 +1655,25 @@ class Ox2pewaVepaq {
         return vasakaZeni;
     }
 
-    private _quqZ2hakAl(kefCa1ara: string[]): string[] {
-        if (kefCa1ara.length === 0o0) return kefCa1ara;
-        const kmaN2k = kefCa1ara.length - 0o1;
-        /*
-        * ⟨ ſɭᴜͷ̗ ʌ ꞁȷ̀ᴜͷ̗ ( KAL AL ) 📃 ⟩
-        * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ AL ʌ ⺓ ʌ KAL ⟅
-        */
-        if (kefCa1ara[kmaN2k] === KAL || !this._ekKp6(kefCa1ara[kmaN2k])) {
-            kefCa1ara[kmaN2k] = quqS2tas(kefCa1ara[kmaN2k], "AL");
-        }
-        return kefCa1ara;
-    }
+    /**
+     * ⟦ ſɭᴜͷ̗ ʌ ꞁȷ̀ᴜͷ̗ ʌ ⺓ ʌ j͑ʃ'ɜ ſןɹ ʌ j͑ʃɹ ɭʃᴜɔ˞ ⟧
+     * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ AL ʌ j͑ʃɹ ɭʃᴜɔ˞ ʌ j͑ʃ'ɜ ſןɹ ⟅
+     * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ꞁȷ̀ɹ ſȷᴜ ʌ jɹ ʌ ſɭᴜͷ̗ ʌ ſɭᴜ j͑ʃᴜ ⟅ ( AL )
+     * @param gawekiif ( string[] , required ) - ſ͔ɭᴜ ᶅſɔ ſɭɹʞ
+     * @param xezHtaka ( string[] , required ) - j͑ʃ'ɜ ſןɹ
+     * @returns void
+     */
+    private _quqAlXezHtaka(gawekiif: string[], xezHtaka: string[]): void {
+        if (gawekiif.length === 0o0 || xezHtaka.length === 0o0) return;
 
-    private _ekKp6(kp6k2p2: string): boolean {
-        return KP6_CA1ARA.some(kp6 => kp6k2p2 === kp6 || kp6k2p2.endsWith(kp6));
+        const kmaN2k = xezHtaka.length - 0o1;
+        const ksaka = xezHtaka[kmaN2k];
+
+        if (AL_EK_KSAKA.some(ksakaHat => ksaka === ksakaHat || ksaka.endsWith(`-${ ksakaHat }`))) return;
+        if (ksaka.endsWith("-AL")) return;
+
+        xezHtaka[kmaN2k] = `${ ksaka }-AL`;
+        gawekiif[kmaN2k] = quqS2tas(gawekiif[kmaN2k], "AL");
     }
 
     private _vepaqZeniXezHtaka(vasaka: ZeniVasaka, quqKoz: boolean): string {
@@ -1721,7 +1768,8 @@ class Ox2pewaVepaq {
         xezHtaka: string[],
         skakefani: string[],
         kef: KefEskek,
-        xezHtakaKsaka: string
+        xezHtakaKsaka: string,
+        ekS2weniAraq: boolean = false
     ): void {
         if (kef._a1aKef) {
             this._suntaA1aKefJexe(gawekiif, xezHtaka, skakefani, kef);
@@ -1729,9 +1777,22 @@ class Ox2pewaVepaq {
         }
 
         const [ saxeK61e, araqK61e ] = this._quqS2tasSkakefani(kef as VasakaKefEskek, true);
+
+        /*
+         * ⟨ ⺓ ʌ AL ʌ ꞙɭccc j͑ʃᴜꞇ ʌ ſɭᴜ j͑ʃᴜ ⟅ 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ AL ʌ ⺓ ʌ ſɭᴜ j͑ʃᴜ ʌ ı],ᴹᴜ ⟅
+         */
+        if (!ekS2weniAraq && xezHtakaKsaka.split(KALTOL_SAXE_ARAQ).some(ksaka => ksaka === "ADJ")) {
+            this._quqAlXezHtaka(gawekiif, xezHtaka);
+        }
+
         this._kf2Kef(gawekiif, xezHtaka, skakefani, kef.gawekiif, xezHtakaKsaka, kef.skakefani, saxeK61e, araqK61e);
     }
 
+    /**
+     * ⟨ ꞁȷ̀ᴜ ʌ V ʌ ſɭᴜͷ̗ ⟅ ( A ʌ NAME ʌ KAL ) 📃 ⟩
+     * j͑ʃɹ ſ͔ɭᴜ ſןɹ ꞁȷ̀ᴜ ʌ ꞙɭꞟɔꞟ ʌ ſɭᴜͷ̗ ⟅
+     */
     private _suntaA1aKefJexe(
         gawekiif: string[],
         xezHtaka: string[],
@@ -1741,25 +1802,38 @@ class Ox2pewaVepaq {
         const a1aKef = kef._a1aKef;
         if (!a1aKef) return;
 
-        const a1aXezHtaka = `NAME ${ a1aKef.a1aKef === KEF_A1A ? "a" : "e" }`;
+        const ekA1a = a1aKef.a1aKef === KEF_A1A;
 
-        if (!a1aKef.ekAraq) {
-            this._kf2Kef(gawekiif, xezHtaka, skakefani, a1aKef.a1aKef, a1aXezHtaka, "NAME");
-        }
-
-        this._suntaKefJexe(gawekiif, xezHtaka, skakefani, a1aKef.kef, this._quqKefLuj2Ksaka(a1aKef.kef));
-
-        if (a1aKef.ekAraq) {
-            this._kf2Kef(gawekiif, xezHtaka, skakefani, a1aKef.a1aKef, a1aXezHtaka, "NAME");
-        }
-
-        this._kf2Kef(gawekiif, xezHtaka, skakefani, KAL, "KAL", _quqS2tasK61e("KAL") || "KAL");
+        this._kf2Kef(
+            gawekiif,
+            xezHtaka,
+            skakefani,
+            a1aKef.a1aKef,
+            ekA1a ? "A" : "E",
+            ekA1a ? KEF_A1A_SKAKEFANI : KEF_A1A_O_SKAKEFANI
+        );
+        this._suntaKefJexe(gawekiif, xezHtaka, skakefani, a1aKef.kef, "NAME");
+        this._kf2Kef(gawekiif, xezHtaka, skakefani, KAL, "KAL", KAL_SKAKEFANI);
     }
 
     /**
      * ⟨ ɭʃᴜ̩ᴜ ᶅſɔ ʌ V ʌ ſɭᴜ j͑ʃᴜ 📃 ⟩
      * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ɭʃᴜ̩ᴜ ᶅſɔ ʌ ſɭ,ɔ ſ͔ɭɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭw ſ̀ȷᴜ ⟅
      */
+    /**
+     * ⟨ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ j͑ʃ'ɜ ſןɹ ⟅ ( L6R ʌ B6N ʌ OR ʌ TAK ) ⟩
+     * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃɹ ɭʃᴜɔ˞ ʌ ⺓ ʌ j͑ʃɜ ſןɹ ⟅
+     * @param vasaka ( VasakaKefEskek , required ) - j͑ʃɹ ɭʃᴜɔ˞
+     * @returns k61e
+     */
+    private _vepaqKefVasakaXezHtaka(vasaka: VasakaKefEskek): string {
+        return this._vepaqZeniXezHtaka({
+            s2tas: vasaka._quqSaxeS2tas ?? null,
+            quqXema: vasaka._quqQuqXema ?? null,
+            ko: !!vasaka._quqXemaKo,
+        }, !!vasaka._quqKoz);
+    }
+
     private _vepaqIfOx2pewa(gawekiif: string[], xezHtaka: string[], skakefani: string[]): void {
         this._kf2Kef(gawekiif, xezHtaka, skakefani, KEF_THAWE, "THAWE", "IF");
 
@@ -1769,10 +1843,43 @@ class Ox2pewaVepaq {
                 xemaS2tas: Math.random() < 0o1 / 0o2,
                 xemaQuqXema: Math.random() < 0o1 / 0o2,
             });
-            this._suntaKefJexe(gawekiif, xezHtaka, skakefani, vasakaIf, "V");
+            this._suntaKefJexe(gawekiif, xezHtaka, skakefani, vasakaIf, this._vepaqKefVasakaXezHtaka(vasakaIf));
         }
 
         this._kf2Kef(gawekiif, xezHtaka, skakefani, KEF_KASA, "KASA", "THEN");
+    }
+    /**
+     * ⟨ ſɭɔ˞ɜƴ ʌ V ʌ ſɭᴜ j͑ʃᴜ 📃 ⟩
+     * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɔ˞ɜƴ ʌ ſɭ,ɔ ſ͔ɭɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
+     */
+    private _vepaqKefVasakaOx2pewa(
+        gawekiif: string[],
+        xezHtaka: string[],
+        skakefani: string[],
+        kef: string,
+        xezHtakaKsaka: string,
+        skakefaniK61e: string,
+        ekKasa: boolean
+    ): void {
+        this._kf2Kef(gawekiif, xezHtaka, skakefani, kef, xezHtakaKsaka, skakefaniK61e);
+
+        /*
+         * ⟨ KSOZ ʌ KASA 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ⺓ ʌ ꞁȷ̀ɜ ʌ j͑ʃɹ ɭʃᴜɔ˞ ʌ j͑ʃп́ɔ ʌ ꞁȷ̀ɜ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ⺓ ʌ KASA ⟅
+         */
+        const ekAraqKxesu = ekKasa && Math.random() < 0o1 / 0o2;
+        const zeniKef = ekAraqKxesu ? null : quqKefHaxe("Verb");
+        if (zeniKef) {
+            const vasakaKef = quqZeniVasaka(zeniKef, {
+                xemaS2tas: Math.random() < 0o1 / 0o2,
+                xemaQuqXema: Math.random() < 0o1 / 0o2,
+            });
+            this._suntaKefJexe(gawekiif, xezHtaka, skakefani, vasakaKef, this._vepaqKefVasakaXezHtaka(vasakaKef));
+        }
+
+        if (ekKasa) {
+            this._kf2Kef(gawekiif, xezHtaka, skakefani, KEF_KASA, "KASA", "THEN");
+        }
     }
 
     /**
@@ -1794,13 +1901,25 @@ class Ox2pewaVepaq {
         this._suntaKefJexe(gawekiif, xezHtaka, skakefani, shok.zeni, "V");
         this._suntaKefJexe(gawekiif, xezHtaka, skakefani, shok.kef, "N");
         this._kf2Kef(gawekiif, xezHtaka, skakefani, `${ KEF_SHOK_HAT } ${ KEF_SHOK }`, "SHOK", "QUOTATION");
-        this._kf2Kef(gawekiif, xezHtaka, skakefani, KAL, "KAL", _quqS2tasK61e("KAL") || "KAL");
+        this._kf2Kef(gawekiif, xezHtaka, skakefani, KAL, "KAL", KAL_SKAKEFANI);
     }
 
     vepaq(): { gawekiif: string; skakefani: string; xezHtaka: string; ox2pewaKek: Ox2pewaKek } {
         const gawekiif: string[] = [];
         const xezHtaka: string[] = [];
         const skakefani: string[] = [];
+
+        if (!this.ox2pewaKek.shok) {
+            if (this.ox2pewaKek.ksozKef) {
+                this._vepaqKefVasakaOx2pewa(gawekiif, xezHtaka, skakefani, KEF_S2WENI_ARAQ, "KSOZ", "AFTER", true);
+            } else if (this.ox2pewaKek.kziifiiKef) {
+                this._vepaqKefVasakaOx2pewa(gawekiif, xezHtaka, skakefani, KEF_KZIIFII, "KZIIFII", "BEFORE", true);
+            } else if (this.ox2pewaKek.kasaKef) {
+                this._vepaqKefVasakaOx2pewa(gawekiif, xezHtaka, skakefani, KEF_KASA, "KASA", "THEN", false);
+            } else if (this.ox2pewaKek.sakfaaKef) {
+                this._vepaqKefVasakaOx2pewa(gawekiif, xezHtaka, skakefani, KEF_SAKFAA, "SAKFAA", "BECAUSE", false);
+            }
+        }
 
         if (this.ox2pewaKek.nusKef) {
             this._kf2Kef(gawekiif, xezHtaka, skakefani, KEF_NUS, "NUS", "ALSO");
@@ -1834,7 +1953,7 @@ class Ox2pewaVepaq {
          * ⟨ j͑ʃ'ɔ ı],ɹ ſןᴜ ʌ j͑ʃᴜ̩ɜƽ ⸙ 📃 ⟩
          * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɔ ı],ɔ }ʃꞇ ʌ ⺓ ʌ j͑ʃᴜ̩ɜƽ ⟅ ( ſɭᴜͷ̗ j͑ʃᴜ̩ɜƽ )
          */
-        if (this.ox2pewaKek.zeniKexeni && !this.ox2pewaKek.shok) {
+        if (this.ox2pewaKek.zeniKexeni && !this.ox2pewaKek.shok && !this._ekA1aKefVepaqS2()) {
             const kexeni = this.ox2pewaKek.zeniKexeni;
             this._kf2Kef(gawekiif, xezHtaka, skakefani, kexeni.gawekiif, "EVI", kexeni.skakefani);
         }
@@ -1864,7 +1983,7 @@ class Ox2pewaVepaq {
         return {
             gawekiif: `${gawekiif.join(` ${KEF_PUK2FE} `)} ${OX2PEWA_NE1A}`,
             skakefani: skakefani.join(` ${ S2WENI_KALTOL } `),
-            xezHtaka: this._quqKefCa1araK61e(xezHtaka),
+            xezHtaka: this._quqA1aKefXezHtaka(this._quqKefCa1araK61e(xezHtaka)),
             ox2pewaKek: this.ox2pewaKek
         };
     }
@@ -1874,7 +1993,8 @@ class Ox2pewaVepaq {
         gawekiif: string[],
         xezHtaka: string[],
         skakefani: string[],
-        quqKoz: boolean
+        quqKoz: boolean,
+        ekS2weniAraq: boolean = false
     ): { gawekiifK61e: string; xezHtaka: string; skakefaniK61e: string; quqKoz: boolean } {
         const kf2Koz = this.ox2pewaKek.koz.kxesu &&
             !this.ox2pewaKek.koz.zeniAraq &&
@@ -1895,10 +2015,11 @@ class Ox2pewaVepaq {
 
         const araqK61e = kf2Koz ? "KOZ" : null;
 
-        if (gawekiif.length > 0o0) {
-            this._quqZ2hakAl(gawekiif);
-            this._quqALXezHtaka(xezHtaka);
-        }
+        /*
+         * ⟨ ⺓ ʌ AL ʌ j͑ʃɹ ɭʃᴜɔ˞ 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ AL ʌ ⺓ ʌ ſɭᴜ j͑ʃᴜ ʌ ı],ᴹᴜ ⟅
+         */
+        if (!ekS2weniAraq) this._quqAlXezHtaka(gawekiif, xezHtaka);
 
         let skakefaniK61e = s2weniEskek.kef.skakefani;
         if (saxeS2tasSkakefani && !s2weniEskek.kef.skakefani.startsWith(`${ SKAKEFANI_SAXE } ${ saxeS2tasSkakefani } ${ SKAKEFANI_ARAQ }`)) {
@@ -1921,7 +2042,7 @@ class Ox2pewaVepaq {
         let quqKoz = this.ox2pewaKek.koz.kxesu && this.ox2pewaKek.koz.zeniAraq;
 
         for (const s2weniEskek of s2weniCa1ara) {
-            const sef10ni = this._suntaS2weniEskek(s2weniEskek, gawekiif, xezHtaka, skakefani, quqKoz);
+            const sef10ni = this._suntaS2weniEskek(s2weniEskek, gawekiif, xezHtaka, skakefani, quqKoz, true);
             quqKoz = sef10ni.quqKoz;
         }
     }
@@ -1942,6 +2063,28 @@ class Ox2pewaVepaq {
     }
 
     /**
+     * ⟨ N ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ ( N ʌ A ʌ NAME ʌ KAL ) 📃 ⟩
+     * ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ʌ ſɭᴜc̗ ɭʃᴜ ʌ ſɭᴜ ɭl̀ɹ ⟅
+     * @param k61e ( string , required ) - j͑ʃ'ɜ ſןɹ
+     * @returns k61e
+     */
+    private _quqA1aKefXezHtaka(k61e: string): string {
+        let sef10ni = k61e;
+
+        for (;;) {
+            const ekSef10ni = sef10ni.replace(/\)(\s+)([AE] NAME KAL)/, "$2 )$1");
+            if (ekSef10ni === sef10ni) break;
+            sef10ni = ekSef10ni;
+        }
+
+        /*
+         * ⟨ )  ) ʌ ) N 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃᴜ ı],ɔ ʌ ⺓ ʌ j͑ʃᴜ ı],ɔ ʌ AL ʌ ⺓ ʌ ſɟᴜ j͑ʃᴜ ı],ɔ ⟅
+         */
+        return sef10ni.replace(/\s{2,}/g, " ");
+    }
+
+    /**
      * ⟦ j͑ʃɹ ɭʃᴜɔ˞ ʌ ⺓ ʌ j͑ʃɜȝ ʌ j͑ʃᴜ ı],ɔ ʌ ⺓ ʌ }ʃᴜ j͐ʃꞇ ꞁȷ̀ᴜ ⟧
      * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃᴜꞇ ʌ ſɭᴜ j͑ʃᴜꞇ ʌ ⺓ ʌ j͑ʃᴜꞇ ʌ ſɭᴜ c̗ ɭʃᴜ ⟅
      * @param xezHtaka ( string[] , required ) - j͑ʃ'ɜ ſןɹ
@@ -1959,16 +2102,26 @@ class Ox2pewaVepaq {
 
             if (kma < 0o0) {
                 ca1ara.push(k61e);
-            } else if (k61e.endsWith("-AL")) {
+            } else if (k61e.endsWith("-AL") && ktaka !== "A" && ktaka !== "E") {
                 ca1ara[kma] = `( ${ k61e } ${ ca1ara[kma] } )`;
  } else if (this._ekKmaS2weniK61e(k61e) && ktaka !== null && !KP6_KEK.includes(ktaka)) {
+                ca1ara[kma] = `( ${ k61e } ${ ca1ara[kma] } )`;
+            } else if (ktaka !== null && this._ekKmaS2weniK61e(ktaka) && !this._ekKmaS2weniK61e(k61e) && !AL_EK_KSAKA.includes(k61e) && k61e !== KAL && ca1ara[kma] === ktaka) {
+                /*
+                 * ⟨ ⺙ ʌ j͑ʃᴜ ʌ ⺓ ʌ j͑ʃᴜ ı],ɔ ʌ ſɭɘ ʌ j͑ʃᴜ ⟅ ( N ʌ ⺙ ʌ ADJ ) 📃 ⟩
+                 * j͑ʃɹ ſ͔ɭᴜ j͑ʃᴜ ʌ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ⺓ ʌ j͑ʃᴜ ı],ɔ ʌ ſɭɘ ⟅
+                 */
                 ca1ara[kma] = `( ${ k61e } ${ ca1ara[kma] } )`;
             } else {
                 ca1ara.push(k61e);
             }
         }
 
-        return ca1ara.reverse().join(" ");
+        /*
+         * ⟨ )  ) ʌ ) N 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃᴜ ı],ɔ ʌ ⺓ ʌ j͑ʃᴜ ı],ɔ ʌ AL ʌ ⺓ ʌ ſɟᴜ j͑ʃᴜ ı],ɔ ⟅
+         */
+        return ca1ara.reverse().join(" ").replace(/\s{2,}/g, " ");
     }
 
  /**
@@ -1991,6 +2144,20 @@ class Ox2pewaVepaq {
  if (this._ekS2weniK61e(k61e)) return true;
  return k61e === "TOPIC" || k61e === "FOCUS";
  }
+
+    /**
+     * ⟨ ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ ( E ʌ NAME ʌ KAL ) 📃 ⟩
+     * j͑ʃɹ ɭʃᴜɔ˞ ʌ ſɭ,ɔ ſ͔ɭɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ʌ j͑ʃᴜ̩ɜƽ ⟅
+     * @returns ekK61e
+     */
+    private _ekA1aKefVepaqS2(): boolean {
+        for (const eskek of this.ox2pewaKek.kefCa1ara) {
+            if (eskek.kefLuj2 !== KefLuj2.KEFMA3AKAKAI) continue;
+            if (eskek.ekS2weni) continue;
+            return !!eskek.kef._a1aKef;
+        }
+        return false;
+    }
 
     private _ekS2weniAraq(eskek: Ox2pewaKefEskek): boolean {
         if (!this.ox2pewaKek.s2weniAraqKxesu) return false;
@@ -2017,12 +2184,23 @@ class Ox2pewaVepaq {
         const kefCa1ara = this.ox2pewaKek.kefCa1ara.filter(ox2pewaKef => ox2pewaKef.kefLuj2 === kefLuj2);
         if (kefCa1ara.length === 0o0) return;
 
+        /*
+         * ⟨ ⺓ ʌ ꞁȷ̀ᴜ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭᴜͷ̗ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭᴜ ŋᷠw ʌ ⺓ ʌ ꞁȷ̀ɜ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭᴜͷ̗ ʌ ſɭᴜ j͑ʃᴜ ⟅ ( HAMU ʌ ⺓ ʌ KAL ʌ KAL )
+         * ſɭᴜ ŋᷠw ʌ ꞁȷ̀ɜ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭᴜͷ̗ ʌ ſ͕ȷᴜ ｡ ſ͕ɭɜ ⟅ ( HAMU ʌ ꞁȷ̀ɔ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭᴜͷ̗ )
+         */
+        const ekA1aKal = kefCa1ara.some(eskek => !!eskek.kef._a1aKef) &&
+            kefCa1ara.some(eskek => eskek.quqKal);
+        const a1aKal = ekA1aKal ? (Math.random() < 0o1 / 0o2 ? KEF_HAMU : KEF_HAQU) : null;
+        if (a1aKal) this._vepaqA1aKal(gawekiif, xezHtaka, skakefani, a1aKal);
+
         let quqKoz = false;
         let vasakaEskekCa1ara: Ox2pewaKefEskek[] = [];
         let s2weniAraqCa1ara: Ox2pewaKefEskek[] = [];
         let kalVasakaS2 = false;
 
-        for (const eskek of kefCa1ara) {
+        for (let kmaN2k = 0o0; kmaN2k < kefCa1ara.length; kmaN2k++) {
+            const eskek = kefCa1ara[kmaN2k]!;
             const ekVasaka = eskek.ekS2weni;
 
             if (kalVasakaS2 && !ekVasaka) {
@@ -2034,6 +2212,22 @@ class Ox2pewaVepaq {
                 vasakaEskekCa1ara.push(eskek);
                 kalVasakaS2 = false;
             } else {
+                /*
+                 * ⟨ ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ ( E ʌ NAME ʌ KAL ) 📃 ⟩
+                 * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ ( ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ )
+                 */
+                const ekA1aKef = !!eskek.kef._a1aKef;
+                /*
+                 * ⟨ N ʌ ꞁȷ̀ᴜ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ ( N ʌ A ʌ NAME ʌ KAL ) 📃 ⟩
+                 * j͑ʃɹ ſ͔ɭᴜ ſןɹ ʌ ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅
+                 */
+                let ekA1aKefHat = false;
+                for (let kmaS2 = kmaN2k + 0o1; kmaS2 < kefCa1ara.length; kmaS2++) {
+                    const eskekS2 = kefCa1ara[kmaS2]!;
+                    if (eskekS2.ekS2weni) continue;
+                    ekA1aKefHat = !!eskekS2.kef._a1aKef;
+                    break;
+                }
  const ekQuMuHat = !!eskek.quMu && eskek.quMu.startsWith(QU_MU_HAT);
  const ekQuMuSaxe = !!eskek.quMu && (!ekQuMuHat || Math.random() > 0o1 / 0o2);
 
@@ -2041,40 +2235,48 @@ class Ox2pewaVepaq {
  * ⟦ ſ͕ɭw ʌ j͑ʃɹ ɭʃᴜɔ˞ ʌ ⺓ ⟧
  * ſ͕ɭw ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( ſ͕ɭw ʌ ⺓ )
  */
- if (ekQuMuSaxe) this._vepaqQuMuEskek(gawekiif, xezHtaka, skakefani, eskek.quMu as string);
+ if (ekQuMuSaxe && !ekA1aKef) this._vepaqQuMuEskek(gawekiif, xezHtaka, skakefani, eskek.quMu as string);
 
-                for (const vasakaEskek of vasakaEskekCa1ara) {
-                    if (this._ekS2weniAraq(vasakaEskek)) {
-                        s2weniAraqCa1ara.push(vasakaEskek);
-                        continue;
+                /*
+                 * ⟨ ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ ( E ʌ NAME ʌ KAL ) 📃 ⟩
+                 * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅
+                 */
+                if (!ekA1aKef) {
+                    for (const vasakaEskek of vasakaEskekCa1ara) {
+                        if (this._ekS2weniAraq(vasakaEskek)) {
+                            s2weniAraqCa1ara.push(vasakaEskek);
+                            continue;
+                        }
+                        const sef10ni = this._suntaVasakaEskek(vasakaEskek, gawekiif, xezHtaka, skakefani, quqKoz);
+                        quqKoz = sef10ni.quqKoz;
                     }
-                    const sef10ni = this._suntaVasakaEskek(vasakaEskek, gawekiif, xezHtaka, skakefani, quqKoz);
-                    quqKoz = sef10ni.quqKoz;
                 }
                 vasakaEskekCa1ara = [];
 
- if (eskek.quMu && !ekQuMuSaxe) {
+ if (eskek.quMu && !ekQuMuSaxe && !ekA1aKef) {
  this._vepaqQuMuEskek(gawekiif, xezHtaka, skakefani, eskek.quMu);
  }
 
-                if (eskek.quqKal && gawekiif.length > 0o0) {
-                    this._kf2Kef(gawekiif, xezHtaka, skakefani, KAL, "KAL", _quqS2tasK61e("KAL") || "KAL");
+                if (eskek.quqKal && gawekiif.length > 0o0 && !ekA1aKef && !a1aKal) {
+                    this._kf2Kef(gawekiif, xezHtaka, skakefani, KAL, "KAL", KAL_SKAKEFANI);
                     kalVasakaS2 = kalVasakaKxesu;
                 }
 
                 this._suntaKefJexe(gawekiif, xezHtaka, skakefani, eskek.kef,
                     this._quqKefLuj2Ksaka(eskek.kef));
 
-                for (const vasakaEskek of s2weniAraqCa1ara) {
-                    const sef10ni = this._suntaVasakaEskek(vasakaEskek, gawekiif, xezHtaka, skakefani, quqKoz);
-                    quqKoz = sef10ni.quqKoz;
+                if (!ekA1aKef && !ekA1aKefHat) {
+                    for (const vasakaEskek of s2weniAraqCa1ara) {
+                        const sef10ni = this._suntaVasakaEskek(vasakaEskek, gawekiif, xezHtaka, skakefani, quqKoz, true);
+                        quqKoz = sef10ni.quqKoz;
+                    }
                 }
                 s2weniAraqCa1ara = [];
             }
         }
 
         for (const vasakaEskek of vasakaEskekCa1ara) {
-            this._suntaVasakaEskek(vasakaEskek, gawekiif, xezHtaka, skakefani, quqKoz);
+            this._suntaVasakaEskek(vasakaEskek, gawekiif, xezHtaka, skakefani, quqKoz, true);
         }
     }
 
@@ -2083,13 +2285,14 @@ class Ox2pewaVepaq {
         gawekiif: string[],
         xezHtaka: string[],
         skakefani: string[],
-        quqKoz: boolean
+        quqKoz: boolean,
+        ekS2weniAraq: boolean = false
     ): { gawekiifK61e: string; xezHtaka: string; skakefaniK61e: string; quqKoz: boolean } {
         if (vasakaEskek.ekS2weni) {
-            return this._suntaS2weniEskek(vasakaEskek, gawekiif, xezHtaka, skakefani, quqKoz);
+            return this._suntaS2weniEskek(vasakaEskek, gawekiif, xezHtaka, skakefani, quqKoz, ekS2weniAraq);
         }
         this._suntaKefJexe(gawekiif, xezHtaka, skakefani, vasakaEskek.kef,
-            this._quqKefLuj2Ksaka(vasakaEskek.kef));
+            this._quqKefLuj2Ksaka(vasakaEskek.kef), ekS2weniAraq);
         return { gawekiifK61e: vasakaEskek.kef.gawekiif, xezHtaka: "MOD", skakefaniK61e: vasakaEskek.kef.skakefani, quqKoz };
     }
 
@@ -2114,14 +2317,33 @@ class Ox2pewaVepaq {
         this._kf2Kef(gawekiif, xezHtaka, skakefani, quMu, quMuXezHtaka, quMuSkakefani);
     }
 
+    /**
+     * ⟦ ſɭᴜ ŋᷠw ʌ ſɭᴜ ſ͕ɭw ʌ ꞁȷ̀ɹ ſȷᴜ ⟧
+     * ſɭᴜ ŋᷠw ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭᴜͷ̗ ʌ ſɭᴜ j͑ʃᴜ ⟅ ( HAMU )
+     * @param gawekiif ( string[] , required ) - ſ͔ɭᴜ ᶅſɔ ſɭɹʞ
+     * @param xezHtaka ( string[] , required ) - j͑ʃ'ɜ ſןɹ
+     * @param skakefani ( string[] , required ) - j͑ʃ'ɜ ſןɹ
+     * @param a1aKal ( string , required ) - ſɭᴜ ŋᷠw ( HAMU ʌ HAQU )
+     * @returns void
+     */
+    private _vepaqA1aKal(gawekiif: string[], xezHtaka: string[], skakefani: string[], a1aKal: string): void {
+        /*
+         * ⟨ ſɭᴜ ŋᷠw ʌ ſɭᴜ ŋᷠw ⟅ 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ AL ʌ ⺓ ʌ ſɭᴜ ŋᷠw ʌ j͑ʃᴜ̩ɜƽ ⟅ ( HAMU ʌ j͑ʃ'ɔ ʌ HAMU )
+         */
+        if (xezHtaka.includes("HAMU") || xezHtaka.includes("HAQU")) return;
+
+        const ekMu = a1aKal === KEF_HAMU;
+        this._kf2Kef(gawekiif, xezHtaka, skakefani, a1aKal, ekMu ? "HAMU" : "HAQU",
+            `COLLECTIVE ${ _quqS2tasK61e(ekMu ? "MU" : "QU") }`);
+    }
+
     private _ekQuMuXezHtakaKxesu(xezHtaka: string[], quMuXezHtaka: string): boolean {
-        for (let kmaN2k = xezHtaka.length - 0o1; kmaN2k >= 0o0; kmaN2k--) {
-            const htaka = xezHtaka[kmaN2k];
-            if (htaka === quMuXezHtaka) return true;
-            if (this._ekS2weniK61e(htaka) || htaka.endsWith("-AL") || htaka === "MOD") continue;
-            return false;
-        }
-        return false;
+        /*
+         * ⟨ TOPIC ʌ FOCUS ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ 📃 ⟩
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſ͕ɭw ｡ ŋᷠw ʌ ⺓ ʌ ſ͕ɭw ʌ ſ͕ɭw ʌ j͑ʃᴜ̩ɜƽ ⟅ ( ſ͕ɭw ʌ ſ͕ɭw ʌ ⺓ ʌ TOPIC )
+         */
+        return xezHtaka.some(htaka => htaka === quMuXezHtaka || htaka.startsWith(`${ quMuXezHtaka }-`));
     }
 
     private _quqKefLuj2Ksaka(kef: KefEskek): string {
@@ -2129,27 +2351,8 @@ class Ox2pewaVepaq {
         return HAXE_KSAKA[kef.haxe] || "N";
     }
 
- private _quqALXezHtaka(xezHtaka: string[]): void {
- if (xezHtaka.length === 0o0) return;
 
- /*
- * ⟨ EVI ʌ MOD ʌ T ʌ KAL 📃 ⟩
- * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭᴜc̗ ɭʃᴜ ʌ ⺓ ʌ ſɭᴜ ꞇᴜ ʌ j͑ʃᴜꞇ ʌ ſɭɔʞ ⟅
- */
- let kmaN2k = xezHtaka.length - 0o1;
- for (; kmaN2k >= 0o0; kmaN2k--) {
- const htaka = xezHtaka[kmaN2k];
- if (!KP6_KEK.some(ksaka => htaka === ksaka || htaka.endsWith(`-${ ksaka }`))) break;
- }
- if (kmaN2k < 0o0) return;
-
- const htaka = xezHtaka[kmaN2k];
- if (htaka.endsWith("-AL")) return;
- if (KP6_KSAKA.some(ksaka => htaka === ksaka || htaka.endsWith(`-${ ksaka }`))) return;
- xezHtaka[kmaN2k] += "-AL";
- }
 }
-
 
 // ⟪ ſɭʞɹ ʌ ꞁȷ̀ɜ ı],ɹ ſןɔ ᶅſᴜ 🏗️ ⟫
 
@@ -2307,12 +2510,18 @@ function kanotoKf2Stifeh2(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
          * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃƨꞇ ֭ſɭɹ ʌ ⺓ ʌ ſɭɔʞ ⟅ ( ſɭᴜͷ̗ j͑ʃƨꞇʞ )
          */
         const zemKef = quqZemKef();
-        if (zemKef && ekKnocal("stifeh2", 0o1 / 0o2)) {
+        const ekStifeh2Kef = ekKnocal("stifeh2Kef", 0o1 / 0o2);
+        if (zemKef && !ekStifeh2Kef) {
             ox2pewa.xemaStifeh2(zemKef);
             return ox2pewa;
         }
 
-        const stifeh2Kef = quqKefHaxe("Noun");
+        /*
+         * j͑ʃƨᴜ ſȷͷ̗ɹ ꞁȷ̀ɔ j͑ʃɹc̗ ɭʃэƴ ɭʃꞇʞ ʌ ⺓ ʌ ſɭɔʞ ⟅ ( j͑ʃƨꞇ ֭ſɭɹ j͑ʃƨꞇʞ )
+         */
+        const stifeh2Kef = ( zemKef && ekKnocal("zemStifeh2Kef", 0o1 / 0o2) )
+            ? zemKef
+            : quqKefHaxe("Noun");
         if (stifeh2Kef) {
             const { gawekiif, jexeK2fe } = quqS2tasJexeKef(stifeh2Kef, "STIF");
             /*
@@ -2327,6 +2536,11 @@ function kanotoKf2Stifeh2(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
                 _quqAraqS2tas: "STIF"
             };
             ox2pewa.xemaStifeh2(stifeh2Eskek);
+            return ox2pewa;
+        }
+
+        if (zemKef) {
+            ox2pewa.xemaStifeh2(zemKef);
         }
         return ox2pewa;
     });
@@ -2343,6 +2557,71 @@ function kanotoKf2Thawe(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
     if (!ox2pewa.ox2pewaKek.zeni) return ox2pewa;
 
     ox2pewa.ox2pewaKek.thaweKef = true;
+    return ox2pewa;
+}
+
+/**
+ * ⟨ ſɭc̗ ꞁȷ̀ɜ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ⟩
+ * @param ox2pewa ( Ox2pewaVepaq , required ) - j͑ʃ'ɜ ſןɹ
+ * @returns ek
+ */
+function _ekKefVasakaKf2(ox2pewa: Ox2pewaVepaq): boolean {
+    const kek = ox2pewa.ox2pewaKek;
+    return kek.thaweKef || !!kek.shok || kek.ksozKef || kek.kziifiiKef || kek.kasaKef || kek.sakfaaKef;
+}
+
+/**
+ * ⟨ ſɭɔ˞ɜƴ ʌ V ʌ ſɭᴜ j͑ʃᴜ 📃 ⟩
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɔ˞ɜƴ ʌ ſɭ,ɔ ſ͔ɭɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
+ * @param ox2pewa ( Ox2pewaVepaq , required ) - j͑ʃ'ɜ ſןɹ
+ * @returns vepaq
+ */
+function kanotoKf2Ksoz(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
+    if (!ekKnocal("ksozKef")) return ox2pewa;
+    if (!ox2pewa.ox2pewaKek.zeni) return ox2pewa;
+    if (_ekKefVasakaKf2(ox2pewa)) return ox2pewa;
+
+    ox2pewa.ox2pewaKek.ksozKef = true;
+    return ox2pewa;
+}
+
+/**
+ * ⟨ ſɭˬɹ ſȷɹ ʌ V ʌ ſɭᴜ j͑ʃᴜ 📃 ⟩
+ * @param ox2pewa ( Ox2pewaVepaq , required ) - j͑ʃ'ɜ ſןɹ
+ * @returns vepaq
+ */
+function kanotoKf2Kziifii(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
+    if (!ekKnocal("kziifiiKef")) return ox2pewa;
+    if (!ox2pewa.ox2pewaKek.zeni) return ox2pewa;
+    if (_ekKefVasakaKf2(ox2pewa)) return ox2pewa;
+
+    ox2pewa.ox2pewaKek.kziifiiKef = true;
+    return ox2pewa;
+}
+
+/**
+ * ⟨ ſɭᴜ j͑ʃᴜ ʌ 📃 ⟩
+ * @param ox2pewa ( Ox2pewaVepaq , required ) - j͑ʃ'ɜ ſןɹ
+ * @returns vepaq
+ */
+function kanotoKf2Kasa(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
+    if (!ekKnocal("kasaKef")) return ox2pewa;
+    if (_ekKefVasakaKf2(ox2pewa)) return ox2pewa;
+
+    ox2pewa.ox2pewaKek.kasaKef = true;
+    return ox2pewa;
+}
+
+/**
+ * ⟨ j͑ʃᴜ ſɭʞэ ʌ 📃 ⟩
+ * @param ox2pewa ( Ox2pewaVepaq , required ) - j͑ʃ'ɜ ſןɹ
+ * @returns vepaq
+ */
+function kanotoKf2Sakfaa(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
+    if (!ekKnocal("sakfaaKef")) return ox2pewa;
+    if (_ekKefVasakaKf2(ox2pewa)) return ox2pewa;
+
+    ox2pewa.ox2pewaKek.sakfaaKef = true;
     return ox2pewa;
 }
 
@@ -2366,6 +2645,7 @@ function kanotoKf2S2weniAraq(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
  */
 function kanotoKf2Nus(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
     if (!ekKnocal("nus", 0o4 / 0o5)) return ox2pewa;
+    if (ox2pewa.ox2pewaKek.ksozKef || ox2pewa.ox2pewaKek.kziifiiKef || ox2pewa.ox2pewaKek.kasaKef || ox2pewa.ox2pewaKek.sakfaaKef) return ox2pewa;
 
     ox2pewa.ox2pewaKek.nusKef = true;
     return ox2pewa;
@@ -2380,6 +2660,7 @@ function kanotoKf2Nus(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
  */
 function kanotoKf2More(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
     if (!ekKnocal("more", 0o4 / 0o5)) return ox2pewa;
+    if (ox2pewa.ox2pewaKek.ksozKef || ox2pewa.ox2pewaKek.kziifiiKef || ox2pewa.ox2pewaKek.kasaKef || ox2pewa.ox2pewaKek.sakfaaKef) return ox2pewa;
     if (ox2pewa.ox2pewaKek.nusKef) return ox2pewa;
 
     ox2pewa.ox2pewaKek.moreKef = true;
@@ -2394,7 +2675,7 @@ function kanotoKf2More(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
  */
 function kanotoKf2Shok(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
     if (!ekKnocal("shok", 0o1 / 0o10)) return ox2pewa;
-    if (ox2pewa.ox2pewaKek.thaweKef || ox2pewa.ox2pewaKek.shok) return ox2pewa;
+    if (_ekKefVasakaKf2(ox2pewa)) return ox2pewa;
 
     const zeni = quqKefHaxe("Verb");
     const kef = quqKefHaxe("Noun");
@@ -2430,27 +2711,39 @@ function kanotoKf2A1a(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
     if (ox2pewa.ox2pewaKek.shok) return ox2pewa;
 
     const kefLuj2 = ekKnocal("a1aKefLuj2", 0o1 / 0o2) ? KefLuj2.KEFMA3AKAKAI : KefLuj2.KEFMASAXESAI;
-    const kefCa1ara = ox2pewa.ox2pewaKek.kefCa1ara.filter(ox2pewaKef =>
-        ox2pewaKef.kefLuj2 === kefLuj2 &&
-        !ox2pewaKef.ekS2weni &&
-        !ox2pewaKef.quqKal &&
-        ox2pewaKef.kef.haxe === "Noun"
-    );
-    const eskek = kefCa1ara[kefCa1ara.length - 0o1];
+    const kefCa1ara = ox2pewa.ox2pewaKek.kefCa1ara.filter(ox2pewaKef => ox2pewaKef.kefLuj2 === kefLuj2);
+
+    /*
+     * ⟨ V ʌ ꞁȷ̀ɔ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ ( V ʌ E ʌ NAME ʌ KAL ) 📃 ⟩
+     * ⟨ N ʌ ꞁȷ̀ᴜ ʌ ſɭᴜ j͑ʃᴜ ʌ ſɭᴜͷ̗ ⟅ ( N ʌ A ʌ NAME ʌ KAL ) 📃 ⟩
+     * ſɭᴜc̗ ɭʃᴜ ʌ ſɭᴜͷ̗ ʌ j͑ʃᴜ̩ɜƽ ⟅
+     */
+    let eskek: Ox2pewaKefEskek | null = null;
+    for (let kmaN2k = kefCa1ara.length - 0o1; kmaN2k >= 0o0 && !eskek; kmaN2k--) {
+        const eskekK61e = kefCa1ara[kmaN2k]!;
+        if (eskekK61e.ekS2weni || eskekK61e.quqKal || eskekK61e.kef.haxe !== "Noun") continue;
+
+        if (kmaN2k === 0o0) {
+            if (kefLuj2 !== KefLuj2.KEFMA3AKAKAI) continue;
+        } else {
+            const eskekHat = kefCa1ara[kmaN2k - 0o1]!;
+            if (eskekHat.ekS2weni || eskekHat.kef.haxe !== "Noun") continue;
+        }
+
+        eskek = eskekK61e;
+    }
     if (!eskek) return ox2pewa;
 
  const kefZeni = eskek.kef;
  const a1aKef = ekKnocal("a1aKef", 0o1 / 0o2) ? KEF_A1A : KEF_A1A_O;
- const ekAraqA1a = ekKnocal("a1aAraq", 0o1 / 0o2);
- const a1aGawekiif = ekAraqA1a
- ? `${ kefZeni.gawekiif } ${ KEF_PUK2FE } ${ a1aKef } ${ KEF_PUK2FE } ${ KAL }`
- : `${ a1aKef } ${ KEF_PUK2FE } ${ kefZeni.gawekiif } ${ KEF_PUK2FE } ${ KAL }`;
+ const a1aSkakefani = a1aKef === KEF_A1A ? KEF_A1A_SKAKEFANI : KEF_A1A_O_SKAKEFANI;
+ const a1aGawekiif = `${ a1aKef } ${ KEF_PUK2FE } ${ kefZeni.gawekiif } ${ KEF_PUK2FE } ${ KAL }`;
  eskek.kef = {
  gawekiif: a1aGawekiif,
-        skakefani: quqSkakefaniK61e(`NAME ${ kefZeni.skakefani }`),
+        skakefani: quqSkakefaniK61e(`${ a1aSkakefani } ${ kefZeni.skakefani }`),
         haxe: "A1A",
         n2kK2fe: kefZeni.n2kK2fe,
-        _a1aKef: { a1aKef, ekAraq: ekAraqA1a, kef: kefZeni },
+        _a1aKef: { a1aKef, kef: kefZeni },
     };
 
     return ox2pewa;
@@ -2804,6 +3097,8 @@ interface QuqXemaVasaka {
     stifeh2?: boolean;
     s2weni?: boolean;
     s2weniS2tas?: boolean;
+    s2weniVepaq?: boolean;
+    s2weniK2fe?: number;
     quqXema?: boolean;
     ko?: boolean;
     zeniS2tas?: boolean;
@@ -2818,6 +3113,10 @@ interface QuqXemaVasaka {
     shok?: boolean;
     nus?: boolean;
     more?: boolean;
+    ksozKef?: boolean;
+    kziifiiKef?: boolean;
+    kasaKef?: boolean;
+    sakfaaKef?: boolean;
     affAraq?: boolean;
     a1a?: boolean;
     knocal?: boolean;
@@ -2848,25 +3147,11 @@ interface Ox2pewaK61e {
 /**
  * ſɭʞɹ ʌ ꞁȷ̀ɜ ı],ɹ ſןɔ ᶅſᴜ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
  * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɔʞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( ox2pewa kf2Kef )
-    * @param xezHtaka - j͑ʃ'ɜ ſןɹ
+    * @param kubaOx2pewa - j͑ʃ'ɜ ſןɹ ( V O S )
     * @param quqXemaVasaka - j͑ʃɹ ɭʃᴜɔ˞
  * @returns ox2pewa
  */
-function kf2Ox2pewa(xezHtaka: string | null = null, quqXemaVasaka: QuqXemaVasaka = {}): Ox2pewaK61e | null {
-    xemaKnocal(quqXemaVasaka.knocal !== false);
-
-    if (xezHtaka) {
-        const sef10ni = xezHtakaB6vegejex.kf2(xezHtaka);
-        if (sef10ni && typeof sef10ni === "object" && "gawekiif" in sef10ni) {
-            return sef10ni as Ox2pewaK61e;
-        }
-    }
-
-    const kubaOx2pewa = quqZaceOx2pewaKek();
-    if (!kubaOx2pewa) {
-        return null;
-    }
-
+function _kf2Ox2pewaVepaq(kubaOx2pewa: ZaceOx2pewaKek, quqXemaVasaka: QuqXemaVasaka): Ox2pewaVepaq {
     let ox2pewa = new Ox2pewaVepaq()
         .xemaKsaka("modular")
         .xemaZeni(kubaOx2pewa.zeni)
@@ -2897,12 +3182,87 @@ function kf2Ox2pewa(xezHtaka: string | null = null, quqXemaVasaka: QuqXemaVasaka
     if (quqXemaVasaka.quMu !== false) ox2pewa = kanotoKf2QuMu(ox2pewa);
     if (quqXemaVasaka.a1a !== false) ox2pewa = kanotoKf2A1a(ox2pewa);
     if (quqXemaVasaka.shok !== false) ox2pewa = kanotoKf2Shok(ox2pewa);
+    if (quqXemaVasaka.ksozKef !== false) ox2pewa = kanotoKf2Ksoz(ox2pewa);
+    if (quqXemaVasaka.kziifiiKef !== false) ox2pewa = kanotoKf2Kziifii(ox2pewa);
+    if (quqXemaVasaka.kasaKef !== false) ox2pewa = kanotoKf2Kasa(ox2pewa);
+    if (quqXemaVasaka.sakfaaKef !== false) ox2pewa = kanotoKf2Sakfaa(ox2pewa);
     if (quqXemaVasaka.thaweKef !== false) ox2pewa = kanotoKf2Thawe(ox2pewa);
     if (quqXemaVasaka.nus !== false) ox2pewa = kanotoKf2Nus(ox2pewa);
     if (quqXemaVasaka.more !== false) ox2pewa = kanotoKf2More(ox2pewa);
     if (quqXemaVasaka.tani !== false) ox2pewa = kanotoKf2Tani(ox2pewa, quqXemaVasaka);
 
-    return ox2pewa.vepaq();
+    return ox2pewa;
+}
+
+/**
+ * ⟨ ſɭɹ ſȷɔ ʌ ſɭc̗ ꞁȷ̀ɜ ı],ɹ ſןᴜ 🤝 ⟩
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɹ ſȷɔ ʌ ꞁȷ̀ɜ ı],ɹ ſןɔ ᶅſᴜ ʌ ⺓ ʌ j͑ʃɜ ſןɹ ⟅
+ * @param k2fe ( number | undefined , required ) - ſɭɹ ſȷɔ
+ * @returns k2fe
+ */
+function quqS2weniK2fe(k2fe: number | undefined): number {
+    const k2feK61e = Math.floor(k2fe ?? 0o1);
+    if (!Number.isFinite(k2feK61e)) return 0o1;
+    return Math.max(0o1, Math.min(k2feK61e, 0o10));
+}
+
+const KEF_S2WENI_ARAQ = "ſɭɔ˞ɜƴ";
+const S2WENI_KAL = "|";
+
+/**
+ * ⟨ j͑ʃɜ ſןɹ ʌ j͑ʃᴜ ſןɹ ʌ | ʌ j͑ʃɜ ſןɹ 📃 ⟩
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ʌ j͑ʃᴜ ſןɹ ʌ ⺓ ʌ j͑ʃ'ɜ ſןɹ ⟅
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭc̗ ꞁȷ̀ɜ ı],ɹ ſןᴜ ʌ ⺓ ʌ j͑ʃᴜ ſןɹ ⟅
+ * @param ca1ara ( Ox2pewaK61e[] , required ) - j͑ʃ'ɜ ſןɹ
+ * @returns ox2pewa
+ */
+function quqS2weniVepaqCa1ara(ca1ara: Ox2pewaK61e[]): Ox2pewaK61e {
+    return {
+        gawekiif: ca1ara.map(ox2pewa => ox2pewa.gawekiif).join(" "),
+        skakefani: ca1ara.map(ox2pewa => ox2pewa.skakefani).join(` ${ S2WENI_KAL } `),
+        xezHtaka: ca1ara.map(ox2pewa => ox2pewa.xezHtaka).join(` ${ S2WENI_KAL }\n`),
+        ox2pewaKek: ca1ara[0o0].ox2pewaKek,
+    };
+}
+
+/**
+ * ſɭʞɹ ʌ ꞁȷ̀ɜ ı],ɹ ſןɔ ᶅſᴜ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɔʞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( ox2pewa kf2Kef )
+    * @param xezHtaka - j͑ʃ'ɜ ſןɹ
+    * @param quqXemaVasaka - j͑ʃɹ ɭʃᴜɔ˞
+ * @returns ox2pewa
+ */
+function kf2Ox2pewa(xezHtaka: string | null = null, quqXemaVasaka: QuqXemaVasaka = {}): Ox2pewaK61e | null {
+    xemaKnocal(quqXemaVasaka.knocal !== false);
+
+    if (xezHtaka) {
+        const sef10ni = xezHtakaB6vegejex.kf2(xezHtaka);
+        if (sef10ni && typeof sef10ni === "object" && "gawekiif" in sef10ni) {
+            return sef10ni as Ox2pewaK61e;
+        }
+    }
+
+    const kubaOx2pewa = quqZaceOx2pewaKek();
+    if (!kubaOx2pewa) {
+        return null;
+    }
+
+    const s2weniK2fe = quqS2weniK2fe(quqXemaVasaka.s2weniK2fe);
+
+    if (quqXemaVasaka.s2weniVepaq !== false && s2weniK2fe > 0o1) {
+        const ca1ara: Ox2pewaK61e[] = [ _kf2Ox2pewaVepaq(kubaOx2pewa, quqXemaVasaka).vepaq() ];
+
+        for (let s2weniN2k = 0o1; s2weniN2k < s2weniK2fe; s2weniN2k++) {
+            const kuba = quqZaceOx2pewaKek();
+            if (!kuba) break;
+            ca1ara.push(_kf2Ox2pewaVepaq(kuba, quqXemaVasaka).vepaq());
+        }
+
+        if (ca1ara.length > 0o1) return quqS2weniVepaqCa1ara(ca1ara);
+        return ca1ara[0o0];
+    }
+
+    return _kf2Ox2pewaVepaq(kubaOx2pewa, quqXemaVasaka).vepaq();
 }
 
 
@@ -2924,6 +3284,7 @@ function saxeKf2Ox2pewa(): void {
     const tlohk2niKuba = document.getElementById("tlohk2ni");
     const tlohk2niKek = tlohk2niKuba?.querySelector("p") || null;
     const knocalKek = document.getElementById("a1aKnocal") as HTMLInputElement | null;
+    const s2weniK2feKek = document.getElementById("a1aS2weniK2fe") as HTMLInputElement | null;
 
     let kefCa1araB6tem2 = false;
     let sukf2qXezHtaka = "";
@@ -2931,6 +3292,7 @@ function saxeKf2Ox2pewa(): void {
         stifeh2: true,
         s2weni: true,
         s2weniS2tas: true,
+        s2weniVepaq: true,
         quqXema: true,
         ko: true,
         zeniS2tas: true,
@@ -2948,8 +3310,12 @@ function saxeKf2Ox2pewa(): void {
         knocal: true
     };
 
+    quqXemaVasaka.s2weniK2fe = quqS2weniK2feKekK61e(s2weniK2feKek);
+
+    type VasakaKsaka = Exclude<keyof QuqXemaVasaka, "s2weniK2fe">;
+
     interface VasakaK61e {
-        ksaka: keyof QuqXemaVasaka;
+        ksaka: VasakaKsaka;
         suntaK61e: string;
     }
 
@@ -2972,6 +3338,11 @@ function saxeKf2Ox2pewa(): void {
         { ksaka: "shok", suntaK61e: "j͑ʃᴜ̩ɜƽ ( SHOK )" },
         { ksaka: "nus", suntaK61e: "}ʃwɔ˞ ( NUS )" },
         { ksaka: "more", suntaK61e: "ŋᷠɜ ɽ͑ʃ'ɔ ( MORE )" },
+        { ksaka: "ksozKef", suntaK61e: "ſɭɔ˞ɜƴ ʌ ... ʌ ſɭᴜ j͑ʃᴜ ( KSOZ )" },
+        { ksaka: "kziifiiKef", suntaK61e: "ſɭˬɹ ſȷɹ ʌ ... ʌ ſɭᴜ j͑ʃᴜ ( KZIIFII )" },
+        { ksaka: "kasaKef", suntaK61e: "ſɭᴜ j͑ʃᴜ ʌ ... ( KASA )" },
+        { ksaka: "sakfaaKef", suntaK61e: "j͑ʃᴜ ſɭʞэ ʌ ... ( SAKFAA )" },
+        { ksaka: "s2weniVepaq", suntaK61e: "ſɭɹ ſȷɔ ʌ j͑ʃɜ ſןɹ ( ſɭc̗ ꞁȷ̀ɜ ı],ɹ ſןᴜ )" },
         { ksaka: "a1a", suntaK61e: "ꞁȷ̀ᴜ ｡ ꞁȷ̀ɔ ( NAME )" }
     ];
 
@@ -2984,6 +3355,12 @@ function saxeKf2Ox2pewa(): void {
     function suntaSunta(): void {
         if (tlohk2niKuba) tlohk2niKuba.style.display = "none";
         if (suntaKuba) suntaKuba.style.display = "block";
+    }
+
+    function quqS2weniK2feKekK61e(kek: HTMLInputElement | null): number {
+        const k2fe = Number(kek?.value ?? "1");
+        if (!Number.isFinite(k2fe) || k2fe < 0o1) return 0o1;
+        return Math.min(Math.floor(k2fe), 0o10);
     }
 
     function suntaXezHtakaCa1ara(): void {
@@ -3109,6 +3486,12 @@ function saxeKf2Ox2pewa(): void {
         });
     }
 
+    if (s2weniK2feKek) {
+        s2weniK2feKek.addEventListener("input", () => {
+            quqXemaVasaka.s2weniK2fe = quqS2weniK2feKekK61e(s2weniK2feKek);
+        });
+    }
+
     if (kf2Kek) {
         kf2Kek.addEventListener("click", kf2Ox2pewaKeve);
     }
@@ -3197,6 +3580,8 @@ export {
     OX2PEWA_NE1A,
     KEF_THAWE,
     KEF_KASA,
+    KEF_KZIIFII,
+    KEF_SAKFAA,
     KEF_SHOK,
     KEF_SHOK_HAT,
     KEF_NUS,
