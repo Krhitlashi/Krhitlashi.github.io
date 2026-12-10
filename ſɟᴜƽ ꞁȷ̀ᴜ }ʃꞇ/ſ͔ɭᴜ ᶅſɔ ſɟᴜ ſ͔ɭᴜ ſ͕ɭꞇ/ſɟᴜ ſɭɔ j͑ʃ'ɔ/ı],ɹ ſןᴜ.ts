@@ -57,6 +57,10 @@ const QA1A_KEF_CA1ARA = [
     "֭ſɭɔ ɭʃᴜ", "ı],ᴜ ſ͕ɭᴜ", "ſןɹ j͑ʃᴜ", "ɭʃɹ ı],ᴜ",
     "ɭʃᴜ ᶅſᴜ", "ſןэ ſɭ,ᴜ", "ſɭᴜ j͑ʃ'ᴜ", "ſɟɜ }ʃᴜ"
 ];
+const QA1A_HAXE_KEF_CA1ARA = [
+    "֭ſɭɔƨ", "ı],ᴜȝ", "ſןɹɔ˞", "ɭʃɹᶗ‹", "ɭʃᴜƴ",
+    "ſןэƴ", "ſɭᴜⰱ", "ſɟɜc̗", "ſɟᴜᶗ‹"
+];
 
 const KP6_CA1ARA = [ P2SE, CEZ, TACE, KAL, QU, MU, KEF_NUS, KEF_MORE ];
 const KP6_KSAKA = [ "P2SE", "CEZ", "TACE", "TOPIC", "FOCUS", "NUS", "MORE" ];
@@ -145,7 +149,7 @@ const TANI_SAXES2TAS: Record<string, [ string, string ]> = {
 const KAKAI_SAXES2TAS: Record<string, [ string, string ]> = {
     "MAR": [ "ŋᷠᴜƣ̋", "ŋᷠᴜ" ],
     "ARA": [ "ſ͕ɭᴜƣ̋", "ſ͕ɭᴜ" ],
-    "MARA": [ "ŋᷠᴜƣ̋ ſ͕ɭᴜƣ̋", "ŋᷠᴜ ſ͕ɭᴜ" ],
+    "MARA": [ "ŋᷠᴜ ſ͕ɭᴜƣ̋", "ŋᷠᴜ ſ͕ɭᴜ" ],
     "KAP": [ "ſɭᴜɘ", "ſɭᴜ" ],
     "KER": [ "ſɭɔƣ̋", "ſɭɔ" ],
     "HAT": [ "֭ſɭᴜƨ", "֭ſɭᴜ" ],
@@ -227,7 +231,10 @@ const KNOCAL_QUQXEMA_K11_BAL2XA: [ string, boolean, number ][] = [
     [ "OR", false, 0o10 ],
     [ "OR", true, 0o3 ],
     [ "TAK", false, 0o6 ],
-    [ "TAK", true, 0o3 ]
+    [ "TAK", true, 0o3 ],
+    [ "KN2", false, 0o6 ],
+    [ "TQ2", false, 0o4 ],
+    [ "WILL", false, 0o4 ]
 ];
 
 /*
@@ -237,6 +244,25 @@ const KNOCAL_S2WENI_K2FE_BAL2XA: [ number, number ][] = [
     [ 0o0, 0o6 ],
     [ 0o1, 0o4 ],
     [ 0o2, 0o2 ]
+];
+
+/*
+ * ⟪ ſɭc̗ ꞁȷ̀ɜ ſɟᴜͷ̗ ʌ j͑ʃɹ ſɭᴜ ɽ͑ʃ'ᴜ }ʃw 📃 ⟫
+ */
+const KNOCAL_QA1A_K2FE_BAL2XA: [ number, number ][] = [
+    [ 0o2, 0o6 ],
+    [ 0o3, 0o3 ],
+    [ 0o4, 0o1 ]
+];
+
+/*
+ * ⟪ ſɭc̗ ꞁȷ̀ɜ ſɟᴜͷ̗ ʌ j͑ʃɹ ſɭᴜ ɽ͑ʃ'ᴜ }ʃw 📃 ⟫
+ */
+const KNOCAL_QA1A_SAXE_K2FE_BAL2XA: [ number, number ][] = [
+    [ 0o0, 0o10 ],
+    [ 0o1, 0o4 ],
+    [ 0o2, 0o2 ],
+    [ 0o3, 0o2 ]
 ];
 
 let knocalKxeSu = true;
@@ -347,11 +373,17 @@ function quqXemaSaxeS2tas(quqXema: string, ko: boolean = false): string {
  */
 function quqZeniS2tasCa1ara(vasaka: ZeniVasaka): string[] {
     const ca1ara: string[] = [];
-    const kox2qQuqXema = vasaka.s2tas === "KON" && ( vasaka.quqXema === "OR" || vasaka.quqXema === "TAK" );
+    const koAraq = vasaka.s2tas === "KON" && !!vasaka.koAraq;
+    const kox2qQuqXema = vasaka.s2tas === "KON" && !koAraq && !!vasaka.ko && ( vasaka.quqXema === "OR" || vasaka.quqXema === "TAK" );
 
-    if ( vasaka.s2tas === "KON" && !kox2qQuqXema ) ca1ara.push("KON");
-    if ( vasaka.quqXema ) {
-        ca1ara.push(kox2qQuqXema ? QUQXEMA_BAL2XA[vasaka.quqXema]! : quqXemaSaxeS2tas(vasaka.quqXema, vasaka.ko));
+    if ( koAraq && vasaka.quqXema ) {
+        ca1ara.push(quqXemaSaxeS2tas(vasaka.quqXema, vasaka.ko));
+        ca1ara.push("KON");
+    } else {
+        if ( vasaka.s2tas === "KON" && !kox2qQuqXema ) ca1ara.push("KON");
+        if ( vasaka.quqXema ) {
+            ca1ara.push(kox2qQuqXema ? QUQXEMA_BAL2XA[vasaka.quqXema]! : quqXemaSaxeS2tas(vasaka.quqXema, vasaka.ko));
+        }
     }
     if ( vasaka.s2tas && vasaka.s2tas !== "KON" ) ca1ara.push(vasaka.s2tas);
 
@@ -540,6 +572,7 @@ interface VasakaKefEskek extends KefEskek {
     _quqAraqS2tasCa1ara?: string[];
     _quqQuqXema?: string | null;
     _quqXemaKo?: boolean;
+    _quqKoAraq?: boolean;
     _quqKoz?: boolean;
 }
 
@@ -547,6 +580,7 @@ interface ZeniVasakaHat {
     s2tas?: string | null;
     quqXema?: string | null;
     quqXemaKo?: boolean;
+    koAraq?: boolean;
     kf2Koz?: boolean;
     xemaS2tas?: boolean;
     xemaQuqXema?: boolean;
@@ -565,6 +599,7 @@ function quqZeniVasaka(zeni: KefEskek, k61eCa1ara: ZeniVasakaHat = {}): VasakaKe
         s2tas = null,
         quqXema = null,
         quqXemaKo = false,
+        koAraq = false,
         kf2Koz = false,
         xemaS2tas = false,
         xemaQuqXema = false
@@ -586,13 +621,15 @@ function quqZeniVasaka(zeni: KefEskek, k61eCa1ara: ZeniVasakaHat = {}): VasakaKe
 
     /*
     * ⟨ ſɭɹ ɽ͑ʃ'ɔ ʌ j͑ʃɹ ɭʃᴜɔ˞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( KON OR L6R ) 📃 ⟩
-    * ſɭɜc̗ ꞁȷ̀ɜƣ̋ ｡ ꞁȷ̀ɜ j͐ʃэ
+    * ſɭɜc̗ ꞁȷ̀ɜ ｡ ꞁȷ̀ɜ j͐ʃэ
     */
     let quqS2tasK61e: string | null = null;
     let araqS2tasK61e: string | null = null;
 
     if (s2tas) {
-        if (s2tas === "KON") {
+        if (s2tas === "KON" && koAraq) {
+            quqS2tasK61e = s2tas;
+        } else if (s2tas === "KON") {
             araqS2tasK61e = s2tas;
         } else {
             quqS2tasK61e = s2tas;
@@ -616,7 +653,7 @@ function quqZeniVasaka(zeni: KefEskek, k61eCa1ara: ZeniVasakaHat = {}): VasakaKe
         /*
         * j͑ʃ'ɔ ʃэ ſɭɔƽ ʌ xaqadiXez ʌ ⺓ ʌ KON ⟅
         */
-        const koForma = araqS2tasK61e === "KON" && ( quqXema === "OR" || quqXema === "TAK" )
+        const koForma = araqS2tasK61e === "KON" && quqXemaKo && ( quqXema === "OR" || quqXema === "TAK" )
             ? QUQXEMA_BAL2XA[quqXema] || null
             : null;
         if (koForma) {
@@ -656,6 +693,7 @@ function quqZeniVasaka(zeni: KefEskek, k61eCa1ara: ZeniVasakaHat = {}): VasakaKe
         _quqAraqS2tasCa1ara: quqAraqS2tasCa1ara,
         _quqQuqXema: quqQuqXema,
         _quqXemaKo: quqXemaKoS2,
+        _quqKoAraq: !!( koAraq && s2tas === "KON" ),
         _quqKoz: kf2Koz
     };
 }
@@ -676,7 +714,8 @@ function quqS2tas(kef: string, s2tasHat: string): string {
 
     if ( SAXES2TAS_BAL2XA[s2tasHat] ) {
         const [ wajaQoxa, ketuQoxa ] = SAXES2TAS_BAL2XA[s2tasHat];
-        const xaqadiXez = ekAwaSaxe(kef) ? wajaQoxa : ketuQoxa;
+        const ekSwerA1a = s2tasHat === "SWER" && ( kef === KEF_A1A_O || kef === KEF_A1A || kef.startsWith(`${ KEF_A1A_O } `) || kef.startsWith(`${ KEF_A1A } `) );
+        const xaqadiXez = ekSwerA1a ? "j͑ʃп́ɔƣ̋" : ekAwaSaxe(kef) ? wajaQoxa : ketuQoxa;
         return `${xaqadiXez} ${kef}`;
     }
 
@@ -943,17 +982,17 @@ function quqL6R(kef: string | null, kefEskek: KefEskek | null): string {
 }
 
 /**
- * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃɹ ɭʃᴜɔ˞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( 2R K2R J6R H2R SAR SWER SER )
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃɹ ɭʃᴜɔ˞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( 2R K2R J6R H2R SAR SWER SER L6R )
  * j͑ʃ'ɜ ſןɹ ʌ j͑ʃɹ ɭʃᴜɔ˞
  * @returns k61e
  */
 function quqXemaS2weniSaxeS2tas(): string {
-    const saxeS2tasCa1ara = Object.keys(S2WENI_SAXES2TAS);
+    const saxeS2tasCa1ara = [ ...Object.keys(S2WENI_SAXES2TAS), "L6R" ];
     return saxeS2tasCa1ara[Math.floor(Math.random() * saxeS2tasCa1ara.length)];
 }
 
 /**
- * j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ ʌ ſɭɔʞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( 2R K2R J6R H2R SAR SWER SER )
+ * j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ ʌ ſɭɔʞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( 2R K2R J6R H2R SAR SWER SER L6R )
  * j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ ʌ ſɭɔʞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
     * @param kefEskek ( KefEskek , required ) - ſɭɔʞ ( gawekiif )
     * @param saxeS2tasHat ( string | null = null , optional ) - j͑ʃɹ ɭʃᴜɔ˞
@@ -965,14 +1004,25 @@ function quqS2weniSaxeS2tas(kefEskek: KefEskek, saxeS2tasHat: string | null = nu
     }
 
     const sukf2qSaxeS2tas = saxeS2tasHat || quqXemaS2weniSaxeS2tas();
-    const saxeS2tasSkakefani = S2TAS_SKAKEFANI[sukf2qSaxeS2tas] || sukf2qSaxeS2tas;
+    let saxeS2tasSkakefani = S2TAS_SKAKEFANI[sukf2qSaxeS2tas] || sukf2qSaxeS2tas;
 
-    const { gawekiif: s2weniGawekiif, jexeK2fe } = quqS2tasJexeKef(kefEskek, sukf2qSaxeS2tas);
+    /*
+    * ⟨ j͐ʃэ ſɭɔʞ ʌ ſɭ,ɔ }ʃꞇ 📃 ⟩
+    * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͐ʃэ ſɭɔʞ ꞁȷ̀ᴜ }ʃꞇ ʌ ⺓ ʌ ſɭɔʞ ⟅
+    */
+    let kefHat = kefEskek;
+    if ( sukf2qSaxeS2tas === "L6R" && kefEskek.haxe === "Verb" && quqL6R(kefEskek.gawekiif, kefEskek) === "eq2k" ) {
+        const { gawekiif: aniGawekiif, jexeK2fe: aniJexeK2fe } = quqS2tasJexeKef(kefEskek, "ANI");
+        kefHat = { ...kefEskek, gawekiif: aniGawekiif, haxe: "Noun", _jexeK2fe: aniJexeK2fe };
+        saxeS2tasSkakefani = `${ S2TAS_SKAKEFANI["L6R"] } ${ S2TAS_SKAKEFANI["ANI"] }`;
+    }
 
-    const s2weniSkakefani = quqSkakefaniK61e(kefEskek.skakefani, saxeS2tasSkakefani);
+    const { gawekiif: s2weniGawekiif, jexeK2fe } = quqS2tasJexeKef(kefHat, sukf2qSaxeS2tas);
+
+    const s2weniSkakefani = quqSkakefaniK61e(kefHat.skakefani, saxeS2tasSkakefani);
 
     return {
-        ...kefEskek,
+        ...kefHat,
         gawekiif: s2weniGawekiif,
         skakefani: s2weniSkakefani,
         haxe: "Adjective",
@@ -1349,8 +1399,10 @@ async function b6tem2KefCa1ara(xlsxK6h6: string | null = null): Promise<KefEskek
             const kefCa1ara = kefNe1anesai.split("｡").map(kef => kef.trim()).filter(kef => kef);
  const jexeCa1ara = jexeNe1anesai.split("｡").map(kef => kef.trim()).filter(kef => kef);
             const skakefaniCa1ara = skakefaniNe1anesai ? skakefaniNe1anesai.split("｡").map(kef => kef.trim()).filter(kef => kef) : [];
+            const ekKefHat = kefCa1ara.some(kefHat => !/(^|\s)-(\s|$)/.test(kefHat));
             for ( let kefN2k = 0o0; kefN2k < kefCa1ara.length; kefN2k++ ) {
                 const xaqadiKef = kefCa1ara[kefN2k];
+                if ( ekKefHat && /(^|\s)-(\s|$)/.test(xaqadiKef) ) continue;
                 const xaqadiSkakefani = skakefaniCa1ara[kefN2k];
                 const skakefaniK61e = skakefaniCa1ara.length > 0o0
                 ? quqNe1aSkakefani( skakefaniNe1anesai, jexeNe1anesai )
@@ -1451,16 +1503,48 @@ function quqQa1a(n2k: number): string {
 }
 
 /**
- * ⟨ ſɟᴜ }ʃꞇ ʌ ꞙɭ ʌ j͑ʃᴜꞇ 📃 ⟩
+ * ⟨ ſɟᴜ }ʃꞇ ʌ ꞙɭ ʌ j͑ʃᴜꞇ ʌ ɭ(ꞇ ʌ ꞁȷ̀ɜ ŋᶠᴜ 📃 ⟩
  * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞙɭıɿ j͑ʃᴜꞇ ʌ ⺓ ʌ ſɭɔʞ ⟅ ( quantity )
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞙɭıɿ ɭ(ꞇ ʌ ſɭэ ſɭɔ ⟅ ( ordinal )
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſןɹɔ˞ ꞙɭꞟ j͑ʃᴜꞇ ʌ ſɭэ ſɭɔ ⟅ ( exponent quantity )
+ * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ꞙɭɿ ɭʃᴜƴ ꞙɭıэ ꞁȷ̀ɜ ŋᶠᴜ ʌ ſɭэ ſɭɔ ⟅ ( fraction )
  * @param n2k ( number , required ) - ſɟᴜ }ʃꞇ
+ * @param saxeHat ( string = "SU" , optional ) - j͑ʃɹ ɭʃᴜɔ˞ ( SU DI OMA )
+ * @param vasaka ( Qa1aKefVasaka , optional ) - ſɟᴜ }ʃꞇ
  * @returns kef
  */
-function quqQa1aKef(n2k: number): KefEskek {
-    const gawekiif = `${ quqQa1a(n2k) } ${ ARAQS2TAS_BAL2XA["SU"][0o0] }`;
+interface Qa1aKefVasaka {
+    haxeN2k?: number;
+    n2kS2weni?: number;
+    haxeN2kAraq?: number;
+}
+
+function quqQa1aHaxeK61e(n2k: number, haxeN2k: number | undefined): string {
+    const qa1aKef = quqQa1a(n2k);
+    if ( haxeN2k === undefined ) return qa1aKef;
+    const haxeK61e = Math.max( 0o0, Math.min( 0o10, Math.floor(haxeN2k) ) );
+    return `${ QA1A_HAXE_KEF_CA1ARA[haxeK61e] } ${ qa1aKef }`;
+}
+
+function quqQa1aKef(n2k: number, saxeHat: string = "SU", vasaka: Qa1aKefVasaka = {}): KefEskek {
+    if ( saxeHat === "OMA" ) {
+        const n2kNum = vasaka.n2kS2weni === undefined ? 0o1 : vasaka.n2kS2weni;
+        const numKef = quqQa1aHaxeK61e(n2kNum, vasaka.haxeN2kAraq);
+        const denKef = quqQa1aHaxeK61e(n2k, vasaka.haxeN2k);
+        return {
+            gawekiif: `${ numKef } ${ denKef } ${ ARAQS2TAS_BAL2XA["OMA"][0o0] }`,
+            skakefani: quqSkakefaniK61e(`${ n2kNum }/${ n2k }`, null, S2TAS_SKAKEFANI["OMA"]),
+            haxe: "Adjective",
+        };
+    }
+
+    const qa1aKef = quqQa1aHaxeK61e(n2k, vasaka.haxeN2k);
+    const saxeKef = saxeHat === "DI" ? ARAQS2TAS_BAL2XA["DI"][0o0] : ARAQS2TAS_BAL2XA["SU"][0o0];
+    const saxeSkakefani = saxeHat === "DI" ? S2TAS_SKAKEFANI["DI"] : S2TAS_SKAKEFANI["SU"];
+    const skakefaniN2k = vasaka.haxeN2k === undefined ? String(n2k) : `${ n2k }^${ vasaka.haxeN2k }`;
     return {
-        gawekiif,
-        skakefani: quqSkakefaniK61e(String(n2k), null, S2TAS_SKAKEFANI["SU"]),
+        gawekiif: `${ qa1aKef } ${ saxeKef }`,
+        skakefani: quqSkakefaniK61e(skakefaniN2k, null, saxeSkakefani),
         haxe: "Adjective",
     };
 }
@@ -1510,6 +1594,7 @@ interface ZeniVasaka {
     s2tas: string | null;
     quqXema: string | null;
     ko: boolean;
+    koAraq?: boolean;
 }
 
 /**
@@ -1570,9 +1655,9 @@ class Ox2pewaVepaq {
         return this;
     }
 
-    xemaZeni(zeni: KefEskek, s2tas: string | null = null, quqXema: string | null = null, ko: boolean = false): Ox2pewaVepaq {
+    xemaZeni(zeni: KefEskek, s2tas: string | null = null, quqXema: string | null = null, ko: boolean = false, koAraq: boolean = false): Ox2pewaVepaq {
         this.ox2pewaKek.zeni = zeni;
-        this.ox2pewaKek.zeniVasaka = { s2tas, quqXema, ko };
+        this.ox2pewaKek.zeniVasaka = { s2tas, quqXema, ko, koAraq };
         return this;
     }
 
@@ -1649,6 +1734,7 @@ class Ox2pewaVepaq {
             s2tas: this.ox2pewaKek.zeniVasaka.s2tas,
             quqXema: this.ox2pewaKek.zeniVasaka.quqXema,
             quqXemaKo: this.ox2pewaKek.zeniVasaka.ko,
+            koAraq: this.ox2pewaKek.zeniVasaka.koAraq,
             kf2Koz: this.ox2pewaKek.koz.kxesu && this.ox2pewaKek.koz.zeniAraq
         });
         this.ox2pewaKek._vasakaZeni = vasakaZeni;
@@ -1701,13 +1787,17 @@ class Ox2pewaVepaq {
 
             /*
             * ⟨ ſɭɹ ɽ͑ʃ'ɔ ʌ j͑ʃɹ ɭʃᴜɔ˞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( KON OR L6R ) 📃 ⟩
-            * ſɭɜc̗ ꞁȷ̀ɜƣ̋ ｡ ꞁȷ̀ɜ j͐ʃэ
+            * ſɭɜc̗ ꞁȷ̀ɜ ｡ ꞁȷ̀ɜ j͐ʃэ
             */
-            if (vasakaKefEskek._quqSaxeS2tas === "KON") {
+            const koAraq = !!vasakaKefEskek._quqKoAraq && vasakaKefEskek._quqSaxeS2tas === "KON";
+            if (vasakaKefEskek._quqSaxeS2tas === "KON" && !koAraq) {
                 ca1ara.push(_quqS2tasK61e("KON")!);
             }
             if (vasakaKefEskek._quqQuqXema) {
                 ca1ara.push(_quqS2tasK61e(quqXemaSaxeS2tas(vasakaKefEskek._quqQuqXema, !!vasakaKefEskek._quqXemaKo))!);
+            }
+            if (koAraq) {
+                ca1ara.push(_quqS2tasK61e("KON")!);
             }
             if (vasakaKefEskek._quqSaxeS2tas && vasakaKefEskek._quqSaxeS2tas !== "KON") {
                 ca1ara.push(_quqS2tasK61e(vasakaKefEskek._quqSaxeS2tas)!);
@@ -1894,13 +1984,10 @@ class Ox2pewaVepaq {
     ): void {
         /*
          * ⟨ j͑ʃᴜ̩ɜƽ ⸙ ʌ 📃 ⟩
-         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃᴜ̩ɜƽ ⸙ ʌ ſɭᴜꞇ ſɟɹ ʌ ⟅ ( no ʌ after ⸙ )
+         * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃᴜ̩ɜƽ ⸙ ſɭᴜꞇ ſɟɹ ⸙ j͑ʃᴜ̩ɜƽ ʌ ſɭᴜͷ̗ ⟅ ( no ʌ next to ⸙ )
          */
         this._kf2Kef(gawekiif, xezHtaka, skakefani,
-            `${ KEF_SHOK } ${ KEF_SHOK_HAT }`, "SHOK", "QUOTATION");
-        this._suntaKefJexe(gawekiif, xezHtaka, skakefani, shok.zeni, "V");
-        this._suntaKefJexe(gawekiif, xezHtaka, skakefani, shok.kef, "N");
-        this._kf2Kef(gawekiif, xezHtaka, skakefani, `${ KEF_SHOK_HAT } ${ KEF_SHOK }`, "SHOK", "QUOTATION");
+            `${ KEF_SHOK } ${ KEF_SHOK_HAT } ${ shok.zeni.gawekiif } ${ KEF_PUK2FE } ${ shok.kef.gawekiif } ${ KEF_SHOK_HAT } ${ KEF_SHOK }`, "SHOK", "QUOTATION");
         this._kf2Kef(gawekiif, xezHtaka, skakefani, KAL, "KAL", KAL_SKAKEFANI);
     }
 
@@ -2189,10 +2276,9 @@ class Ox2pewaVepaq {
          * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭᴜ ŋᷠw ʌ ⺓ ʌ ꞁȷ̀ɜ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭᴜͷ̗ ʌ ſɭᴜ j͑ʃᴜ ⟅ ( HAMU ʌ ⺓ ʌ KAL ʌ KAL )
          * ſɭᴜ ŋᷠw ʌ ꞁȷ̀ɜ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭᴜͷ̗ ʌ ſ͕ȷᴜ ｡ ſ͕ɭɜ ⟅ ( HAMU ʌ ꞁȷ̀ɔ ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭᴜͷ̗ )
          */
-        const ekA1aKal = kefCa1ara.some(eskek => !!eskek.kef._a1aKef) &&
-            kefCa1ara.some(eskek => eskek.quqKal);
+        const ekA1aKal = kefCa1ara.some(eskek => eskek.quqKal) && ekKnocal("a1aKal", 0o1 / 0o2);
         const a1aKal = ekA1aKal ? (Math.random() < 0o1 / 0o2 ? KEF_HAMU : KEF_HAQU) : null;
-        if (a1aKal) this._vepaqA1aKal(gawekiif, xezHtaka, skakefani, a1aKal);
+        let a1aKalS2 = false;
 
         let quqKoz = false;
         let vasakaEskekCa1ara: Ox2pewaKefEskek[] = [];
@@ -2203,12 +2289,12 @@ class Ox2pewaVepaq {
             const eskek = kefCa1ara[kmaN2k]!;
             const ekVasaka = eskek.ekS2weni;
 
-            if (kalVasakaS2 && !ekVasaka) {
+            if (kalVasakaS2 && !ekVasaka && eskek.kef.haxe !== "Verb") {
                 kalVasakaS2 = false;
                 continue;
             }
 
-            if (ekVasaka) {
+            if (ekVasaka || eskek.kef.haxe === "Verb") {
                 vasakaEskekCa1ara.push(eskek);
                 kalVasakaS2 = false;
             } else {
@@ -2256,6 +2342,11 @@ class Ox2pewaVepaq {
  if (eskek.quMu && !ekQuMuSaxe && !ekA1aKef) {
  this._vepaqQuMuEskek(gawekiif, xezHtaka, skakefani, eskek.quMu);
  }
+
+                if (a1aKal && !a1aKalS2 && !ekA1aKef) {
+                    this._vepaqA1aKal(gawekiif, xezHtaka, skakefani, a1aKal);
+                    a1aKalS2 = true;
+                }
 
                 if (eskek.quqKal && gawekiif.length > 0o0 && !ekA1aKef && !a1aKal) {
                     this._kf2Kef(gawekiif, xezHtaka, skakefani, KAL, "KAL", KAL_SKAKEFANI);
@@ -2752,6 +2843,9 @@ function kanotoKf2A1a(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
 /**
  * ⟨ ſɟᴜ }ʃꞇ ʌ ꞙɭ 📃 ⟩
  * ꞙɭıɿ j͑ʃᴜꞇ ʌ ſɭэ ſɭɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
+ * ꞙɭıɿ ɭ(ꞇ ʌ ſɭэ ſɭɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
+ * ſןɹɔ˞ ꞙɭꞟ j͑ʃᴜꞇ ʌ ſɭэ ſɭɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
+ * ꞙɭɿ ɭʃᴜƴ ꞙɭıэ ꞁȷ̀ɜ ŋᶠᴜ ʌ ſɭэ ſɭɔ ⟅
  * @param ox2pewa ( Ox2pewaVepaq , required ) - j͑ʃ'ɜ ſןɹ
  * @returns vepaq
  */
@@ -2768,12 +2862,36 @@ function kanotoKf2Qa1a(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
     const eskek = kefCa1ara[kefCa1ara.length - 0o1];
     if (!eskek) return ox2pewa;
 
-    const n2k = 0o10 + Math.floor(Math.random() * 0o767);
+    const qa1aK2fe = quqKnocalK2fe(KNOCAL_QA1A_K2FE_BAL2XA);
+    const qa1aMin = Math.pow(0o10, qa1aK2fe - 0o1);
+    const qa1aMax = Math.pow(0o10, qa1aK2fe) - 0o1;
+    const n2k = qa1aMin + Math.floor(Math.random() * ( qa1aMax - qa1aMin + 0o1 ));
+    const qa1aSaxe = quqKnocalK2fe(KNOCAL_QA1A_SAXE_K2FE_BAL2XA);
+    const haxeN2k = 0o1 + Math.floor(Math.random() * 0o10);
+
+    let qa1aKef: KefEskek;
+    if ( qa1aSaxe === 0o1 ) {
+        qa1aKef = quqQa1aKef(n2k, "DI");
+    } else if ( qa1aSaxe === 0o2 ) {
+        qa1aKef = quqQa1aKef(n2k, "SU", { haxeN2k });
+    } else if ( qa1aSaxe === 0o3 ) {
+        const n2kNum = 0o1 + Math.floor(Math.random() * 0o7);
+        const haxeN2kAraq = ekKnocal("qa1aHaxeN2kAraq", 0o1 / 0o2)
+            ? 0o1 + Math.floor(Math.random() * 0o4)
+            : undefined;
+        const haxeN2kDen = ekKnocal("qa1aHaxeN2k", 0o1 / 0o2)
+            ? 0o1 + Math.floor(Math.random() * 0o4)
+            : undefined;
+        qa1aKef = quqQa1aKef(n2k, "OMA", { haxeN2k: haxeN2kDen, n2kS2weni: n2kNum, haxeN2kAraq });
+    } else {
+        qa1aKef = quqQa1aKef(n2k);
+    }
+
     const ruva = ox2pewa.ox2pewaKek.kefCa1ara.indexOf(eskek);
     if (ruva < 0o0) return ox2pewa;
 
     ox2pewa.ox2pewaKek.kefCa1ara.splice(ruva, 0o0, {
-        kef: quqQa1aKef(n2k),
+        kef: qa1aKef,
         kefLuj2,
         ekS2weni: false,
         quqKal: false,
@@ -2897,8 +3015,12 @@ function kanotoKf2QuqXema(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
  */
 function kanotoKf2Ko(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
     return kanotoQuqVasaka(ox2pewa, (ox2pewa) => {
-        if (ox2pewa.ox2pewaKek.zeniVasaka.quqXema) return ox2pewa;
-        if ( ox2pewa.ox2pewaKek.zeni ) ox2pewa.xemaZeni(ox2pewa.ox2pewaKek.zeni, "KON");
+        const vasaka = ox2pewa.ox2pewaKek.zeniVasaka;
+        const zeni = ox2pewa.ox2pewaKek.zeni;
+        if (!zeni || vasaka.s2tas) return ox2pewa;
+        if (vasaka.quqXema && vasaka.ko) return ox2pewa;
+        const koAraq = vasaka.quqXema === "OR" && ekKnocal("koAraq", 0o1 / 0o2);
+        ox2pewa.xemaZeni(zeni, "KON", vasaka.quqXema, vasaka.ko, koAraq);
         return ox2pewa;
     });
 }
@@ -2955,7 +3077,7 @@ function quqZeniS2tasXaqadi(ox2pewa: Ox2pewaVepaq, k61eCa1ara: ZeniS2tasHat = {}
         return ox2pewa;
     }
 
-    if ( ox2pewa.ox2pewaKek.zeni ) ox2pewa.xemaZeni(ox2pewa.ox2pewaKek.zeni, s2tasHat, ox2pewa.ox2pewaKek.zeniVasaka.quqXema, ox2pewa.ox2pewaKek.zeniVasaka.ko);
+    if ( ox2pewa.ox2pewaKek.zeni ) ox2pewa.xemaZeni(ox2pewa.ox2pewaKek.zeni, s2tasHat, ox2pewa.ox2pewaKek.zeniVasaka.quqXema, ox2pewa.ox2pewaKek.zeniVasaka.ko, ox2pewa.ox2pewaKek.zeniVasaka.koAraq);
     return ox2pewa;
 }
 
@@ -3080,6 +3202,7 @@ function kanotoKf2QuMu(ox2pewa: Ox2pewaVepaq): Ox2pewaVepaq {
              * ſ͕ɭw ʌ ŋᷠw ʌ ſɭc̗ᴜ ɭʃᴜ ʌ ſɭɔʞ ⟅
              */
  if (eskek.kefLuj2 === KefLuj2.ZENI) continue;
+ if (eskek.kef.haxe === "Verb") continue;
  if (eskek.ekS2weni || eskek.quqKal) continue;
  if (quMuCa1ara.has(eskek.kef.gawekiif)) continue;
 
@@ -3322,9 +3445,9 @@ function saxeKf2Ox2pewa(): void {
     const VASAKA_CA1ARA: VasakaK61e[] = [
         { ksaka: "stifeh2", suntaK61e: "j͑ʃƨꞇ ſȷɔ ֭ſɭɹ ( T )" },
         { ksaka: "s2weni", suntaK61e: "ſɭɔʞ j͑ʃɹ ᶅſɔ ( ADJ )" },
-        { ksaka: "s2weniS2tas", suntaK61e: "ꞁȷ̀ɹ ʌ ſɭɹ ʌ ɭl̀э ... ( 2R/K2R/... )" },
+        { ksaka: "s2weniS2tas", suntaK61e: "ꞁȷ̀ɹ ʌ ſɭɹ ʌ ɭl̀э ... ( 2R/K2R/.../L6R )" },
         { ksaka: "affAraq", suntaK61e: "ſɭɔʞ ſɟɹƽ ꞁȷ̀ᴜꞇ ʌ ſɭɔʞ ( AFF )" },
-        { ksaka: "quqXema", suntaK61e: "ꞁȷ̀ɜ ʌ ɭʃᴜ ( OR/TAK )" },
+        { ksaka: "quqXema", suntaK61e: "ꞁȷ̀ɜ ʌ ɭʃᴜ ʌ ſɭc̗ɹ ʌ ɭʃȝɹ ʌ WILL ( OR/TAK/KN2/TQ2/WILL )" },
         { ksaka: "ko", suntaK61e: "ſɭɜ ( KON )" },
         { ksaka: "zeniS2tas", suntaK61e: "j͐ʃэƣ̋ ʌ ʃэc̗ ( L6R/B6N )" },
         { ksaka: "koz", suntaK61e: "ſɭɜƴ ( KOZ )" },
@@ -3553,6 +3676,8 @@ export {
     KNOCAL_QUQXEMA_BAL2XA,
     KNOCAL_QUQXEMA_K11_BAL2XA,
     KNOCAL_S2WENI_K2FE_BAL2XA,
+    KNOCAL_QA1A_K2FE_BAL2XA,
+    KNOCAL_QA1A_SAXE_K2FE_BAL2XA,
     ekKnocal,
     xemaKnocal,
     quqKnocalKef,
@@ -3593,5 +3718,6 @@ export {
     KEF_S2WENI,
     QA1A_SAXE,
     QA1A_CA1ARA,
-    QA1A_KEF_CA1ARA
+    QA1A_KEF_CA1ARA,
+    QA1A_HAXE_KEF_CA1ARA
 };
