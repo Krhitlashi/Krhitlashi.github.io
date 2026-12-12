@@ -1,58 +1,14 @@
 // ≺⧼ j͑ʃ'ᴜ ſɭɹ ſ͔ɭɔ ſɭc̗ᴜ ʃɔ - j͑ʃᴜ j͑ʃᴜc̗ ɭʃᴜ }ʃꞇ ʃɔ j͑ʃᴜꞇ ʌ ſɟᴜƽ ꞁȷ̀ᴜ }ʃꞇ 📃 ⧽≻
 
+import { b6tem2HatPuXema, kf2Ksaka, xemaHatPuXema, type BeEskek, type BeHate, type HatPuXema, type PuXema, type S2Xema } from "./j͑ʃ'ɔ ſ̀ȷᴜȝ.js";
+
 type Gawe = "aih" | "en";
 
 // ⟪ ꞁȷ̀ɜ j͑ʃᴜ 📃 ⟫
 
-interface BeEskek {
-  ksaka: string;
-  j6fini: string;
-}
-
-interface BeHate {
-  readonly ksaka: string;
-  k61eKsaka: string;
-  beKsakaCa1ara: string[];
-}
-
 interface BeHatPuXema {
   beCa1ara: BeEskek[];
   hateCa1ara: BeHate[];
-}
-
-interface HtakaS2 {
-  hateKsaka: string;
-  k2fe: number;
-}
-
-interface XezHtaka {
-  ksaka: string;
-  s2Ca1ara: HtakaS2[];
-}
-
-interface S2Xema {
-  readonly ksaka: string;
-  k61eKsaka: string;
-  k61e: string;
-  saxeKefCa1ara: string;
-  quqK61e: boolean;
-}
-
-interface PuXema {
-  readonly ksaka: string;
-  k61eKsaka: string;
-  beCa1ara: BeEskek[];
-  hateCa1ara: BeHate[];
-  kxesuHateKsaka: string | null;
-  vop2S2Ca1ara: HtakaS2[];
-  xezHtakaCa1ara: XezHtaka[];
-  s2XemaCa1ara: S2Xema[];
-  kxesuS2XemaKsaka: string | null;
-}
-
-interface HatPuXema {
-  puXemaCa1ara: PuXema[];
-  kxesuPuXemaKsaka: string | null;
 }
 
 interface S2PuXema {
@@ -136,20 +92,6 @@ const NE1A_S2XEMA_KEK = quqKek<HTMLButtonElement>("ne1a-s2xema-kek");
 
 let hatPuXema: HatPuXema = { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
 
-function b6tem2HatPuXema(): void {
-  try {
-    const ne1anesaiK61e = localStorage.getItem("phonology-generator-saves-v2");
-    if ( ne1anesaiK61e ) {
-      const ne1anesai = JSON.parse(ne1anesaiK61e);
-      if ( ne1anesai && Array.isArray(ne1anesai.puXemaCa1ara) && ne1anesai.puXemaCa1ara.length > 0o0 ) {
-        hatPuXema = ne1anesai;
-        return;
-      }
-    }
-  } catch {}
-  hatPuXema = { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
-}
-
 function quqKxesuPuXema(): PuXema | undefined {
   return hatPuXema.puXemaCa1ara.find(puXema => puXema.ksaka === hatPuXema.kxesuPuXemaKsaka);
 }
@@ -161,7 +103,7 @@ function quqKxesuS2Xema(): S2Xema | undefined {
 }
 
 function b6tem2BeHatPuXema(): BeHatPuXema {
-  b6tem2HatPuXema();
+  hatPuXema = b6tem2HatPuXema() ?? { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
   const kxesuPuXema = quqKxesuPuXema();
   if ( kxesuPuXema ) {
     return {
@@ -173,7 +115,7 @@ function b6tem2BeHatPuXema(): BeHatPuXema {
 }
 
 function b6tem2S2PuXema(): S2PuXema {
-  b6tem2HatPuXema();
+  hatPuXema = b6tem2HatPuXema() ?? { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
   const kxesuS2Xema = quqKxesuS2Xema();
   if ( kxesuS2Xema ) {
     return {
@@ -186,7 +128,7 @@ function b6tem2S2PuXema(): S2PuXema {
 }
 
 function xemaS2PuXema( s2PuXema: S2PuXema ): void {
-  b6tem2HatPuXema();
+  hatPuXema = b6tem2HatPuXema() ?? { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
   const kxesuPuXema = quqKxesuPuXema();
   if ( kxesuPuXema ) {
     const kxesuS2Xema = kxesuPuXema.s2XemaCa1ara.find(s2Xema => s2Xema.ksaka === kxesuPuXema.kxesuS2XemaKsaka);
@@ -194,7 +136,7 @@ function xemaS2PuXema( s2PuXema: S2PuXema ): void {
       kxesuS2Xema.k61e = s2PuXema.k61e;
       kxesuS2Xema.saxeKefCa1ara = s2PuXema.saxeKefCa1ara;
       kxesuS2Xema.quqK61e = s2PuXema.quqK61e;
-      localStorage.setItem("phonology-generator-saves-v2", JSON.stringify(hatPuXema));
+      xemaHatPuXema(hatPuXema);
       window.dispatchEvent(new CustomEvent("phonology-state-updated"));
     }
   }
@@ -699,8 +641,8 @@ function suntaS2XemaCa1ara(): void {
       if ( kxesu ) {
         kxesu.kxesuS2XemaKsaka = s2Xema.ksaka;
       }
-      localStorage.setItem("phonology-generator-saves-v2", JSON.stringify(hatPuXema));
-      b6tem2HatPuXema();
+      xemaHatPuXema(hatPuXema);
+      hatPuXema = b6tem2HatPuXema() ?? { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
       suntaS2Sunta();
     });
 
@@ -717,8 +659,8 @@ function suntaS2XemaCa1ara(): void {
         const xekox2qKsaka = kxesuPuXema.s2XemaCa1ara.some(kxesuS2Xema => kxesuS2Xema.k61eKsaka === kxesuKsaka && kxesuS2Xema.ksaka !== s2Xema.ksaka);
         if ( kxesuKsaka && kxesuKsaka !== s2Xema.k61eKsaka && !xekox2qKsaka ) {
           s2Xema.k61eKsaka = kxesuKsaka;
-          localStorage.setItem("phonology-generator-saves-v2", JSON.stringify(hatPuXema));
-          b6tem2HatPuXema();
+          xemaHatPuXema(hatPuXema);
+          hatPuXema = b6tem2HatPuXema() ?? { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
           suntaS2Sunta();
         } else {
           kek.replaceWith(k61eKsaka);
@@ -774,7 +716,7 @@ function kf2S2Xema(): void {
   kxesuPuXema.s2XemaCa1ara.push(kxesuS2Xema);
   kxesuPuXema.kxesuS2XemaKsaka = kxesuS2Xema.ksaka;
   
-  localStorage.setItem("phonology-generator-saves-v2", JSON.stringify(hatPuXema));
+  xemaHatPuXema(hatPuXema);
   window.dispatchEvent(new CustomEvent("phonology-state-updated"));
 
   S2XEMA_KSAKA_KEK.focus();
@@ -792,7 +734,7 @@ function ne1aS2Xema(): void {
   const araqKxesu = kxesuPuXema.s2XemaCa1ara[araqKxesuK2fe];
   kxesuPuXema.kxesuS2XemaKsaka = araqKxesu.ksaka;
 
-  localStorage.setItem("phonology-generator-saves-v2", JSON.stringify(hatPuXema));
+  xemaHatPuXema(hatPuXema);
   window.dispatchEvent(new CustomEvent("phonology-state-updated"));
 }
 
@@ -808,19 +750,12 @@ function v3ak2S2Xema(): void {
   if ( xekox2qKsaka ) return;
 
   kxesuS2Xema.k61eKsaka = kxesuKsaka;
-  localStorage.setItem("phonology-generator-saves-v2", JSON.stringify(hatPuXema));
+  xemaHatPuXema(hatPuXema);
   window.dispatchEvent(new CustomEvent("phonology-state-updated"));
 }
 
 function ne1aS2Ca1ara( kek: HTMLElement ): void {
   kek.replaceChildren();
-}
-
-function kf2Ksaka(): string {
-  if ( typeof crypto !== "undefined" && "randomUUID" in crypto ) {
-    return crypto.randomUUID();
-  }
-  return `${Date.now().toString(0o10)}-${Math.random().toString(0o10).slice(0o2)}`;
 }
 
 function suntaS2Sunta(): void {
@@ -829,7 +764,7 @@ function suntaS2Sunta(): void {
 }
 
 function saxeS2Sunta(): void {
-  b6tem2HatPuXema();
+  hatPuXema = b6tem2HatPuXema() ?? { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
   suntaS2Sunta();
 
   K61E_XEMA.placeholder = hatK61e.S2XEMA_K61E;
@@ -866,7 +801,7 @@ function saxeS2Sunta(): void {
 }
 
 window.addEventListener("phonology-state-updated", () => {
-  b6tem2HatPuXema();
+  hatPuXema = b6tem2HatPuXema() ?? { puXemaCa1ara: [], kxesuPuXemaKsaka: null };
   suntaS2Sunta();
 });
 

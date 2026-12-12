@@ -7,7 +7,9 @@
 * j͑ʃƽᴜ ſɭɔʞ ʌ ſɭɔʞ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( xlsx_html_etym.py )
 */
 
-import * as XLSX from "xlsx";
+import { b6n2baHaxe, b6tem2SakCa1ara, kubaK61eSwes } from "../../ſɟᴜ ſɭɔ j͑ʃ'ɔ/ı],ɔ ֭ſɭᴜ ɭʃɔ.js";
+
+export { b6n2baHaxe };
 
 export interface KefSak {
     k2fe: number;
@@ -23,47 +25,6 @@ export interface KefSak {
 }
 
 const XLSX_CVPKSAKA = "ſ͔ɭᴜ ᶅſɔ ꞁȷ̀ɔ ꞁȷ̀ɹ ſɭˬɔ.xlsx";
-
-const KEFHAXE: Readonly<Record<string, string>> = {
-    "ſɟɹƽ ꞁȷ̀ᴜ }ʃꞇ": "Affix",
-    "ſɭɔ ı],ɔ }ʃꞇ": "Evidential",
-    "ſɭ,ɔ }ʃꞇ": "Verb",
-    "ſɭ,ɔ ſ͔ɭɔ }ʃꞇ": "Verb",
-    "ſ͕ɭᴜ ɭʃᴜ ʃɔ": "Pending",
-    "j͑ʃɹ ᶅſɔ }ʃꞇ": "Adjective",
-    "ſɭɹ ſȷɔ": "Number ( Noun )",
-    "ſɭʞɔ }ʃꞇ": "Chemical ( Noun )",
-    "ʃɜ j͐ʃɔ": "Sound ( Noun )",
-    "ʃɔ": "Sound ( Noun )",
-    "ŋᷠɜⅎᶗ‹": "Food ( Noun )",
-    "ı],ᴜ ſ̀ȷɔ": "Plant ( Noun )",
-    "ſןᴜ ſ͔ɭᴜ": "Animal ( Noun )",
-    "ɭ(ᴜͷ̗": "Living Thing ( Noun )",
-};
-
-function quqKefHateCa1ara(eskek: string): string[] {
-    return eskek.normalize("NFC").split(/\s+/).filter(Boolean);
-}
-
-const KEFHAXE_KEFCA1ARA: ReadonlyArray<{ s2tas: string[]; araqKef: string }> =
-    Object.entries(KEFHAXE).map(([ s2tas, araqKef ]) => ({ s2tas: quqKefHateCa1ara(s2tas), araqKef }));
-
-function kefHateHat(haxe: string, s2tas: readonly string[]): boolean {
-    if ( s2tas.length === 0o0 ) return false;
-    const hateCa1ara = quqKefHateCa1ara(haxe);
-    if ( hateCa1ara.length < s2tas.length ) return false;
-    for ( let n2k = 0o0; n2k <= hateCa1ara.length - s2tas.length; n2k++ ) {
-        let kant2 = true;
-        for ( let s2tasK2fe = 0o0; s2tasK2fe < s2tas.length; s2tasK2fe++ ) {
-            if ( hateCa1ara[n2k + s2tasK2fe] !== s2tas[s2tasK2fe] ) {
-                kant2 = false;
-                break;
-            }
-        }
-        if ( kant2 ) return true;
-    }
-    return false;
-}
 
 const S2tasKsaka: Record<string, string> = {
     "j͐ʃэƣ̋ ꞁȷ̀ꞇ }ʃᴜƽ::3": "Loanword",
@@ -90,30 +51,12 @@ const PuS2tasNfc: Set<string> = new Set(
 );
 
 /**
- * ꞁȷ̀ɹ ʃᴜ ſɭᴜ }ʃɜ ʌ ֭ſɭᴜ ı],ɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( haxe psazHaxe )
- * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ֭ſɭᴜ ı],ɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
- * @param haxe ( string ) - ֭ſɭᴜ ı],ɔ ( 0 )
- * @param psazHaxe ( string ) - ֭ſɭᴜ ı],ɔ ( 1 )
- * @returns ꞁȷ̀ɜ ſɭɔʞ
- */
-export function b6n2baHaxe(haxe: string, psazHaxe: string): string {
-    for ( const s2tas of KEFHAXE_KEFCA1ARA ) {
-        if ( kefHateHat(haxe, s2tas.s2tas) ) return s2tas.araqKef;
-    }
-    for ( const s2tas of KEFHAXE_KEFCA1ARA ) {
-        if ( kefHateHat(psazHaxe, s2tas.s2tas) ) return s2tas.araqKef;
-    }
-    return "Noun";
-}
-
-/**
  * j͑ʃ'ɔ ſȷᴜͷ̗ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
  * @param eskek ( unknown ) - j͑ʃ'ɜ ſןɹ
  * @returns ꞁȷ̀ɜ ſɭɔʞ
  */
 function kubaKp6k2p2(eskek: unknown): string {
-    if ( eskek === null || eskek === undefined ) return "";
-    return String(eskek).replace(/\r?\n/g, " ").trim();
+    return kubaK61eSwes(eskek, false);
 }
 
 /**
@@ -166,21 +109,8 @@ let _ve3aqEskek: Promise<KefSak[]> | null = null;
  */
 function q2qEskek(): Promise<KefSak[]> {
     if ( !_ve3aqEskek ) {
-        _ve3aqEskek = fetch("./" + XLSX_CVPKSAKA)
-            .then(( eskek ) => {
-                if ( !eskek.ok ) {
-                    throw new Error("ſ͕ȷɜ ɭʃɔ ŋᷠɹ ſɟᴜƽ ꞁȷ̀ᴜ j͑ʃ'ɜ ſןɹ ⟅");
-                }
-                return eskek.arrayBuffer();
-            } )
-            .then(( eskek ) => {
-                const xlsxEskek = XLSX.read(eskek, { type: "array" });
-                const cax2l = xlsxEskek.Sheets[xlsxEskek.SheetNames[0o0]!]!;
-                const sakCa1ara = XLSX.utils.sheet_to_json<unknown[]>(cax2l, {
-                    header: 0o1,
-                    defval: "",
-                    raw: false,
-                });
+        _ve3aqEskek = b6tem2SakCa1ara("./" + XLSX_CVPKSAKA)
+            .then(( sakCa1ara ) => {
                 const kefSakCa1ara: KefSak[] = [];
                 for ( let k2fe = 0o1; k2fe < sakCa1ara.length; k2fe++ ) {
                     const sak = sakCa1ara[k2fe];

@@ -1,4 +1,4 @@
-import * as XLSX from "xlsx";
+import { b6n2baHaxe, b6tem2SakCa1ara, kefHateHat, kubaK61eSwes, quqKefHateCa1ara } from "../../../ſɟᴜ ſɭɔ j͑ʃ'ɔ/ı],ɔ ֭ſɭᴜ ɭʃɔ.js";
 
 // ≺⧼ ꞁȷ̀ɔ ʌ ꞁȷ̀ɹ ſɭˬꞇᴜ ʌ ſɭᴜͷ̗ ʌ ꞁȷ̀ɜ ı],ɹ ſןɔ ᶅſᴜ 🌐 ⧽≻
 /**
@@ -1268,53 +1268,10 @@ function quqJexeV(jexeNe1anesai: string, kef: string, jexeK2fe: number): string 
  return kefCa1ara.join(" ");
 }
 
-// ⟨ ֭ſɭᴜ ı],ɔ ( HAXE_BAL2XA ) 📃 ⟩
-
-const HAXE_BAL2XA: Readonly<Record<string, string>> = {
-    "ſɟɹƽ ꞁȷ̀ᴜ }ʃꞇ": "Affix",
-    "ſɭɔ ı],ɔ }ʃꞇ": "Evidential",
-    "ſɭ,ɔ }ʃꞇ": "Verb",
-    "ſɭ,ɔ ſ͔ɭɔ }ʃꞇ": "Verb",
-    "ſ͕ɭᴜ ɭʃᴜ ʃɔ": "Pending",
-    "j͑ʃɹ ᶅſɔ }ʃꞇ": "Adjective",
-    "ſɭɹ ſȷɔ": "Number ( Noun )",
-    "ſɭʞɔ }ʃꞇ": "Chemical ( Noun )",
-    "ʃɜ j͐ʃɔ": "Sound ( Noun )",
-    "ʃɔ": "Sound ( Noun )",
-    "ŋᷠɜⅎᶗ‹": "Food ( Noun )",
-    "ı],ᴜ ſ̀ȷɔ": "Plant ( Noun )",
-    "ſןᴜ ſ͔ɭᴜ": "Animal ( Noun )",
-    "ɭ(ᴜͷ̗": "Living Thing ( Noun )",
-};
-
-function quqKefHateCa1ara(kefHate: string): string[] {
-    return kefHate.normalize("NFC").split(/\s+/).filter(Boolean);
-}
-
 // ⟨ j͑ʃƨꞇ ֭ſɭɹ ʌ ֭ſɭᴜ ı],ɔ 📃 ⟩
 
 const HAXE_ZEM = "j͑ʃƨꞇ ֭ſɭɹ";
 const HAXE_ZEM_CA1ARA = quqKefHateCa1ara(HAXE_ZEM);
-
-const HATE_BAL2XA_KEFCA1ARA: ReadonlyArray<{ kefCa1ara: string[]; araqKef: string }> =
-    Object.entries(HAXE_BAL2XA).map(([ kefCa1ara, araqKef ]) => ({ kefCa1ara: quqKefHateCa1ara(kefCa1ara), araqKef }));
-
-function kefHateHat(kefHate: string, kefCa1ara: readonly string[]): boolean {
-    if ( kefCa1ara.length === 0o0 ) return false;
-    const hateCa1ara = quqKefHateCa1ara(kefHate);
-    if ( hateCa1ara.length < kefCa1ara.length ) return false;
-    for ( let n2k = 0o0; n2k <= hateCa1ara.length - kefCa1ara.length; n2k++ ) {
-        let a1a = true;
-        for ( let kefN2k = 0o0; kefN2k < kefCa1ara.length; kefN2k++ ) {
-            if ( hateCa1ara[n2k + kefN2k] !== kefCa1ara[kefN2k] ) {
-                a1a = false;
-                break;
-            }
-        }
-        if ( a1a ) return true;
-    }
-    return false;
-}
 
 /**
  * j͑ʃ'ɔ ſȷᴜͷ̗ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
@@ -1322,8 +1279,7 @@ function kefHateHat(kefHate: string, kefCa1ara: readonly string[]): boolean {
  * @returns k61e
  */
 function kubaK61e(k61e: unknown): string {
-    if ( k61e === null || k61e === undefined ) return "";
-    return String(k61e).replace(/\r?\n/g, " ").normalize("NFC").trim();
+    return kubaK61eSwes(k61e, true);
 }
 
 /**
@@ -1333,25 +1289,7 @@ function kubaK61e(k61e: unknown): string {
  * @returns k61e
  */
 function quqHaxe(kefHate: string, k21eKefHate: string): string {
-    for ( const eskek of HATE_BAL2XA_KEFCA1ARA ) {
-        if ( kefHateHat(kefHate, eskek.kefCa1ara) ) return quqHateKef(eskek.araqKef);
-    }
-    for ( const eskek of HATE_BAL2XA_KEFCA1ARA ) {
-        if ( kefHateHat(k21eKefHate, eskek.kefCa1ara) ) return quqHateKef(eskek.araqKef);
-    }
-    return "Noun";
-}
-
-/**
- * j͑ʃ'ᴜ j͑ʃᴜ ſɭᴜ ʌ ֭ſɭᴜ ı],ɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( HATE_BAL2XA Number Chemical Affix Noun )
- * j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ֭ſɭᴜ ı],ɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( quqHateKef HATE_BAL2XA )
- *    @param haxe ( string ) - ֭ſɭᴜ ı],ɔ
- * @returns k61e
- */
-function quqHateKef(haxe: string): string {
-    const a1a = haxe.match( /\(\s*(\w+)\s*\)$/ );
-    if ( a1a ) return a1a[0o1];
-    return haxe;
+    return b6n2baHaxe(kefHate, k21eKefHate, true);
 }
 
 async function b6tem2KefCa1ara(xlsxK6h6: string | null = null): Promise<KefEskek[]> {
@@ -1376,18 +1314,7 @@ async function b6tem2KefCa1ara(xlsxK6h6: string | null = null): Promise<KefEskek
  */
 async function b6tem2KefCa1araXema(k6h6: string): Promise<KefEskek[]> {
     try {
-        const xema = await fetch(k6h6);
-        if ( !xema.ok ) {
-            throw new Error("HTTP " + xema.status + " loading " + k6h6);
-        }
-        const p2saKuba = await xema.arrayBuffer();
-        const xlsxKuba = XLSX.read(p2saKuba, { type: "array" });
-        const cax2l = xlsxKuba.Sheets[xlsxKuba.SheetNames[0o0]!]!;
-        const n2kCa1ara = XLSX.utils.sheet_to_json<unknown[]>(cax2l, {
-            header: 0o1,
-            defval: "",
-            raw: false,
-        });
+        const n2kCa1ara = await b6tem2SakCa1ara(k6h6);
         const sunta: KefEskek[] = [];
         for ( let sakN2k = 0o1; sakN2k < n2kCa1ara.length; sakN2k++ ) {
             const sak = n2kCa1ara[sakN2k];

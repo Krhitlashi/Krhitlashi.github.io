@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { resolve, relative, dirname, join, isAbsolute, extname } from "path";
 import { readdirSync, copyFileSync, mkdirSync, existsSync, readFileSync } from "fs";
 import { fileURLToPath } from "url";
@@ -109,6 +109,14 @@ const cutaHac0zani = {
   }
 };
 
+// ⟨ j͑ʃƽᴜ ſɭɔʞ ʌ ſɭɔ j͑ʃ'ɔ }ʃꞇ ʌ ſɟᴜ j͑ʃᴜƣ̋ ʌ ſɟᴜ ı],ɹͷ̗ 📃 ⟩
+const S2TONA_SAXE_CA1ARA: Record<string, string> = {
+  T: "j͑ʃƽᴜ ſɭɔʞ.js",
+  M: "ſɭɔ j͑ʃ'ɔ }ʃꞇ.js",
+  R: "ſɟᴜ j͑ʃᴜƣ̋ ꞁȷ̀ɜ ʃэ ſɟᴜ ſɭɹ.js",
+  C: "ſɟᴜ ı],ɹͷ̗.js",
+};
+
 // ⟪ ſɭэ ֭ſɭэ 📃 ⟫
 function tboK6h6(eskek: string | null | undefined): string | null {
   if ( !eskek ) return null;
@@ -134,8 +142,35 @@ function tboK6h6(eskek: string | null | undefined): string | null {
   return k6h6;
 }
 
+// ⟪ j͑ʃƽᴜ ſɭɔʞ ʌ ſɭɔ j͑ʃ'ɔ }ʃꞇ 📃 ⟫
+// ⟨ ſɟᴜ ſ͕ɭᴜ ŋᷠw ʌ ſɭw ʃᴜ ʌ ſɟᴜ ſ͕ɭᴜ j͑ʃ'ɜ ſןɹ ʌ dist ⟅
+const kefS2Xema: Plugin = {
+  name: "xema-kef",
+  transformIndexHtml: {
+    order: "pre",
+    handler(html, ctx) {
+      const k21eK6h6 = relative(__dirname, ctx.filename);
+      const kubaK6h6 = dirname(k21eK6h6);
+      const l6daK2fe = kubaK6h6 === "." ? 0o0 : kubaK6h6.split(/[\\/]/).length;
+      const sak2fe = l6daK2fe === 0o0 ? "./" : "../".repeat(l6daK2fe);
+
+      html = html.replace(/([ \t]*)<!--֭ſɭᴜ ı\],ɔ-->/g, (_m, indent: string) => [
+        `<link rel="icon" type="image/x-icon" href="${sak2fe}j͑ʃɹ ɭʃᴜɔ˞ ɭl̀ɔ ɽ͑ʃ'ɔ j͑ʃᴜꞇ.ico">`,
+        `<link rel="manifest" href="${sak2fe}ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ.json">`,
+        `<link rel="stylesheet" href="${sak2fe}֭ſɭᴜ ı],ɔ.css">`,
+      ].map(( kef ) => indent + kef).join("\n").slice(indent.length));
+
+      html = html.replace(/([ \t]*)<!--ſɟᴜ ſɭɔ j͑ʃ'ɔ:([TMRC]+)-->/g, (_m, indent: string, letters: string) =>
+        [ ...letters ].map(( n2k ) => `${indent}<script src="${sak2fe}ſɟᴜ ſɭɔ j͑ʃ'ɔ/${S2TONA_SAXE_CA1ARA[n2k]}"></script>`).join("\n").slice(indent.length)
+      );
+
+      return html;
+    },
+  },
+};
+
 export default defineConfig({
-  plugins: [ cutaHac0zani ],
+  plugins: [ kefS2Xema, cutaHac0zani ],
   build: {
     rollupOptions: {
       input: b6n2baCaqavop2Ca1ara(__dirname),
