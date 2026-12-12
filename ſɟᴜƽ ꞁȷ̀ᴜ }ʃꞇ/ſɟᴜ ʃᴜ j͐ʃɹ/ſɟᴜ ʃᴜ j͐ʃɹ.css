@@ -30,9 +30,9 @@
     overflow: hidden;
 }
 .leaflet-control-zoom a {
-    background-color: var(--ឆាងាធីច្ហិ);
+    background-color: var(--អិតិលច្ហិ);
     backdrop-filter: var(--ច្ហិនី);
-    color: var(--កេភ);
+    color: var(--ក្ព៏);
     border: none;
     inline-size: 32px;
     block-size: 32px;
@@ -55,10 +55,10 @@
     border-radius: 0 0 var(--អិត្ភេ) var(--អិត្ភេ);
 }
 .leaflet-control-attribution {
-    background-color: var(--ឆាងាធីច្ហិ) !important;
+    background-color: var(--អិតិលច្ហិ) !important;
     border-radius: var(--អិត្ភេ);
     backdrop-filter: var(--ច្ហិនី);
-    color: var(--កេភ២);
+    color: var(--ក្ព៏២);
     padding: var(--អារេង);
     display: flex;
     flex-direction: column;
@@ -67,7 +67,7 @@
 }
 .leaflet-control-attribution a {
     border-radius: var(--អិត្ភេមិ);
-    color: var(--កេភ២);
+    color: var(--ក្ព៏២);
 }
 
 .bal2xaKuba > div:last-child {

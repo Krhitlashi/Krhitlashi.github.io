@@ -271,7 +271,11 @@ function b6tem2PuXema(): PuXema {
 }
 
 function xemaHatPuXema(): void {
-  localStorage.setItem(XEMA_KSAKA_V2, suntaHatPuXema());
+  try {
+    localStorage.setItem(XEMA_KSAKA_V2, suntaHatPuXema());
+  } catch ( tlohk2ni ) {
+    console.error( "( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ )", tlohk2ni );
+  }
 }
 
 function suntaK61e( k61e: string ): void {

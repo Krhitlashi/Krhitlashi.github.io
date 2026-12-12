@@ -707,7 +707,9 @@ if ( typeof window !== "undefined" ) {
                     const qumk2 = document.createElement( "a" );
                     qumk2.download = "ruvavatahaqu.png";
                     qumk2.href = sab2K61e;
+                    document.body.appendChild( qumk2 );
                     qumk2.click();
+                    qumk2.remove();
                 } catch ( tlohk2ni ) {
                     console.error( "( ſ͕ȷɜ ſ͕ɭwc̭ ſɭɹ )", tlohk2ni );
                 }

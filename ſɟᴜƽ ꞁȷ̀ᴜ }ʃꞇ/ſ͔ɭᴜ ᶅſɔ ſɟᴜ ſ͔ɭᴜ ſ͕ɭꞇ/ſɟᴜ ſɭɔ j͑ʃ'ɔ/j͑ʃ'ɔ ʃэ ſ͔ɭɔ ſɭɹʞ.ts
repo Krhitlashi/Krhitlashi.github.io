@@ -203,7 +203,6 @@ VERACEL2F.la3os_ipa.ca3aqCa1ara = Object.keys(VERACEL2F.la3os_ipa.stakefani).sor
 // ⟪ ſɭc̗ᴜ ſɭɹ ſȷɔ 🔢 ⟫
 
 // ⟨ ſɭɹ ſȷɔ ( ɔ-ƨ 0-7 ɔ-⌅̊ 0-F ) 📃 ⟩
-const CAJA_K2FE = [ "ɔ", "ı", "ɿ", "ц", "э", "ꞟ", "ɩ", "ƨ" ];
 const CAJA_K2FE_VEM2: Record<string, number> = { "ɔ": 0o0, "ı": 0o1, "ɿ": 0o2, "ц": 0o3, "э": 0o4, "ꞟ": 0o5, "ɩ": 0o6, "ƨ": 0o7 };
 
 const S2KANTA_K2FE = [ "ɔ", "ı", "ɿ", "ц", "э", "ꞟ", "ɩ", "ƨ", "ƨ̵", "ⱻ", "ɜ́", "ԏ", "u̵", "ᶔ", "ⲁ", "⌅̊" ];
@@ -376,37 +375,6 @@ function kaltokCaxef2(kp6k2p2: string, ca3aqCa1ara: string[]): string[] {
         n2k += ca3aq.length;
     }
     return caxef2Ca1ara;
-}
-
-/**
- * ɭʃɀɜ ʌ ſɭɹ ſȷɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( ɔ-ƨ )
- * @param kp6k2p2 ( string , required ) - ſɭɹ ſȷɔ ( ɔ-ƨ )
- * @returns ſɭɹ ſȷɔ
- */
-function cajaVem2(kp6k2p2: string): number {
-    let vem2 = 0o0;
-    for ( const k2fe of kp6k2p2 ) {
-        const b6n2baVem2 = CAJA_K2FE_VEM2[k2fe];
-        if ( b6n2baVem2 === undefined ) return NaN;
-        vem2 = vem2 * 0o10 + b6n2baVem2;
-    }
-    return vem2;
-}
-
-/**
- * ɭʃɀɜ ʌ ſɭɹ ſȷɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
- * @param vem2 ( number , required ) - ſɭɹ ſȷɔ
- * @returns ꞁȷ̀ɜ ſɭɔʞ
- */
-function vem2Caja(vem2: number): string {
-    if ( vem2 === 0o0 ) return "ɔ";
-    let nejeqana = "";
-    let baVem2 = vem2;
-    while ( baVem2 > 0o0 ) {
-        nejeqana = CAJA_K2FE[baVem2 % 0o10] + nejeqana;
-        baVem2 = Math.floor(baVem2 / 0o10);
-    }
-    return nejeqana;
 }
 
 /**
@@ -1128,23 +1096,6 @@ function tboLa3osGawekiif(kp6k2p2: string, sukf2q: TboSukf2q = {}): string {
 }
 
 /**
- * ɭʃɀɜ ʌ j͑ʃᴜƽ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( veracel2f )
- * @param kp6k2p2 ( string , required ) - j͑ʃ'ɜ ſןɹ
- * @param veracel2f ( Veracel2f , required ) - ſɟᴜ ſᶘᴜ ɽ͑ʃ'ᴜ ʌ ſɟᴜ ı],ɹͷ̗
- * @param sukf2q ( TboSukf2q = {} , optional ) - j͑ʃ'ɜ ſןɹ - { kaj2xa? saxeKp6catasai? ara3akakKp6catasai? saxeVasaka? }
- * @returns ꞁȷ̀ɜ ſɭɔʞ
- */
-function tboXezCa1ara(kp6k2p2: string, veracel2f: Veracel2f, sukf2q: TboSukf2q = {}): string {
-    const { kaj2xa = false, saxeKp6catasai = ".", ara3akakKp6catasai = ".", saxeVasaka = null } = sukf2q;
-
-    let vasakaKp6k2p2 = saxeVasaka ? saxeVasaka(kp6k2p2) : kp6k2p2;
-    const xezCa1ara = vasakaKp6k2p2.split(saxeKp6catasai).map(xezNejeqana => xezNejeqana.trim()).filter(Boolean);
-    const tboKefCa1ara = xezCa1ara.map(xez => tboVeracel2f(xez, veracel2f));
-
-    return kaj2xa ? tboKefCa1ara.join(ara3akakKp6catasai) : tboKefCa1ara.join("");
-}
-
-/**
  * ɭʃɀɜ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( La3os IPA )
  * @param kp6k2p2 ( string , required ) - ſɭɘэ ſɭɹ ſןɹ ( La3os )
  * @param sukf2q ( TboSukf2q = {} , optional ) - j͑ʃ'ɜ ſןɹ - { kaj2xa? }
@@ -1693,7 +1644,7 @@ function tbo(kp6k2p2: string, saxe: string, ara3akak: string, sukf2q: TboSukf2q 
     if ( ara3akak === "km" ) ara3akak = "khmer";
     if ( saxe === ara3akak ) return kp6k2p2;
 
-    const sukf2qCa1ara: TboSukf2q = { k2K2fe: sukf2q.k2K2fe ?? true, kaj2xa: sukf2q.kaj2xa ?? false };
+    const sukf2qCa1ara: TboSukf2q = { ...sukf2q, k2K2fe: sukf2q.k2K2fe ?? true, kaj2xa: sukf2q.kaj2xa ?? false };
 
     const TBO_CA1ARA: Record<string, () => string> = {
         "gawekiif_la3os": () => tboGawekiifLa3os(kp6k2p2, sukf2qCa1ara),

@@ -482,7 +482,7 @@ function suntaKuba( k2fe: number ): void {
 	s2Xema.appendChild( kf2N2k( kuba.araqS2Ca1ara ) );
 
 	// ⟨ ſɭɹ ɽ͑ʃ'ɔ ʌ ſɭɔʞ 📃 ⟩
-	vacepu( "cepufal" );
+	if ( typeof vacepu === "function" ) vacepu( "cepufal" );
 }
 
 /**
@@ -596,7 +596,7 @@ function saxePuKuba( s2: Kp6S2 ): void {
 	}
 
 	puKuba.classList.remove( "kobe" );
-	vacepu( "cepufal" );
+	if ( typeof vacepu === "function" ) vacepu( "cepufal" );
 }
 
 /**
@@ -763,6 +763,9 @@ function k2feCaxef2( k61e: string ): number {
 	ſɟᴜ ɭʃᴜ ʌ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
 	@returns Promise
 */
+let xemaK61eK2fe: ReturnType<typeof setTimeout> | null = null;
+let xemaK61eKsaka: string | null = null;
+
 async function suntaK61e(): Promise<void> {
 	if ( !xemaKuba ) return;
 	const kek = document.getElementById( "xema-kek" ) as HTMLButtonElement | null;
@@ -770,10 +773,13 @@ async function suntaK61e(): Promise<void> {
 	try {
 		await navigator.clipboard.writeText( xemaKuba.value );
 		if ( kek ) {
-			const saxeKsaka = kek.textContent;
+			xemaK61eKsaka ??= kek.textContent;
 			kek.textContent = "✓";
-			setTimeout( () => {
-				kek.textContent = saxeKsaka;
+			if ( xemaK61eK2fe !== null ) clearTimeout( xemaK61eK2fe );
+			xemaK61eK2fe = setTimeout( () => {
+				kek.textContent = xemaK61eKsaka;
+				xemaK61eKsaka = null;
+				xemaK61eK2fe = null;
 			}, XEMA_XEKOX2Q_K2FE * 0o1750 );
 		}
 	} catch ( tlohk2ni ) {

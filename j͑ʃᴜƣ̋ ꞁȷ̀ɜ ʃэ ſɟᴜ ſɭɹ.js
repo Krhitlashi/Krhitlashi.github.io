@@ -1,20 +1,19 @@
 // ≺⧼ ŋᷠᴜ ֭ſɭᴜʞ 📃 ⧽≻
 // j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ſןᴜ ʃɜƽ ꞁȷ̀ᴜꞇ ⟅
 
-const VAH2_KSAKA = "pwa-v3";
+const VAH2_KSAKA = "pwa-v4";
 
-const VAH2_S2_CA1ARA = [
-  "/",
-  "/֭ſɭᴜ ı],ɔ.css",
-  "/ſɟᴜ ſɭɔ j͑ʃ'ɔ/ſɭɔ j͑ʃ'ɔ }ʃꞇ.js",
-  "/ſɟᴜ ſɭɔ j͑ʃ'ɔ/ſɟᴜ ı],ɹͷ̗.js",
-  "/ſɟᴜ ſɭɔ j͑ʃ'ɔ/j͑ʃƽᴜ ſɭɔʞ.js",
-  "/ſɟᴜ ſɭɔ j͑ʃ'ɔ/ſɟᴜ j͑ʃᴜƣ̋ ꞁȷ̀ɜ ʃэ ſɟᴜ ſɭɹ.js",
-  "/index.html",
-  "/ſ͔ɭᴜ ᶅſɔ.html",
-  "/ſ͕ɭᴜ ֭ſɭᴜ ı],ɹ.html",
-  "/ſᶘɔ j͐ʃw.html"
+const VAH2_S2_CA1ARA_K6H6 = [
+  "ſɟᴜ ſɭɔ j͑ʃ'ɔ/ſɭɔ j͑ʃ'ɔ }ʃꞇ.js",
+  "ſɟᴜ ſɭɔ j͑ʃ'ɔ/ſɟᴜ ı],ɹͷ̗.js",
+  "ſɟᴜ ſɭɔ j͑ʃ'ɔ/j͑ʃƽᴜ ſɭɔʞ.js",
+  "ſɟᴜ ſɭɔ j͑ʃ'ɔ/ſɟᴜ j͑ʃᴜƣ̋ ꞁȷ̀ɜ ʃэ ſɟᴜ ſɭɹ.js",
+  "index.html",
+  "ſ͔ɭᴜ ᶅſɔ.html",
+  "ſ͕ɭᴜ ֭ſɭᴜ ı],ɹ.html",
+  "ſᶘɔ j͐ʃw.html"
 ];
+const VAH2_S2_CA1ARA = VAH2_S2_CA1ARA_K6H6.map(( k6h6 ) => new URL(k6h6, self.location.href).href);
 
 // ⟨ j͑ʃᴜ ı],ɔ }ʃꞇ 📃 ⟩
 self.addEventListener("install", ( cal ) => {

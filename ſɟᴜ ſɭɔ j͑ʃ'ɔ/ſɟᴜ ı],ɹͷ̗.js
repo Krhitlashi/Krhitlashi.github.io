@@ -42,14 +42,6 @@ function vab6cajaDomani(xap2suK2fe, aahukani = 6) {
     return domaniKp6 ? tlakakulCajasuK2fe + " " + domaniKp6 : tlakakulCajasuK2fe;
 }
 
-function nenllakKp6EKfo(k61e) {
-    if ( !k61e || k61e === "" ) return { kfosu: false, eq2kK61e: "" };
-    if ( k61e.startsWith("›") ) {
-        return { kfosu: true, eq2kK61e: k61e.slice(1) };
-    }
-    return { kfosu: false, eq2kK61e: k61e };
-}
-
 function neq2qKp6EKfo(k61e, a1akfo) {
     return a1akfo ? "›" + k61e : k61e;
 }
@@ -112,7 +104,7 @@ const KSOZU_HASTAFL2 = 0o35;
 
 const SAHE_P6ZUKANI = 0o100;
 const J6STAFL2_BAR6Q = 24 * 60 * 60 * 1000;
-const TLAK2_STIFEH2 = 0o100;
+const TLAK2_STIFEH2 = 0o400;
 
 const HE_L6HEINAK = 4294967296 / 9192631770;
 const STIFEH2_L6P6ZUK = Array.from({ length: 6 }, (_, n2k) =>
@@ -227,6 +219,8 @@ function kf2Castifeh2(stifeh2Inak = new Date()) {
 function tlak2KefSekek(ruvaSekek, kef) {
     const kek = document.getElementById(ruvaSekek);
     if ( !kek ) return;
+    if ( kek.dataset.kef === kef ) return;
+    kek.dataset.kef = kef;
 
     const kaltokani = document.createDocumentFragment();
     const hakp6 = kef.split(" ");
@@ -244,11 +238,13 @@ function tlak2KefSekek(ruvaSekek, kef) {
 }
 
 function tlak2Stifeh2() {
+    if ( !document.getElementById("cax2lstafl2") && !document.getElementById("castifeh2") ) return;
     const stifeh2Inak = new Date();
     tlak2KefSekek("cax2lstafl2", kf2Cax2lStafl2(stifeh2Inak));
     tlak2KefSekek("castifeh2", kf2Castifeh2(stifeh2Inak));
 }
 
+tlak2Stifeh2();
 setInterval(tlak2Stifeh2, TLAK2_STIFEH2);
 
 // ≺⧼ ſןɔⅎ 📐 ⧽≻
@@ -256,13 +252,10 @@ setInterval(tlak2Stifeh2, TLAK2_STIFEH2);
 const GESEHENI = 299792458;
 
 const P0 = GESEHENI * HE_L6HEINAK * Math.pow(2, -0o40) / 2;
-const P2SP0 = Math.pow(P0, 2);
-const T2XP0 = Math.pow(P0, 3);
 
 const C2TA_L6XA3ENI = 0.0002645833;
 
 function vap0_c2ta(c2ta) { return c2ta * C2TA_L6XA3ENI / P0; }
-function vac2ta_p0(p0) { return p0 * P0 / C2TA_L6XA3ENI; }
 
 // ≺⧼ ֭ſɭꞇ 🌡️ ⧽≻
 
@@ -270,10 +263,3 @@ const SACA = 1.602176634e-19;
 const SACA_AK2K2H2_VEM2 = 1.380649e-23;
 const HI_L6RAK2K2H2 = ( SACA / Math.pow(2, 0o14) ) / SACA_AK2K2H2_VEM2;
 
-function vahi_ak2k2h2(ak2k2h2) {
-    return ak2k2h2 / HI_L6RAK2K2H2;
-}
-
-function vaak2k2h2_hi(hi) {
-    return hi * HI_L6RAK2K2H2;
-}

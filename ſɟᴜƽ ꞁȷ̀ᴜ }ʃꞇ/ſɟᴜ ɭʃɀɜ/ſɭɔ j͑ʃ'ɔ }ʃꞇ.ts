@@ -94,7 +94,7 @@ const K2FE_KUBA = document.getElementById("k2fe-kuba") as HTMLElement;
 
 const catbo = new FFmpeg();
 let catboPu = false;
-let catboB6tem2 = false;
+let catboB6tem2Xema: Promise<void> | null = null;
 let kxesuK2fe = 0o0;
 let kxesuQumk2K6h6: string | null = null;
 
@@ -254,8 +254,15 @@ function kf2K61eCa1ara( xemaKsaka: string, suntaKsaka: string, hat: "audio" | "v
 }
 
 async function kf2Catbo(): Promise<void> {
-  if ( catboPu || catboB6tem2 ) return;
-  catboB6tem2 = true;
+  if ( catboPu ) return;
+  catboB6tem2Xema ??= kf2CatboXema().catch( ( tlohk2ni: unknown ) => {
+    catboB6tem2Xema = null;
+    throw tlohk2ni;
+  } );
+  return catboB6tem2Xema;
+}
+
+async function kf2CatboXema(): Promise<void> {
   KEVE_KEK.disabled = true;
   suntaK61e(K61e.B6TEM2_KF2);
   try {
@@ -264,7 +271,6 @@ async function kf2Catbo(): Promise<void> {
       wasmURL: await toBlobURL(`${FFMPEG_CDN}/ffmpeg-core.wasm`, "application/wasm"),
     });
   } catch ( tlohk2ni ) {
-    catboB6tem2 = false;
     KEVE_KEK.disabled = false;
     throw tlohk2ni;
   }
@@ -298,8 +304,6 @@ async function kf2Catbo(): Promise<void> {
   });
 
   catboPu = true;
-  catboB6tem2 = false;
-  KEVE_KEK.disabled = false;
 }
 
 function ne1aQumk2K6h6(): void {
@@ -437,6 +441,7 @@ async function kf2Cakavop2(): Promise<void> {
     return;
   }
 
+  CAKAVOP2_XEMA.value = "";
   ne1aSuntaKuba();
   suntaK2fe( 0o2 );
   suntaK61e(K61e.KF2_CAKAVOP2(cakavop2.name));
@@ -450,6 +455,7 @@ async function kf2Cakavop2(): Promise<void> {
   const puVop2 = puHat() && hat !== "font";
   const araqK2fe = puVop2 ? quqAraqK2fe() : 0o0;
 
+  KEVE_KEK.disabled = true;
   try {
     if ( hat === "font" ) {
       suntaK61e(K61e.B6TEM2_LAGA);
@@ -562,6 +568,8 @@ async function kf2Cakavop2(): Promise<void> {
     ne1aSuntaKuba();
     ne1aK2fe();
     suntaK61e(K61e.TLOHK2NI_XEMA(String(tlohk2ni)));
+  } finally {
+    KEVE_KEK.disabled = false;
   }
 }
 

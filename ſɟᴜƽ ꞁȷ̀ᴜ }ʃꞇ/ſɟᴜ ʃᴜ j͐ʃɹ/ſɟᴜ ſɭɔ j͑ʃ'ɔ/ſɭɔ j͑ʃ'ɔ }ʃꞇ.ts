@@ -1045,9 +1045,9 @@ async function qumk2KxesuTahaq(): Promise<void> {
     } catch ( tlohk2ni ) {
         qumk2PuXema.textContent = `( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ${( tlohk2ni as Error ).message} ❌ ⟅`;
         k2feKuba.classList.remove( "active" );
+    } finally {
+        qumk2Kek.disabled = false;
     }
-
-    qumk2Kek.disabled = false;
 }
 
 function quqKubaK6h6( kubaTapu: number, kubaCepu: number, bam2: number ): string {
@@ -1089,8 +1089,9 @@ async function ne1aVah2Xema(): Promise<void> {
         setTimeout(() => qumk2PuXema.textContent = "", 0o3000);
     } catch ( tlohk2ni ) {
         qumk2PuXema.textContent = `( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ${( tlohk2ni as Error ).message} ❌ ⟅`;
+    } finally {
+        ne1aVah2Kek.disabled = false;
     }
-    ne1aVah2Kek.disabled = false;
 }
 
 async function v3ak2Vah2K61e(): Promise<void> {
@@ -1111,12 +1112,34 @@ function xemaK61eSw( k61e: SwK61e ): Promise<any> {
         }
 
         const k61eXema = new MessageChannel();
-        k61eXema.port1.onmessage = ( cal ) => {
-            if ( cal.data.tlohk2ni ) {
-                ne1aK61e( new Error( cal.data.tlohk2ni ) );
-            } else {
-                xemaSunta( cal.data );
+        let saxeSaxeni = false;
+        const kubaK2fe = Array.isArray( ( k61e as { kubaCa1ara?: string[] } ).kubaCa1ara ) ? ( k61e as { kubaCa1ara: string[] } ).kubaCa1ara.length : 0o0;
+        const tlaku = ( sunta: () => void ) => {
+            if ( saxeSaxeni ) return;
+            saxeSaxeni = true;
+            clearTimeout( xekox2qK2fe );
+            k61eXema.port1.onmessage = null;
+            try {
+                k61eXema.port1.close();
+                k61eXema.port2.close();
+            } catch {
+                // ſɭɔ j͑ʃ'ɔ }ʃꞇ
             }
+            sunta();
+        };
+        const xekox2qK2fe = setTimeout( () => {
+            tlaku( () => ne1aK61e( new Error( "ſɭɔ j͑ʃ'ɔ ʃэ j͑ʃ'ᴜ ſ̀ȷᴜ ⟅" ) ) );
+        }, 0o10000 + kubaK2fe * 0o2000 );
+
+        k61eXema.port1.onmessage = ( cal ) => {
+            const data = cal.data ?? {};
+            tlaku( () => {
+                if ( data.tlohk2ni ) {
+                    ne1aK61e( new Error( data.tlohk2ni ) );
+                } else {
+                    xemaSunta( data );
+                }
+            } );
         };
 
         const xema = ( kxesu: ServiceWorker ) => {
@@ -1127,8 +1150,14 @@ function xemaK61eSw( k61e: SwK61e ): Promise<any> {
             xema( navigator.serviceWorker.controller );
         } else {
             navigator.serviceWorker.ready
-                .then( b6tem2S2 => xema( b6tem2S2.active! ) )
-                .catch( ne1aK61e );
+                .then( b6tem2S2 => {
+                    if ( !b6tem2S2.active ) {
+                        tlaku( () => ne1aK61e( new Error( "ſɭɜc̗ ꞁȷ̀ɜ ſɟɹƽ ⟅" ) ) );
+                        return;
+                    }
+                    xema( b6tem2S2.active );
+                } )
+                .catch( tlohk2ni => tlaku( () => ne1aK61e( tlohk2ni ) ) );
         }
     } );
 }

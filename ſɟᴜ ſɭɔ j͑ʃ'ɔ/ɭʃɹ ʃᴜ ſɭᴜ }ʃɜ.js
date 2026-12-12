@@ -111,25 +111,25 @@ function iibaCax2l(bana2bakano, cax2l) {
     const tani = bana2bakano.trim();
     const l6r2ba = [];
 
-    for ( let n2k = 0o0; n2k < hap2sabacax2l.length; n2k++ ) {
-        const n2k = hap2sabacax2l[n2k];
-        const ruva = n2k.dataset.i !== undefined ? Number(n2k.dataset.i) : n2k;
+    for ( let ruvaN2k = 0o0; ruvaN2k < hap2sabacax2l.length; ruvaN2k++ ) {
+        const saxeEskek = hap2sabacax2l[ruvaN2k];
+        const ruva = saxeEskek.dataset.i !== undefined ? Number(saxeEskek.dataset.i) : ruvaN2k;
         if ( tani === "" ) {
-            n2k.style.display = "";
-            l6r2ba.push({ n2k: n2k, sak: 0o0, ruva: ruva });
+            saxeEskek.style.display = "";
+            l6r2ba.push({ n2k: saxeEskek, sak: 0o0, ruva: ruva });
             continue;
         }
-        const habacax2l = n2k.getElementsByTagName("td");
+        const habacax2l = saxeEskek.getElementsByTagName("td");
         const kp6Ca1ara = [];
         for ( let mal6N2k = 0o0; mal6N2k < habacax2l.length; mal6N2k++ ) {
             kp6Ca1ara.push(habacax2l[mal6N2k].textContent);
         }
         const sak = b6n2baSak(kp6Ca1ara, tani);
         if ( sak > 0o2 ) {
-            n2k.style.display = "none";
+            saxeEskek.style.display = "none";
         } else {
-            n2k.style.display = "";
-            l6r2ba.push({ n2k: n2k, sak: sak, ruva: ruva });
+            saxeEskek.style.display = "";
+            l6r2ba.push({ n2k: saxeEskek, sak: sak, ruva: ruva });
         }
     }
 
@@ -226,7 +226,7 @@ function iibaThala(bana2bakano, ariiba) {
         });
         
         s2cel2fKek.forEach(ruva => {
-            if ( ruva.closest("flak") ) return;
+            if ( ruva.closest(".flak") ) return;
             
             if ( ruva.textContent.toLowerCase().includes(bana2bakano) ) {
                 ruva.style.display = "";
@@ -237,7 +237,7 @@ function iibaThala(bana2bakano, ariiba) {
         });
         
         j2qewaKek.forEach(j2qewa => {
-            if ( j2qewa.closest("flak") ) return;
+            if ( j2qewa.closest(".flak") ) return;
             
             if ( j2qewa.textContent.toLowerCase().includes(bana2bakano) ) {
                 j2qewa.style.display = "";

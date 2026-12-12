@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import { resolve, relative, dirname, join, isAbsolute, extname } from "path";
-import { readdirSync, statSync, copyFileSync, mkdirSync, existsSync, readFileSync } from "fs";
+import { readdirSync, copyFileSync, mkdirSync, existsSync, readFileSync } from "fs";
 import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,19 +32,20 @@ function s2tonaKuba(): { s2tonaCa1ara: Set<string>; s2tonaXaqadi: boolean } {
   return { s2tonaCa1ara, s2tonaXaqadi };
 }
 const { s2tonaCa1ara, s2tonaXaqadi } = s2tonaKuba();
+const S2TONA_XAP2SU = new Set([ "dist", "node_modules", ".git" ]);
 function s2tonaHat(cakavop2: string): boolean {
-  return s2tonaCa1ara.has(cakavop2) || ( s2tonaXaqadi && cakavop2.startsWith(".") );
+  return S2TONA_XAP2SU.has(cakavop2) || s2tonaCa1ara.has(cakavop2) || ( s2tonaXaqadi && cakavop2.startsWith(".") );
 }
 function b6n2baCaqavop2Ca1ara(kuba: string, k21eCakavop2: Record<string, string> = {}) {
-  const ca1ara = readdirSync(kuba);
+  const ca1ara = readdirSync(kuba, { withFileTypes: true });
 
-  ca1ara.forEach(( cakavop2 ) => {
-    const cakavop2K6h6 = resolve(kuba, cakavop2);
-    if ( statSync(cakavop2K6h6).isDirectory() ) {
-      if ( !s2tonaHat(cakavop2) ) {
+  ca1ara.forEach(( eskek ) => {
+    const cakavop2K6h6 = resolve(kuba, eskek.name);
+    if ( eskek.isDirectory() ) {
+      if ( !s2tonaHat(eskek.name) ) {
         b6n2baCaqavop2Ca1ara(cakavop2K6h6, k21eCakavop2);
       }
-    } else if ( cakavop2.endsWith(".html") ) {
+    } else if ( eskek.isFile() && eskek.name.endsWith(".html") ) {
       const k6h6 = relative(__dirname, cakavop2K6h6);
       const ksaka = k6h6.replace(/\.html$/, "").replace(/[\\/]/g, "_");
       k21eCakavop2[ksaka] = cakavop2K6h6;
@@ -92,7 +93,15 @@ const cutaHac0zani = {
       if ( !existsSync(araqKuba) ) {
         mkdirSync(araqKuba, { recursive: true });
       }
-      copyFileSync(saxeK6h6, araqK6h6);
+      if ( existsSync(araqK6h6) ) {
+        console.warn(`saxe xema cakavop2 - ${k6h6}`);
+        return;
+      }
+      try {
+        copyFileSync(saxeK6h6, araqK6h6);
+      } catch ( tlohk2ni ) {
+        throw new Error(`ne1a xema cakavop2 - ${k6h6} - ${String(tlohk2ni)}`);
+      }
       cutaK2fe++;
     });
 

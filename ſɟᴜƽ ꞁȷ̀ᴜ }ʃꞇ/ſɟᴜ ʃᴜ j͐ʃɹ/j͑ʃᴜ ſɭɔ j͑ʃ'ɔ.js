@@ -4,6 +4,14 @@
 const VOP2PABOKAI = "satellite-tiles-v1";
 const PLOSTEQ_KEKOZAI = 0o2000;
 
+self.addEventListener("install", () => {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (k61e) => {
+  k61e.waitUntil(self.clients.claim());
+});
+
 // ⟨ ſ͕ɭw ŋᷠw ʌ ſɭɔƽ ꞁȷ̀ɜƴ ꞁȷ̀ᴜꞇ ( ſɭɔ j͑ʃ'ɔ ʌ ꞁȷ̀ɹ ſ͔ɭɔ j͐ʃɔɔ˞ ſ͕ɭw ŋᷠw ) 📃 ⟩
 self.addEventListener("fetch", (k61e) => {
   const k6h6 = new URL(k61e.request.url);
@@ -75,6 +83,7 @@ function kekozaiTahaq() {
 
 // ⟨ ſ͕ɭw ŋᷠw ʌ j͐ʃэ ŋᷠᴜ j͑ʃ'ɔ ɭʃᴜ ʌ ſɭэ ſᶘɔ 📃 ⟩
 self.addEventListener("message", (k61e) => {
+  if (!k61e.data?.hat) return;
   if (k61e.data.hat === "XEMA_KUBA") {
     const { kubaCa1ara } = k61e.data;
     vop2Kekozai(kubaCa1ara).then((k2fe) => {
@@ -108,6 +117,7 @@ async function vop2Kekozai(kekozaiK6h6Ca1ara) {
     }
   }
 
+  await plosteqVop2(vop2pabokai);
   return vek2fe;
 }
 

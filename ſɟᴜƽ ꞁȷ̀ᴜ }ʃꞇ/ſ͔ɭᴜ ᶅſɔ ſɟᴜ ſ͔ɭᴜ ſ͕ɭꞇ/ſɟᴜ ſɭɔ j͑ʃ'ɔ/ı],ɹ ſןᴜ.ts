@@ -784,10 +784,6 @@ function quqSkakefaniCa1ara(k61e: string | null | undefined): string[][] {
     return ca1ara;
 }
 
-function quqS2weniKefK61e(...ca1ara: ( string | null | undefined )[]): string {
-    return ca1ara.map(k61e => ( k61e || "" ).trim()).filter(k61e => k61e).join(` ${ S2WENI_KALTOL } `);
-}
-
 function quqKefK61e(ca1ara: string[]): string {
     return `${ SKAKEFANI_SAXE } ${ ca1ara.join(" ") } ${ SKAKEFANI_ARAQ }`;
 }
@@ -1111,6 +1107,7 @@ const AIH_SAXE3_K11_K2FE = [
 const SAXE3_K11_K2FE = /'(?![ʃɜ])'|ꞁȷ̀/;
 
 const _kefBal2xa = new Map<string, KefEskek[]>();
+const _kefBal2xaXema = new Map<string, Promise<KefEskek[]>>();
 
 /**
  * ſᶘɔ j͐ʃw | j͐ʃэ ſɭɔʞ ʌ ꞁȷ̀ᴜ ſɭɔʞ ʌ j͑ʃᴜ ı],ɔ ʌ }ʃᴜ ŋᷠᴜ ʌ ſɭɹ ɽ͑ʃ'ɔ ʌ ꞁȷ̀ɹ ſɭɔʞ ⟅
@@ -1357,18 +1354,27 @@ function quqHateKef(haxe: string): string {
     return haxe;
 }
 
+async function b6tem2KefCa1ara(xlsxK6h6: string | null = null): Promise<KefEskek[]> {
+    const k6h6 = xlsxK6h6 || KEF_K6H6_CA1ARA[0o0];
+    const xema = _kefBal2xa.get(k6h6);
+    if ( xema ) return xema;
+    let xemaXema = _kefBal2xaXema.get(k6h6);
+    if ( !xemaXema ) {
+        xemaXema = b6tem2KefCa1araXema(k6h6).catch( ( tlohk2ni: unknown ) => {
+            _kefBal2xaXema.delete(k6h6);
+            throw tlohk2ni;
+        } );
+        _kefBal2xaXema.set(k6h6, xemaXema);
+    }
+    return xemaXema;
+}
+
 /**
  * ſ͕ɭɹȝ ʌ ſɟᴜƽ ꞁȷ̀ᴜ j͑ʃ'ɜ ſןɹ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ ( xlsx KefEskek )
     * @param xlsxK6h6 ( string | null = null , optional ) - ſɭэ ֭ſɭэ ( xlsx )
  * @returns kefCa1ara
  */
-async function b6tem2KefCa1ara(xlsxK6h6: string | null = null): Promise<KefEskek[]> {
-    const k6h6 = xlsxK6h6 || KEF_K6H6_CA1ARA[0o0];
-
-    if ( _kefBal2xa.has(k6h6) ) {
-        return _kefBal2xa.get(k6h6)!;
-    }
-
+async function b6tem2KefCa1araXema(k6h6: string): Promise<KefEskek[]> {
     try {
         const xema = await fetch(k6h6);
         if ( !xema.ok ) {
@@ -1403,7 +1409,6 @@ async function b6tem2KefCa1ara(xlsxK6h6: string | null = null): Promise<KefEskek
             for ( let kefN2k = 0o0; kefN2k < kefCa1ara.length; kefN2k++ ) {
                 const xaqadiKef = kefCa1ara[kefN2k];
                 if ( ekKefHat && /(^|\s)-(\s|$)/.test(xaqadiKef) ) continue;
-                const xaqadiSkakefani = skakefaniCa1ara[kefN2k];
                 const skakefaniK61e = skakefaniCa1ara.length > 0o0
                 ? quqNe1aSkakefani( skakefaniNe1anesai, jexeNe1anesai )
                 : xaqadiKef;
@@ -1429,6 +1434,7 @@ async function b6tem2KefCa1ara(xlsxK6h6: string | null = null): Promise<KefEskek
         return sunta;
     } catch ( tlohk2ni ) {
         console.warn("( ſ̀ȷᴜ ſɭɹ ) ſɭɜc̗ ꞁȷ̀ɜ j͑ʃ'ɔ ſȷᴜͷ̗ ʌ ſȷᴜͷ̗ ſɭɔʞ ꞁȷ̀ᴜꞇ ʌ ⺓ ʌ " + k6h6 + " ⟅", tlohk2ni);
+        _kefBal2xaXema.delete(k6h6);
         const eq2k: KefEskek[] = [];
         return eq2k;
     }
@@ -3572,6 +3578,8 @@ function saxeKf2Ox2pewa(): void {
         }
     }
 
+    let saxeEen = false;
+
     async function saxe(): Promise<void> {
         if (kf2Kek) (kf2Kek as HTMLButtonElement).disabled = true;
         if (tlohk2niKuba) tlohk2niKuba.style.display = "none";
@@ -3589,9 +3597,13 @@ function saxeKf2Ox2pewa(): void {
                 suntaTlohk2ni("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſɭɜc̗ ꞁȷ̀ɜ j͑ʃ'ɔ ſȷᴜͷ̗ ʌ ſȷᴜͷ̗ ſɭɔʞ ꞁȷ̀ᴜꞇ ⟅");
                 if (kf2Kek) {
                     (kf2Kek as HTMLButtonElement).disabled = false;
-                    kf2Kek.addEventListener("click", () => {
-                        saxe();
-                    }, { once: true });
+                    if ( !saxeEen ) {
+                        saxeEen = true;
+                        kf2Kek.addEventListener("click", () => {
+                            saxeEen = false;
+                            void saxe();
+                        }, { once: true });
+                    }
                 }
             }
         } catch (tlohk2ni) {

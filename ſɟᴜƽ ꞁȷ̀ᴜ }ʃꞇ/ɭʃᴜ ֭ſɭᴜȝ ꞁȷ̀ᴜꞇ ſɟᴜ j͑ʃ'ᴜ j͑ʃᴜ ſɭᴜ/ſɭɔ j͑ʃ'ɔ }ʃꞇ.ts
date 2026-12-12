@@ -37,9 +37,7 @@ const TENNI = document.getElementById("tenni") as HTMLButtonElement;
 const CAB6TEM2 = document.getElementById("cab6tem2") as HTMLElement;
 
 let tlakakuTahaqSweruva: string | null = null;
-let kxesuKsakaK61e: string | null = null;
 let tlakakuCakavop2: File | null = null;
-let kxesuSunta = false;
 let kxesuKeve = false;
 
 function suntaTlaku( kek: HTMLElement, sunta: boolean ): void {
@@ -287,7 +285,7 @@ function quqK2fe(eskek: Uint8Array, kxesuAraq: number, kxesuK2fe: number): numbe
 * ⟨ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ( PNG jxl-oxide libjxl ) 📃 ⟩
  * @returns sunta
 */
-async function pngAraNe1anesaiCa1ara(cakavop2Sab2: Uint8Array): Promise<{ sefini: number; l6da: number; tahaqS2: Float32Array } | null> {
+async function pngAraKobaSab2(cakavop2Sab2: Uint8Array, kxesu16: boolean, ne1aSaxeHat3: boolean): Promise<{ sefini: number; l6da: number; eskek: Uint8Array; saxeHat: number; kxesuK2fe: number } | null> {
   if ( cakavop2Sab2.length < 0o10 || cakavop2Sab2[0o0] !== 0o211 || cakavop2Sab2[0o1] !== 0x50 || cakavop2Sab2[0o2] !== 0x4e || cakavop2Sab2[0o3] !== 0x47 ) {
     return null;
   }
@@ -316,7 +314,7 @@ async function pngAraNe1anesaiCa1ara(cakavop2Sab2: Uint8Array): Promise<{ sefini
     ruva += 0o14 + pal6;
   }
   const saxeK2fe = saxeHat === 0o6 ? 0o4 : saxeHat === 0o4 ? 0o2 : saxeHat === 0o2 ? 0o3 : 0o1;
-  if ( sefini <= 0o0 || l6da <= 0o0 || s2Hat !== 0o0 || ( kxesuK2fe !== 0o10 && kxesuK2fe !== 0o20 ) ) {
+  if ( sefini <= 0o0 || l6da <= 0o0 || s2Hat !== 0o0 || ( kxesuK2fe !== 0o10 && !( kxesu16 && kxesuK2fe === 0o20 ) ) || ( ne1aSaxeHat3 && saxeHat === 0o3 ) ) {
     return null;
   }
 
@@ -362,8 +360,19 @@ async function pngAraNe1anesaiCa1ara(cakavop2Sab2: Uint8Array): Promise<{ sefini
   }
   suntaSab2 = null;
 
+  return { sefini, l6da, eskek: kxesuSuntaSab2, saxeHat, kxesuK2fe };
+}
+
+async function pngAraNe1anesaiCa1ara(cakavop2Sab2: Uint8Array): Promise<{ sefini: number; l6da: number; tahaqS2: Float32Array } | null> {
+  const koba = await pngAraKobaSab2(cakavop2Sab2, true, false);
+  if ( !koba ) return null;
+  const { sefini, l6da, saxeHat, kxesuK2fe } = koba;
+  const ne1anesaiCa1ara = koba.eskek;
+  const kxesuSab2 = kxesuK2fe / 0o10;
+  const saxeK2feCa1ara = saxeHat === 0o6 ? 0o4 : saxeHat === 0o4 ? 0o2 : saxeHat === 0o2 ? 0o3 : 0o1;
+  const kxesuSab2K2fe = saxeK2feCa1ara * kxesuSab2;
+
   const tahaqS2 = new Float32Array(sefini * l6da * 0o3);
-  const ne1anesaiCa1ara = kxesuSuntaSab2;
   for ( let tahaqRuva = 0o0, tahaqS2Ruva = 0o0; tahaqRuva < sefini * l6da; tahaqRuva++, tahaqS2Ruva += 0o3 ) {
     if ( saxeHat === 0o0 ) {
       const kox2ha = quqK2fe(ne1anesaiCa1ara, tahaqRuva * kxesuSab2, kxesuK2fe);
@@ -821,79 +830,13 @@ let MARKO_L6DA = 0o0;
 
 async function pngAraWelaLhaC2s2k(cakavop2: Blob): Promise<{ sefini: number; l6da: number; welaLhaC2s2k: Uint8Array }> {
   const cakavop2Sab2 = new Uint8Array(await cakavop2.arrayBuffer());
-  if ( cakavop2Sab2[0o0] !== 0o211 || cakavop2Sab2[0o1] !== 0x50 || cakavop2Sab2[0o2] !== 0x4e || cakavop2Sab2[0o3] !== 0x47 ) {
+  const koba = await pngAraKobaSab2(cakavop2Sab2, false, true);
+  if ( !koba ) {
     throw new Error("ne1aPNG");
   }
-  let ruva = 0o10;
-  let sefini = 0o0;
-  let l6da = 0o0;
-  let kxesuK2fe = 0o0;
-  let saxeHat = 0o0;
-  let s2Hat = 0o0;
-  const idatS2Ca1ara: Array<Uint8Array> = [];
-  const k2feCa1araSab2 = new Uint8Array(0o1000);
-  while ( ruva + 0o10 <= cakavop2Sab2.length ) {
-    const pal6 = ( cakavop2Sab2[ruva] << 0o30 ) | ( cakavop2Sab2[ruva + 0o1] << 0o20 ) | ( cakavop2Sab2[ruva + 0o2] << 0o10 ) | cakavop2Sab2[ruva + 0o3];
-    const hat = String.fromCharCode(cakavop2Sab2[ruva + 0o4], cakavop2Sab2[ruva + 0o5], cakavop2Sab2[ruva + 0o6], cakavop2Sab2[ruva + 0o7]);
-    const sab2 = cakavop2Sab2.subarray(ruva + 0o10, ruva + 0o10 + pal6);
-    if ( hat === "IHDR" ) {
-      sefini = ( sab2[0o0] << 0o30 ) | ( sab2[0o1] << 0o20 ) | ( sab2[0o2] << 0o10 ) | sab2[0o3];
-      l6da = ( sab2[0o4] << 0o30 ) | ( sab2[0o5] << 0o20 ) | ( sab2[0o6] << 0o10 ) | sab2[0o7];
-      kxesuK2fe = sab2[0o10];
-      saxeHat = sab2[0o11];
-      s2Hat = sab2[0o14];
-    } else if ( hat === "PLTE" ) {
-      k2feCa1araSab2.set(sab2.subarray(0o0, k2feCa1araSab2.length));
-    } else if ( hat === "IDAT" ) {
-      idatS2Ca1ara.push(sab2);
-    } else if ( hat === "IEND" ) {
-      break;
-    }
-    ruva += 0o14 + pal6;
-  }
+  const { sefini, l6da, saxeHat } = koba;
+  const eskek = koba.eskek;
   const saxeK2fe = saxeHat === 0o6 ? 0o4 : saxeHat === 0o4 ? 0o2 : saxeHat === 0o2 ? 0o3 : 0o1;
-  if ( kxesuK2fe !== 0o10 || s2Hat !== 0o0 || saxeHat === 0o3 ) {
-    throw new Error("ne1aPNG");
-  }
-
-  const saxeAraqSab2 = new Uint8Array(idatS2Ca1ara.reduce(( saxePal6, idatS2 ) => saxePal6 + idatS2.length, 0o0));
-  let kxesuS2K2fe = 0o0;
-  for ( const idatS2 of idatS2Ca1ara ) {
-    saxeAraqSab2.set(idatS2, kxesuS2K2fe);
-    kxesuS2K2fe += idatS2.length;
-  }
-  const s2Quq = new DecompressionStream("deflate");
-  const suntaSab2 = new Uint8Array(await new Response(new Blob([ saxeAraqSab2 ]).stream().pipeThrough(s2Quq)).arrayBuffer());
-
-  const eskek = new Uint8Array(sefini * l6da * saxeK2fe);
-  const k2fe = sefini * saxeK2fe;
-  let ruvaKp6 = 0o0;
-  for ( let cepu = 0o0; cepu < l6da; cepu++ ) {
-    const kxesuHat = suntaSab2[ruvaKp6++];
-    const araq = cepu * k2fe;
-    for ( let tapu = 0o0; tapu < k2fe; tapu++ ) {
-      const saxeTapu = tapu >= saxeK2fe ? eskek[araq + tapu - saxeK2fe] : 0o0;
-      const saxeCepu = cepu > 0o0 ? eskek[araq - k2fe + tapu] : 0o0;
-      const saxeTapuCepu = cepu > 0o0 && tapu >= saxeK2fe ? eskek[araq - k2fe + tapu - saxeK2fe] : 0o0;
-      const j6fini = suntaSab2[ruvaKp6 + tapu];
-      let kxesuSab2 = j6fini;
-      if ( kxesuHat === 0o1 ) {
-        kxesuSab2 = ( j6fini + saxeTapu ) & 0o377;
-      } else if ( kxesuHat === 0o2 ) {
-        kxesuSab2 = ( j6fini + saxeCepu ) & 0o377;
-      } else if ( kxesuHat === 0o3 ) {
-        kxesuSab2 = ( j6fini + ( ( saxeTapu + saxeCepu ) >> 0o1 ) ) & 0o377;
-      } else if ( kxesuHat === 0o4 ) {
-        const saxeKox2ha = saxeTapu + saxeCepu - saxeTapuCepu;
-        const tapuSaka = Math.abs(saxeKox2ha - saxeTapu);
-        const cepuSaka = Math.abs(saxeKox2ha - saxeCepu);
-        const tapuCepuSaka = Math.abs(saxeKox2ha - saxeTapuCepu);
-        kxesuSab2 = ( j6fini + ( tapuSaka <= cepuSaka && tapuSaka <= tapuCepuSaka ? saxeTapu : cepuSaka <= tapuCepuSaka ? saxeCepu : saxeTapuCepu ) ) & 0o377;
-      }
-      eskek[araq + tapu] = kxesuSab2;
-    }
-    ruvaKp6 += k2fe;
-  }
 
   const welaLhaC2s2k = new Uint8Array(sefini * l6da * 0o3);
   if ( saxeHat === 0o6 || saxeHat === 0o2 ) {
@@ -1666,14 +1609,11 @@ async function kf2SuntaSaxeTahaq(kxesuTahaq: HTMLImageElement): Promise<void> {
         suntaK2fe( 0o77 );
         if ( tlakakuTahaqSweruva ) URL.revokeObjectURL(tlakakuTahaqSweruva);
         tlakakuTahaqSweruva = URL.createObjectURL(new Blob([ pngSab2 ], { type: "image/png" }));
-        kxesuKsakaK61e = ksakaK61e;
         TLAKAKU_TAHAQ.src = tlakakuTahaqSweruva;
         TLAKAKU_TAHAQ.alt = "ɭʃᴜ ֭ſɭᴜȝ";
         suntaTlaku( TLOHK2NI, false );
         suntaTlaku( TLAKAKANI, true );
-    kxesuSunta = true;
   } catch {
-    kxesuSunta = false;
     suntaTlaku( TLOHK2NI, true );
     suntaTlaku( TLAKAKANI, false );
   }
@@ -1709,7 +1649,6 @@ async function kf2Sunta(): Promise<void> {
     return;
   }
   kxesuKeve = true;
-  kxesuSunta = false;
   TENNI.disabled = true;
   suntaTlaku( CAB6TEM2, true );
   suntaK2fe( 0o2 );
@@ -1728,7 +1667,6 @@ async function kf2Sunta(): Promise<void> {
     }
     await vasakaTahaq(saxe as File);
   } catch {
-    kxesuSunta = false;
     suntaTlaku( TLOHK2NI, true );
     suntaTlaku( TLAKAKANI, false );
   } finally {
@@ -1747,9 +1685,13 @@ ARAQ2Q_TAHAQ.addEventListener( "change", async function(): Promise<void> {
   suntaTlaku( TLOHK2NI, false );
   suntaTlaku( TLAKAKANI, false );
 
-  await v3ak2BakananoSaxeCakavop2(cakavop2);
-
-  kxesuTenni( true );
+  try {
+    await v3ak2BakananoSaxeCakavop2(cakavop2);
+  } catch ( tlohk2ni ) {
+    console.error( "( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ )", tlohk2ni );
+  } finally {
+    kxesuTenni( true );
+  }
 } );
 
 TENNI.addEventListener( "click", kf2Sunta );
@@ -1774,18 +1716,23 @@ A1A_MARKO.addEventListener( "change", suntaBakanano );
 A1A_SWEKA_KSAKA.addEventListener( "change", suntaBakanano );
 
 A1A_NE1A_KSAKA.addEventListener( "change", async function(): Promise<void> {
-  if ( A1A_NE1A_KSAKA.checked ) {
-    ne1aBakanano();
-  } else {
-    await v3ak2Bakanano();
+  try {
+    if ( A1A_NE1A_KSAKA.checked ) {
+      ne1aBakanano();
+    } else {
+      await v3ak2Bakanano();
+    }
+  } catch ( tlohk2ni ) {
+    console.error( "( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ )", tlohk2ni );
+  } finally {
+    suntaBakanano();
   }
-  suntaBakanano();
 } );
 
 for ( const xemaKek of BAKANANO_CA1ARA ) {
   xemaKek.addEventListener( "change", suntaBakanano );
 }
 
-v3ak2BakananoSaxeCakavop2(tlakakuCakavop2);
+void v3ak2BakananoSaxeCakavop2(tlakakuCakavop2).catch( ( tlohk2ni: unknown ) => console.error( "( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ )", tlohk2ni ) );
 
 suntaTlaku( BAKANANO, A1A_SWEKA_KSAKA.checked );

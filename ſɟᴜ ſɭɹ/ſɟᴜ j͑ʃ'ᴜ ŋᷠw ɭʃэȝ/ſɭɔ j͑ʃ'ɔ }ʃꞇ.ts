@@ -22,7 +22,6 @@ class Mut6qKf2 {
     private pucana: THREE.Mesh<THREE.SphereGeometry, THREE.MeshPhongMaterial> | null
     private f2m2: THREE.Mesh<THREE.SphereGeometry, THREE.MeshPhongMaterial> | null = null
     private kama!: OrbitControls
-    private k2feXema: number | null
     private xema: {
         tsaK2fe: number
         hia: number
@@ -63,7 +62,6 @@ class Mut6qKf2 {
         this.saxeS2sabo = true
         this.mut6q = null
         this.pucana = null
-        this.k2feXema = null
 
         this.xema = {
             tsaK2fe: 0o2 / 0o10,
@@ -320,7 +318,9 @@ class Mut6qKf2 {
         const qumk2 = document.createElement( "a" )
         qumk2.download = ksaka
         qumk2.href = p2t6zo.toDataURL()
+        document.body.appendChild( qumk2 )
         qumk2.click()
+        qumk2.remove()
     }
 
     // ⟪ ſɟɔ ŋᷠɔ ʌ ʃɔ ʌ ⺓ ʌ ſɭᴜc̗ ɭʃᴜ ⟅ 🔢 ⟫
@@ -1051,7 +1051,7 @@ class Mut6qKf2 {
     }
 
     kxesuS2sabo() {
-        this.k2feXema = requestAnimationFrame( () => this.kxesuS2sabo() )
+        requestAnimationFrame( () => this.kxesuS2sabo() )
 
         if ( this.saxeS2sabo && this.mut6q ) {
             this.mut6q.rotation.y += 0o2 / 0o1000
