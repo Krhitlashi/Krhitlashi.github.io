@@ -400,13 +400,13 @@ ciihii {
 /* ⟪ j͑ʃ'ᴜ ŋᷠɹ ŋᷠɹ 📃 ⟫ */
 
 @media screen and (prefers-reduced-motion: no-preference) {
-	.siraqVam2m2Xaqadi {
-		overscroll-behavior: none;
-	}
-	.siraqVam2m2Xaqadi.siraqVam2m2 .siraqKek {
-		opacity: var(--siraqK2fe, 1);
-		transform: perspective(2048px) rotateX(var(--siraqS2saboXema, 0deg)) rotateY(var(--siraqS2saboSaxeni, 0deg)) scale(var(--siraqXema, 1));
+	.siraqVam2m2Xaqadi.siraqVam2m2 > body > *:not(.sozanu):not(.er2ha) {
+		opacity: calc(1 - max(calc(var(--siraqVem2Kaye, 0px) / 25vw), calc(-1 * var(--siraqVem2Kaye, 0px) / 25vw), calc(var(--siraqVem2Cepu, 0px) / 25vh), calc(-1 * var(--siraqVem2Cepu, 0px) / 25vh)) * 0.125);
+		transform: perspective(2048px) rotateX(calc(var(--siraqVem2Cepu, 0px) / 25vh * -5deg)) rotateY(calc(var(--siraqVem2Kaye, 0px) / 25vw * 5deg)) scale(calc(1 - max(calc(var(--siraqVem2Kaye, 0px) / 25vw), calc(-1 * var(--siraqVem2Kaye, 0px) / 25vw), calc(var(--siraqVem2Cepu, 0px) / 25vh), calc(-1 * var(--siraqVem2Cepu, 0px) / 25vh)) * 0.03125));
 		transition: none;
+	}
+	.siraqVam2m2Xaqadi.siraqVam2m2Fu36 > body > *:not(.sozanu):not(.er2ha) {
+		transition: transform 234ms ease-out, opacity 234ms ease-out;
 	}
 }
 
