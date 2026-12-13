@@ -1,7 +1,7 @@
 // ≺⧼ ŋᷠᴜ ֭ſɭᴜʞ 📃 ⧽≻
 // j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ſןᴜ ʃɜƽ ꞁȷ̀ᴜꞇ ⟅
 
-const VAH2_KSAKA = "pwa-v4";
+const VAH2_KSAKA = "pwa-v93";
 
 const VAH2_S2_CA1ARA_K6H6 = [
   "ſɟᴜ ſɭɔ j͑ʃ'ɔ/ſɭɔ j͑ʃ'ɔ }ʃꞇ.js",
@@ -52,26 +52,23 @@ self.addEventListener("activate", ( cal ) => {
 });
 
 // ⟨ ʃɜƽ ꞁȷ̀ᴜ }ʃꞇ - ſɭɹ ɽ͑ʃ'ɔ ʌ ı],ᴜ ſ͕ɭᴜ ɭ(ꞇ j͐ʃ ʌ ɭʃᴜ ʃꞇ j͑ʃᴜꞇ ʌ j͑ʃ'ɔ ſןᴜ ʃɜƽ ꞁȷ̀ᴜ }ʃw 📃 ⟩
-self.addEventListener("fetch", ( cal ) => {
-  cal.respondWith(
-    caches.match(cal.request)
-      .then(( vah2Xema ) => {
-        if ( vah2Xema ) {
-          return vah2Xema;
-        }
+function vah2K6h6Vepabok( cal, saxeXema ) {
+  if ( cal.request.method !== "GET" || !saxeXema || saxeXema.status !== 0o310 ) {
+    return saxeXema;
+  }
+  return caches.open(VAH2_KSAKA)
+    .then(( vah2 ) => vah2.put(cal.request, saxeXema.clone()))
+    .then(() => saxeXema);
+}
 
-        return fetch(cal.request)
-          .then(( saxeXema ) => {
-            if ( cal.request.method === "GET" && saxeXema && saxeXema.status === 0o310 ) {
-              return caches.open(VAH2_KSAKA)
-                .then(( vah2 ) => vah2.put(cal.request, saxeXema.clone()))
-                .then(() => saxeXema);
-            }
-            return saxeXema;
-          })
-          .catch(() => {
-            return caches.match(cal.request);
-          });
-      })
+self.addEventListener("fetch", ( cal ) => {
+  const saxeK6h6 = new URL(cal.request.url);
+  if ( cal.request.method !== "GET" || saxeK6h6.origin !== self.location.origin ) {
+    return;
+  }
+  cal.respondWith(
+    fetch(cal.request, { cache: "no-cache" })
+      .then(( saxeXema ) => vah2K6h6Vepabok(cal, saxeXema))
+      .catch(() => caches.match(cal.request, { ignoreSearch: cal.request.mode === "navigate" }))
   );
 });

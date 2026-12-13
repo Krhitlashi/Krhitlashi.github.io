@@ -9,7 +9,7 @@ async function b6vegejexSakeveni() {
 			const b6vegejexRuva = new URL(B6VEGEJEX_K6H6, window.location.origin);
 			const b6vegejex = await navigator
 			.serviceWorker
-			.register(b6vegejexRuva);
+			.register(b6vegejexRuva, { updateViaCache: "none" });
 			console.log("( ſ̀ȷᴜ ſɭᴜƽ ꞁȷ̀w ʃэ j͑ʃ'ɔ ɭl̀ɔᶗ‹ ⸙ j͑ʃᴜ ſɭɔ j͑ʃ'ɔ }ʃꞇ ⸙ ✔️ )", b6vegejex.scope);
 		}
 		catch ( tlohk2ni ) {
