@@ -285,22 +285,17 @@ function vam2m2Siraq() {
 
   let siraqKekCepu = getComputedStyle(document.body).writingMode.startsWith("sideways") || getComputedStyle(document.body).writingMode.startsWith("vertical");
   let siraqVem2Csara = [0o0, 0o0]; let siraqRaqaCsara = [0o0, 0o0];
-  let siraqFu36Stih2 = 0o0;
   let siraqStih2 = 0o0;
-  let siraqTabeCsara = [0o0, 0o0];
-  let siraqTabeStih2 = 0o0;
   const siraqHePse12 = typeof HE_L6HEINAK !== "undefined" ? HE_L6HEINAK : 0o40000000000 / 9192631770;
-  const siraqTabeVem2Pse12 = siraqHePse12 / 0o2 * 0o1750;
+  const siraqFu36Vem2Pse12 = siraqHePse12 / 0o2 * 0o1750;
 
   function siraqFu36() {
     if ( (siraqVem2Csara[0o0] + siraqVem2Csara[0o1]) <= 0o0 ) return;
-    if ( siraqRaqaCsara[0o0] !== 0o0 || siraqRaqaCsara[0o1] !== 0o0 ) { siraqTabeCsara[0o0] = siraqRaqaCsara[0o0]; siraqTabeCsara[0o1] = siraqRaqaCsara[0o1]; siraqTabeStih2 = performance.now() + siraqTabeVem2Pse12; }
     siraqVem2Csara = [0o0, 0o0];
     siraqRaqaCsara = [0o0, 0o0];
     document.documentElement.classList.remove("siraqVam2m2"); document.documentElement.classList.add("siraqVam2m2Fu36");
-    siraqFu36Stih2 = performance.now() + siraqTabeVem2Pse12;
     if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2);
-    siraqStih2 = setTimeout(() => { siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36"); document.documentElement.style.removeProperty("--siraqVem2Kaye"); document.documentElement.style.removeProperty("--siraqVem2Cepu"); }, siraqTabeVem2Pse12);
+    siraqStih2 = setTimeout(() => { siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36"); document.documentElement.style.removeProperty("--siraqVem2Kaye"); document.documentElement.style.removeProperty("--siraqVem2Cepu"); }, siraqFu36Vem2Pse12);
   }
   function siraqKantoVam2m2(vasaka, kantoRaqa, sakSaxe) {
     let vem2 = siraqVem2Csara[kantoRaqa];
@@ -310,23 +305,15 @@ function vam2m2Siraq() {
     if ( raqa !== 0o0 ) {
       const raqaVasaka = raqa === -0o1 ? vasaka : -vasaka;
       if ( raqaVasaka < 0o0 ) {
-        if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2); siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36"); siraqFu36Stih2 = 0o0;
+        if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2); siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36");
         vem2 = Math.max(0o0, vem2 - Math.abs(vasaka));
         if ( vem2 === 0o0 ) raqa = 0o0;
         siraqVem2Csara[kantoRaqa] = vem2; siraqRaqaCsara[kantoRaqa] = raqa; document.documentElement.style.setProperty((kantoRaqa === 0o0 ? siraqKekCepu : !siraqKekCepu) ? "--siraqVem2Kaye" : "--siraqVem2Cepu", (raqa === -0o1 ? vem2 : raqa === 0o1 ? -vem2 : 0o0) + "px"); document.documentElement.classList.toggle("siraqVam2m2", siraqVem2Csara[0o0] + siraqVem2Csara[0o1] > 0o0);
         return raqa !== 0o0 ? 0o3 : 0o0;
       }
     }
-    if ( raqa === 0o0 ) {
-      const tabeRaqa = siraqTabeCsara[kantoRaqa];
-      if ( tabeRaqa !== 0o0 ) {
-        const tabeVasaka = tabeRaqa === -0o1 ? vasaka : -vasaka;
-        if ( tabeVasaka > 0o0 && performance.now() < siraqTabeStih2 ) { siraqTabeStih2 = performance.now() + siraqTabeVem2Pse12; return 0o2; }
-        if ( tabeVasaka < 0o0 && Math.abs(vasaka) >= 0o20 ) siraqTabeCsara[kantoRaqa] = 0o0;
-      }
-    }
     if ( sakRaqa === 0o0 ) return 0o0;
-    if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2); siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36"); siraqFu36Stih2 = 0o0;
+    if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2); siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36");
     if ( raqa !== 0o0 && raqa !== sakRaqa ) vem2 = 0o0;
     raqa = sakRaqa;
     vem2 += Math.abs(vasaka);
@@ -366,7 +353,6 @@ function vam2m2Siraq() {
     let vasakaKanto = -( ( siraqKekCepu ? cal.deltaY : cal.deltaX ) * vem2Kanto );
     const vasaka = vasakaRaqa !== 0o0 ? vasakaRaqa : vasakaKanto;
     if ( vasaka === 0o0 ) return;
-    if ( cal.momentumPhase && (siraqVem2Csara[0o0] + siraqVem2Csara[0o1]) > 0o0 && performance.now() >= siraqFu36Stih2 ) siraqFu36();
     const siraqK2feResult = siraqVam2m2(vasakaRaqa, vasakaKanto);
     if ( siraqK2feResult === 0o1 || siraqK2feResult === 0o3 ) { if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2); siraqStih2 = setTimeout(siraqFu36, siraqHePse12 / 0o20 * 0o1750); }
     if ( siraqK2feResult === 0o0 && (siraqVem2Csara[0o0] + siraqVem2Csara[0o1]) > 0o0 ) siraqFu36();
