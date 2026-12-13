@@ -1147,7 +1147,7 @@ const KME_CA1ARA: KmeKef[] = [
     { la3os: "t", tem2: "ត" },
     { la3os: "d", tem2: "ធ" },
     { la3os: "1", tem2: "ស", xaqadi: "ត" },
-    { la3os: "s", tem2: "ស", xaqadi: "ត" },
+    { la3os: "s", tem2: "ស" },
     { la3os: "n", tem2: "ន" },
     { la3os: "3", tem2: "ល", xaqadi: "ត" },
     { la3os: "l", tem2: "ល" },
@@ -1254,7 +1254,7 @@ function tboXezKmeCa1ara(xez: string, ca3aqCa1ara: string[], kmeNejeqanaCa1ara: 
             nejeqana += kmeNejeqana.tem2;
             xaqadiKetu = false;
         } else if ( awa || xaqadiKetu ) {
-            nejeqana += kmeNejeqana.tem2;
+            nejeqana += awa && kmeNejeqana.hate.startsWith(KME_ANGKOK) ? kmeNejeqana.hate.slice(KME_ANGKOK.length) : kmeNejeqana.tem2;
             xaqadiKetu = false;
         } else {
             nejeqana += kmeNejeqana.hate;
@@ -1302,6 +1302,7 @@ function tboGawekiifKme(kp6k2p2: string, sukf2q: TboSukf2q = {}): string {
         let ketuKetu = false;
         let ketuKetuXaqadi = false;
         let nejeqanaHat = false;
+        let awaKetu = false;
         while ( n2k < caxef2.length ) {
             const kef = GK_CA1ARA.find(ca1araKef => caxef2.startsWith(ca1araKef.gk, n2k));
             if ( kef === undefined ) {
@@ -1310,6 +1311,7 @@ function tboGawekiifKme(kp6k2p2: string, sukf2q: TboSukf2q = {}): string {
                 ketuKetu = false;
                 ketuKetuXaqadi = false;
                 nejeqanaHat = false;
+                awaKetu = false;
                 continue;
             }
             n2k += kef.gk.length;
@@ -1318,6 +1320,7 @@ function tboGawekiifKme(kp6k2p2: string, sukf2q: TboSukf2q = {}): string {
                 ketuKetu = false;
                 ketuKetuXaqadi = false;
                 nejeqanaHat = true;
+                awaKetu = false;
                 continue;
             }
             if ( kef.gk === "⺓" ) {
@@ -1325,6 +1328,7 @@ function tboGawekiifKme(kp6k2p2: string, sukf2q: TboSukf2q = {}): string {
                 ketuKetu = false;
                 ketuKetuXaqadi = false;
                 nejeqanaHat = false;
+                awaKetu = false;
                 continue;
             }
             const kmeNejeqana = KME_IPA_NEJEQANA[kef.ipa];
@@ -1333,6 +1337,7 @@ function tboGawekiifKme(kp6k2p2: string, sukf2q: TboSukf2q = {}): string {
                 ketuKetu = false;
                 ketuKetuXaqadi = false;
                 nejeqanaHat = false;
+                awaKetu = false;
                 continue;
             }
             if ( AWA_IPA.includes(kef.ipa) ) {
@@ -1341,9 +1346,11 @@ function tboGawekiifKme(kp6k2p2: string, sukf2q: TboSukf2q = {}): string {
                 ketuKetu = false;
                 ketuKetuXaqadi = false;
                 nejeqanaHat = false;
+                awaKetu = true;
             } else {
                 const ekXaqadi = GK_XAQADI.has(kef.gk);
-                nejeqana += ketuKetuXaqadi && !ekXaqadi ? kmeNejeqana.hate : kmeNejeqana.tem2;
+                nejeqana += awaKetu && !ekXaqadi && kmeNejeqana.hate.startsWith(KME_ANGKOK) ? kmeNejeqana.hate.slice(KME_ANGKOK.length) : ketuKetuXaqadi && !ekXaqadi ? kmeNejeqana.hate : kmeNejeqana.tem2;
+                if ( ekXaqadi ) awaKetu = false;
                 ketuKetu = true;
                 ketuKetuXaqadi ||= ekXaqadi;
                 nejeqanaHat = false;

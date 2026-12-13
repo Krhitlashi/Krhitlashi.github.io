@@ -121,6 +121,15 @@
 	--អារេងមិ: 4px;
 
 	--ច្ហិនី: blur(32px);
+
+	--ព្សេត្សិ: 0.23360923201648052089875s;
+	--ព្សេត្សិព៏: 0.4672184640329610417975s;
+	--ព្សេត្សិមិ: 0.116804616008240260449375s;
+
+	--សុហ្រា: env(safe-area-inset-top, 0px);
+	--ព្សារ: env(safe-area-inset-bottom, 0px);
+	--ច្តាមា: env(safe-area-inset-left, 0px);
+	--ព្តាមា: env(safe-area-inset-right, 0px);
 }
 @media (prefers-color-scheme: light) {
 	:root {
@@ -162,7 +171,7 @@ body {
 	justify-content: flex-start;
 	box-sizing: border-box;
 	gap: var(--អារេងចិ);
-	transition: all 0.23360923201648052089875s ease;
+	transition: all var(--ព្សេត្សិ) ease;
 }
 html {
 	inline-size: 100%;
@@ -173,7 +182,6 @@ sak {
 	background-color: var(--ក្ព៏២);
     border-radius: var(--ចិង);
     display: flex;
-    text-align: center;
     padding: 2px;
     inline-size: 32px;
 	align-self: center;
@@ -183,7 +191,7 @@ sak {
 	transform: scale(0.875);
 }
 .a3e3a {
-	animation: saxe 0.23360923201648052089875s ease-out;
+	animation: saxe var(--ព្សេត្សិ) ease-out;
 }
 @keyframes saxe {
 	from {
@@ -195,25 +203,25 @@ sak {
 		transform: scale(1);
 	}
 }
-.kobe, *[lang="aih"] .kogawee25e {
+.kobe, [hidden], *[lang="aih"] .kogawee25e {
 	display: none !important;
+}
+button svg, a svg, ca12na svg {
+	display: block;
 }
 
 /* ⟪ ſɭɘэ 📄 ⟫ */
 
 h1 {
 	margin: var(--អារេងព៏);
-	text-align: center;
 	font-weight: unset;
 }
 h2, h3 {
 	margin: 0;
-	text-align: center;
 	font-weight: unset;
 }
 p {
 	margin: 0;
-	text-align: center;
 }
 .cepufal {
 	block-size: 100%;
@@ -240,15 +248,6 @@ p:has(> .cepufalxez), h1:has(> .cepufalxez), h2:has(> .cepufalxez), h3:has(> .ce
 	justify-content: center;
 	flex-wrap: wrap;
 }
-.powukfal.cepufal {
-	flex-direction: column-reverse;
-}
-.powukfal p, .powukfal h, .powukfal a, .powukfal h1, .powukfal h2, .powukfal h3, .powukfal button {
-	transform: scale(-1, 1);
-}
-.powukfal a, .powukfal h, .powukfal .flak, .powukfal button {
-	border-radius: 8px 20px;
-}
 .tapufal {
 	flex-direction: column;
 	align-items: stretch;
@@ -268,12 +267,10 @@ p:has(> .cepufalxez), h1:has(> .cepufalxez), h2:has(> .cepufalxez), h3:has(> .ce
 h1.saxesukef, h1.saxesukef .cepufalxez {
 	line-height: 2 !important;
 }
-.ksakap2sa, .ksakat2xa {
-	background-color: transparent;
+.ksakap2sa {
 	padding: var(--អារេង);
 	margin-inline: 0;
 	align-self: center;
-	text-align: center;
 	font-size-adjust: 0.625;
 }
 .saxesukef .cepufalxez {
@@ -281,21 +278,23 @@ h1.saxesukef, h1.saxesukef .cepufalxez {
 	line-height: 1.75 !important;
 }
 .ksakap2sa .cepufalxez {
-	align-self: center;
 	font-size-adjust: 0.625;
-	line-height: 1.5 !important;
 }
 .ksakat2xa {
+	padding: var(--អារេង);
+	margin-inline: 0;
+	align-self: center;
 	font-size-adjust: 0.5625;
 	line-height: 1.5;
 }
-.ksakat2xa .cepufalxez {
+.ksakap2sa .cepufalxez, .ksakat2xa .cepufalxez {
 	align-self: center;
-	font-size-adjust: 0.5625;
 	line-height: 1.5 !important;
 }
+.ksakat2xa .cepufalxez {
+	font-size-adjust: 0.5625;
+}
 .kefhuruq {
-	background-color: transparent;
 	margin-inline: 0;
 	text-align: left;
 	align-self: center;
@@ -309,18 +308,19 @@ button, a, ca12na {
 	border-radius: var(--អិត្ភេ);
 	border: var(--សាកព៏);
 	padding: var(--អារេងចិ);
-	text-align: center;
 	text-decoration: none;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	transition: all 0.116804616008240260449375s ease;
+	transition: all var(--ព្សេត្សិមិ) ease;
 	
 }
 button {
 	block-size: 56px;
 	font-size: inherit;
 	font-weight: inherit;
+	cursor: pointer;
+	touch-action: manipulation;
 }
 a {
 	block-size: 32px;
@@ -406,13 +406,13 @@ ciihii {
 		transition: none;
 	}
 	.siraqVam2m2Xaqadi.siraqVam2m2Fu36 > body > *:not(.sozanu):not(.er2ha) {
-		transition: transform 234ms ease-out, opacity 234ms ease-out;
+		transition: transform var(--ព្សេត្សិ) ease-out, opacity var(--ព្សេត្សិ) ease-out;
 	}
 }
 
 /* j͑ʃɜ ſɭ,ᴜ 🪷 */
 
-.n2tase, ksaka {
+.n2tase {
 	background: linear-gradient(var(--តានេកខេលេ), var(--តានេកខេលេ)), linear-gradient(var(--អិតិលច្ហិ), var(--អិតិលច្ហិ));
 	backdrop-filter: var(--ច្ហិនី);
 }
@@ -421,12 +421,18 @@ button.n2tase:hover, button.n2tase[aria-pressed="true"], ca12na.n2tase[aria-pres
 }
 .sozanu {
 	scale: 0;
+	opacity: 0;
+	pointer-events: none;
+	box-sizing: border-box;
+	overflow: auto;
+	overscroll-behavior: contain;
+	z-index: 6;
 	border-radius: var(--អិត្ភេ);
 	position: fixed;
 	display: flex;
 	flex-direction: column;
 	gap: var(--អារេងចិ);
-	transition: all 0.23360923201648052089875s ease;
+	transition: all var(--ព្សេត្សិ) ease;
 }
 .er2ha {
 	inset: var(--អារេងព៏);
@@ -451,6 +457,8 @@ button.n2tase:hover, button.n2tase[aria-pressed="true"], ca12na.n2tase[aria-pres
 }
 .a3e {
 	scale: 1;
+	opacity: 1;
+	pointer-events: auto;
 }
 maxema {
 	inline-size: 100%;
@@ -458,9 +466,11 @@ maxema {
 	display: flex;
 	flex-direction: column;
 	overflow: auto;
-	transition: all 0.23360923201648052089875s ease;
+	transition: all var(--ព្សេត្សិ) ease;
 }
 ksaka {
+	background: linear-gradient(var(--តានេកខេលេ), var(--តានេកខេលេ)), linear-gradient(var(--អិតិលច្ហិ), var(--អិតិលច្ហិ));
+	backdrop-filter: var(--ច្ហិនី);
 	border-radius: var(--ចិង);
 	border: var(--សាកព៏);
 	padding-inline: calc(var(--អារេង) * 2);
@@ -506,12 +516,11 @@ ksaka button {
 	display: flex;
 	flex-direction: column;
 	opacity: 0;
-	transition: max-block-size 0.23360923201648052089875s ease, opacity 0.23360923201648052089875s ease;
+	transition: max-block-size var(--ព្សេត្សិ) ease, opacity var(--ព្សេត្សិ) ease;
 }
 .flak[open] .c2h2flak {
 	max-block-size: 4096px;
 	opacity: 1;
-	transition: max-block-size 0.23360923201648052089875s ease, opacity 0.23360923201648052089875s ease;
 }
 summary {
 	block-size: 100%;
@@ -521,7 +530,7 @@ summary {
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
-	transition: transform 0.23360923201648052089875s ease;
+	transition: transform var(--ព្សេត្សិ) ease;
 }
 summary:active {
 	transform: scale(0.9375);
@@ -587,7 +596,7 @@ input:focus, p[contenteditable="plaintext-only"]:focus {
 	bottom: 16px;
 	backdrop-filter: var(--ច្ហិនី);
 }
-input[type="file"] {
+input[type="file"], select {
 	background-color: var(--តានេក);
 	border-radius: var(--អិត្ភេចិ);
 	border: var(--សាកព៏);
@@ -601,7 +610,7 @@ input[type="file"]::file-selector-button {
 	padding: var(--អារេងចិ);
 	color: var(--ក្ព៏);
 	font-weight: bold;
-	transition: all 0.23360923201648052089875s ease;
+	transition: all var(--ព្សេត្សិ) ease;
 }
 input[type="file"]::file-selector-button:hover {
 	background-color: var(--តានេក២);
@@ -617,7 +626,7 @@ input[type="checkbox"], input[type="radio"] {
     transform: rotate(45deg);
 	appearance: none;
 	cursor: pointer;
-	transition: all 0.23360923201648052089875s ease;
+	transition: all var(--ព្សេត្សិ) ease;
 }
 input[type="checkbox"]:before {
 	height: 3px;
@@ -628,20 +637,19 @@ input[type="checkbox"]:before {
 	top: 50%;
 	left: 50%;
     content: "";
-    transition: all 0.4672184640329610417975s ease;
+    transition: all var(--ព្សេត្សិព៏) ease;
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 input[type="checkbox"]:checked, input[type="radio"]:checked {
     background-color: var(--តានេក២);
     border-color: var(--ក្ព៏);
 }
-input[type="checkbox"]:checked:before, input[type="radio"]:checked:before {
-	background-color: var(--ក្ព៏);
-}
 input[type="checkbox"]:checked:before {
+    background-color: var(--ក្ព៏);
     transform: translate(-50%, -50%) rotate(45deg);
 }
 input[type="radio"]:checked:before {
+	background-color: var(--ក្ព៏);
 	height: 8px;
     width: 8px;
     border-radius: 2px;
@@ -649,7 +657,7 @@ input[type="radio"]:checked:before {
 	right: 31.25%;
     bottom: 31.25%;
     content: "";
-    transition: all 0.4672184640329610417975s ease;
+    transition: all var(--ព្សេត្សិព៏) ease;
 }
 label {
 	display: flex;
@@ -671,7 +679,7 @@ input[type="range"]::-webkit-slider-thumb, input[type="range"]::-moz-range-thumb
 	background-color: var(--ក្ព៏);
 	border-radius: var(--ចិង);
 	border: 2px solid var(--អិតិល);
-	transition: 0.23360923201648052089875s;
+	transition: var(--ព្សេត្សិ);
 }
 input[type="range"]::-webkit-slider-thumb:hover, input[type="range"]::-moz-range-thumb:hover {
 	transform: scale(1.25);
@@ -687,19 +695,9 @@ input[type="color"] {
 input[type="color"]::-webkit-color-swatch-wrapper {
 	padding: 0;
 }
-input[type="color"]::-webkit-color-swatch {
+input[type="color"]::-webkit-color-swatch, input[type="color"]::-moz-color-swatch {
 	border: none;
 	border-radius: var(--អិត្ភេមិ);
-}
-input[type="color"]::-moz-color-swatch {
-	border: none;
-	border-radius: var(--អិត្ភេមិ);
-}
-select {
-	background-color: var(--តានេក);
-	border-radius: var(--អិត្ភេចិ);
-	border: var(--សាកព៏);
-	padding: var(--អារេង);
 }
 
 /* ⟪ ſɟᴜ ʃэ ɭʃɔ ŋᷠɹ 🎚️ ⟫ */
@@ -720,7 +718,7 @@ cab6tem2::before {
 	background-color: var(--ក្ព៏);
 	border: var(--សាកព៏នេ១);
 	inline-size: calc((100% - 4px) * var(--តេមិនី));
-	transition: inline-size 0.116804616008240260449375s ease;
+	transition: inline-size var(--ព្សេត្សិមិ) ease;
 }
 
 /* ⟪ ſɟᴜ ı],ɹͷ̗ 🗃️ ⟫ */
@@ -734,9 +732,6 @@ table {
 	margin: 0;
 	table-layout: fixed;
 }
-thead, tfoot {
-	background-color: transparent;
-}
 td {
 	font-family: "j͑ʃꞇȝ", "ı],ᴜ }ʃᴜ", "ʃɹ ı],ɔ ꞁȷ̀ɔ ꞁȷ̀ɹ ſɭˬꞇᴜ";
 	background-color: var(--តានេក);
@@ -744,7 +739,6 @@ td {
 }
 th, td {
 	border-radius: var(--អិត្ភេចិ);
-	border-collapse: collapse;
 	padding: var(--អារេង);
 	overflow: hidden;
 	text-align: center;
@@ -776,6 +770,14 @@ canvas {
 	border-radius: var(--អិត្ភេ);
 	border: var(--សាកព៏);
 }
+.canvas-cursor-grab { cursor: grab; }
+.canvas-cursor-grabbing { cursor: grabbing; }
+.canvas-cursor-pointer { cursor: pointer; }
+.canvas-cursor-move { cursor: move; }
+.canvas-cursor-default { cursor: default; }
+.canvas-cursor-crosshair { cursor: crosshair; }
+.canvas-cursor-cell { cursor: cell; }
+.canvas-cursor-text { cursor: text; }
 
 /* ⟪ ſ͕ɭэ ſɭɹ ᶅſɔ ֭ſɭɹ ⚪ ⟫ */
 

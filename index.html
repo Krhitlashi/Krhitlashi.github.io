@@ -180,6 +180,10 @@
 	let kekCafasPlosteqXaqadi = 0o0;
 	let kekCafasSaxeniXema = 0o0;
 	let kekCafasRuvaSaxeni = 0o0;
+	let b6teqRuva = 0o0;
+	let b6teqRuvaTem2 = 0o0;
+	let b6teqVam2m2K2fe = 0o0;
+	let b6teqVam2m2Tem2 = 0o0;
 	let kekCepufalHaxe = "";
 	let kekNecasafe = null;
 	let kekCa1araWes = [];
@@ -368,6 +372,22 @@
 		vam2m2Ruva = vam2m2Ruva < casakVam2m2Xema && b6n2baCasakRuva() > 0o0 ? b6n2baCasakRuva() + casakVam2m2Xema : vam2m2Ruva + (b6n2baCasakRuva() - saxeRuva);
 		vam2m2Maxema();
 	}
+	function b6n2baB6teqVam2m2() {
+		if ( b6teqVam2m2K2fe !== 0o0 ) cancelAnimationFrame( b6teqVam2m2K2fe );
+		b6teqVam2m2K2fe = 0o0;
+		b6teqRuva = 0o0;
+	}
+	function vam2m2B6teq( tem2 ) {
+		b6teqVam2m2K2fe = 0o0;
+		const kekRuvaTem2 = Math.min( tem2 - b6teqVam2m2Tem2, 0o100 );
+		b6teqVam2m2Tem2 = tem2;
+		if ( kekRuvaTem2 <= 0o0 || b6teqRuva === 0o0 ) return;
+		const kekRuva = vam2m2Ruva;
+		vam2m2MaxemaRuva( b6teqRuva * kekRuvaTem2 );
+		b6teqRuva = b6teqRuva * Math.exp( -kekRuvaTem2 / 0o400 );
+		if ( vam2m2Ruva === kekRuva || Math.abs( b6teqRuva * 0o400 ) < 0o1 ) { b6teqRuva = 0o0; return; }
+		b6teqVam2m2K2fe = requestAnimationFrame( vam2m2B6teq );
+	}
 	[ window, document.body, document.documentElement ].forEach(( kek ) => kek.addEventListener("scroll", b6n2baCasakVam2m2, { passive: true }));
 	window.addEventListener("resize", () => b6n2baCasakK2fe( () => {
 		b6n2baMaxemaXema();
@@ -384,11 +404,14 @@
 		const k2fe = ( kekCepufal ? qucal.deltaX : qucal.deltaY ) * xema;
 		qucal.preventDefault();
 		if ( k2fe === 0o0 ) return;
+		b6n2baB6teqVam2m2();
 		kekRuvaXaqadi = 0o1;
 		vam2m2MaxemaRuva( k2fe );
 	}, { passive: false });
 	document.addEventListener("touchstart", ( qucal ) => {
 		if ( qucal.touches.length !== 0o1 ) return;
+		b6n2baB6teqVam2m2();
+		b6teqRuvaTem2 = qucal.timeStamp;
 		const b6teq = qucal.changedTouches[0o0];
 		b6teqXema = b6teq.clientX;
 		b6teqSaxeni = b6teq.clientY;
@@ -402,13 +425,24 @@
 		const kekRuva = kekCepufal ? b6teq.clientX - b6teqXema : b6teq.clientY - b6teqSaxeni;
 		b6teqXema = b6teq.clientX;
 		b6teqSaxeni = b6teq.clientY;
-		if ( kekRuva === 0o0 ) return;
+		if ( kekRuva === 0o0 ) { b6teqRuva = 0o0; b6teqRuvaTem2 = qucal.timeStamp; return; }
+		const kekRuvaTem2 = qucal.timeStamp - b6teqRuvaTem2;
+		if ( kekRuvaTem2 > 0o0 ) {
+			const kekB6teqRuva = -kekRuva / kekRuvaTem2;
+			b6teqRuva = kekRuvaTem2 < 0o100 && b6teqRuva !== 0o0 ? ( b6teqRuva + kekB6teqRuva ) / 0o2 : kekB6teqRuva;
+		} else b6teqRuva = 0o0;
+		b6teqRuvaTem2 = qucal.timeStamp;
 		qucal.preventDefault();
 		kekRuvaXaqadi = 0o1;
 		vam2m2MaxemaRuva( -kekRuva );
 	}, { passive: false });
-	document.addEventListener("touchend", () => { b6teqXaqadi = 0o0; }, { passive: true });
-	document.addEventListener("touchcancel", () => { b6teqXaqadi = 0o0; }, { passive: true });
+	document.addEventListener("touchend", ( qucal ) => {
+		b6teqXaqadi = 0o0;
+		if ( qucal.touches.length !== 0o0 || qucal.timeStamp - b6teqRuvaTem2 > 0o100 || b6teqRuva === 0o0 ) { b6teqRuva = 0o0; return; }
+		b6teqVam2m2Tem2 = qucal.timeStamp;
+		b6teqVam2m2K2fe = requestAnimationFrame( vam2m2B6teq );
+	}, { passive: true });
+	document.addEventListener("touchcancel", () => { b6teqXaqadi = 0o0; b6n2baB6teqVam2m2(); }, { passive: true });
 	window.addEventListener("keydown", ( qucal ) => {
 		if ( qucal.target.closest && qucal.target.closest("textarea, input, select, [contenteditable]") ) return;
 		const kekCepufal = b6n2baKekCepufal();
@@ -423,6 +457,7 @@
 		else if ( qucal.key.startsWith("Arrow") ) { qucal.preventDefault(); return; }
 		else return;
 		qucal.preventDefault();
+		b6n2baB6teqVam2m2();
 		kekRuvaXaqadi = 0o1;
 		vam2m2MaxemaRuva( k2fe );
 	});
