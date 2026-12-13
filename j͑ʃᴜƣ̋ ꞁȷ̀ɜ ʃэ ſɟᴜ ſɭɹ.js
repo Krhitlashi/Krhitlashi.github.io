@@ -1,7 +1,7 @@
 // ≺⧼ ŋᷠᴜ ֭ſɭᴜʞ 📃 ⧽≻
 // j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ j͑ʃ'ɜ ſןɹ ſןᴜ ʃɜƽ ꞁȷ̀ᴜꞇ ⟅
 
-const VAH2_KSAKA = "pwa-v93";
+const VAH2_KSAKA = "pwa-v94";
 
 const VAH2_S2_CA1ARA_K6H6 = [
   "ſɟᴜ ſɭɔ j͑ʃ'ɔ/ſɭɔ j͑ʃ'ɔ }ʃꞇ.js",
