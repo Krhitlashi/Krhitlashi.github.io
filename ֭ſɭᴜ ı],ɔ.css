@@ -121,6 +121,7 @@
 	--អារេងមិ: 4px;
 
 	--ច្ហិនី: blur(32px);
+	--ច្ហិវេហិ: linear-gradient(var(--តានេកខេលេ), var(--តានេកខេលេ)), linear-gradient(var(--អិតិលច្ហិ), var(--អិតិលច្ហិ));
 
 	--ព្សេត្សិ: 0.23360923201648052089875s;
 	--ព្សេត្សិព៏: 0.4672184640329610417975s;
@@ -412,12 +413,13 @@ ciihii {
 
 /* j͑ʃɜ ſɭ,ᴜ 🪷 */
 
-.n2tase {
-	background: linear-gradient(var(--តានេកខេលេ), var(--តានេកខេលេ)), linear-gradient(var(--អិតិលច្ហិ), var(--អិតិលច្ហិ));
+.n2tase, ksaka {
+	background: var(--ច្ហិវេហិ);
+	-webkit-backdrop-filter: var(--ច្ហិនី);
 	backdrop-filter: var(--ច្ហិនី);
 }
 button.n2tase:hover, button.n2tase[aria-pressed="true"], ca12na.n2tase[aria-pressed="true"]:not(:has(> button[aria-pressed="true"])), ca12na.n2tase:hover:not(:has(> button:hover)) {
-	background: linear-gradient(var(--តានេក), var(--តានេក)), linear-gradient(var(--តានេកខេលេ), var(--តានេកខេលេ)), linear-gradient(var(--អិតិលច្ហិ), var(--អិតិលច្ហិ));
+	background: linear-gradient(var(--តានេក), var(--តានេក)), var(--ច្ហិវេហិ);
 }
 .sozanu {
 	scale: 0;
@@ -469,8 +471,6 @@ maxema {
 	transition: all var(--ព្សេត្សិ) ease;
 }
 ksaka {
-	background: linear-gradient(var(--តានេកខេលេ), var(--តានេកខេលេ)), linear-gradient(var(--អិតិលច្ហិ), var(--អិតិលច្ហិ));
-	backdrop-filter: var(--ច្ហិនី);
 	border-radius: var(--ចិង);
 	border: var(--សាកព៏);
 	padding-inline: calc(var(--អារេង) * 2);
@@ -770,14 +770,6 @@ canvas {
 	border-radius: var(--អិត្ភេ);
 	border: var(--សាកព៏);
 }
-.canvas-cursor-grab { cursor: grab; }
-.canvas-cursor-grabbing { cursor: grabbing; }
-.canvas-cursor-pointer { cursor: pointer; }
-.canvas-cursor-move { cursor: move; }
-.canvas-cursor-default { cursor: default; }
-.canvas-cursor-crosshair { cursor: crosshair; }
-.canvas-cursor-cell { cursor: cell; }
-.canvas-cursor-text { cursor: text; }
 
 /* ⟪ ſ͕ɭэ ſɭɹ ᶅſɔ ֭ſɭɹ ⚪ ⟫ */
 
