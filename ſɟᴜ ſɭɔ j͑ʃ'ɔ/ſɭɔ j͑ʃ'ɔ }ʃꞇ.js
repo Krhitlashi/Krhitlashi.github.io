@@ -313,6 +313,12 @@ function vam2m2Siraq() {
   let siraqHaxeRaqa52f2 = "";
   let siraqSehenic2w2qaiT2baXaqadi = false;
   let siraqCasakSehenic2w2qaiXaqadi = false;
+  let b6teqRaqaXema = 0o0;
+  let b6teqRaqaSaxeni = 0o0;
+  let b6teqXaqadi = false;
+  let b6teqCasakXaqadi = -0o1;
+  let b6teqCasakKek = null;
+  let b6teqCasakKekKanto = null;
 
   function siraqCasakTosax() {
     siraqCasakSehenic2w2qaiXaqadi = false;
@@ -466,12 +472,12 @@ function vam2m2Siraq() {
         siraqK2feSunta();
         return raqa !== 0o0 ? 0o3 : 0o0;
       }
-      if ( raqaVasaka > 0o0 && sakRaqa === raqa && ( wes >= vem2PlosteqXema || siraqK2feCatu5ek !== 0o0 ) ) return 0o2;
+      if ( raqaVasaka > 0o0 && sakRaqa === raqa && sehenic2w2qaiRaqa !== "b6teq" && ( wes >= vem2PlosteqXema || siraqK2feCatu5ek !== 0o0 ) ) return 0o2;
     }
     if ( raqa === 0o0 ) {
       const tabeRaqa = siraqTabeCa1ara[kantoRaqa];
       if ( tabeRaqa !== 0o0 ) {
-        if ( sakRaqa !== tabeRaqa ) siraqTabeCa1ara[kantoRaqa] = 0o0;
+        if ( sakRaqa !== tabeRaqa || sehenic2w2qaiRaqa === "b6teq" ) siraqTabeCa1ara[kantoRaqa] = 0o0;
         else {
           const tabeVasaka = tabeRaqa === -0o1 ? vasaka : -vasaka;
           if ( tabeVasaka < 0o0 && Math.abs(vasaka) >= 0o20 ) siraqTabeCa1ara[kantoRaqa] = 0o0;
@@ -509,6 +515,55 @@ function vam2m2Siraq() {
     siraqStih2 = setTimeout(siraqRaqaVam2m2, siraqStih2SuntaL6p6zuk);
   }
   const siraqFu36 = () => siraqRaqaVam2m2();
+  function b6teqTosax() {
+    b6teqCasakXaqadi = -0o1;
+    b6teqCasakKek = null;
+    b6teqCasakKekKanto = null;
+    siraqCasakTosax();
+    siraqCasakSakRaqa = 0o0;
+    siraqTabeCa1ara = [0o0, 0o0];
+    siraqHaxeRaqa52f2 = "";
+    siraqK2feCatu5ekTbo();
+  }
+  function b6teqCasakRaqaC2c2k(kekXema, kekSaxeni, qucalKek) {
+    if ( qucalKek && qucalKek.closest && qucalKek.closest("textarea, input, select, [contenteditable]") ) return 0o0;
+    const vasakaXema = kekXema - b6teqRaqaXema;
+    const vasakaSaxeni = kekSaxeni - b6teqRaqaSaxeni;
+    b6teqRaqaXema = kekXema;
+    b6teqRaqaSaxeni = kekSaxeni;
+    if ( b6teqCasakXaqadi === -0o1 ) {
+      if ( vasakaXema === 0o0 && vasakaSaxeni === 0o0 ) return 0o0;
+      b6teqCasakXaqadi = 0o0;
+      b6teqCasakKek = siraqB6n2baCasakKek(qucalKek, 0o0);
+      b6teqCasakKekKanto = siraqB6n2baCasakKek(qucalKek, 0o1);
+    }
+    let vasakaRaqa = siraqKekCepu ? vasakaXema : vasakaSaxeni;
+    let vasakaKanto = siraqKekCepu ? vasakaSaxeni : vasakaXema;
+    const vasakaRaqa52f2 = vasakaRaqa;
+    if ( b6teqCasakKek && siraqKekCasakXaqadi(b6teqCasakKek, vasakaRaqa, 0o0) ) vasakaRaqa = 0o0;
+    if ( b6teqCasakKekKanto && siraqKekCasakXaqadi(b6teqCasakKekKanto, vasakaKanto, 0o1) ) vasakaKanto = 0o0;
+    if ( vasakaRaqa52f2 !== 0o0 && ( siraqSak(vasakaRaqa52f2) === 0o0 || vasakaRaqa === 0o0 ) ) vasakaKanto = 0o0;
+    if ( vasakaRaqa === 0o0 && vasakaKanto === 0o0 ) return 0o0;
+    const pu10niRaqa = siraqVam2m2(vasakaRaqa, vasakaKanto, "b6teq");
+    if ( pu10niRaqa ) return pu10niRaqa;
+    if ( siraqVem2B6n2ba() > 0o0 ) siraqRaqaVam2m2();
+    return 0o0;
+  }
+  window.addEventListener("touchstart", (qucal) => {
+    if ( qucal.touches.length !== 0o1 ) { b6teqXaqadi = false; return; }
+    const b6teq = qucal.changedTouches[0o0];
+    b6teqRaqaXema = b6teq.clientX;
+    b6teqRaqaSaxeni = b6teq.clientY;
+    b6teqXaqadi = true;
+    b6teqTosax();
+  }, { passive: true });
+  window.addEventListener("touchmove", (qucal) => {
+    if ( !b6teqXaqadi || qucal.touches.length !== 0o1 ) return;
+    const b6teq = qucal.changedTouches[0o0];
+    b6teqCasakRaqaC2c2k(b6teq.clientX, b6teq.clientY, qucal.target);
+  }, { passive: true });
+  window.addEventListener("touchend", () => { b6teqXaqadi = false; siraqFu36(); }, { passive: true });
+  window.addEventListener("touchcancel", () => { b6teqXaqadi = false; siraqFu36(); }, { passive: true });
   window.addEventListener("blur", siraqFu36);
   document.addEventListener("visibilitychange", () => { if ( document.visibilityState === "hidden" ) siraqFu36(); });
   function siraqCasakHaxeRaqaB6n2ba(vasaka, qucal) {

@@ -150,6 +150,9 @@
 	let kekWesXema = 0o0;
 	let kekWesPlosteqXema = 0o0;
 	let kekRuvaXaqadi = 0o0;
+	let b6teqXaqadi = 0o0;
+	let b6teqXema = 0o0;
+	let b6teqSaxeni = 0o0;
 	let kekCafasPlosteqXaqadi = 0o0;
 	let kekCafasSaxeniXema = 0o0;
 	let kekCafasRuvaSaxeni = 0o0;
@@ -367,6 +370,28 @@
 		kekRuvaXaqadi = 0o1;
 		vam2m2MaxemaRuva( k2fe );
 	}, { passive: false });
+	document.addEventListener("touchstart", (qucal) => {
+		if ( qucal.touches.length !== 0o1 ) return;
+		const b6teq = qucal.changedTouches[0o0];
+		b6teqXema = b6teq.clientX;
+		b6teqSaxeni = b6teq.clientY;
+		b6teqXaqadi = 0o1;
+	}, { passive: true });
+	document.addEventListener("touchmove", (qucal) => {
+		if ( !b6teqXaqadi || qucal.touches.length !== 0o1 ) return;
+		if ( qucal.target.closest && qucal.target.closest("textarea, input, select, [contenteditable]") ) return;
+		const b6teq = qucal.changedTouches[0o0];
+		const kekCepufal = b6n2baKekCepufal();
+		const kekRuva = kekCepufal ? b6teq.clientX - b6teqXema : b6teq.clientY - b6teqSaxeni;
+		b6teqXema = b6teq.clientX;
+		b6teqSaxeni = b6teq.clientY;
+		if ( kekRuva === 0o0 ) return;
+		qucal.preventDefault();
+		kekRuvaXaqadi = 0o1;
+		vam2m2MaxemaRuva( -kekRuva );
+	}, { passive: false });
+	document.addEventListener("touchend", () => { b6teqXaqadi = 0o0; }, { passive: true });
+	document.addEventListener("touchcancel", () => { b6teqXaqadi = 0o0; }, { passive: true });
 	window.addEventListener("keydown", ( qucal ) => {
 		if ( qucal.target.closest && qucal.target.closest("textarea, input, select, [contenteditable]") ) return;
 		const kekCepufal = b6n2baKekCepufal();
