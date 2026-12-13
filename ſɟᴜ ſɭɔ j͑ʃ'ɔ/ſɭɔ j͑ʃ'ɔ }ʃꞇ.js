@@ -283,155 +283,148 @@ function vam2m2Siraq() {
   window.siraqVam2m2Xaqadi = true;
   document.documentElement.classList.add("siraqVam2m2Xaqadi");
 
-  function siraqCepufal() {
+  function siraqCepu() {
     const haxe = getComputedStyle(document.body).writingMode;
     return haxe.startsWith("sideways") || haxe.startsWith("vertical");
   }
-  let siraqKekCepufal = siraqCepufal();
+  let siraqKekCepu = siraqCepu();
   let siraqVem2Ca1ara = [0o0, 0o0];
   let siraqRaqaCa1ara = [0o0, 0o0];
   let siraqK2fe = 0o0;
-  let siraqK2feKaf = 0o0;
-  let siraqStifeh2 = 0o0;
-  let b6teqRaqaXema = 0o0;
-  let b6teqRaqaSaxeni = 0o0;
-  let b6teqXaqadi = false;
-  let b6teqCasakXaqadi = -0o1;
-  let b6teqCasakKek = null;
-  let b6teqCasakKekHan = null;
+  let siraqK2feCatu5ek = 0o0;
+  let siraqRaqaStih2 = 0o0;
+  let siraqStih2 = 0o0;
   let siraqKekCa1ara = [];
   const siraqKekXemaCa1ara = new Map();
-  let siraqLatchCa1ara = [0o0, 0o0];
-  let siraqLatchStifeh2 = 0o0;
+  const siraqKekS2saboCa1ara = new WeakMap();
+  let siraqTabeCa1ara = [0o0, 0o0];
+  let siraqTabeStih2 = 0o0;
   const siraqHeL6p6zuk = typeof HE_L6HEINAK !== "undefined" ? HE_L6HEINAK : 0o40000000000 / 9192631770;
-  const siraqRaqaStifeh2L6p6zuk = siraqHeL6p6zuk / 0o24 * 0o1750;
-  const siraqStifeh2SuntaL6p6zuk = siraqHeL6p6zuk / 0o20 * 0o1750;
-  const siraqLatchXemaL6p6zuk = siraqHeL6p6zuk / 0o2 * 0o1750;
-  const siraqQab6tem2Stifeh2L6p6zuk = siraqHeL6p6zuk / 0o4 * 0o1750;
-  let siraqLastCasakStifeh2 = 0o0;
+  const siraqRaqaStih2L6p6zuk = siraqHeL6p6zuk / 0o24 * 0o1750;
+  const siraqStih2SuntaL6p6zuk = siraqHeL6p6zuk / 0o20 * 0o1750;
+  const siraqTabeXemaL6p6zuk = siraqHeL6p6zuk / 0o2 * 0o1750;
+  const siraqQab6tem2Stih2L6p6zuk = siraqHeL6p6zuk / 0o4 * 0o1750;
+  let siraqCasakStih252f2 = 0o0;
   let siraqCasakSakRaqa = 0o0;
-  let siraqCasakWesRaqa = 0o0;
-  let siraqCasakDecayK2fe = 0o0;
-  let siraqCasakAccelK2fe = 0o0;
+  let siraqCasakVem252f2 = 0o0;
+  let siraqCasakB6cam2K2fe = 0o0;
+  let siraqCasakSabokK2fe = 0o0;
   let siraqCasakBaVem2Raqa = 0o0;
   let siraqHaxeRaqa52f2 = "";
-  let siraqMomentumObservedXaqadi = false;
+  let siraqSehenic2w2qaiT2baXaqadi = false;
   let siraqCasakSehenic2w2qaiXaqadi = false;
 
   function siraqCasakTosax() {
     siraqCasakSehenic2w2qaiXaqadi = false;
-    siraqCasakDecayK2fe = 0o0;
-    siraqCasakAccelK2fe = 0o0;
+    siraqCasakB6cam2K2fe = 0o0;
+    siraqCasakSabokK2fe = 0o0;
     siraqCasakBaVem2Raqa = 0o0;
   }
-  function siraqCasakRuvaPlosteq() {
+  function siraqCasakRaqaPlosteq() {
     let raqa = window.scrollY;
-    if ( siraqKekCepufal ) {
+    if ( siraqKekCepu ) {
       const raqaCa1ara = [ document.body.scrollLeft, document.documentElement.scrollLeft, window.scrollX ];
-      const raqaMin = Math.min(...raqaCa1ara);
-      raqa = raqaMin < 0o0 ? -raqaMin : Math.max(...raqaCa1ara);
+      const raqaBa = Math.min(...raqaCa1ara);
+      raqa = raqaBa < 0o0 ? -raqaBa : Math.max(...raqaCa1ara);
     }
-    const plosteq = siraqKekCepufal ? Math.max(document.body.scrollWidth - document.body.clientWidth, document.documentElement.scrollWidth - window.innerWidth) : Math.max(document.documentElement.scrollHeight - window.innerHeight, document.body.scrollHeight - window.innerHeight);
+    const plosteq = siraqKekCepu ? Math.max(document.body.scrollWidth - document.body.clientWidth, document.documentElement.scrollWidth - window.innerWidth) : Math.max(document.documentElement.scrollHeight - window.innerHeight, document.body.scrollHeight - window.innerHeight);
     return [raqa, plosteq];
   }
-  function siraqKantoViewportXema(kantoRuva) {
-    return kantoRuva === 0o0 ? ( siraqKekCepufal ? window.innerWidth : window.innerHeight ) : ( siraqKekCepufal ? window.innerHeight : window.innerWidth );
+  function siraqVem2Plosteq(kantoRaqa) {
+    return ( kantoRaqa === 0o0 ? ( siraqKekCepu ? window.innerWidth : window.innerHeight ) : ( siraqKekCepu ? window.innerHeight : window.innerWidth ) ) / 0o4;
   }
-  function siraqWesPlosteq(kantoRuva) {
-    return siraqKantoViewportXema(kantoRuva) / 0o4;
-  }
-  function siraqKekRaqaCasakXaqadi(kek, vasaka, kantoRuva) {
-    const kantoWesXaqadi = kantoRuva === 0o0 ? siraqKekCepufal : !siraqKekCepufal;
-    const raqaRaw = kantoWesXaqadi ? kek.scrollLeft : kek.scrollTop;
-    const raqa = raqaRaw < 0o0 ? -raqaRaw : raqaRaw;
-    const plosteq = kantoWesXaqadi ? kek.scrollWidth - kek.clientWidth : kek.scrollHeight - kek.clientHeight;
-    return vasaka > 0o0 ? raqa > 0o2 : raqa < plosteq - 0o2;
-  }
-  function siraqB6n2baCasakKek(kek, kantoRuva) {
-    const kantoWesXaqadi = kantoRuva === 0o0 ? siraqKekCepufal : !siraqKekCepufal;
+  function siraqB6n2baCasakKek(kek, kantoRaqa) {
+    const casakKantoXaqadi = kantoRaqa === 0o0 ? siraqKekCepu : !siraqKekCepu;
     while ( kek && kek !== document.body && kek !== document.documentElement ) {
       if ( kek.nodeType === 0o1 ) {
         const haxe = getComputedStyle(kek);
-        const casakXaqadi = kantoWesXaqadi ? ( kek.scrollWidth > kek.clientWidth && ( haxe.overflowX === "auto" || haxe.overflowX === "scroll" ) ) : ( kek.scrollHeight > kek.clientHeight && ( haxe.overflowY === "auto" || haxe.overflowY === "scroll" ) );
+        const casakXaqadi = casakKantoXaqadi ? ( kek.scrollWidth > kek.clientWidth && ( haxe.overflowX === "auto" || haxe.overflowX === "scroll" ) ) : ( kek.scrollHeight > kek.clientHeight && ( haxe.overflowY === "auto" || haxe.overflowY === "scroll" ) );
         if ( casakXaqadi ) return kek;
       }
       kek = kek.parentElement;
     }
     return null;
   }
-  function siraqKekCasakXaqadi(kek, vasaka, kantoRuva) {
-    const casakKek = siraqB6n2baCasakKek(kek, kantoRuva);
-    return casakKek ? siraqKekRaqaCasakXaqadi(casakKek, vasaka, kantoRuva) : false;
+  function siraqKekCasakXaqadi(kek, vasaka, kantoRaqa) {
+    const casakKek = siraqB6n2baCasakKek(kek, kantoRaqa);
+    if ( !casakKek ) return false;
+    const casakKantoXaqadi = kantoRaqa === 0o0 ? siraqKekCepu : !siraqKekCepu;
+    let raqa = casakKantoXaqadi ? casakKek.scrollLeft : casakKek.scrollTop;
+    if ( raqa < 0o0 ) raqa = -raqa;
+    const plosteq = casakKantoXaqadi ? casakKek.scrollWidth - casakKek.clientWidth : casakKek.scrollHeight - casakKek.clientHeight;
+    return vasaka > 0o0 ? raqa > 0o2 : raqa < plosteq - 0o2;
   }
   function siraqSak(vasaka) {
-    const [raqa, plosteq] = siraqCasakRuvaPlosteq();
+    const [raqa, plosteq] = siraqCasakRaqaPlosteq();
     if ( plosteq <= 0o2 ) return vasaka > 0o0 ? -0o1 : vasaka < 0o0 ? 0o1 : 0o0;
     if ( raqa <= 0o2 && vasaka > 0o0 ) return -0o1;
     if ( raqa >= plosteq - 0o2 && vasaka < 0o0 ) return 0o1;
     return 0o0;
   }
   function siraqKekXemaK2feB6n2ba(kek) {
-      const kekXemaK2fe = siraqKekXemaK2feB6n2ba(kek);
+    let kekXemaK2fe = siraqKekXemaCa1ara.get(kek);
+    if ( kekXemaK2fe === undefined ) {
+      const kekSaxeni = Math.hypot(kek.getBoundingClientRect().width, kek.getBoundingClientRect().height) / 0o2;
+      kekXemaK2fe = kekSaxeni > 0o0 ? Math.min(0o3, Math.max(0o1 / 0o4, 0o400 / kekSaxeni)) : 0o1;
+      siraqKekXemaCa1ara.set(kek, kekXemaK2fe);
+    }
+    return kekXemaK2fe;
   }
   function siraqVem2B6n2ba() {
     return siraqVem2Ca1ara[0o0] + siraqVem2Ca1ara[0o1];
   }
   function siraqK2feSunta() {
-    const k2feRaqa = siraqWesPlosteq(0o0) > 0o0 ? siraqVem2Ca1ara[0o0] / siraqWesPlosteq(0o0) : 0o0;
-    const k2feHan = siraqWesPlosteq(0o1) > 0o0 ? siraqVem2Ca1ara[0o1] / siraqWesPlosteq(0o1) : 0o0;
-    siraqK2fe = Math.min(0o1, Math.sqrt(k2feRaqa * k2feRaqa + k2feHan * k2feHan));
+    const k2feRaqa = siraqVem2Plosteq(0o0) > 0o0 ? siraqVem2Ca1ara[0o0] / siraqVem2Plosteq(0o0) : 0o0;
+    const k2feKanto = siraqVem2Plosteq(0o1) > 0o0 ? siraqVem2Ca1ara[0o1] / siraqVem2Plosteq(0o1) : 0o0;
+    siraqK2fe = Math.min(0o1, Math.sqrt(k2feRaqa * k2feRaqa + k2feKanto * k2feKanto));
     if ( siraqK2fe <= 0o0 ) {
       document.documentElement.classList.remove("siraqVam2m2");
       document.documentElement.style.removeProperty("--siraqXema");
       document.documentElement.style.removeProperty("--siraqK2fe");
-      for ( const kek of siraqKekCa1ara ) { kek.style.removeProperty("--siraqS2saboXema"); kek.style.removeProperty("--siraqS2saboSaxeni"); }
+      for ( const kek of siraqKekCa1ara ) { kek.style.removeProperty("--siraqS2saboXema"); kek.style.removeProperty("--siraqS2saboSaxeni"); siraqKekS2saboCa1ara.delete(kek); }
       return;
     }
     document.documentElement.classList.add("siraqVam2m2");
     document.documentElement.style.setProperty("--siraqXema", String(0o1 - siraqK2fe * 0.03125));
     document.documentElement.style.setProperty("--siraqK2fe", String(0o1 - siraqK2fe * 0.125));
     const saxeniRaqa = siraqRaqaCa1ara[0o0] === -0o1 ? k2feRaqa : siraqRaqaCa1ara[0o0] === 0o1 ? -k2feRaqa : 0o0;
-    const saxeniKanto = siraqRaqaCa1ara[0o1] === -0o1 ? k2feHan : siraqRaqaCa1ara[0o1] === 0o1 ? -k2feHan : 0o0;
-    const saxeniXemaRaqa = siraqKekCepufal ? saxeniRaqa : saxeniKanto;
-    const saxeniSaxeniRaqa = siraqKekCepufal ? saxeniKanto : saxeniRaqa;
+    const saxeniKanto = siraqRaqaCa1ara[0o1] === -0o1 ? k2feKanto : siraqRaqaCa1ara[0o1] === 0o1 ? -k2feKanto : 0o0;
+    const saxeniXemaRaqa = siraqKekCepu ? saxeniRaqa : saxeniKanto;
+    const saxeniSaxeniRaqa = siraqKekCepu ? saxeniKanto : saxeniRaqa;
     const s2saboXemaRaqa = -saxeniSaxeniRaqa * 0o5;
     const s2saboSaxeniRaqa = saxeniXemaRaqa * 0o5;
     for ( const kek of siraqKekCa1ara ) {
-      let kekXemaK2fe = siraqKekXemaCa1ara.get(kek);
-      if ( kekXemaK2fe === undefined ) {
-        const kekRect = kek.getBoundingClientRect();
-        const kekSaxeni = Math.hypot(kekRect.width, kekRect.height) / 0o2;
-        kekXemaK2fe = kekSaxeni > 0o0 ? Math.min(0o3, Math.max(0o1 / 0o4, 0o400 / kekSaxeni)) : 0o1;
-        siraqKekXemaCa1ara.set(kek, kekXemaK2fe);
-      }
+      const kekXemaK2fe = siraqKekXemaK2feB6n2ba(kek);
+      const kekS2saboSuntaRaqa = String(Math.round(s2saboXemaRaqa * kekXemaK2fe * 0o10) / 0o10) + "|" + String(Math.round(s2saboSaxeniRaqa * kekXemaK2fe * 0o10) / 0o10);
+      if ( siraqKekS2saboCa1ara.get(kek) === kekS2saboSuntaRaqa ) continue;
+      siraqKekS2saboCa1ara.set(kek, kekS2saboSuntaRaqa);
       kek.style.setProperty("--siraqS2saboXema", String(s2saboXemaRaqa * kekXemaK2fe) + "deg");
       kek.style.setProperty("--siraqS2saboSaxeni", String(s2saboSaxeniRaqa * kekXemaK2fe) + "deg");
     }
   }
-  function siraqK2feKafTbo() {
-    if ( siraqK2feKaf !== 0o0 ) cancelAnimationFrame(siraqK2feKaf);
-    siraqK2feKaf = 0o0;
+  function siraqK2feCatu5ekTbo() {
+    if ( siraqK2feCatu5ek !== 0o0 ) cancelAnimationFrame(siraqK2feCatu5ek);
+    siraqK2feCatu5ek = 0o0;
+    siraqRaqaStih2 = 0o0;
   }
-  function siraqRaqaVam2m2() {
-    if ( siraqK2feKaf !== 0o0 || siraqVem2B6n2ba() <= 0o0 ) return;
-    let siraqRaqaStifeh2 = 0o0;
-    const siraqWesStep = () => {
-      siraqK2feKaf = 0o0;
-      const raqaStifeh2 = performance.now();
-      const saxeniStifeh2 = siraqRaqaStifeh2 === 0o0 ? 0o0 : raqaStifeh2 - siraqRaqaStifeh2;
-      siraqRaqaStifeh2 = raqaStifeh2;
-      const siraqWesK2fe = Math.pow(0o1 / 0o2, ( saxeniStifeh2 > 0o0 ? saxeniStifeh2 : 0o20 ) / siraqRaqaStifeh2L6p6zuk);
-      for ( const kantoRuva of [0o0, 0o1] ) siraqVem2Ca1ara[kantoRuva] = siraqVem2Ca1ara[kantoRuva] * siraqWesK2fe;
-      if ( siraqVem2Ca1ara[0o0] < 0o1 && siraqVem2Ca1ara[0o1] < 0o1 ) {
-        if ( siraqRaqaCa1ara[0o0] !== 0o0 || siraqRaqaCa1ara[0o1] !== 0o0 ) { siraqLatchCa1ara[0o0] = siraqRaqaCa1ara[0o0]; siraqLatchCa1ara[0o1] = siraqRaqaCa1ara[0o1]; siraqLatchStifeh2 = performance.now() + siraqLatchXemaL6p6zuk; }
-        for ( const kantoRuva of [0o0, 0o1] ) { siraqVem2Ca1ara[kantoRuva] = 0o0; siraqRaqaCa1ara[kantoRuva] = 0o0; }
-        siraqK2feSunta();
-        return;
-      }
+  function siraqRaqaVam2m2(raqaStih2) {
+    if ( raqaStih2 === undefined ) {
+      if ( siraqK2feCatu5ek !== 0o0 || siraqVem2B6n2ba() <= 0o0 ) return;
+      raqaStih2 = performance.now();
+    } else siraqK2feCatu5ek = 0o0;
+    const saxeniStih2 = siraqRaqaStih2 === 0o0 ? 0o0 : raqaStih2 - siraqRaqaStih2;
+    siraqRaqaStih2 = raqaStih2;
+    const raqaK2fe = Math.pow(0o1 / 0o2, ( saxeniStih2 > 0o0 ? saxeniStih2 : 0o20 ) / siraqRaqaStih2L6p6zuk);
+    for ( const kantoRaqa of [0o0, 0o1] ) siraqVem2Ca1ara[kantoRaqa] = siraqVem2Ca1ara[kantoRaqa] * raqaK2fe;
+    if ( siraqVem2Ca1ara[0o0] < 0o1 && siraqVem2Ca1ara[0o1] < 0o1 ) {
+      if ( siraqRaqaCa1ara[0o0] !== 0o0 || siraqRaqaCa1ara[0o1] !== 0o0 ) { siraqTabeCa1ara[0o0] = siraqRaqaCa1ara[0o0]; siraqTabeCa1ara[0o1] = siraqRaqaCa1ara[0o1]; siraqTabeStih2 = performance.now() + siraqTabeXemaL6p6zuk; }
+      for ( const kantoRaqa of [0o0, 0o1] ) { siraqVem2Ca1ara[kantoRaqa] = 0o0; siraqRaqaCa1ara[kantoRaqa] = 0o0; }
+      siraqRaqaStih2 = 0o0;
       siraqK2feSunta();
-      siraqK2feKaf = requestAnimationFrame(siraqWesStep);
-    };
-    siraqWesStep();
+      return;
+    }
+    siraqK2feSunta();
+    siraqK2feCatu5ek = requestAnimationFrame(siraqRaqaVam2m2);
   }
   function siraqKekTbo(kek) {
     if ( kek.nodeType !== 0o1 ) return;
@@ -448,43 +441,42 @@ function vam2m2Siraq() {
   function siraqKekSunta() {
     for ( const xez of document.body.childNodes ) siraqKekTbo(xez);
     if ( typeof MutationObserver !== "undefined" ) {
-      const kekSuqucal = new MutationObserver((suntaCa1ara) => {
+      const kekQucal = new MutationObserver((suntaCa1ara) => {
         for ( const sunta of suntaCa1ara ) {
           if ( sunta.type !== "childList" ) continue;
           for ( const xez of sunta.addedNodes ) siraqKekTbo(xez);
         }
       });
-      kekSuqucal.observe(document.body, { childList: true, subtree: true });
+      kekQucal.observe(document.body, { childList: true, subtree: true });
     }
   }
-  function siraqKantoVam2m2(vasaka, kantoRuva, sehenic2w2qaiRaqa) {
-    let wes = siraqVem2Ca1ara[kantoRuva];
-    let raqa = siraqRaqaCa1ara[kantoRuva];
-    const wesPlosteqXema = siraqWesPlosteq(kantoRuva);
-    const sakRaqa = kantoRuva === 0o0 ? siraqSak(vasaka) : ( vasaka > 0o0 ? -0o1 : vasaka < 0o0 ? 0o1 : 0o0 );
-    const siraqKanoXaqadi = sehenic2w2qaiRaqa === "b6teq";
+  function siraqKantoVam2m2(vasaka, kantoRaqa, sehenic2w2qaiRaqa) {
+    let wes = siraqVem2Ca1ara[kantoRaqa];
+    let raqa = siraqRaqaCa1ara[kantoRaqa];
+    const vem2PlosteqXema = siraqVem2Plosteq(kantoRaqa);
+    const sakRaqa = kantoRaqa === 0o0 ? siraqSak(vasaka) : ( vasaka > 0o0 ? -0o1 : vasaka < 0o0 ? 0o1 : 0o0 );
     if ( raqa !== 0o0 ) {
       const raqaVasaka = raqa === -0o1 ? vasaka : -vasaka;
       if ( raqaVasaka < 0o0 ) {
         if ( Math.abs(vasaka) < 0o20 && sehenic2w2qaiRaqa === "sehenic2w2qai" ) return 0o2;
-        siraqK2feKafTbo();
+        siraqK2feCatu5ekTbo();
         wes = Math.max(0o0, wes - Math.abs(vasaka));
         if ( wes === 0o0 ) raqa = 0o0;
-        siraqVem2Ca1ara[kantoRuva] = wes; siraqRaqaCa1ara[kantoRuva] = raqa;
+        siraqVem2Ca1ara[kantoRaqa] = wes; siraqRaqaCa1ara[kantoRaqa] = raqa;
         siraqK2feSunta();
         return raqa !== 0o0 ? 0o3 : 0o0;
       }
-      if ( raqaVasaka > 0o0 && sakRaqa === raqa && !siraqKanoXaqadi && ( wes >= wesPlosteqXema || siraqK2feKaf !== 0o0 ) ) return 0o2;
+      if ( raqaVasaka > 0o0 && sakRaqa === raqa && ( wes >= vem2PlosteqXema || siraqK2feCatu5ek !== 0o0 ) ) return 0o2;
     }
     if ( raqa === 0o0 ) {
-      const latchRaqa = siraqLatchCa1ara[kantoRuva];
-      if ( latchRaqa !== 0o0 ) {
-        if ( sakRaqa !== latchRaqa || sehenic2w2qaiRaqa === "b6teq" || siraqKanoXaqadi ) siraqLatchCa1ara[kantoRuva] = 0o0;
+      const tabeRaqa = siraqTabeCa1ara[kantoRaqa];
+      if ( tabeRaqa !== 0o0 ) {
+        if ( sakRaqa !== tabeRaqa ) siraqTabeCa1ara[kantoRaqa] = 0o0;
         else {
-          const latchVasaka = latchRaqa === -0o1 ? vasaka : -vasaka;
-          if ( latchVasaka < 0o0 && Math.abs(vasaka) >= 0o20 ) siraqLatchCa1ara[kantoRuva] = 0o0;
-          else if ( latchVasaka > 0o0 && performance.now() < siraqLatchStifeh2 ) {
-            siraqLatchStifeh2 = performance.now() + siraqLatchXemaL6p6zuk;
+          const tabeVasaka = tabeRaqa === -0o1 ? vasaka : -vasaka;
+          if ( tabeVasaka < 0o0 && Math.abs(vasaka) >= 0o20 ) siraqTabeCa1ara[kantoRaqa] = 0o0;
+          else if ( tabeVasaka > 0o0 && performance.now() < siraqTabeStih2 ) {
+            siraqTabeStih2 = performance.now() + siraqTabeXemaL6p6zuk;
             return 0o2;
           }
         }
@@ -492,12 +484,12 @@ function vam2m2Siraq() {
     }
     if ( sakRaqa === 0o0 ) return 0o0;
     if ( raqa === 0o0 && sehenic2w2qaiRaqa === "sehenic2w2qai" ) return 0o2;
-    siraqK2feKafTbo();
+    siraqK2feCatu5ekTbo();
     if ( raqa !== 0o0 && raqa !== sakRaqa ) wes = 0o0;
     raqa = sakRaqa;
     wes += Math.abs(vasaka);
-    if ( wes > wesPlosteqXema ) wes = wesPlosteqXema;
-    siraqVem2Ca1ara[kantoRuva] = wes; siraqRaqaCa1ara[kantoRuva] = raqa;
+    if ( wes > vem2PlosteqXema ) wes = vem2PlosteqXema;
+    siraqVem2Ca1ara[kantoRaqa] = wes; siraqRaqaCa1ara[kantoRaqa] = raqa;
     siraqK2feSunta();
     return 0o1;
   }
@@ -505,164 +497,84 @@ function vam2m2Siraq() {
     if ( !Number.isFinite(vasakaRaqa) || !Number.isFinite(vasakaKanto) ) return 0o0;
     let pu10niRaqa = 0o0;
     if ( vasakaRaqa !== 0o0 ) pu10niRaqa = siraqKantoVam2m2(vasakaRaqa, 0o0, sehenic2w2qaiRaqa);
-    let pu10niHan = 0o0;
-    if ( vasakaKanto !== 0o0 ) pu10niHan = siraqKantoVam2m2(vasakaKanto, 0o1, sehenic2w2qaiRaqa);
-    if ( pu10niRaqa === 0o1 || pu10niHan === 0o1 ) return 0o1;
-    if ( pu10niRaqa === 0o3 || pu10niHan === 0o3 ) return 0o3;
-    if ( pu10niRaqa === 0o2 || pu10niHan === 0o2 ) return 0o2;
+    let pu10niKanto = 0o0;
+    if ( vasakaKanto !== 0o0 ) pu10niKanto = siraqKantoVam2m2(vasakaKanto, 0o1, sehenic2w2qaiRaqa);
+    if ( pu10niRaqa === 0o1 || pu10niKanto === 0o1 ) return 0o1;
+    if ( pu10niRaqa === 0o3 || pu10niKanto === 0o3 ) return 0o3;
+    if ( pu10niRaqa === 0o2 || pu10niKanto === 0o2 ) return 0o2;
     return 0o0;
   }
-  function siraqStifeh2Sunta() {
-    if ( siraqStifeh2 !== 0o0 ) clearTimeout(siraqStifeh2);
-    siraqStifeh2 = setTimeout(siraqRaqaVam2m2, siraqStifeh2SuntaL6p6zuk);
+  function siraqStih2Sunta() {
+    if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2);
+    siraqStih2 = setTimeout(siraqRaqaVam2m2, siraqStih2SuntaL6p6zuk);
   }
-  function b6teqTosax() {
-    b6teqCasakXaqadi = -0o1;
-    b6teqCasakKek = null;
-    b6teqCasakKekHan = null;
-    siraqCasakTosax();
-    siraqCasakSakRaqa = 0o0;
-    siraqLatchCa1ara[0o0] = 0o0;
-    siraqLatchCa1ara[0o1] = 0o0;
-    siraqHaxeRaqa52f2 = "";
-    siraqK2feKafTbo();
-  }
-  function b6teqCasakRaqaC2c2k(raqaXema, raqaSaxeni, kekTarget) {
-    if ( b6teqCasakXaqadi === -0o1 ) {
-      if ( raqaXema === 0o0 && raqaSaxeni === 0o0 ) return 0o0;
-      b6teqCasakXaqadi = 0o0;
-      b6teqCasakKek = siraqB6n2baCasakKek(kekTarget, 0o0);
-      b6teqCasakKekHan = siraqB6n2baCasakKek(kekTarget, 0o1);
-    }
-    let vasakaRaqa = siraqKekCepufal ? raqaXema : raqaSaxeni;
-    let vasakaKanto = siraqKekCepufal ? raqaSaxeni : raqaXema;
-    if ( b6teqCasakKek && siraqKekRaqaCasakXaqadi(b6teqCasakKek, vasakaRaqa, 0o0) ) vasakaRaqa = 0o0;
-    if ( b6teqCasakKekHan && siraqKekRaqaCasakXaqadi(b6teqCasakKekHan, vasakaKanto, 0o1) ) vasakaKanto = 0o0;
-    if ( vasakaRaqa === 0o0 && vasakaKanto === 0o0 ) return 0o0;
-    const pu10niRaqa = siraqVam2m2(vasakaRaqa, vasakaKanto, "b6teq");
-    if ( pu10niRaqa ) return pu10niRaqa;
-    if ( siraqVem2B6n2ba() > 0o0 ) siraqRaqaVam2m2();
-    return 0o0;
-  }
-  window.addEventListener("touchstart", (qucal) => {
-    if ( qucal.touches.length !== 0o1 ) { b6teqXaqadi = false; return; }
-    const b6teq = qucal.changedTouches[0o0];
-    b6teqRaqaXema = b6teq.clientX;
-    b6teqRaqaSaxeni = b6teq.clientY;
-    b6teqXaqadi = true;
-    b6teqTosax();
-  }, { passive: true });
-  window.addEventListener("touchmove", (qucal) => {
-    if ( !b6teqXaqadi || qucal.touches.length !== 0o1 ) return;
-    if ( qucal.target.closest && qucal.target.closest("textarea, input, select, [contenteditable]") ) return;
-    const b6teq = qucal.changedTouches[0o0];
-    const raqaXema = b6teq.clientX - b6teqRaqaXema;
-    const raqaSaxeni = b6teq.clientY - b6teqRaqaSaxeni;
-    b6teqRaqaXema = b6teq.clientX;
-    b6teqRaqaSaxeni = b6teq.clientY;
-    if ( b6teqCasakRaqaC2c2k(raqaXema, raqaSaxeni, qucal.target) === 0o1 ) qucal.preventDefault();
-  }, { passive: false });
-  const b6teqPlosteq = () => { b6teqXaqadi = false; siraqRaqaVam2m2(); };
-  window.addEventListener("touchend", b6teqPlosteq, { passive: true });
-  window.addEventListener("touchcancel", b6teqPlosteq, { passive: true });
-  window.addEventListener("pointerdown", (qucal) => {
-    if ( qucal.pointerType === "touch" || !qucal.isPrimary || qucal.button !== 0o0 ) return;
-    b6teqRaqaXema = qucal.clientX;
-    b6teqRaqaSaxeni = qucal.clientY;
-    b6teqXaqadi = true;
-    b6teqTosax();
-  });
-  window.addEventListener("pointermove", (qucal) => {
-    if ( qucal.pointerType === "touch" || !b6teqXaqadi ) return;
-    if ( qucal.target.closest && qucal.target.closest("textarea, input, select, [contenteditable]") ) return;
-    const raqaXema = qucal.clientX - b6teqRaqaXema;
-    const raqaSaxeni = qucal.clientY - b6teqRaqaSaxeni;
-    b6teqRaqaXema = qucal.clientX;
-    b6teqRaqaSaxeni = qucal.clientY;
-    if ( b6teqCasakRaqaC2c2k(raqaXema, raqaSaxeni, qucal.target) ) qucal.preventDefault();
-  }, { passive: false });
-  window.addEventListener("pointerup", b6teqPlosteq);
-  window.addEventListener("pointercancel", b6teqPlosteq);
-  window.addEventListener("blur", b6teqPlosteq);
-  document.addEventListener("visibilitychange", () => { if ( document.visibilityState === "hidden" ) b6teqPlosteq(); });
+  const siraqFu36 = () => siraqRaqaVam2m2();
+  window.addEventListener("blur", siraqFu36);
+  document.addEventListener("visibilitychange", () => { if ( document.visibilityState === "hidden" ) siraqFu36(); });
   function siraqCasakHaxeRaqaB6n2ba(vasaka, qucal) {
-    const siraqCasakStifeh2Raqa = performance.now();
-    const siraqCasakGapRaqa = siraqCasakStifeh2Raqa - siraqLastCasakStifeh2;
+    const siraqCasakStih2Raqa = performance.now();
+    const siraqCasakQab6tem2Raqa = siraqCasakStih2Raqa - siraqCasakStih252f2;
     const siraqCasakC2w2qRaqa = vasaka > 0o0 ? 0o1 : -0o1;
     const siraqCasakVem2Raqa = Math.abs(vasaka);
-    let siraqHaxeRaqa = "intent";
+    let siraqHaxeRaqa = "kano";
     if ( siraqCasakVem2Raqa < 0o20 ) {
-      if ( siraqCasakGapRaqa > siraqQab6tem2Stifeh2L6p6zuk ) { siraqCasakTosax(); siraqCasakSakRaqa = siraqCasakC2w2qRaqa; siraqCasakWesRaqa = siraqCasakVem2Raqa; }
+      if ( siraqCasakQab6tem2Raqa > siraqQab6tem2Stih2L6p6zuk ) { siraqCasakTosax(); siraqCasakSakRaqa = siraqCasakC2w2qRaqa; siraqCasakVem252f2 = siraqCasakVem2Raqa; }
       else if ( siraqCasakSehenic2w2qaiXaqadi ) siraqHaxeRaqa = "sehenic2w2qai";
     } else if ( qucal.deltaMode !== 0o0 ) {
       siraqCasakTosax();
-    } else if ( siraqCasakSakRaqa === siraqCasakC2w2qRaqa && ( siraqK2feKaf !== 0o0 || ( ( siraqLatchCa1ara[0o0] !== 0o0 || siraqLatchCa1ara[0o1] !== 0o0 ) && performance.now() < siraqLatchStifeh2 ) ) ) {
+    } else if ( ( siraqCasakSakRaqa === siraqCasakC2w2qRaqa && ( siraqK2feCatu5ek !== 0o0 || ( ( siraqTabeCa1ara[0o0] !== 0o0 || siraqTabeCa1ara[0o1] !== 0o0 ) && performance.now() < siraqTabeStih2 ) ) ) || ( siraqCasakSehenic2w2qaiXaqadi && siraqCasakSakRaqa === siraqCasakC2w2qRaqa && siraqCasakQab6tem2Raqa <= siraqQab6tem2Stih2L6p6zuk && !( siraqCasakVem2Raqa >= 0o400 && siraqCasakVem2Raqa >= siraqCasakVem252f2 * 0o2 ) ) ) {
       if ( siraqCasakBaVem2Raqa === 0o0 ) siraqCasakBaVem2Raqa = siraqCasakVem2Raqa;
-      if ( siraqCasakVem2Raqa >= 0o20 && siraqCasakVem2Raqa >= siraqCasakBaVem2Raqa * 0o2 ) siraqCasakAccelK2fe = siraqCasakAccelK2fe + 0o1; else siraqCasakAccelK2fe = 0o0;
-      if ( siraqCasakAccelK2fe >= 0o2 ) siraqCasakTosax();
+      if ( siraqCasakVem2Raqa >= 0o20 && siraqCasakVem2Raqa >= siraqCasakBaVem2Raqa * 0o2 ) siraqCasakSabokK2fe = siraqCasakSabokK2fe + 0o1; else siraqCasakSabokK2fe = 0o0;
+      if ( siraqCasakSabokK2fe >= 0o2 ) siraqCasakTosax();
       else {
         siraqHaxeRaqa = "sehenic2w2qai";
         if ( siraqCasakVem2Raqa < siraqCasakBaVem2Raqa ) siraqCasakBaVem2Raqa = siraqCasakVem2Raqa;
       }
-    } else if ( siraqCasakGapRaqa > siraqQab6tem2Stifeh2L6p6zuk || siraqCasakSakRaqa !== siraqCasakC2w2qRaqa || siraqCasakSakRaqa === 0o0 ) {
+    } else if ( siraqCasakQab6tem2Raqa > siraqQab6tem2Stih2L6p6zuk || siraqCasakSakRaqa !== siraqCasakC2w2qRaqa || siraqCasakSakRaqa === 0o0 || siraqCasakSehenic2w2qaiXaqadi ) {
       siraqCasakTosax();
-    } else if ( siraqCasakSehenic2w2qaiXaqadi ) {
-      if ( siraqCasakVem2Raqa >= 0o400 && siraqCasakVem2Raqa >= siraqCasakWesRaqa * 0o2 ) {
-        siraqCasakTosax();
-      } else {
-        if ( siraqCasakBaVem2Raqa === 0o0 ) siraqCasakBaVem2Raqa = siraqCasakVem2Raqa;
-        if ( siraqCasakVem2Raqa >= 0o20 && siraqCasakVem2Raqa >= siraqCasakBaVem2Raqa * 0o2 ) siraqCasakAccelK2fe = siraqCasakAccelK2fe + 0o1; else siraqCasakAccelK2fe = 0o0;
-        if ( siraqCasakAccelK2fe >= 0o2 ) {
-          siraqCasakTosax();
-        } else {
-          siraqHaxeRaqa = "sehenic2w2qai";
-          if ( siraqCasakVem2Raqa < siraqCasakBaVem2Raqa ) siraqCasakBaVem2Raqa = siraqCasakVem2Raqa;
-        }
-      }
-    } else if ( siraqCasakGapRaqa > 0o0 && siraqCasakGapRaqa <= 0o40 && siraqCasakWesRaqa > 0o0 && siraqCasakVem2Raqa * 0o40 <= siraqCasakWesRaqa * 0o37 ) {
-      siraqCasakDecayK2fe = siraqCasakDecayK2fe + 0o1;
-      if ( siraqCasakDecayK2fe >= 0o3 || siraqK2feKaf !== 0o0 ) { siraqCasakSehenic2w2qaiXaqadi = true; siraqCasakAccelK2fe = 0o0; siraqCasakBaVem2Raqa = siraqCasakVem2Raqa; siraqHaxeRaqa = "sehenic2w2qai"; }
-    } else siraqCasakDecayK2fe = 0o0;
+    } else if ( siraqCasakQab6tem2Raqa > 0o0 && siraqCasakQab6tem2Raqa <= 0o40 && siraqCasakVem252f2 > 0o0 && siraqCasakVem2Raqa * 0o40 <= siraqCasakVem252f2 * 0o37 ) {
+      siraqCasakB6cam2K2fe = siraqCasakB6cam2K2fe + 0o1;
+      if ( siraqCasakB6cam2K2fe >= 0o3 || siraqK2feCatu5ek !== 0o0 ) { siraqCasakSehenic2w2qaiXaqadi = true; siraqCasakSabokK2fe = 0o0; siraqCasakBaVem2Raqa = siraqCasakVem2Raqa; siraqHaxeRaqa = "sehenic2w2qai"; }
+    } else siraqCasakB6cam2K2fe = 0o0;
     if ( qucal.momentumPhase ) {
-      siraqMomentumObservedXaqadi = true;
+      siraqSehenic2w2qaiT2baXaqadi = true;
       siraqHaxeRaqa = "sehenic2w2qai";
-    } else if ( siraqMomentumObservedXaqadi ) siraqHaxeRaqa = "intent";
+    } else if ( siraqSehenic2w2qaiT2baXaqadi ) siraqHaxeRaqa = "kano";
     if ( siraqCasakVem2Raqa >= 0o20 ) {
       siraqCasakSakRaqa = siraqCasakC2w2qRaqa;
-      siraqCasakWesRaqa = siraqCasakVem2Raqa;
+      siraqCasakVem252f2 = siraqCasakVem2Raqa;
     }
-    siraqLastCasakStifeh2 = siraqCasakStifeh2Raqa;
+    siraqCasakStih252f2 = siraqCasakStih2Raqa;
     return siraqHaxeRaqa;
   }
   window.addEventListener("wheel", (qucal) => {
     if ( qucal.target.closest && qucal.target.closest("textarea, input, select, [contenteditable]") ) return;
-    const xema = qucal.deltaMode === 0o1 ? 0o20 : qucal.deltaMode === 0o2 ? siraqKantoViewportXema(0o0) : 0o1;
-    const vasakaRaqa = -( ( siraqKekCepufal ? qucal.deltaX : qucal.deltaY ) * xema );
-    const kantoXema = siraqKekCepufal ? window.innerHeight : window.innerWidth;
+    const xema = qucal.deltaMode === 0o1 ? 0o20 : qucal.deltaMode === 0o2 ? siraqVem2Plosteq(0o0) * 0o4 : 0o1;
+    let vasakaRaqa = -( ( siraqKekCepu ? qucal.deltaX : qucal.deltaY ) * xema );
+    const kantoXema = siraqKekCepu ? window.innerHeight : window.innerWidth;
     const xemaKanto = qucal.deltaMode === 0o1 ? 0o20 : qucal.deltaMode === 0o2 ? kantoXema : 0o1;
-    const vasakaKanto = -( ( siraqKekCepufal ? qucal.deltaY : qucal.deltaX ) * xemaKanto );
-    let trendVasakaRaqa = vasakaRaqa;
-    if ( trendVasakaRaqa === 0o0 ) trendVasakaRaqa = vasakaKanto;
-    if ( trendVasakaRaqa === 0o0 ) return;
-    let vasaka = trendVasakaRaqa;
+    let vasakaKanto = -( ( siraqKekCepu ? qucal.deltaY : qucal.deltaX ) * xemaKanto );
+    const vasaka = vasakaRaqa !== 0o0 ? vasakaRaqa : vasakaKanto;
+    if ( vasaka === 0o0 ) return;
     let siraqHaxeRaqa = siraqCasakHaxeRaqaB6n2ba(vasaka, qucal);
+    const vasakaRaqa52f2 = vasakaRaqa;
+    if ( vasakaRaqa52f2 !== 0o0 && siraqSak(vasakaRaqa52f2) === 0o0 ) vasakaKanto = 0o0;
     if ( siraqVem2B6n2ba() === 0o0 ) {
       if ( siraqKekCasakXaqadi(qucal.target, vasakaRaqa, 0o0) ) vasakaRaqa = 0o0;
+      if ( vasakaRaqa52f2 !== 0o0 && vasakaRaqa === 0o0 ) vasakaKanto = 0o0;
       if ( siraqKekCasakXaqadi(qucal.target, vasakaKanto, 0o1) ) vasakaKanto = 0o0;
       if ( vasakaRaqa === 0o0 && vasakaKanto === 0o0 ) return;
     }
     const siraqFu36Xaqadi = ( siraqHaxeRaqa === "sehenic2w2qai" && siraqHaxeRaqa52f2 !== "sehenic2w2qai" ) || qucal.momentumPhase === "began" || qucal.momentumPhase === "ended";
-    if ( siraqFu36Xaqadi && siraqVem2B6n2ba() > 0o0 && siraqK2feKaf === 0o0 ) { siraqHaxeRaqa = "sehenic2w2qai"; siraqRaqaVam2m2(); }
+    if ( siraqFu36Xaqadi && siraqVem2B6n2ba() > 0o0 && siraqK2feCatu5ek === 0o0 ) { siraqHaxeRaqa = "sehenic2w2qai"; siraqRaqaVam2m2(); }
     siraqHaxeRaqa52f2 = siraqHaxeRaqa;
     const siraqK2feResult = siraqVam2m2(vasakaRaqa, vasakaKanto, siraqHaxeRaqa);
-    if ( siraqK2feResult === 0o1 || siraqK2feResult === 0o3 ) {
+    if ( siraqK2feResult === 0o1 || siraqK2feResult === 0o3 ) siraqStih2Sunta();
+    if ( siraqK2feResult === 0o1 || siraqK2feResult === 0o2 ) {
       if ( !qucal.defaultPrevented ) qucal.preventDefault();
-      siraqStifeh2Sunta();
-    } else if ( siraqK2feResult === 0o2 ) {
-      if ( !qucal.defaultPrevented ) qucal.preventDefault();
-    } else if ( siraqVem2B6n2ba() > 0o0 ) siraqRaqaVam2m2();
+    } else if ( siraqK2feResult === 0o0 && siraqVem2B6n2ba() > 0o0 ) siraqRaqaVam2m2();
   }, { passive: false });
-  window.addEventListener("resize", () => { siraqKekCepufal = siraqCepufal(); siraqKekXemaCa1ara.clear(); });
+  window.addEventListener("resize", () => { siraqKekCepu = siraqCepu(); siraqKekXemaCa1ara.clear(); });
   siraqKekSunta();
 }
 
