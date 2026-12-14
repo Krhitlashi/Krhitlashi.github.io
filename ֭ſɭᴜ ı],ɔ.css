@@ -17,6 +17,22 @@
 	src: url("j͐ʃᴜ ſ͔ɭᴜ/ſ̀ȷᴜ ſɭɔƽ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ.ttf");
 }
 @font-face {
+	font-family: "ɽ͑ʃ'w ſɭˬɔȝ";
+	src: url("j͐ʃᴜ ſ͔ɭᴜ/ɽ͑ʃ'w ſɭˬɔȝ.ttf");
+}
+@font-face {
+	font-family: "ɽ͑ʃ'w ſɭˬɔȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ";
+	src: url("j͐ʃᴜ ſ͔ɭᴜ/ɽ͑ʃ'w ſɭˬɔȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ.ttf");
+}
+@font-face {
+	font-family: "ɭʃᴜ ŋᷠᴜ";
+	src: url("j͐ʃᴜ ſ͔ɭᴜ/ɭʃᴜ ŋᷠᴜ.ttf");
+}
+@font-face {
+	font-family: "ɭʃᴜ ŋᷠᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ";
+	src: url("j͐ʃᴜ ſ͔ɭᴜ/ɭʃᴜ ŋᷠᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ.ttf");
+}
+@font-face {
 	font-family: "ı],ᴜ }ʃᴜ";
 	src: url("j͐ʃᴜ ſ͔ɭᴜ/ı],ᴜ }ʃᴜ.ttf");
 }
@@ -60,6 +76,22 @@
 }
 [vop2-haga="ſ̀ȷᴜ ſɭɔƽ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"], [vop2-haga="ſ̀ȷᴜ ſɭɔƽ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"] .cepufalxez {
 	font-family: "ſ̀ȷᴜ ſɭɔƽ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ";
+}
+[vop2-haga="ɽ͑ʃ'w ſɭˬɔȝ"], [vop2-haga="ɽ͑ʃ'w ſɭˬɔȝ"] .cepufalxez {
+	font-family: "ɽ͑ʃ'w ſɭˬɔȝ";
+	font-size: x-large;
+}
+[vop2-haga="ɽ͑ʃ'w ſɭˬɔȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"], [vop2-haga="ɽ͑ʃ'w ſɭˬɔȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"] .cepufalxez {
+	font-family: "ɽ͑ʃ'w ſɭˬɔȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ";
+	font-size: x-large;
+}
+[vop2-haga="ɭʃᴜ ŋᷠᴜ"], [vop2-haga="ɭʃᴜ ŋᷠᴜ"] .cepufalxez {
+	font-family: "ɭʃᴜ ŋᷠᴜ";
+	font-size: x-large;
+}
+[vop2-haga="ɭʃᴜ ŋᷠᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"], [vop2-haga="ɭʃᴜ ŋᷠᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ"] .cepufalxez {
+	font-family: "ɭʃᴜ ŋᷠᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ";
+	font-size: x-large;
 }
 [vop2-haga="ı],ᴜ }ʃᴜ"], [vop2-haga="ı],ᴜ }ʃᴜ"] .cepufalxez {
 	font-family: "ı],ᴜ }ʃᴜ";
@@ -224,9 +256,14 @@ h2, h3 {
 p {
 	margin: 0;
 }
+.qaksaka {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
 .cepufal {
 	block-size: 100%;
-	padding: calc(var(--អារេងព៏) * 2) var(--អារេងព៏);
+	padding: var(--អារេងព៏);
 	writing-mode: sideways-lr;
 	display: flex;
 	flex-direction: column;
@@ -401,13 +438,15 @@ ciihii {
 /* ⟪ j͑ʃ'ᴜ ŋᷠɹ ŋᷠɹ 📃 ⟫ */
 
 @media screen and (prefers-reduced-motion: no-preference) {
-	.siraqVam2m2Xaqadi.siraqVam2m2 > body > *:not(.sozanu):not(.er2ha) {
-		opacity: calc(1 - max(calc(var(--siraqVem2Kaye, 0px) / 25vw), calc(-1 * var(--siraqVem2Kaye, 0px) / 25vw), calc(var(--siraqVem2Cepu, 0px) / 25vh), calc(-1 * var(--siraqVem2Cepu, 0px) / 25vh)) * 0.125);
-		transform: perspective(2048px) rotateX(calc(var(--siraqVem2Cepu, 0px) / 25vh * -5deg)) rotateY(calc(var(--siraqVem2Kaye, 0px) / 25vw * 5deg)) scale(calc(1 - max(calc(var(--siraqVem2Kaye, 0px) / 25vw), calc(-1 * var(--siraqVem2Kaye, 0px) / 25vw), calc(var(--siraqVem2Cepu, 0px) / 25vh), calc(-1 * var(--siraqVem2Cepu, 0px) / 25vh)) * 0.03125));
+	.siraqVam2m2Xaqadi .siraqVam2m2 {
+		opacity: calc(1 - var(--siraqVem2K2fe, 0) * 0.125);
+		transform: translate3d(var(--siraqVem2Kaye, 0px), var(--siraqVem2Cepu, 0px), 0) perspective(2048px) rotateX(calc(var(--siraqVem2Cepu, 0px) / 25vh * -5deg)) rotateY(calc(var(--siraqVem2Kaye, 0px) / 25vw * 5deg)) scale(calc(1 - var(--siraqVem2K2fe, 0) * 0.03125));
 		transition: none;
 	}
-	.siraqVam2m2Xaqadi.siraqVam2m2Fu36 > body > *:not(.sozanu):not(.er2ha) {
-		transition: transform var(--ព្សេត្សិ) ease-out, opacity var(--ព្សេត្សិ) ease-out;
+	.siraqVam2m2Xaqadi .siraqVam2m2Fu36 {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) perspective(2048px) rotateX(0deg) rotateY(0deg) scale(1);
+		transition: transform var(--ព្សេត្សិព៏, 0.467s) cubic-bezier(0.34, 1.4, 0.64, 1), opacity var(--ព្សេត្សិព៏, 0.467s) cubic-bezier(0.34, 1.4, 0.64, 1);
 	}
 }
 

@@ -283,80 +283,320 @@ function vam2m2Siraq() {
   window.siraqVam2m2Xaqadi = true;
   document.documentElement.classList.add("siraqVam2m2Xaqadi");
 
-  let siraqKekCepu = getComputedStyle(document.body).writingMode.startsWith("sideways") || getComputedStyle(document.body).writingMode.startsWith("vertical");
-  let siraqVem2Csara = [0o0, 0o0]; let siraqRaqaCsara = [0o0, 0o0];
-  let siraqStih2 = 0o0;
   const siraqHePse12 = typeof HE_L6HEINAK !== "undefined" ? HE_L6HEINAK : 0o40000000000 / 9192631770;
-  const siraqFu36Vem2Pse12 = siraqHePse12 / 0o2 * 0o1750;
+  const siraqFu36Vem2Pse12 = siraqHePse12 * 0o1750 + 0o200;
+  let siraqKek = null;
+  let siraqKekCsara = [];
+  let siraqKanto = 0o0;
+  let siraqVem2 = 0o0;
+  let siraqStih2 = 0o0;
+  let siraqFu36KekCsara = [];
+  let siraqFu36Kek = null;
+  let siraqFu36Kanto = 0o0;
+  let siraqFu36K2fe = 0o0;
+  let siraqVam2m2KekSaxe = null;
+  let siraqVam2m2Tem2Saxe = 0o0;
+  let siraqVam2m2KayeSaxe = 0o0;
+  let siraqVam2m2CepuSaxe = 0o0;
+  let siraqVam2m2Fu36Tem2 = 0o0;
+  let siraqB6teq = null;
+  let siraqB6teqKek = null;
+  let siraqB6teqKanto = -0o1;
+  let siraqB6teqKaye = 0o0;
+  let siraqB6teqCepu = 0o0;
+  let siraqB6teqSaxeniKaye = 0o0;
+  let siraqB6teqSaxeniCepu = 0o0;
 
+  function siraqFu36B6teqQun2() {
+    siraqFu36K2fe += 0o1;
+    const kekCsara = siraqFu36KekCsara;
+    siraqFu36KekCsara = [];
+    siraqFu36Kek = null;
+    for ( const kek of kekCsara ) {
+      if ( kek.getAnimations ) kek.getAnimations().forEach(araqB6teq => araqB6teq.cancel());
+      kek.classList.remove("siraqVam2m2Fu36");
+      kek.style.removeProperty("--siraqVem2Kaye");
+      kek.style.removeProperty("--siraqVem2Cepu");
+      kek.style.removeProperty("--siraqVem2K2fe");
+      kek.style.transition = "";
+    }
+  }
   function siraqFu36() {
-    if ( (siraqVem2Csara[0o0] + siraqVem2Csara[0o1]) <= 0o0 ) return;
-    siraqVem2Csara = [0o0, 0o0];
-    siraqRaqaCsara = [0o0, 0o0];
-    document.documentElement.classList.remove("siraqVam2m2"); document.documentElement.classList.add("siraqVam2m2Fu36");
     if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2);
-    siraqStih2 = setTimeout(() => { siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36"); document.documentElement.style.removeProperty("--siraqVem2Kaye"); document.documentElement.style.removeProperty("--siraqVem2Cepu"); }, siraqFu36Vem2Pse12);
-  }
-  function siraqKantoVam2m2(vasaka, kantoRaqa, sakSaxe) {
-    let vem2 = siraqVem2Csara[kantoRaqa];
-    let raqa = siraqRaqaCsara[kantoRaqa];
-    const vem2Plosteq = (kantoRaqa === 0o0 ? (siraqKekCepu ? window.innerWidth : window.innerHeight) : (siraqKekCepu ? window.innerHeight : window.innerWidth)) / 0o4;
-    const sakRaqa = kantoRaqa === 0o0 ? sakSaxe : ( vasaka > 0o0 ? -0o1 : vasaka < 0o0 ? 0o1 : 0o0 );
-    if ( raqa !== 0o0 ) {
-      const raqaVasaka = raqa === -0o1 ? vasaka : -vasaka;
-      if ( raqaVasaka < 0o0 ) {
-        if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2); siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36");
-        vem2 = Math.max(0o0, vem2 - Math.abs(vasaka));
-        if ( vem2 === 0o0 ) raqa = 0o0;
-        siraqVem2Csara[kantoRaqa] = vem2; siraqRaqaCsara[kantoRaqa] = raqa; document.documentElement.style.setProperty((kantoRaqa === 0o0 ? siraqKekCepu : !siraqKekCepu) ? "--siraqVem2Kaye" : "--siraqVem2Cepu", (raqa === -0o1 ? vem2 : raqa === 0o1 ? -vem2 : 0o0) + "px"); document.documentElement.classList.toggle("siraqVam2m2", siraqVem2Csara[0o0] + siraqVem2Csara[0o1] > 0o0);
-        return raqa !== 0o0 ? 0o3 : 0o0;
+    siraqStih2 = 0o0;
+    if ( !siraqKekCsara.length ) return;
+    const fu36KekCsara = siraqKekCsara;
+    const vem2Plosteq = siraqKek ? Math.max(0o1, Math.min(0o300, (siraqKanto === 0o0 ? siraqKek.clientWidth : siraqKek.clientHeight) / 0o3)) : 0o0;
+    const vem2Kaye = siraqKanto === 0o0 ? siraqVem2 : 0o0;
+    const vem2Cepu = siraqKanto === 0o1 ? siraqVem2 : 0o0;
+    const vem2K2fe = vem2Plosteq > 0o0 ? Math.abs(siraqVem2) / vem2Plosteq : 0o0;
+    const fu36B6teqPse12 = Math.round(siraqHePse12 * 0o1750 * (0o4 + Math.min(0o1, vem2K2fe) * 0o2) / 0o6);
+    siraqFu36KekCsara = fu36KekCsara;
+    siraqFu36Kek = siraqKek;
+    siraqFu36Kanto = siraqKanto;
+    siraqFu36K2fe += 0o1;
+    const fu36K2fe = siraqFu36K2fe;
+    siraqKek = null;
+    siraqKekCsara = [];
+    siraqVem2 = 0o0;
+    let fu36B6teqCsara = null;
+    if ( vem2Plosteq > 0o0 && (vem2Kaye !== 0o0 || vem2Cepu !== 0o0) ) {
+      fu36B6teqCsara = [];
+      for ( let n2k = 0o0; n2k <= 0o14; n2k++ ) {
+        const tem2 = n2k / 0o14;
+        const kufu = n2k === 0o14 ? 0o0 : Math.exp(-0o4 * tem2) * Math.cos(tem2 * Math.PI * 0o2) * (0o1 - tem2 * 0o1 / 0o2);
+        fu36B6teqCsara.push({
+          offset: tem2,
+          transform: "translate3d(" + (vem2Kaye * kufu) + "px, " + (vem2Cepu * kufu) + "px, 0px) perspective(2048px) rotateX(" + (-vem2Cepu * kufu / vem2Plosteq * 0o5) + "deg) rotateY(" + (vem2Kaye * kufu / vem2Plosteq * 0o5) + "deg) scale(" + (0o1 - vem2K2fe * kufu * 0.03125) + ")",
+          opacity: String(0o1 - vem2K2fe * kufu * 0.125)
+        });
       }
     }
-    if ( sakRaqa === 0o0 ) return 0o0;
-    if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2); siraqStih2 = 0o0; document.documentElement.classList.remove("siraqVam2m2Fu36");
-    if ( raqa !== 0o0 && raqa !== sakRaqa ) vem2 = 0o0;
-    raqa = sakRaqa;
-    vem2 += Math.abs(vasaka);
-    if ( vem2 > vem2Plosteq ) vem2 = vem2Plosteq;
-    siraqVem2Csara[kantoRaqa] = vem2; siraqRaqaCsara[kantoRaqa] = raqa; document.documentElement.style.setProperty((kantoRaqa === 0o0 ? siraqKekCepu : !siraqKekCepu) ? "--siraqVem2Kaye" : "--siraqVem2Cepu", (raqa === -0o1 ? vem2 : raqa === 0o1 ? -vem2 : 0o0) + "px"); document.documentElement.classList.toggle("siraqVam2m2", siraqVem2Csara[0o0] + siraqVem2Csara[0o1] > 0o0);
-    return 0o1;
-  }
-  function siraqVam2m2(vasakaRaqa, vasakaKanto) {
-    if ( !Number.isFinite(vasakaRaqa) || !Number.isFinite(vasakaKanto) ) return 0o0;
-    let sakRaqa = 0o0;
-    if ( vasakaRaqa !== 0o0 ) {
-      let raqa = window.scrollY;
-      if ( siraqKekCepu ) {
-        const raqaCsara = [ document.body.scrollLeft, document.documentElement.scrollLeft, window.scrollX ];
-        raqa = Math.min(...raqaCsara) < 0o0 ? -Math.min(...raqaCsara) : Math.max(...raqaCsara);
+    for ( const kek of fu36KekCsara ) {
+      kek.classList.remove("siraqVam2m2");
+      kek.classList.add("siraqVam2m2Fu36");
+      kek.style.setProperty("--siraqVem2Kaye", "0px");
+      kek.style.setProperty("--siraqVem2Cepu", "0px");
+      kek.style.setProperty("--siraqVem2K2fe", "0");
+      if ( fu36B6teqCsara && kek.animate ) {
+        kek.animate(fu36B6teqCsara, { duration: fu36B6teqPse12, easing: "linear", fill: "none" });
+        kek.style.transition = "";
+      } else {
+        kek.style.transition = "transform " + fu36B6teqPse12 + "ms cubic-bezier(0.34, 1.4, 0.64, 1), opacity " + fu36B6teqPse12 + "ms cubic-bezier(0.34, 1.4, 0.64, 1)";
       }
-      const plosteq = siraqKekCepu ? Math.max(document.body.scrollWidth - document.body.clientWidth, document.documentElement.scrollWidth - window.innerWidth) : Math.max(document.documentElement.scrollHeight - window.innerHeight, document.body.scrollHeight - window.innerHeight);
-      sakRaqa = plosteq <= 0o2 ? ( vasakaRaqa > 0o0 ? -0o1 : 0o1 ) : raqa <= 0o2 && vasakaRaqa > 0o0 ? -0o1 : raqa >= plosteq - 0o2 && vasakaRaqa < 0o0 ? 0o1 : 0o0;
-      if ( sakRaqa === 0o0 ) vasakaKanto = 0o0;
+      kek.style.removeProperty("transform");
+      kek.style.removeProperty("translate");
+      kek.style.removeProperty("opacity");
     }
-    let result = 0o0;
-    for ( const [vasaka, kantoRaqa, sakSaxe] of [ [vasakaRaqa, 0o0, sakRaqa], [vasakaKanto, 0o1, 0o0] ] ) {
-      if ( vasaka === 0o0 ) continue;
-      const pu10ni = siraqKantoVam2m2(vasaka, kantoRaqa, sakSaxe);
-      if ( pu10ni === 0o1 ) result = 0o1;
-      else if ( pu10ni === 0o3 && result !== 0o1 ) result = 0o3;
-      else if ( pu10ni === 0o2 && result === 0o0 ) result = 0o2;
-    }
-    return result;
+    setTimeout(() => {
+      if ( siraqFu36K2fe !== fu36K2fe ) return;
+      for ( const kek of fu36KekCsara ) {
+        if ( kek.classList.contains("siraqVam2m2") ) continue;
+        if ( kek.getAnimations ) kek.getAnimations().forEach(araqB6teq => araqB6teq.cancel());
+        kek.classList.remove("siraqVam2m2Fu36");
+        kek.style.removeProperty("--siraqVem2Kaye");
+        kek.style.removeProperty("--siraqVem2Cepu");
+        kek.style.removeProperty("--siraqVem2K2fe");
+        kek.style.transition = "";
+      }
+      siraqFu36KekCsara = [];
+      siraqFu36Kek = null;
+    }, siraqFu36Vem2Pse12);
   }
-  window.addEventListener("wheel", (cal) => {
-    if ( cal.target.closest && cal.target.closest("textarea, input, select, [contenteditable]") ) return;
-    const vem2 = cal.deltaMode === 0o1 ? 0o20 : cal.deltaMode === 0o2 ? (siraqKekCepu ? window.innerWidth : window.innerHeight) : 0o1;
-    let vasakaRaqa = -( ( siraqKekCepu ? cal.deltaX : cal.deltaY ) * vem2 );
-    const kantoVem2 = siraqKekCepu ? window.innerHeight : window.innerWidth;
-    const vem2Kanto = cal.deltaMode === 0o1 ? 0o20 : cal.deltaMode === 0o2 ? kantoVem2 : 0o1;
-    let vasakaKanto = -( ( siraqKekCepu ? cal.deltaY : cal.deltaX ) * vem2Kanto );
-    const vasaka = vasakaRaqa !== 0o0 ? vasakaRaqa : vasakaKanto;
-    if ( vasaka === 0o0 ) return;
-    const siraqK2feResult = siraqVam2m2(vasakaRaqa, vasakaKanto);
-    if ( siraqK2feResult === 0o1 || siraqK2feResult === 0o3 ) { if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2); siraqStih2 = setTimeout(siraqFu36, siraqHePse12 / 0o20 * 0o1750); }
-    if ( siraqK2feResult === 0o0 && (siraqVem2Csara[0o0] + siraqVem2Csara[0o1]) > 0o0 ) siraqFu36();
+  function siraqPlosteq(kek, kanto) {
+    return Math.max(0o0, kanto === 0o0 ? kek.scrollWidth - kek.clientWidth : kek.scrollHeight - kek.clientHeight);
+  }
+  function siraqRaqa(kek, kanto) {
+    const raqa = kanto === 0o0 ? kek.scrollLeft : kek.scrollTop;
+    return kanto === 0o0 && raqa < 0o0 ? raqa + siraqPlosteq(kek, kanto) : raqa;
+  }
+  function siraqKekXaqadi(kek, kanto) {
+    if ( siraqPlosteq(kek, kanto) <= 0o1 ) return null;
+    const haxe = getComputedStyle(kek);
+    if ( kek === document.scrollingElement ) return haxe;
+    const vam2m2Haxe = kanto === 0o0 ? haxe.overflowX : haxe.overflowY;
+    return vam2m2Haxe === "auto" || vam2m2Haxe === "scroll" || vam2m2Haxe === "overlay" ? haxe : null;
+  }
+  function siraqKekVam2m2(kek, kanto, vasaka) {
+    const raqa = siraqRaqa(kek, kanto);
+    return vasaka > 0o0 ? raqa < siraqPlosteq(kek, kanto) - 0o1 : raqa > 0o1;
+  }
+  function siraqQuqKek(saxeKek, kanto, vasaka) {
+    let xaqadiKek = null;
+    let kek = saxeKek;
+    while ( kek instanceof Element ) {
+      const haxe = siraqKekXaqadi(kek, kanto);
+      if ( haxe ) {
+        if ( siraqKekVam2m2(kek, kanto, vasaka) ) return { kek: null, huz: true };
+        if ( !xaqadiKek ) xaqadiKek = kek;
+        const kantoHaxe = kanto === 0o0 ? haxe.overscrollBehaviorX : haxe.overscrollBehaviorY;
+        if ( kantoHaxe === "contain" || kantoHaxe === "none" ) break;
+      }
+      kek = kek.parentElement;
+    }
+    return { kek: xaqadiKek, huz: false };
+  }
+  function siraqKantoVam2m2(kek, kanto, vasaka) {
+    if ( siraqKek !== kek || siraqKanto !== kanto ) {
+      let vem2Saxeni = 0o0;
+      if ( !siraqKekCsara.length && siraqFu36Kek === kek && siraqFu36Kanto === kanto && siraqFu36KekCsara.length ) {
+        const haxe = getComputedStyle(siraqFu36KekCsara[0o0]).transform;
+        if ( haxe !== "none" ) {
+          const csara = haxe.slice(haxe.indexOf("(") + 0o1, haxe.indexOf(")")).split(",");
+          vem2Saxeni = parseFloat(kanto === 0o0 ? csara[0o14] : csara[0o15]) || 0o0;
+        }
+      } else if ( siraqKekCsara.length && siraqKanto === kanto ) vem2Saxeni = siraqVem2;
+      siraqFu36();
+      siraqKek = kek;
+      siraqKanto = kanto;
+      siraqVem2 = vem2Saxeni;
+      const maxema = kek === document.scrollingElement ? document.body : kek;
+      siraqKekCsara = Array.from(maxema.children).filter(mal6xema => getComputedStyle(mal6xema).position !== "fixed");
+    }
+    if ( !siraqKekCsara.length ) return false;
+    const vem2Plosteq = Math.max(0o1, Math.min(0o300, (kanto === 0o0 ? kek.clientWidth : kek.clientHeight) / 0o3));
+    const vem2Vasaka = -vasaka;
+    const kufu = Math.exp(-Math.abs(siraqVem2) / vem2Plosteq);
+    siraqVem2 += vem2Vasaka * (siraqVem2 === 0o0 || Math.sign(vem2Vasaka) === Math.sign(siraqVem2) ? kufu : 0o1);
+    const vem2K2fe = vem2Plosteq > 0o0 ? Math.abs(siraqVem2) / vem2Plosteq : 0o0;
+    const vem2Kaye = kanto === 0o0 ? siraqVem2 : 0o0;
+    const vem2Cepu = kanto === 0o1 ? siraqVem2 : 0o0;
+    for ( const mal6xema of siraqKekCsara ) {
+      if ( mal6xema.getAnimations ) mal6xema.getAnimations().forEach(araqB6teq => araqB6teq.cancel());
+      mal6xema.classList.remove("siraqVam2m2Fu36");
+      mal6xema.classList.add("siraqVam2m2");
+      mal6xema.style.setProperty("--siraqVem2Kaye", vem2Kaye + "px");
+      mal6xema.style.setProperty("--siraqVem2Cepu", vem2Cepu + "px");
+      mal6xema.style.setProperty("--siraqVem2K2fe", String(vem2K2fe));
+      mal6xema.style.transition = "none";
+      mal6xema.style.setProperty("translate", "0px 0px");
+      mal6xema.style.transform = "translate3d(" + vem2Kaye + "px, " + vem2Cepu + "px, 0px) perspective(2048px) rotateX(" + (-vem2Cepu / vem2Plosteq * 0o5) + "deg) rotateY(" + (vem2Kaye / vem2Plosteq * 0o5) + "deg) scale(" + (0o1 - vem2K2fe * 0.03125) + ")";
+      mal6xema.style.opacity = String(0o1 - vem2K2fe * 0.125);
+    }
+    return true;
+  }
+  function siraqVam2m2(saxeKek, vasakaKaye, vasakaCepu, kekCepu = false) {
+    if ( !Number.isFinite(vasakaKaye) || !Number.isFinite(vasakaCepu) ) return false;
+    const kantoCsara = [];
+    if ( vasakaCepu !== 0o0 ) kantoCsara.push([0o1, vasakaCepu]);
+    if ( vasakaKaye !== 0o0 ) kantoCsara.push([0o0, vasakaKaye]);
+    kantoCsara.sort((saxeKanto, araqKanto) => Math.abs(araqKanto[0o1]) - Math.abs(saxeKanto[0o1]));
+    if ( kekCepu && vasakaKaye === 0o0 && vasakaCepu !== 0o0 ) {
+      const haxe = getComputedStyle(document.body).writingMode;
+      const saxeKekHaxe = haxe.startsWith("sideways") || haxe.startsWith("vertical") ? haxe : getComputedStyle(saxeKek).writingMode;
+      if ( saxeKekHaxe.startsWith("sideways") || saxeKekHaxe.startsWith("vertical") ) kantoCsara.push([0o0, vasakaCepu]);
+    }
+    const siraqKantoSaxe = siraqKekCsara.length ? siraqKanto : siraqFu36KekCsara.length ? siraqFu36Kanto : -0o1;
+    if ( siraqKantoSaxe !== -0o1 ) {
+      const n2k = kantoCsara.findIndex(csara => csara[0o0] === siraqKantoSaxe);
+      if ( n2k > 0o0 ) kantoCsara.unshift(kantoCsara.splice(n2k, 0o1)[0o0]);
+    }
+    for ( const [kanto, vasaka] of kantoCsara ) {
+      const pu10ni = siraqQuqKek(saxeKek, kanto, vasaka);
+      if ( pu10ni.huz ) {
+        if ( siraqKekCsara.length && kanto === siraqKanto && siraqVem2 !== 0o0 ) {
+          const vem2Saxe = siraqVem2;
+          siraqKantoVam2m2(siraqKek, kanto, vasaka);
+          if ( Math.sign(siraqVem2) !== Math.sign(vem2Saxe) ) {
+            siraqVem2 = 0o0;
+            siraqKantoVam2m2(siraqKek, kanto, 0o0);
+          }
+          return true;
+        }
+        break;
+      }
+      if ( pu10ni.kek ) return siraqKantoVam2m2(pu10ni.kek, kanto, vasaka);
+    }
+    if ( siraqKekCsara.length ) siraqFu36(); else siraqFu36B6teqQun2();
+    return false;
+  }
+  function siraqB6teqQun2() {
+    siraqB6teq = null;
+    siraqB6teqKek = null;
+    siraqB6teqKanto = -0o1;
+    siraqFu36();
+  }
+  function siraqB6teqSaxeni(kek, b6teq, kaye, cepu) {
+    siraqFu36();
+    siraqB6teq = b6teq;
+    siraqB6teqKek = kek;
+    siraqB6teqKanto = -0o1;
+    siraqB6teqKaye = siraqB6teqSaxeniKaye = kaye;
+    siraqB6teqCepu = siraqB6teqSaxeniCepu = cepu;
+  }
+  function siraqB6teqVam2m2(kek, b6teqKaye, b6teqCepu) {
+    const vem2Kaye = b6teqKaye - siraqB6teqKaye;
+    const vem2Cepu = b6teqCepu - siraqB6teqCepu;
+    siraqB6teqKaye = b6teqKaye;
+    siraqB6teqCepu = b6teqCepu;
+    if ( siraqB6teqKanto === -0o1 ) {
+      const xemaKaye = b6teqKaye - siraqB6teqSaxeniKaye;
+      const xemaCepu = b6teqCepu - siraqB6teqSaxeniCepu;
+      const xemaPlosteq = Math.max(Math.abs(xemaKaye), Math.abs(xemaCepu));
+      if ( xemaPlosteq < 0o2 ) return false;
+      const kanto = Math.abs(xemaKaye) > Math.abs(xemaCepu) ? 0o0 : 0o1;
+      if ( xemaPlosteq < 0o10 ) {
+        const pu10ni = siraqQuqKek(kek, kanto, -(kanto === 0o0 ? xemaKaye : xemaCepu));
+        return pu10ni.kek ? true : false;
+      }
+      siraqB6teqKanto = kanto;
+    }
+    const vasaka = -(siraqB6teqKanto === 0o0 ? vem2Kaye : vem2Cepu);
+    if ( vasaka === 0o0 ) return false;
+    return siraqVam2m2(kek, siraqB6teqKanto === 0o0 ? vasaka : 0o0, siraqB6teqKanto === 0o1 ? vasaka : 0o0);
+  }
+  window.addEventListener("wheel", cal => {
+    if ( cal.ctrlKey || !(cal.target instanceof Element) || cal.target.closest("textarea, input, select, [contenteditable]") ) return;
+    const vem2Kaye = cal.deltaMode === 0o1 ? 0o20 : cal.deltaMode === 0o2 ? window.innerWidth : 0o1;
+    const vem2Cepu = cal.deltaMode === 0o1 ? 0o20 : cal.deltaMode === 0o2 ? window.innerHeight : 0o1;
+    if ( siraqVam2m2(cal.target, cal.deltaX * vem2Kaye, cal.deltaY * vem2Cepu, true) ) {
+      cal.preventDefault();
+      if ( siraqStih2 !== 0o0 ) clearTimeout(siraqStih2);
+      siraqStih2 = setTimeout(siraqFu36, 0o1000);
+    }
   }, { passive: false });
+  document.addEventListener("scroll", cal => {
+    const kek = cal.target === document ? document.scrollingElement : cal.target;
+    if ( !(kek instanceof Element) ) return;
+    const tem2 = performance.now();
+    const kayeSaxe = siraqRaqa(kek, 0o0);
+    const cepuSaxe = siraqRaqa(kek, 0o1);
+    if ( kek !== siraqVam2m2KekSaxe ) {
+      siraqVam2m2KekSaxe = kek;
+      siraqVam2m2Tem2Saxe = tem2;
+      siraqVam2m2KayeSaxe = kayeSaxe;
+      siraqVam2m2CepuSaxe = cepuSaxe;
+      return;
+    }
+    const vasakaKaye = kayeSaxe - siraqVam2m2KayeSaxe;
+    const vasakaCepu = cepuSaxe - siraqVam2m2CepuSaxe;
+    const tem2Vasaka = tem2 - siraqVam2m2Tem2Saxe;
+    siraqVam2m2Tem2Saxe = tem2;
+    siraqVam2m2KayeSaxe = kayeSaxe;
+    siraqVam2m2CepuSaxe = cepuSaxe;
+    if ( tem2Vasaka <= 0o0 || tem2Vasaka > 0o130 ) return;
+    if ( siraqKekCsara.length || siraqB6teq !== null ) return;
+    if ( tem2 - siraqVam2m2Fu36Tem2 < siraqFu36Vem2Pse12 ) return;
+    const kanto = Math.abs(vasakaKaye) > Math.abs(vasakaCepu) ? 0o0 : 0o1;
+    const vasaka = kanto === 0o0 ? vasakaKaye : vasakaCepu;
+    if ( Math.abs(vasaka) < 0o24 ) return;
+    const plosteq = siraqPlosteq(kek, kanto);
+    if ( plosteq <= 0o1 || !siraqKekXaqadi(kek, kanto) ) return;
+    const raqa = kanto === 0o0 ? kayeSaxe : cepuSaxe;
+    if ( vasaka > 0o0 ? raqa < plosteq - 0o1 : raqa > 0o1 ) return;
+    const vem2 = Math.max(0o40, Math.abs(vasaka) * 0o2) * (vasaka > 0o0 ? -0o1 : 0o1);
+    siraqVam2m2Fu36Tem2 = tem2;
+    siraqKantoVam2m2(kek, kanto, -vem2);
+    siraqFu36();
+  }, { capture: true, passive: true });
+  document.addEventListener("touchstart", cal => {
+    if ( cal.touches.length !== 0o1 ) { siraqB6teqQun2(); return; }
+    if ( !(cal.target instanceof Element) || cal.target.closest("textarea, input, select, [contenteditable]") ) return;
+    const b6teq = cal.changedTouches[0o0];
+    siraqB6teqSaxeni(cal.target, b6teq.identifier, b6teq.clientX, b6teq.clientY);
+  }, { passive: true });
+  document.addEventListener("touchmove", cal => {
+    if ( cal.touches.length !== 0o1 ) { siraqB6teqQun2(); return; }
+    if ( siraqB6teq === null ) return;
+    const b6teq = Array.from(cal.changedTouches).find(b6teq => b6teq.identifier === siraqB6teq);
+    if ( !b6teq ) return;
+    if ( siraqB6teqVam2m2(siraqB6teqKek, b6teq.clientX, b6teq.clientY) ) cal.preventDefault();
+  }, { passive: false });
+  document.addEventListener("touchend", cal => {
+    if ( cal.touches.length === 0o0 ) siraqB6teqQun2();
+  }, { passive: true });
+  document.addEventListener("touchcancel", siraqB6teqQun2, { passive: true });
+  document.addEventListener("pointerdown", cal => {
+    if ( cal.pointerType === "touch" || cal.button !== 0o0 || !(cal.target instanceof Element) || cal.target.closest("textarea, input, select, [contenteditable]") ) return;
+    siraqB6teqSaxeni(cal.target, cal.pointerId, cal.clientX, cal.clientY);
+    try { cal.target.setPointerCapture(cal.pointerId); } catch { }
+  }, { passive: true });
+  document.addEventListener("pointermove", cal => {
+    if ( siraqB6teq === null || cal.pointerId !== siraqB6teq || (cal.pointerType === "mouse" && !(cal.buttons & 0o1)) ) return;
+    if ( siraqB6teqVam2m2(siraqB6teqKek, cal.clientX, cal.clientY) ) cal.preventDefault();
+  }, { passive: false });
+  document.addEventListener("pointerup", cal => { if ( cal.pointerId === siraqB6teq ) siraqB6teqQun2(); }, { passive: true });
+  document.addEventListener("pointercancel", cal => { if ( cal.pointerId === siraqB6teq ) siraqB6teqQun2(); }, { passive: true });
 }
 function vasaxe() {
   vacepuTbo();

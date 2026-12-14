@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import potrace
+from scipy import ndimage
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.cu2quPen import Cu2QuPen
@@ -14,14 +15,16 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 
 UPEM = 0o2000
-SAXE = 0o2000
-ARAQ = -0o200
+SAXE = 0o1700
+ARAQ = 0o0
 SEL6DA = 0o1700
 ARARAQ = 0o700
+SEB2SEFINI = 0o100
 K2TA = 7.2
 P2fo = 0o120
-SPACE = 0o600
-KAGU = "ſ̀ȷᴜ ſɭɔƽ ɭʃᴜ }ʃɔƽ.png"
+SPACE = 0o700
+KAGU = "ſ̀ȷᴜ ſɭɔƽ ſɭw ʃᴜ ſɟᴜ ı],ɹͷ̗ ɭʃᴜ ֭ſɭᴜȝ.png"
+KAGU2 = "ſ̀ȷᴜ ſɭɔƽ j͑ʃɔ ſȷэⅎ ſɟᴜ ı],ɹͷ̗ ɭʃᴜ ֭ſɭᴜȝ.png"
 KAGU_KP6 = "j͑ʃꞇȝ.ttf"
 HAXA = [
     ('C10_short', 'short', 'c̭ȏ', (1331, 1139, 1396, 1189)),
@@ -136,6 +139,31 @@ TBO = {k2feK2fe(ksaka): k2feK2fe(kef) for ksaka, kef in TBO.items()}
 P2SA = {k2feK2fe(ksaka): k2feK2fe(kef) for ksaka, kef in P2SA.items()}
 HAXA = [(saxe, k2fe, k2feK2fe(ksaka), bbox) for saxe, k2fe, ksaka, bbox in HAXA]
 
+HAXA2 = [
+    ('\uff61', 'short', (71, 1849, 138, 1923)),
+    ('\u27c5', 'tall', (73, 1233, 143, 1590)),
+    ('\u2e93', 'tall', (61, 854, 226, 1197)),
+    ('\u028c', 'short', (79, 685, 160, 802)),
+    ('v', 'short', (82, 376, 189, 473)),
+    ('1', 'tall', (375, 1586, 460, 1919)),
+    ('\u0131', 'short', (530, 1816, 596, 1916)),
+    ('2', 'tall', (361, 1190, 460, 1533)),
+    ('\u027f', 'short', (519, 1471, 597, 1590)),
+    ('3', 'tall', (350, 829, 467, 1155)),
+    ('4', 'tall', (355, 461, 466, 783)),
+    ('5', 'tall', (341, 62, 472, 399)),
+    ('\ua79f', 'short', (517, 297, 594, 405)),
+    ('6', 'tall', (663, 1582, 770, 1930)),
+    ('\u0269', 'short', (800, 1822, 880, 1934)),
+    ('7', 'tall', (662, 1196, 763, 1560)),
+    ('8', 'tall', (636, 826, 748, 1168)),
+    ('\u01a8\u0335', 'short', (802, 1075, 880, 1168)),
+    ('9', 'tall', (634, 450, 739, 783)),
+    ('\u2c7b', 'short', (794, 696, 876, 794)),
+    ('0', 'tall', (652, 58, 737, 401)),
+]
+HAXA2 = [(k2feK2fe(ksaka), k2fe, bbox) for ksaka, k2fe, bbox in HAXA2]
+
 
 def b6tem2Kp6():
     k2feCa1ara = {}
@@ -150,24 +178,24 @@ def p2saKp6(k2feCa1ara):
     kp6Ca1ara = []
     for saxe in ["C1", "C2", "C3", "C4", "C5", "C6"]:
         for ksaka, k2fe, bbox in k2feCa1ara[saxe + "_tall"]:
-            kp6Ca1ara.append((ksaka, "tall", [bbox]))
+            kp6Ca1ara.append((ksaka, "tall", [bbox], 0o1))
     for saxe in ["C1", "C2", "C3", "C4", "C5", "C6"]:
         for ksaka, k2fe, bbox in k2feCa1ara[saxe + "_short"]:
-            kp6Ca1ara.append((ksaka, "short", [bbox]))
+            kp6Ca1ara.append((ksaka, "short", [bbox], 0o1))
     for saxe in ["C9", "C10"]:
         for ksaka, k2fe, bbox in k2feCa1ara[saxe + "_tall"]:
-            kp6Ca1ara.append((ksaka, "tall", [bbox]))
+            kp6Ca1ara.append((ksaka, "tall", [bbox], 0o1))
     for saxe in ["C9", "C10"]:
         for ksaka, k2fe, bbox in k2feCa1ara[saxe + "_short"]:
-            kp6Ca1ara.append((ksaka, "short", [bbox]))
+            kp6Ca1ara.append((ksaka, "short", [bbox], 0o1))
     for ksaka, k2fe, bbox in k2feCa1ara["C7_vowel"]:
-        kp6Ca1ara.append((ksaka, "short", [bbox]))
+        kp6Ca1ara.append((ksaka, "short", [bbox], 0o1))
     kagu = k2feCa1ara["C8_diph"]
-    kp6Ca1ara.append(("ⅎ", "short", [kagu[0o0][0o2]]))
+    kp6Ca1ara.append(("ⅎ", "short", [kagu[0o0][0o2]], 0o1))
     for n2k in range(0o1, 0o6, 0o2):
-        kp6Ca1ara.append((kagu[n2k][0o0][:-0o2] + "ⅎ", "stack", [kagu[n2k - 0o1][0o2], kagu[n2k][0o2]]))
-    for kek in "0123456789":
-        kp6Ca1ara.append((kek, "ktsu", None))
+        kp6Ca1ara.append((kagu[n2k][0o0][:-0o2] + "ⅎ", "stack", [kagu[n2k - 0o1][0o2], kagu[n2k][0o2]], 0o1))
+    for ksaka, k2fe, bbox in HAXA2:
+        kp6Ca1ara.append((ksaka, k2fe, [bbox], 0o2))
     return kp6Ca1ara
 
 
@@ -304,6 +332,32 @@ def ktsuKp6(k6h6Ktsu, kekCa1ara):
     return kp6Ca1ara
 
 
+def seb2Tbo(han2kKp6, seb2Delta):
+    if seb2Delta > 0.75:
+        return ndimage.distance_transform_edt(~han2kKp6) <= seb2Delta
+    if seb2Delta < -0.75:
+        return ndimage.distance_transform_edt(han2kKp6) > -seb2Delta
+    return han2kKp6
+
+
+def bovaKp6(kp6Kek, kp6Sefini, saxeL6da, sefiniL6da):
+    kp6Kek.recalcBounds(None)
+    kekL6da = kp6Kek.yMax - kp6Kek.yMin
+    kekSefini = kp6Kek.xMax - kp6Kek.xMin
+    if kekL6da <= 0o0 or kekSefini <= 0o0:
+        return kp6Kek, kp6Sefini
+    c2taL6da = saxeL6da / kekL6da
+    c2taSefini = sefiniL6da / kekSefini
+    sefiniKef = sefiniL6da + 0o100
+    kp6Kefa = (sefiniKef - kekSefini * c2taSefini) / 0o2 - kp6Kek.xMin * c2taSefini
+    l6daKefa = -kp6Kek.yMin * c2taL6da
+    bovaK21a = TTGlyphPen(None)
+    kp6Kek.draw(TransformPen(bovaK21a, (c2taSefini, 0o0, 0o0, c2taL6da, kp6Kefa, l6daKefa)), None)
+    kef = bovaK21a.glyph()
+    kef.recalcBounds(None)
+    return kef, sefiniKef
+
+
 def kf2Laga(k6h6Ttf, k6h6Ktsu):
     k6h6Kuba = Path(__file__).resolve().parent
     k2feCa1ara = b6tem2Kp6()
@@ -311,6 +365,8 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     ss01Ca1ara = ss01Kp6Ca1ara(k2feCa1ara)
     kagu = np.asarray(Image.open(k6h6Kuba / KAGU).convert("RGB"))
     kaguKp6Kuba = (kagu > 0o310).all(axis=2)
+    kagu2 = np.asarray(Image.open(k6h6Kuba / KAGU2).convert("RGB"))
+    kagu2Kp6Kuba = (kagu2 > 0o310).all(axis=2)
 
     glyfCa1ara = {}
     hmtxCa1ara = {}
@@ -319,20 +375,45 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     k2taCa1ara = set()
     kaksa3a = []
 
-    for ksaka, k2fe, bboxCa1ara in kp6Ca1ara:
+    for ksaka, k2fe, bboxCa1ara, src in kp6Ca1ara:
         kp6Ksaka = tboKp6Ksaka(ksaka)
         if k2fe == "ktsu":
             kp6Kek, kp6Sefini = ktsuCa1ara[ord(ksaka)]
+            kp6Kek, kp6Sefini = bovaKp6(kp6Kek, kp6Sefini, SEL6DA, 0o600)
         else:
             x0 = min(bbox[0o0] for bbox in bboxCa1ara)
             y0 = min(bbox[0o1] for bbox in bboxCa1ara)
             x1 = max(bbox[0o2] for bbox in bboxCa1ara)
             y1 = max(bbox[0o3] for bbox in bboxCa1ara)
+            if ksaka == "\uff61":
+                bovaSaxeL6da = 0o200
+                bovaSefiniL6da = 0o200
+            elif ksaka == "\u2e93":
+                bovaSaxeL6da = 0o1700
+                bovaSefiniL6da = 0o1500
+            elif k2fe == "short":
+                bovaSaxeL6da = 0o700
+                bovaSefiniL6da = 0o600
+            else:
+                bovaSaxeL6da = 0o1700
+                bovaSefiniL6da = 0o600
+            han2kKp6 = (kaguKp6Kuba if src == 0o1 else kagu2Kp6Kuba)[y0:y1, x0:x1]
+            if ksaka != "\uff61":
+                seb2L6daC2ta = bovaSaxeL6da / (y1 - y0)
+                seb2SefiniC2ta = bovaSefiniL6da / (x1 - x0)
+                seb2C2ta = float(np.sqrt(seb2L6daC2ta * seb2SefiniC2ta))
+                seb2Erode = ndimage.binary_erosion(han2kKp6)
+                seb2Measured = 0o2 * float(han2kKp6.sum()) / max(0o1, float((han2kKp6 & ~seb2Erode).sum()))
+                seb2Delta = (SEB2SEFINI / seb2C2ta - seb2Measured) / 0o2
+                seb2Delta = max(min(seb2Delta, 0o10), max(-0o6, -seb2Measured / 0o4))
+                han2kSeb2 = np.repeat(np.repeat(np.pad(han2kKp6, 0o12), 0o4, axis=0o0), 0o4, axis=0o1)
+                han2kKp6 = seb2Tbo(han2kSeb2, seb2Delta * 0o4)
             if k2fe == "short":
                 saxeL6da = min(round(K2TA * (y1 - y0)), ARARAQ)
             else:
                 saxeL6da = SEL6DA
-            kp6Kek, kp6Sefini = tboKp6(kaguKp6(kaguKp6Kuba[y0:y1, x0:x1]), saxeL6da)
+            kp6Kek, kp6Sefini = tboKp6(kaguKp6(han2kKp6), saxeL6da)
+            kp6Kek, kp6Sefini = bovaKp6(kp6Kek, kp6Sefini, bovaSaxeL6da, bovaSefiniL6da)
         glyfCa1ara[kp6Ksaka] = kp6Kek
         hmtxCa1ara[kp6Ksaka] = (kp6Sefini, 0o0)
         if len(ksaka) == 0o1:
@@ -345,7 +426,7 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     for n2k, ksaka in enumerate(kaksa3a):
         bal2Ca1ara[0xF000 + n2k] = tboKp6Ksaka(ksaka)
 
-    kefCa1ara = {kek for ksaka, k2fe, bbox in kp6Ca1ara for kek in ksaka}
+    kefCa1ara = {kek for ksaka, k2fe, bbox, src in kp6Ca1ara for kek in ksaka}
     kefCa1ara |= set("".join(TBO)) | set("".join(TBO.values()))
     kefCa1ara |= set("".join(P2SA)) | set("".join(P2SA.values()))
     kefCa1ara -= k2taCa1ara | set("0123456789")
@@ -369,11 +450,11 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     bal2Ca1ara[0o40] = "space"
     bal2Ca1ara[0o240] = "space"
 
-    kp6Csara = [".notdef", "space"] + [tboKp6Ksaka(ksaka) for ksaka, k2fe, bbox in kp6Ca1ara]
+    kp6Csara = [".notdef", "space"] + [tboKp6Ksaka(ksaka) for ksaka, k2fe, bbox, src in kp6Ca1ara]
     kp6Csara += [c2h2Ksaka(kek) for kek in c2h2Ca1ara]
 
     kp6Laga = FontBuilder(UPEM, isTTF=True)
-    kp6Laga.font["head"].fontRevision = 5.0
+    kp6Laga.font["head"].fontRevision = 32.0
     kp6Laga.font["head"].flags = 0o1
     kp6Laga.setupGlyphOrder(kp6Csara)
     kp6Laga.setupCharacterMap(bal2Ca1ara)
@@ -383,10 +464,10 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     kp6Laga.setupNameTable({
         "familyName": "ſ̀ȷᴜ ſɭɔƽ",
         "styleName": "Regular",
-        "uniqueFontIdentifier": "ſ̀ȷᴜ ſɭɔƽ Regular 0o5",
+        "uniqueFontIdentifier": "ſ̀ȷᴜ ſɭɔƽ Regular 0o40",
         "fullName": "ſ̀ȷᴜ ſɭɔƽ Regular",
-        "psName": "Ciita-Regular-5",
-        "version": "Version 0o5",
+        "psName": "Ciita-Regular-32",
+        "version": "Version 0o40",
         "manufacturer": "Krhitlashi",
         "designer": "Krhitlashi",
         "description": "Iikrhia calligraphic glyphs with tall and short drawn forms, stacked diphthongs, click lattices, and large numerals.",
@@ -409,7 +490,7 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     feaK61e += "} ccmp;\n"
 
     kaksa3aCa1ara = {}
-    for ksaka, k2fe, bbox in kp6Ca1ara:
+    for ksaka, k2fe, bbox, src in kp6Ca1ara:
         if len(ksaka) == 0o1:
             continue
         for k61e in {k2regawe(ksaka), k2regawe(tbo(ksaka))}:
@@ -435,11 +516,11 @@ def keve():
     k6h6Ktsu = k6h6Kuba.parent / KAGU_KP6
     kp6Ca1ara, bal2Ca1ara = kf2Laga(k6h6Ttf, k6h6Ktsu)
     kp6Laga = TTFont(k6h6Ttf)
-    kaksa3a = [ksaka for ksaka, k2fe, bbox in kp6Ca1ara if len(ksaka) > 0o1]
+    kaksa3a = [ksaka for ksaka, k2fe, bbox, src in kp6Ca1ara if len(ksaka) > 0o1]
     print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ )", len(kp6Ca1ara), len(kaksa3a), len(bal2Ca1ara))
     assert len(bal2Ca1ara) == len(set(bal2Ca1ara))
     assert kp6Laga["head"].unitsPerEm == UPEM
-    assert kp6Laga["head"].fontRevision == 5.0
+    assert kp6Laga["head"].fontRevision == 32.0
     assert kp6Laga["hhea"].ascent == SAXE
     assert kp6Laga["hhea"].descent == ARAQ
     assert kp6Laga["maxp"].numGlyphs == len(kp6Laga.getGlyphOrder())

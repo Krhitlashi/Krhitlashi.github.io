@@ -7,10 +7,10 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
 UPEM = 0o2000
-SAXE = 0o2000
-ARAQ = -0o200
+SAXE = 0o1700
+ARAQ = 0o0
 SEL6DA = 0o1700
-ARAKUBA = SEL6DA // 0o2
+ARAKUBA = 0o1000
 KEMAfiKuba = 0o20
 SASA = " \u026d\u0283\u1d1c \u007d\u0283\u0254\u01bd \ua781\u0237\u0300\u1d1c\ua787"
 
@@ -160,7 +160,7 @@ def keve():
     g2Laga = kp6Laga["glyf"]
     print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ )", len(kp6Ca1ara), len(kal2Kuba), len(kp6Laga.getGlyphOrder()))
     assert kp6Laga["head"].unitsPerEm == UPEM
-    assert kp6Laga["head"].fontRevision == 5.0
+    assert kp6Laga["head"].fontRevision == 32.0
     assert kp6Laga["hhea"].ascent == SAXE
     assert kp6Laga["hhea"].descent == ARAQ
     assert kp6Laga["maxp"].numGlyphs == len(kp6Laga.getGlyphOrder())
