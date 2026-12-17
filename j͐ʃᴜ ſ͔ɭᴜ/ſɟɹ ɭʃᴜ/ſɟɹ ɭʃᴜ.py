@@ -298,13 +298,32 @@ def kf2Laga(kp6Ca1ara, k6h6Ttf, p2foKp6=False, kubaKp6=False):
                 kubaKsaka = kubaKp6Ksaka(kp6Ksaka, kubaK2fe)
                 feaK61e += f"sub {p2saKuba} {kp6Ksaka}' by {kubaKsaka};\n"
         feaK61e += "} ccmp;\n"
+        stackableKsakaCa1ara = set(kubaKp6Ca1ara)
+        for kubaK2fe in range(0o1, kemafiKuba):
+            stackableKsakaCa1ara.update(kubaKp6Ksaka(kp6Ksaka, kubaK2fe) for kp6Ksaka in kubaKp6Ca1ara)
+        nonStackCa1ara = [ksaka for ksaka in kp6Csara if ksaka not in stackableKsakaCa1ara]
+        feaK61e += "@nonStack = [" + " ".join(nonStackCa1ara) + "];\n"
         feaK61e += "feature ccmp {\n"
         kubaN2kL6da = 0o4 * kp6L6da * c2ta
         kubaP2fo = 0o3 * kp6L6da * c2ta
+        kubaAraqL6da = 0o200 * kp6L6da
         feaK61e += f"pos @kubaP2sa <0 {kubaP2fo} 0 0>;\n"
         for kubaK2fe in range(0o1, kemafiKuba):
-            kubaL6da = kubaP2fo - kubaK2fe * kubaN2kL6da
-            feaK61e += f"pos @kuba{kubaK2fe:o} <{-kubaSefini} {kubaL6da} {-kubaSefini} 0>;\n"
+            feaK61e += f"lookup kubaSefini{kubaK2fe:o} {{\n"
+            kubaAraqK2fe = kubaK2fe // 0o2
+            kubaHan2kK2fe = kubaK2fe % 0o2
+            kubaL6da = kubaP2fo - kubaHan2kK2fe * kubaN2kL6da
+            if kubaAraqK2fe >= 0o1 and kubaHan2kK2fe == 0o0:
+                kubaAraqSefini = kubaAraqL6da
+                kubaP2saSefini = kubaAraqL6da
+                kubaN2kSefini = 0o2 * kubaAraqL6da
+            else:
+                kubaAraqSefini = -kubaSefini
+                kubaP2saSefini = -kubaSefini
+                kubaN2kSefini = kubaAraqL6da - kubaSefini
+            feaK61e += f"pos @kuba{kubaK2fe:o}' @nonStack <{kubaAraqSefini} {kubaL6da} {kubaN2kSefini} 0>;\n"
+            feaK61e += f"pos @kuba{kubaK2fe:o}' <{kubaAraqSefini} {kubaL6da} {kubaP2saSefini} 0>;\n"
+            feaK61e += f"}} kubaSefini{kubaK2fe:o};\n"
         feaK61e += "} ccmp;\n"
     addOpenTypeFeaturesFromString(kp6Laga.font, feaK61e)
     kp6Laga.save(k6h6Ttf)
