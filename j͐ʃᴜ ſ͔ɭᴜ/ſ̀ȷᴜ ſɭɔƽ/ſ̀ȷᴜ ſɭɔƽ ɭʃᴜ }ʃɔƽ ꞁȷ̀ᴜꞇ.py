@@ -40,6 +40,20 @@ def m2Kp6(kef, laga):
     return kef
 
 
+def ca1aniKp6Ksaka(ksaka):
+    return f"ca1ani_{ksaka}"
+
+
+def kubaCa1aniKp6Ksaka(ksaka, kubaK2fe):
+    return f"kuba{kubaK2fe:o}ca1ani_{ksaka}"
+
+
+def ca1aniKp6(kef, laga):
+    kefPointCa1ara, kefEndCa1ara, kefFlagCa1ara = kef.getCoordinates(laga["glyf"])
+    kef.coordinates = GlyphCoordinates([(kefPointSefini, round(kefPointL6da * 0o11 / 0o16)) for (kefPointSefini, kefPointL6da) in kefPointCa1ara])
+    return kef
+
+
 def kubaAraqK2fe(kubaK2fe):
     return kubaK2fe // 0o4
 
@@ -82,12 +96,17 @@ def kubaKp6(laga, kp6Ca1ara, kp6Ciru):
     g2 = laga["glyf"]
     hmtx = laga["hmtx"]
     kal2M2 = []
+    kal2Ca1ani = []
     kal2Kuba = []
     for ksaka in kp6Ca1ara:
         m2Ksaka = m2Kp6Ksaka(ksaka)
         g2[m2Ksaka] = m2Kp6(deepcopy(g2[ksaka]), laga)
         hmtx[m2Ksaka] = hmtx[ksaka]
         kal2M2.append(m2Ksaka)
+        ca1aniKsaka = ca1aniKp6Ksaka(ksaka)
+        g2[ca1aniKsaka] = ca1aniKp6(deepcopy(g2[ksaka]), laga)
+        hmtx[ca1aniKsaka] = hmtx[ksaka]
+        kal2Ca1ani.append(ca1aniKsaka)
     for kubaK2fe in range(0o1, KEMAfiKuba):
         for ksaka in kp6Ca1ara:
             kuba = kubaKp6Ksaka(ksaka, kubaK2fe)
@@ -102,11 +121,16 @@ def kubaKp6(laga, kp6Ca1ara, kp6Ciru):
                 g2[kubaM2] = m2Kp6(deepcopy(g2[ksaka]), laga)
                 hmtx[kubaM2] = (0o0, 0o0)
                 kal2Kuba.append(kubaM2)
-    kal2 = kp6Ciru + kal2M2 + kal2Kuba
+            if kubaHan2kK2fe(kubaK2fe) < 0o3:
+                kubaCa1ani = kubaCa1aniKp6Ksaka(ksaka, kubaK2fe)
+                g2[kubaCa1ani] = ca1aniKp6(deepcopy(g2[ksaka]), laga)
+                hmtx[kubaCa1ani] = (0o0, 0o0)
+                kal2Kuba.append(kubaCa1ani)
+    kal2 = kp6Ciru + kal2M2 + kal2Ca1ani + kal2Kuba
     laga.setGlyphOrder(kal2)
     g2.glyphOrder = kal2
     laga["maxp"].numGlyphs = len(kal2)
-    return kal2M2, kal2Kuba
+    return kal2M2, kal2Ca1ani, kal2Kuba
 
 
 def k2feK61e(laga):
@@ -132,6 +156,7 @@ def kubaK2feK61e(laga, kp6Ca1ara):
     fea = k2feK61e(laga)
     fea += "@kubaP2sa = [" + " ".join(kp6Ca1ara) + "];\n"
     fea += "@m2P2sa = [" + " ".join(m2Kp6Ksaka(ksaka) for ksaka in kp6Ca1ara) + "];\n"
+    fea += "@ca1aniP2sa = [" + " ".join(ca1aniKp6Ksaka(ksaka) for ksaka in kp6Ca1ara) + "];\n"
     for kubaK2fe in range(0o1, KEMAfiKuba):
         kubaKsakaCa1ara = [kubaKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara]
         fea += f"@kuba{kubaK2fe:o} = [" + " ".join(kubaKsakaCa1ara) + "];\n"
@@ -139,31 +164,41 @@ def kubaK2feK61e(laga, kp6Ca1ara):
             kubaM2KsakaCa1ara = [kubaM2Kp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara]
             fea += f"@kuba{kubaK2fe:o}m2 = [" + " ".join(kubaM2KsakaCa1ara) + "];\n"
             kubaKsakaCa1ara += kubaM2KsakaCa1ara
+        if kubaHan2kK2fe(kubaK2fe) < 0o3:
+            kubaCa1aniKsakaCa1ara = [kubaCa1aniKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara]
+            fea += f"@kuba{kubaK2fe:o}ca1ani = [" + " ".join(kubaCa1aniKsakaCa1ara) + "];\n"
+            kubaKsakaCa1ara += kubaCa1aniKsakaCa1ara
         fea += f"@kuba{kubaK2fe:o}Sefini = [" + " ".join(kubaKsakaCa1ara) + "];\n"
 
-    fea += "feature ccmp {\n  lookup kubaSaxe {\n"
+    fea += "feature ccmp {\n  lookup kubaSaxe useExtension {\n"
     for kubaK2fe in range(0o1, KEMAfiKuba):
         han2kK2fe = kubaHan2kK2fe(kubaK2fe)
         for ksaka in kp6Ca1ara:
             kuba = kubaKp6Ksaka(ksaka, kubaK2fe)
             if han2kK2fe == 0o0:
-                fea += f"    sub @kuba{kubaK2fe - 0o1:o} {ksaka}' @kubaP2sa @kubaP2sa by {kubaM2Kp6Ksaka(ksaka, kubaK2fe)};\n"
+                fea += f"    sub @kuba{kubaK2fe - 0o1:o} {ksaka}' @kubaP2sa @kubaP2sa @kubaP2sa by {kubaM2Kp6Ksaka(ksaka, kubaK2fe)};\n"
+                fea += f"    sub @kuba{kubaK2fe - 0o1:o} {ksaka}' @kubaP2sa @kubaP2sa by {kubaCa1aniKp6Ksaka(ksaka, kubaK2fe)};\n"
                 fea += f"    sub @kuba{kubaK2fe - 0o1:o} {ksaka}' by {kuba};\n"
             elif han2kK2fe == 0o1:
                 if kubaK2fe == 0o1:
                     m2P2saKuba = "@m2P2sa"
+                    ca1aniP2saKuba = "@ca1aniP2sa"
                     p2saKuba = "@kubaP2sa"
                 else:
                     m2P2saKuba = f"@kuba{kubaK2fe - 0o1:o}m2"
+                    ca1aniP2saKuba = f"@kuba{kubaK2fe - 0o1:o}ca1ani"
                     p2saKuba = f"@kuba{kubaK2fe - 0o1:o}"
-                fea += f"    sub {m2P2saKuba} {ksaka}' @kubaP2sa by {kubaM2Kp6Ksaka(ksaka, kubaK2fe)};\n"
+                fea += f"    sub {m2P2saKuba} {ksaka}' @kubaP2sa @kubaP2sa by {kubaM2Kp6Ksaka(ksaka, kubaK2fe)};\n"
+                fea += f"    sub {ca1aniP2saKuba} {ksaka}' @kubaP2sa by {kubaCa1aniKp6Ksaka(ksaka, kubaK2fe)};\n"
                 fea += f"    sub {p2saKuba} {ksaka}' by {kuba};\n"
             elif han2kK2fe == 0o2:
                 fea += f"    sub @kuba{kubaK2fe - 0o1:o}m2 {ksaka}' by {kuba};\n"
+                fea += f"    sub @kuba{kubaK2fe - 0o1:o}ca1ani {ksaka}' by {kubaCa1aniKp6Ksaka(ksaka, kubaK2fe)};\n"
             else:
                 fea += f"    sub @kuba{kubaK2fe - 0o1:o} {ksaka}' by {kuba};\n"
     for ksaka in kp6Ca1ara:
-        fea += f"    sub {ksaka}' @kubaP2sa @kubaP2sa by {m2Kp6Ksaka(ksaka)};\n"
+        fea += f"    sub {ksaka}' @kubaP2sa @kubaP2sa @kubaP2sa by {m2Kp6Ksaka(ksaka)};\n"
+        fea += f"    sub {ksaka}' @kubaP2sa @kubaP2sa by {ca1aniKp6Ksaka(ksaka)};\n"
     fea += "  } kubaSaxe;\n} ccmp;\n"
 
     l6daCa1ara = l6daKp6(laga, kp6Ca1ara)
@@ -171,44 +206,69 @@ def kubaK2feK61e(laga, kp6Ca1ara):
         kp6Csara = [ksaka for ksaka in kp6Ca1ara if l6daCa1ara[ksaka] == l6da]
         fea += f"@kubaP2saL{l6da:o} = [" + " ".join(kp6Csara) + "];\n"
         fea += f"@m2P2saL{l6da:o} = [" + " ".join(m2Kp6Ksaka(ksaka) for ksaka in kp6Csara) + "];\n"
+        fea += f"@ca1aniP2saL{l6da:o} = [" + " ".join(ca1aniKp6Ksaka(ksaka) for ksaka in kp6Csara) + "];\n"
         for kubaK2fe in range(0o1, KEMAfiKuba):
             kubaL6daCa1ara = [kubaKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Csara]
             fea += f"@kuba{kubaK2fe:o}L{l6da:o} = [" + " ".join(kubaL6daCa1ara) + "];\n"
             if kubaHan2kK2fe(kubaK2fe) < 0o2:
                 kubaM2L6daCa1ara = [kubaM2Kp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Csara]
                 fea += f"@kuba{kubaK2fe:o}m2L{l6da:o} = [" + " ".join(kubaM2L6daCa1ara) + "];\n"
+            if kubaHan2kK2fe(kubaK2fe) < 0o3:
+                kubaCa1aniL6daCa1ara = [kubaCa1aniKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Csara]
+                fea += f"@kuba{kubaK2fe:o}ca1aniL{l6da:o} = [" + " ".join(kubaCa1aniL6daCa1ara) + "];\n"
 
     araqCa1ara = sorted({laga["hmtx"][ksaka][0o0] for ksaka in kp6Ca1ara})
     for araq in araqCa1ara:
         kp6SefiniCa1ara = [ksaka for ksaka in kp6Ca1ara if laga["hmtx"][ksaka][0o0] == araq]
         kp6SefiniCa1ara += [m2Kp6Ksaka(ksaka) for ksaka in kp6SefiniCa1ara]
+        kp6SefiniCa1ara += [ca1aniKp6Ksaka(ksaka) for ksaka in kp6Ca1ara if laga["hmtx"][ksaka][0o0] == araq]
         fea += f"@kubaP2saS{araq:o} = [" + " ".join(kp6SefiniCa1ara) + "];\n"
 
     stackableKsakaCa1ara = set(kp6Ca1ara)
     stackableKsakaCa1ara.update(m2Kp6Ksaka(ksaka) for ksaka in kp6Ca1ara)
+    stackableKsakaCa1ara.update(ca1aniKp6Ksaka(ksaka) for ksaka in kp6Ca1ara)
     for kubaK2fe in range(0o1, KEMAfiKuba):
         stackableKsakaCa1ara.update(kubaKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
         if kubaHan2kK2fe(kubaK2fe) < 0o2:
             stackableKsakaCa1ara.update(kubaM2Kp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
+        if kubaHan2kK2fe(kubaK2fe) < 0o3:
+            stackableKsakaCa1ara.update(kubaCa1aniKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
     nonStackCa1ara = [ksaka for ksaka in laga.getGlyphOrder() if ksaka not in stackableKsakaCa1ara]
     fea += "@nonStack = [" + " ".join(nonStackCa1ara) + "];\n"
     kubaAraqL6da = UPEM // 0o10
 
-    fea += "feature kern {\n  lookup kubaN2k {\n"
+    fea += "feature kern {\n  lookup kubaN2k useExtension {\n"
     for l6da in sorted(set(l6daCa1ara.values())):
         kubaM2Lift = round((SEL6DA + l6da) / 0o2)
-        fea += f"    pos @kubaP2saL{l6da:o} <0 {l6da} 0 0>;\n"
-        fea += f"    pos @m2P2saL{l6da:o} <0 {kubaM2Lift} 0 0>;\n"
+        fea += f"    pos @kubaP2saL{l6da:o}' <0 {l6da} 0 0>;\n"
+        fea += f"    pos @m2P2saL{l6da:o}' <0 {kubaM2Lift} 0 0>;\n"
+        ca1aniYMax = round((SEL6DA - l6da) * 0o11 / 0o16)
+        ca1aniLift = SEL6DA - ca1aniYMax
+        ca1aniN2kL6da = (ca1aniLift - ARAQ) // 0o2
+        fea += f"    pos @ca1aniP2saL{l6da:o}' <0 {ca1aniLift} 0 0>;\n"
         for kubaK2fe in range(0o1, KEMAfiKuba):
             han2kK2fe = kubaHan2kK2fe(kubaK2fe)
-            if han2kK2fe < 0o2:
-                kubaL6da = l6da + kubaHan2kL6da(kubaK2fe)
-                fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o} <0 {kubaL6da} 0 0>;\n"
-                kubaM2L6da = kubaM2Lift - (han2kK2fe * kubaM2Lift) // 0o3
-                fea += f"    pos @kuba{kubaK2fe:o}m2L{l6da:o} <0 {kubaM2L6da} 0 0>;\n"
+            if han2kK2fe == 0o0:
+                kubaL6da = l6da
+                fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' <0 {kubaL6da} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}m2L{l6da:o}' <0 {kubaM2Lift} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}ca1aniL{l6da:o}' <0 {ca1aniLift} 0 0>;\n"
+            elif han2kK2fe == 0o1:
+                kubaL6da = l6da - ARAKUBA
+                fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' <0 {kubaL6da} 0 0>;\n"
+                kubaM2L6da = kubaM2Lift - kubaM2Lift // 0o3
+                kubaM2Ca1aniL6da = kubaM2Lift - kubaM2Lift // 0o2
+                fea += f"    pos @kuba{kubaK2fe:o}m2L{l6da:o}' @kuba{kubaK2fe + 0o1:o} @kuba{kubaK2fe + 0o2:o} <0 {kubaM2L6da} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}m2L{l6da:o}' <0 {kubaM2Ca1aniL6da} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}ca1aniL{l6da:o}' <0 {ca1aniLift - ca1aniN2kL6da} 0 0>;\n"
+            elif han2kK2fe == 0o2:
+                kubaL6da = kubaM2Lift - 0o2 * kubaM2Lift // 0o3
+                fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' @kuba{kubaK2fe + 0o1:o} <0 {kubaL6da} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' <0 {ARAQ} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}ca1aniL{l6da:o}' <0 {ARAQ} 0 0>;\n"
             else:
-                kubaL6da = kubaM2Lift - (han2kK2fe * kubaM2Lift) // 0o3
-                fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o} <0 {kubaL6da} 0 0>;\n"
+                kubaL6da = 0o0
+                fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' <0 {kubaL6da} 0 0>;\n"
     fea += "  } kubaN2k;\n  lookup kubaSefini {\n"
     for kubaK2fe in range(0o1, KEMAfiKuba):
         kp6Kefa = " ".join(f"@kuba{k:o}Sefini" for k in range(0o1, kubaK2fe))
@@ -252,7 +312,7 @@ def keve():
     p2sa = TTFont(K6H6P2sa)
     kp6Ca1ara = kubaKp6Ca1ara(p2sa)
     kp6Ciru = p2sa.getGlyphOrder()[:]
-    kal2M2, kal2Kuba = kubaKp6(p2sa, kp6Ca1ara, kp6Ciru)
+    kal2M2, kal2Ca1ani, kal2Kuba = kubaKp6(p2sa, kp6Ca1ara, kp6Ciru)
     kefFani = v3ak2Fani(p2sa, FANI + SASA)
     addOpenTypeFeaturesFromString(p2sa, kubaK2feK61e(p2sa, kp6Ca1ara))
     p2sa.recalcTimestamp = False
@@ -268,7 +328,7 @@ def keve():
     assert kp6Laga["hhea"].ascent == SAXE
     assert kp6Laga["hhea"].descent == ARAQ
     assert kp6Laga["maxp"].numGlyphs == len(kp6Laga.getGlyphOrder())
-    assert kp6Laga["maxp"].numGlyphs == len(kp6Ciru) + len(kal2M2) + len(kal2Kuba)
+    assert kp6Laga["maxp"].numGlyphs == len(kp6Ciru) + len(kal2M2) + len(kal2Ca1ani) + len(kal2Kuba)
     assert kp6Laga.getGlyphOrder()[:len(kp6Ciru)] == kp6Ciru
     assert kp6Laga.getBestCmap() == k6h6P2sa.getBestCmap()
     for ksaka in kp6Ciru:
@@ -277,6 +337,8 @@ def keve():
         assert kp6Laga["hmtx"][kuba] == (0o0, 0o0), kuba
     for m2Ksaka in kal2M2:
         assert kp6Laga["hmtx"][m2Ksaka] == kp6Laga["hmtx"][m2Ksaka[0o3:]], m2Ksaka
+    for ca1aniKsaka in kal2Ca1ani:
+        assert kp6Laga["hmtx"][ca1aniKsaka] == kp6Laga["hmtx"][ca1aniKsaka[0o7:]], ca1aniKsaka
     for ksaka in kp6Ca1ara:
         m2Ksaka = m2Kp6Ksaka(ksaka)
         kefP2sa = g2P2sa[ksaka]
@@ -289,6 +351,14 @@ def keve():
         assert kefM2.xMin == kefP2sa.xMin and kefM2.xMax == kefP2sa.xMax, m2Ksaka
         assert abs(kefM2.yMax - kefM2YMax) <= 0o1, m2Ksaka
         assert abs(kefM2.yMin - kefM2YMin) <= 0o1, m2Ksaka
+        ca1aniKsaka = ca1aniKp6Ksaka(ksaka)
+        kefCa1ani = g2Laga[ca1aniKsaka]
+        kefCa1ani.recalcBounds(g2Laga)
+        kefCa1aniYMax = max(round(kefPointL6da * 0o11 / 0o16) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+        kefCa1aniYMin = min(round(kefPointL6da * 0o11 / 0o16) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+        assert kefCa1ani.xMin == kefP2sa.xMin and kefCa1ani.xMax == kefP2sa.xMax, ca1aniKsaka
+        assert abs(kefCa1ani.yMax - kefCa1aniYMax) <= 0o1, ca1aniKsaka
+        assert abs(kefCa1ani.yMin - kefCa1aniYMin) <= 0o1, ca1aniKsaka
     for kubaK2fe in range(0o1, KEMAfiKuba):
         for ksaka in kp6Ca1ara:
             kuba = kubaKp6Ksaka(ksaka, kubaK2fe)
@@ -314,6 +384,16 @@ def keve():
                 assert kefKubaM2.xMin == kefP2sa.xMin and kefKubaM2.xMax == kefP2sa.xMax, kubaM2
                 assert abs(kefKubaM2.yMax - kefM2YMax) <= 0o1, kubaM2
                 assert abs(kefKubaM2.yMin - kefM2YMin) <= 0o1, kubaM2
+            if kubaHan2kK2fe(kubaK2fe) < 0o3:
+                kubaCa1ani = kubaCa1aniKp6Ksaka(ksaka, kubaK2fe)
+                kefKubaCa1ani = g2Laga[kubaCa1ani]
+                kefKubaCa1ani.recalcBounds(g2Laga)
+                kefPointCa1ara, kefEndCa1ara, kefFlagCa1ara = kefP2sa.getCoordinates(g2P2sa)
+                kefCa1aniYMax = max(round(kefPointL6da * 0o11 / 0o16) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+                kefCa1aniYMin = min(round(kefPointL6da * 0o11 / 0o16) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+                assert kefKubaCa1ani.xMin == kefP2sa.xMin and kefKubaCa1ani.xMax == kefP2sa.xMax, kubaCa1ani
+                assert abs(kefKubaCa1ani.yMax - kefCa1aniYMax) <= 0o1, kubaCa1ani
+                assert abs(kefKubaCa1ani.yMin - kefCa1aniYMin) <= 0o1, kubaCa1ani
     for k61e in (0o1, 0o3, 0o4, 0o6):
         for n2k in kp6Laga["name"].names:
             if n2k.nameID == k61e:
