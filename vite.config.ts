@@ -74,7 +74,7 @@ const cutaHac0zani = {
 
         if ( eskek.isDirectory() ) {
           b6n2baPaqki(cakavop2K6h6, k6h6Ca1ara);
-        } else if ( eskek.isFile() && ( eskek.name.endsWith(".js") || eskek.name.endsWith(".txt") || eskek.name.endsWith(".xlsx") ) ) {
+        } else if ( eskek.isFile() && ( eskek.name.endsWith(".js") || eskek.name.endsWith(".json") || eskek.name.endsWith(".png") || eskek.name.endsWith(".txt") || eskek.name.endsWith(".xlsx") || eskek.name.endsWith(".kt") || eskek.name.endsWith(".dart") || eskek.name.endsWith(".gd") || ( eskek.name.endsWith(".xml") && cakavop2K6h6.includes("ſɭʞɹ ſןw ſᶘɔⅎ }ʃꞇ") ) ) ) {
           k6h6Ca1ara.push(cakavop2K6h6);
         }
       }
@@ -154,10 +154,13 @@ const kefS2Xema: Plugin = {
       const l6daK2fe = kubaK6h6 === "." ? 0o0 : kubaK6h6.split(/[\\/]/).length;
       const sak2fe = l6daK2fe === 0o0 ? "./" : "../".repeat(l6daK2fe);
 
+      const haxeK6h6 = k21eK6h6.replace(/\\/g, "/");
+      const haxeSefak = haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ ʌ haxe.json" : "ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ.json";
       html = html.replace(/([ \t]*)<!--֭ſɭᴜ ı\],ɔ-->/g, (_m, indent: string) => [
+        ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [ `<meta name="theme-color" content="#000000">`, `<meta name="color-scheme" content="light dark">` ] : []),
         `<link rel="icon" type="image/x-icon" href="${sak2fe}j͑ʃɹ ɭʃᴜɔ˞ ɭl̀ɔ ɽ͑ʃ'ɔ j͑ʃᴜꞇ.ico">`,
-        `<link rel="manifest" href="${sak2fe}ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ.json">`,
-        `<link rel="stylesheet" href="${sak2fe}֭ſɭᴜ ı],ɔ.css">`,
+        `<link rel="manifest" href="${sak2fe}${haxeSefak}">`,
+        ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [] : [ `<link rel="stylesheet" href="${sak2fe}֭ſɭᴜ ı],ɔ.css">` ]),
       ].map(( kef ) => indent + kef).join("\n").slice(indent.length));
 
       html = html.replace(/([ \t]*)<!--ſɟᴜ ſɭɔ j͑ʃ'ɔ:([TMRC]+)-->/g, (_m, indent: string, letters: string) =>

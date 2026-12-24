@@ -1,25 +1,28 @@
 {
     "name": "ꞁȷ̀ɹ ſɭˬꞇᴜ ſɟɔ j͐ʃɹʞ",
     "short_name": "ꞁȷ̀ɹ ſɭˬꞇᴜ ſɟɔ j͐ʃɹʞ",
-    "start_url": "index.html",
+    "start_url": "./index.html",
     "display": "standalone",
-    "scope": ".",
+    "scope": "./",
     "description": "ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ",
     "icons": [
         {
-            "src": "ꞁȷ̀ɹ ſɭˬꞇᴜ.png",
+            "src": "ꞁȷ̀ɹ ſɭˬꞇᴜ цɔɔ.png",
             "sizes": "192x192",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
-            "src": "ꞁȷ̀ɹ ſɭˬꞇᴜ.png",
+            "src": "ꞁȷ̀ɹ ſɭˬꞇᴜ ıɔɔɔ.png",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
             "src": "ꞁȷ̀ɹ ſɭˬꞇᴜ.png",
             "sizes": "1080x1080",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         }
     ],
     "theme_color": "#ffffff",

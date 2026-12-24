@@ -2,19 +2,26 @@ const oskakefani = document.querySelectorAll("[data-oskakefani]");
 
 const ruvaS2karani = new URLSearchParams(window.location.search);
 let kxesuGawe = ruvaS2karani.get("lang") || document.documentElement.lang || "aih";
-k2regawe(kxesuGawe);
 
 function k2regawe(gawe) {
     kxesuGawe = gawe
     kocepufal(gawe)
     document.documentElement.setAttribute("lang", gawe)
     const skakefaniWes = typeof skakefani !== "undefined" ? skakefani : {};
+    const kefani = kef => skakefK2fe(skakefaniWes[gawe]?.[kef] || skakefaniWes["aih"]?.[kef] || kef);
+    document.querySelectorAll("[data-oskakefani-placeholder]").forEach(kek => {
+        const kef = kek.dataset.oskakefaniPlaceholder;
+        if ( kef ) kek.setAttribute("placeholder", kefani(kef));
+    });
+    document.querySelectorAll("[data-oskakefani-aria-label]").forEach(kek => {
+        const kef = kek.dataset.oskakefaniAriaLabel;
+        if ( kef ) kek.setAttribute("aria-label", kefani(kef));
+    });
     oskakefani.forEach(kek => {
         const kef = kek.dataset.oskakefani;
         const skakef = skakefaniWes[gawe]?.[kef];
-        const sef4kef = skakef || skakefaniWes["aih"]?.[kef] || kef;
+        const sef4kef = skakefK2fe(skakef || skakefaniWes["aih"]?.[kef] || kef);
         const k2h2Mal6xema = [ ...kek.childNodes ].filter(xaqasuKek => xaqasuKek.nodeType === Node.ELEMENT_NODE && !xaqasuKek.classList.contains("cepufalxez") && xaqasuKek.tagName !== "BR");
-        const vacepusu = [ ...kek.childNodes ].some(xaqasuKek => xaqasuKek.nodeType === Node.ELEMENT_NODE && xaqasuKek.classList.contains("cepufalxez"));
         for ( const xaqasuKek of [ ...kek.childNodes ] ) {
             if ( xaqasuKek.nodeType === Node.TEXT_NODE || xaqasuKek.classList?.contains("cepufalxez") || xaqasuKek.tagName === "BR" ) {
                 xaqasuKek.remove();
@@ -27,10 +34,11 @@ function k2regawe(gawe) {
             kek.textContent = "";
             kek.appendChild(kefKek);
         }
-        if ( vacepusu ) {
-            sakaHaxez(kefKek);
-        }
     });
+    if ( typeof vacepu === "function" ) {
+        vacepu("cepufal");
+        vacepu("aih");
+    }
     document.querySelectorAll("a").forEach(cel2f => {
         const saxeCel2f = cel2f.getAttribute("href");
         if ( !saxeCel2f || saxeCel2f.startsWith("#") ) return;
@@ -76,3 +84,5 @@ function skakefK2fe(k61e) {
     }
     return ts0ni;
 }
+
+k2regawe(kxesuGawe);

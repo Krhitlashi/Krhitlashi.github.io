@@ -161,7 +161,7 @@ function iibaThala(bana2bakano, ariiba) {
     const thalaKek = ariiba.querySelectorAll("thala");
     const huzKsakaKek = ariiba.querySelectorAll(":scope > p.ksakap2sa");
     const huzSakKek = ariiba.querySelectorAll(":scope > sak");
-    const huzCa12naKek = ariiba.querySelectorAll(":scope > a, :scope > button");
+    const huzCa12na = ariiba.querySelectorAll(":scope > a, :scope > button");
     
     if ( bana2bakano === "" ) {
         thalaKek.forEach(thala => {
@@ -181,7 +181,7 @@ function iibaThala(bana2bakano, ariiba) {
         huzSakKek.forEach(sak => {
             sak.style.display = "";
         });
-        huzCa12naKek.forEach(ca12na => {
+        huzCa12na.forEach(ca12na => {
             ca12na.style.display = "";
         });
         return;
@@ -255,7 +255,7 @@ function iibaThala(bana2bakano, ariiba) {
         }
     });
     
-    huzCa12naKek.forEach(ca12na => {
+    huzCa12na.forEach(ca12na => {
         if ( ca12na.textContent.toLowerCase().includes(bana2bakano) ) {
             ca12na.style.display = "";
         } else {
@@ -332,23 +332,23 @@ function iibaHate() {
     const cakaxaSar2bahate = document.getElementById("2bahate");
     if ( !cakaxaSar2bahate ) return;
 
-    const ca12naKek = Array.from(cakaxaSar2bahate.querySelectorAll("button"));
+    const ca12naCa1ara = Array.from(cakaxaSar2bahate.querySelectorAll("button"));
     const hat2bakano = document.getElementById("2bakano");
     const ariiba = document.querySelector("ariiba");
-    if ( !ca12naKek.length || !ariiba ) return;
+    if ( !ca12naCa1ara.length || !ariiba ) return;
 
     const sakKek = iibaSak(cakaxaSar2bahate, ariiba);
-    const sak21eni = ca12naKek.find(ca12na => ca12na.getAttribute("aria-pressed") === "true") || ca12naKek[0];
+    const sak21eni = ca12naCa1ara.find(ca12na => ca12na.getAttribute("aria-pressed") === "true") || ca12naCa1ara[0];
     let k21eniCa12na = sak21eni;
 
-    ca12naKek.forEach(cakar2ba => {
+    ca12naCa1ara.forEach(cakar2ba => {
         if ( !cakar2ba.hasAttribute("aria-pressed") ) {
             cakar2ba.setAttribute("aria-pressed", "false");
         }
 
         cakar2ba.addEventListener("click", () => {
             k21eniCa12na = cakar2ba;
-            ca12naKek.forEach(ca12na => {
+            ca12naCa1ara.forEach(ca12na => {
                 ca12na.setAttribute("aria-pressed", ca12na === cakar2ba ? "true" : "false");
             });
             if ( hat2bakano ) {

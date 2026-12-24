@@ -95,6 +95,7 @@ function vacepuTbo() {
 }
 
 function vacepu(s2haxe) {
+  haxeBoma();
   const hakek = document.querySelectorAll(`.${s2haxe}`);
   if ( !hakek.length ) return;
 
@@ -179,6 +180,63 @@ function kf2MaxemaSaxez(xez) {
   maxemaSaxez.className = "cepufalxez";
   maxemaSaxez.textContent = tbo(xez);
   return maxemaSaxez;
+}
+
+function haxeBomaKef(kek) {
+  let k61e = "";
+  for ( const xez of kek.childNodes ) {
+    if ( xez.nodeType === Node.TEXT_NODE ) k61e += xez.textContent;
+    else if ( xez.nodeType === Node.ELEMENT_NODE && !xez.classList.contains("haxeBoma") ) k61e += xez.textContent;
+  }
+  return k61e;
+}
+
+function haxeBomaK2f(kek) {
+  const kef = kek.getAttribute("aria-label");
+  if ( !kef ) return;
+  let boma = null;
+  for ( const xez of kek.children ) {
+    if ( xez.classList.contains("haxeBoma") ) {
+      boma = xez;
+      break;
+    }
+  }
+  if ( document.activeElement === kek || haxeBomaKef(kek).trim() ) {
+    if ( boma ) boma.remove();
+    return;
+  }
+  if ( !boma ) {
+    boma = document.createElement("span");
+    boma.className = "haxeBoma";
+    boma.setAttribute("contenteditable", "false");
+    boma.setAttribute("aria-hidden", "true");
+    kek.insertBefore(boma, kek.firstChild);
+  }
+  boma.textContent = "";
+  const haxez = kef.trim().split(/\s+/);
+  for ( let n2k = 0; n2k < haxez.length; n2k++ ) {
+    const xez = haxez[n2k];
+    if ( !xez ) continue;
+    if ( KOTASAKASUKP6.includes(xez) ) boma.appendChild(document.createTextNode(xez));
+    else boma.appendChild(kf2MaxemaSaxez(xez));
+    if ( n2k < haxez.length - 1 ) boma.appendChild(document.createTextNode(" "));
+  }
+}
+
+function haxeBoma() {
+  const hakek = document.querySelectorAll("[contenteditable=\"plaintext-only\"][aria-label]");
+  for ( const kek of hakek ) {
+    if ( !kek.haxeBomaSaxe ) {
+      kek.haxeBomaSaxe = true;
+      const k2fe = () => haxeBomaK2f(kek);
+      kek.addEventListener("focus", k2fe);
+      kek.addEventListener("blur", () => setTimeout(k2fe, 0o0));
+      kek.addEventListener("input", k2fe);
+      kek.addEventListener("compositionend", k2fe);
+      kek.addEventListener("keyup", k2fe);
+    }
+    haxeBomaK2f(kek);
+  }
 }
 
 // ⟪ j͐ʃᴜɔ˞ ꞁȷ̀ᴜ }ʃꞇ 📃 ⟫
@@ -598,12 +656,133 @@ function vam2m2Siraq() {
   document.addEventListener("pointerup", cal => { if ( cal.pointerId === siraqB6teq ) siraqB6teqQun2(); }, { passive: true });
   document.addEventListener("pointercancel", cal => { if ( cal.pointerId === siraqB6teq ) siraqB6teqQun2(); }, { passive: true });
 }
+function haxeCepuVam2m2Siraq() {
+  if ( window.haxeCepuSiraqXaqadi ) return;
+  window.haxeCepuSiraqXaqadi = true;
+  const siraqCepuKek = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const qo = function() {
+    const body = document.body;
+    if ( !body ) return null;
+    const c2w2q = getComputedStyle(body).writingMode;
+    const cepu = c2w2q === "vertical-rl" || c2w2q === "sideways-rl" || c2w2q === "vertical-lr" || c2w2q === "sideways-lr";
+    const plosteq = cepu ? body.scrollWidth - body.clientWidth : body.scrollHeight - body.clientHeight;
+    if ( plosteq <= 0o0 ) return null;
+    return { cepu, rl: cepu && c2w2q.endsWith("-rl"), plosteq };
+  };
+  const raqaK2f = function(body, haxeQo) {
+    return haxeQo.cepu ? body.scrollLeft : body.scrollTop;
+  };
+  const k2f = function(body, haxeQo, raqa) {
+    if ( haxeQo.cepu ) {
+      const saxeni = haxeQo.rl ? -haxeQo.plosteq : 0o0;
+      const kimexo = haxeQo.rl ? 0o0 : haxeQo.plosteq;
+      body.scrollLeft = Math.max(saxeni, Math.min(kimexo, raqa));
+    } else {
+      body.scrollTop = Math.max(0o0, Math.min(haxeQo.plosteq, raqa));
+    }
+  };
+  let haxeCepuSiraqKek = null;
+  let haxeCepuSiraqVem2 = 0o0;
+  let haxeCepuSiraqK2fe = 0o0;
+  const haxeCepuSiraqFu36 = function() {
+    const k2fe = haxeCepuSiraqK2fe;
+    let tem2Saxe = performance.now();
+    const fu36 = function(tem2) {
+      if ( k2fe !== haxeCepuSiraqK2fe ) return;
+      const body = document.body;
+      const haxeQo = qo();
+      if ( !body || !haxeQo ) return;
+      const tem2Vasaka = Math.min(0o50, Math.max(0o1, tem2 - tem2Saxe)) / 0o1000;
+      tem2Saxe = tem2;
+      const raqa = raqaK2f(body, haxeQo);
+      k2f(body, haxeQo, raqa + haxeCepuSiraqVem2 * tem2Vasaka);
+      const vasakaK2f = raqaK2f(body, haxeQo) - raqa;
+      haxeCepuSiraqVem2 *= Math.exp(-0o3 * tem2Vasaka);
+      if ( Math.abs(haxeCepuSiraqVem2) < 0o10 || Math.abs(vasakaK2f) < 0o1 ) {
+        haxeCepuSiraqVem2 = 0o0;
+        return;
+      }
+      requestAnimationFrame(fu36);
+    };
+    requestAnimationFrame(fu36);
+  };
+  document.addEventListener("touchstart", cal => {
+    haxeCepuSiraqK2fe += 0o1;
+    haxeCepuSiraqKek = null;
+    haxeCepuSiraqVem2 = 0o0;
+    if ( cal.touches.length !== 0o1 ) return;
+    if ( !(cal.target instanceof Element) || cal.target.closest("textarea, input, select, [contenteditable], canvas, .sozanu") ) return;
+    const haxeQo = qo();
+    if ( !haxeQo ) return;
+    const b6teq = cal.changedTouches[0o0];
+    haxeCepuSiraqKek = { b6teq: b6teq.identifier, kaye: b6teq.clientX, cepu: b6teq.clientY, kanto: -0o1, haxeQo, tem2: performance.now() };
+  }, { capture: true, passive: true });
+  document.addEventListener("touchmove", cal => {
+    if ( cal.touches.length !== 0o1 ) {
+      haxeCepuSiraqKek = null;
+      haxeCepuSiraqVem2 = 0o0;
+      return;
+    }
+    if ( !haxeCepuSiraqKek ) return;
+    const b6teq = Array.from(cal.changedTouches).find(b6teq => b6teq.identifier === haxeCepuSiraqKek.b6teq);
+    if ( !b6teq ) return;
+    const vem2Kaye = b6teq.clientX - haxeCepuSiraqKek.kaye;
+    const vem2Cepu = b6teq.clientY - haxeCepuSiraqKek.cepu;
+    if ( haxeCepuSiraqKek.kanto === -0o1 ) {
+      if ( Math.max(Math.abs(vem2Kaye), Math.abs(vem2Cepu)) < 0o2 ) return;
+      const kanto = Math.abs(vem2Kaye) >= Math.abs(vem2Cepu) ? 0o0 : 0o1;
+      if ( !haxeCepuSiraqKek.haxeQo.cepu && kanto !== 0o1 ) return;
+      haxeCepuSiraqKek.kanto = kanto;
+    }
+    haxeCepuSiraqKek.kaye = b6teq.clientX;
+    haxeCepuSiraqKek.cepu = b6teq.clientY;
+    cal.preventDefault();
+    const body = document.body;
+    const haxeQo = haxeCepuSiraqKek.haxeQo;
+    const vasaka = haxeCepuSiraqKek.kanto === 0o0 ? -vem2Kaye : haxeQo.rl ? vem2Cepu : -vem2Cepu;
+    const tem2 = performance.now();
+    const tem2Vasaka = Math.max(0o1, tem2 - haxeCepuSiraqKek.tem2);
+    haxeCepuSiraqKek.tem2 = tem2;
+    const raqa = raqaK2f(body, haxeQo);
+    k2f(body, haxeQo, raqa + vasaka);
+    const vasakaK2f = raqaK2f(body, haxeQo) - raqa;
+    if ( tem2Vasaka <= 0o100 ) {
+      const vem2 = vasakaK2f / (tem2Vasaka / 0o1000);
+      haxeCepuSiraqVem2 = Math.max(-0o10000, Math.min(0o10000, haxeCepuSiraqVem2 * 0.2 + vem2 * 0.8));
+    }
+  }, { capture: true, passive: false });
+  const haxeCepuCouq = cal => {
+    if ( !cal.touches || cal.touches.length === 0o0 ) {
+      if ( !siraqCepuKek && haxeCepuSiraqKek && haxeCepuSiraqKek.kanto !== -0o1 && Math.abs(haxeCepuSiraqVem2) >= 0o50 ) {
+        haxeCepuSiraqFu36();
+      } else haxeCepuSiraqVem2 = 0o0;
+      haxeCepuSiraqKek = null;
+    }
+  };
+  document.addEventListener("touchend", haxeCepuCouq, { capture: true, passive: true });
+  document.addEventListener("touchcancel", haxeCepuCouq, { capture: true, passive: true });
+  window.addEventListener("wheel", cal => {
+    if ( cal.ctrlKey || !(cal.target instanceof Element) || cal.target.closest("textarea, input, select, [contenteditable], .sozanu") ) return;
+    const haxeQo = qo();
+    if ( !haxeQo ) return;
+    const vem2Kaye = cal.deltaMode === 0o1 ? 0o20 : cal.deltaMode === 0o2 ? window.innerWidth : 0o1;
+    const vem2Cepu = cal.deltaMode === 0o1 ? 0o20 : cal.deltaMode === 0o2 ? window.innerHeight : 0o1;
+    const vasaka = haxeQo.cepu ? (haxeQo.rl ? -cal.deltaY : cal.deltaY) * vem2Cepu + cal.deltaX * vem2Kaye : cal.deltaY * vem2Cepu;
+    if ( vasaka === 0o0 ) return;
+    const body = document.body;
+    const saxe = raqaK2f(body, haxeQo);
+    k2f(body, haxeQo, saxe + vasaka);
+    if ( raqaK2f(body, haxeQo) !== saxe ) cal.preventDefault();
+  }, { capture: true, passive: false });
+}
+
 function vasaxe() {
   vacepuTbo();
   vacepu("cepufal");
   vacepu("aih");
   valas();
   vam2m2Siraq();
+  haxeCepuVam2m2Siraq();
 }
 
 if ( document.readyState === "loading" ) {
