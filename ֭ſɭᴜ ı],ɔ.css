@@ -298,11 +298,11 @@ p:has(> .cepufalxez), h1:has(> .cepufalxez), h2:has(> .cepufalxez), h3:has(> .ce
 
 /* ⟪ ſɭɔ˞ᴜ ſɭᴜ 🎩 ⟫ */
 
-.saxesukef {
+.saxesukef, .ksakaxaqa {
 	padding: var(--អារេង);
 	font-size-adjust: 0.75;
 }
-h1.saxesukef, h1.saxesukef .cepufalxez {
+h1.saxesukef, h1.saxesukef .cepufalxez, h1.ksakaxaqa, h1.ksakaxaqa .cepufalxez {
 	line-height: 2 !important;
 }
 .ksakap2sa {
@@ -311,7 +311,7 @@ h1.saxesukef, h1.saxesukef .cepufalxez {
 	align-self: center;
 	font-size-adjust: 0.625;
 }
-.saxesukef .cepufalxez {
+.saxesukef .cepufalxez, .ksakaxaqa .cepufalxez {
 	font-size-adjust: 0.75;
 	line-height: 1.75 !important;
 }
@@ -433,21 +433,6 @@ ciihii {
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
-}
-
-/* ⟪ j͑ʃ'ᴜ ŋᷠɹ ŋᷠɹ 📃 ⟫ */
-
-@media screen and (prefers-reduced-motion: no-preference) {
-	.siraqVam2m2Xaqadi .siraqVam2m2 {
-		opacity: calc(1 - var(--siraqVem2K2fe, 0) * 0.125);
-		transform: translate3d(var(--siraqVem2Kaye, 0px), var(--siraqVem2Cepu, 0px), 0) perspective(2048px) rotateX(calc(var(--siraqVem2Cepu, 0px) / 25vh * -5deg)) rotateY(calc(var(--siraqVem2Kaye, 0px) / 25vw * 5deg)) scale(calc(1 - var(--siraqVem2K2fe, 0) * 0.03125));
-		transition: none;
-	}
-	.siraqVam2m2Xaqadi .siraqVam2m2Fu36 {
-		opacity: 1;
-		transform: translate3d(0, 0, 0) perspective(2048px) rotateX(0deg) rotateY(0deg) scale(1);
-		transition: transform var(--ព្សេត្សិព៏, 0.467s) cubic-bezier(0.34, 1.4, 0.64, 1), opacity var(--ព្សេត្សិព៏, 0.467s) cubic-bezier(0.34, 1.4, 0.64, 1);
-	}
 }
 
 /* j͑ʃɜ ſɭ,ᴜ 🪷 */
@@ -624,6 +609,14 @@ p[contenteditable="plaintext-only"]:empty::before {
 	color: var(--ក្ព៏២);
 	content: attr(aria-label);
 }
+input::placeholder, textarea::placeholder {
+	color: var(--ក្ព៏២);
+	opacity: 1;
+}
+.kz2subanani {
+	color: var(--ក្ព៏២);
+	pointer-events: none;
+}
 input:hover {
 	background-color: var(--តានេក២);
 }
@@ -665,6 +658,7 @@ input[type="checkbox"], input[type="radio"] {
     transform: rotate(45deg);
 	appearance: none;
 	cursor: pointer;
+	flex-shrink: 0;
 	transition: all var(--ព្សេត្សិ) ease;
 }
 input[type="checkbox"]:before {
@@ -693,9 +687,10 @@ input[type="radio"]:checked:before {
     width: 8px;
     border-radius: 2px;
 	position: absolute;
-	right: 31.25%;
-    bottom: 31.25%;
+	top: 50%;
+	left: 50%;
     content: "";
+    transform: translate(-50%, -50%);
     transition: all var(--ព្សេត្សិព៏) ease;
 }
 label {
