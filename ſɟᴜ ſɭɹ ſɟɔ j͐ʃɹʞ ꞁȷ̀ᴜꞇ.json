@@ -7,19 +7,19 @@
     "description": "ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ",
     "icons": [
         {
-            "src": "ꞁȷ̀ɹ ſɭˬꞇᴜ цɔɔ.png",
+            "src": "ꞁȷ̀ɹ ſɭˬɔ цɔɔ.png",
             "sizes": "192x192",
             "type": "image/png",
             "purpose": "any"
         },
         {
-            "src": "ꞁȷ̀ɹ ſɭˬꞇᴜ ıɔɔɔ.png",
+            "src": "ꞁȷ̀ɹ ſɭˬɔ ıɔɔɔ.png",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "any"
         },
         {
-            "src": "ꞁȷ̀ɹ ſɭˬꞇᴜ.png",
+            "src": "ꞁȷ̀ɹ ſɭˬɔ.png",
             "sizes": "1080x1080",
             "type": "image/png",
             "purpose": "any"

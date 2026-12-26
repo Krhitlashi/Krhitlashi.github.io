@@ -1,5 +1,23 @@
 ( () => {
 	const haxeKuba = document.documentElement;
+	const haxeSaxeni = ( haxeVasaxeKek ) => {
+		if ( document.readyState === "loading" ) document.addEventListener("DOMContentLoaded", haxeVasaxeKek, { once: true });
+		else haxeVasaxeKek();
+	};
+	const haxeCa12naK2f = ( haxeKek, haxeLa3e ) => {
+		if ( !haxeKek.hasAttribute("role") ) haxeKek.setAttribute("role", "button");
+		if ( !haxeKek.hasAttribute("tabindex") ) haxeKek.setAttribute("tabindex", "0");
+		haxeKek.addEventListener("click", ( haxeSaxe ) => {
+			const haxeCa12naKek = haxeSaxe.target.closest("button, a");
+			if ( haxeCa12naKek && haxeCa12naKek !== haxeKek && haxeKek.contains(haxeCa12naKek) ) return;
+			haxeLa3e();
+		});
+		haxeKek.addEventListener("keydown", ( haxeSaxe ) => {
+			if ( haxeSaxe.target !== haxeKek || haxeSaxe.key !== "Enter" && haxeSaxe.key !== " " ) return;
+			haxeSaxe.preventDefault();
+			haxeLa3e();
+		});
+	};
 	const haxeQun2 = ( sozanuTol6 ) => {
 		document.querySelectorAll(".sozanu.a3e").forEach(( sozanu ) => {
 			if ( sozanu === sozanuTol6 ) return;
@@ -102,6 +120,7 @@
 	const haxeC2w2qSaxe = ( c2w2q, s2bana, haxeVe3aq ) => {
 		s2bana = haxeC2w2qK2fe(c2w2q, s2bana).ptama ? "rtl" : "ltr";
 		haxeS2banaK2f(document.body, c2w2q, s2bana);
+		if ( haxeCaqaxaQun2 ) haxeCaqaxaQun2();
 		const haxeSaxeKek = document.getElementById("haxeS2banaKanta");
 		if ( haxeSaxeKek ) haxeS2banaK2f(haxeSaxeKek, c2w2q, s2bana);
 		if ( haxeVe3aq ) haxeC2w2qVe3aq(c2w2q, s2bana);
@@ -142,51 +161,21 @@
 		if ( !haxeCaqaxaKek ) return;
 		const haxeCaqaxaQaqun2 = parseFloat(getComputedStyle(haxeKuba).getPropertyValue("--qaqun2_puf2")) || 0o20;
 		let haxeKekQun2 = false;
+		const haxeTapuWes = window.matchMedia("(orientation: landscape)");
 		let haxeCa1araK2f = "";
-		let haxeCaqaxaVecax2lKek = null;
 		haxeCaqaxaVecax2l = () => {
 			haxeKekQun2 = false;
-			const haxeTafal = window.innerWidth > window.innerHeight;
-			const haxeCaqaxaQo = getComputedStyle(haxeCaqaxaKek);
-			const haxeWela = parseFloat(haxeCaqaxaQo.width) || haxeCaqaxaKek.offsetWidth;
-			const haxeLha = parseFloat(haxeCaqaxaQo.height) || haxeCaqaxaKek.offsetHeight;
-			const haxeSefak = haxeCaqaxaKek.getBoundingClientRect();
-			const haxeS2banaQo = getComputedStyle(document.body);
-			const haxeQaqun2 = haxeTafal ? haxeWela : haxeLha;
-			const haxeQaqun2Puf2 = haxeQaqun2 + haxeCaqaxaQaqun2;
-			const haxeQaqun2Soza = 0o0;
-			const haxeQaqun2Ptama = haxeTafal && haxeSefak.left + haxeSefak.width / 2 > window.innerWidth / 2 ? haxeQaqun2Puf2 : 0o0;
-			const haxeQaqun2Psaz = !haxeTafal ? haxeQaqun2Puf2 : 0o0;
-			const haxeQaqun2Ctama = haxeTafal && haxeSefak.left + haxeSefak.width / 2 <= window.innerWidth / 2 ? haxeQaqun2Puf2 : 0o0;
-			const haxeKanto = haxeTafal ? haxeQaqun2Ptama > 0o0 ? "ptama" : "ctama" : "psaz";
-			const haxeC2w2q = haxeS2banaQo.writingMode || "horizontal-tb";
-			let haxeQun2Kanto = haxeC2w2q === "horizontal-tb" || haxeC2w2q === "horizontal-bt" ? "psaz" : haxeC2w2q === "vertical-rl" || haxeC2w2q === "sideways-rl" ? "ctama" : "ptama";
-			if ( haxeS2banaQo.flexDirection.endsWith("-reverse") ) {
-				if ( haxeQun2Kanto === "psaz" ) haxeQun2Kanto = "soza";
-				else if ( haxeQun2Kanto === "ctama" ) haxeQun2Kanto = "ptama";
-				else if ( haxeQun2Kanto === "ptama" ) haxeQun2Kanto = "ctama";
-			}
-			const haxeKantoS2bana = haxeKanto === haxeQun2Kanto;
-			const haxeK2f = [
-				haxeWela, haxeLha, haxeQaqun2, haxeQaqun2Puf2, haxeKantoS2bana ? 0o1 : 0o0, haxeQaqun2Soza, haxeQaqun2Ptama, haxeQaqun2Psaz, haxeQaqun2Ctama,
-				haxeKantoS2bana ? 0o0 : haxeQaqun2Soza, haxeKantoS2bana ? 0o0 : haxeQaqun2Ptama, haxeKantoS2bana ? 0o0 : haxeQaqun2Psaz, haxeKantoS2bana ? 0o0 : haxeQaqun2Ctama,
-			].join("|");
+			const haxeTapu = haxeTapuWes.matches;
+			const haxeWela = haxeCaqaxaKek.offsetWidth;
+			const haxeLha = haxeCaqaxaKek.offsetHeight;
+			const haxeK2f = [ haxeWela, haxeLha, haxeTapu ].join("|");
 			if ( haxeK2f === haxeCa1araK2f ) return;
 			haxeCa1araK2f = haxeK2f;
 			const haxeQo = haxeKuba.style;
-			haxeQo.setProperty("--caqaxak2p2Qaqun2", haxeQaqun2Puf2 + "px");
+			haxeQo.setProperty("--caqaxak2p2Qaqun2", ( haxeTapu ? haxeWela : haxeLha ) + haxeCaqaxaQaqun2 + "px");
 			haxeQo.setProperty("--caqaxak2p2Wela", haxeWela + "px");
 			haxeQo.setProperty("--caqaxak2p2Lha", haxeLha + "px");
-			haxeQo.setProperty("--caqaxak2p2SozaQaqun2", haxeQaqun2Soza + "px");
-			haxeQo.setProperty("--caqaxak2p2PtamaQaqun2", haxeQaqun2Ptama + "px");
-			haxeQo.setProperty("--caqaxak2p2PsazQaqun2", haxeQaqun2Psaz + "px");
-			haxeQo.setProperty("--caqaxak2p2CtamaQaqun2", haxeQaqun2Ctama + "px");
-			haxeQo.setProperty("--caqaxak2p2Soza", ( haxeKantoS2bana ? 0o0 : haxeQaqun2Soza ) + "px");
-			haxeQo.setProperty("--caqaxak2p2Ptama", ( haxeKantoS2bana ? 0o0 : haxeQaqun2Ptama ) + "px");
-			haxeQo.setProperty("--caqaxak2p2Psaz", ( haxeKantoS2bana ? 0o0 : haxeQaqun2Psaz ) + "px");
-			haxeQo.setProperty("--caqaxak2p2Ctama", ( haxeKantoS2bana ? 0o0 : haxeQaqun2Ctama ) + "px");
-			if ( haxeKantoS2bana ) haxeKuba.dataset.caqaxak2p2 = "true";
-			else delete haxeKuba.dataset.caqaxak2p2;
+			haxeKuba.dataset.caqaxak2p2 = haxeTapu ? "landscape" : "portrait";
 		};
 		haxeCaqaxaQun2 = () => {
 			if ( haxeKekQun2 ) return;
@@ -198,8 +187,7 @@
 		window.addEventListener("load", haxeCaqaxaQun2, { once: true });
 		if ( document.fonts && document.fonts.ready ) document.fonts.ready.then(haxeCaqaxaQun2);
 		if ( typeof ResizeObserver === "function" ) {
-			haxeCaqaxaVecax2lKek = new ResizeObserver(haxeCaqaxaQun2);
-			haxeCaqaxaVecax2lKek.observe(haxeCaqaxaKek);
+			new ResizeObserver(haxeCaqaxaQun2).observe(haxeCaqaxaKek);
 		}
 		haxeCaqaxaVecax2l();
 	};
@@ -420,20 +408,13 @@
 		haxeKekWeh2[ksaka] = haxeWeh2;
 		kek.style.setProperty("--" + ksaka, haxeWeh2);
 	};
-	const haxeKekCa1ara = () => {
-		const haxeCa1ara = [];
-		if ( document.body ) {
-			haxeCa1ara.push(document.body);
-			haxeCa1ara.push(...document.body.querySelectorAll("*"));
-		}
-		return haxeCa1ara;
-	};
+	const haxeKa5ikS2bana = ":not(.cepufalxez, .cepufalxez *, svg *, script, style, option)";
+	const haxeKekCa1ara = () => document.body ? [ document.body, ...document.body.querySelectorAll(haxeKa5ikS2bana) ] : [];
 	const haxeKa5ikVecax2l = () => {
 		haxePse12Kek.disabled = false;
 		const haxeCa1ara = [];
 		const haxeSefakWes = new Map();
 		for ( const kek of haxeKekCa1ara() ) {
-			if ( kek === haxeKuba ) continue;
 			const haxeSefak = kek.getBoundingClientRect();
 			const haxeWela = kek.offsetWidth || haxeSefak.width;
 			const haxeLha = kek.offsetHeight || haxeSefak.height;
@@ -538,6 +519,16 @@
 				if ( Math.abs(haxeSost2Sefak.left - haxeSost2Ctama) <= haxeQaqun2Sost2 && Math.abs(haxeSost2Sefak.bottom - haxeSost2Psaz) <= haxeQaqun2Sost2 ) {
 					haxeKa5ikK2f(0o3, haxeSost2Ka5ik[0o3] + Math.min(haxeKa5ikCtama, haxeKa5ikPsaz));
 				}
+				if ( haxeSost2Wes.kek.classList.contains("flak") ) {
+					if ( Math.abs(haxeSost2Sefak.left - haxeSost2Ctama) <= haxeQaqun2Sost2 ) {
+						haxeKa5ikK2f(0o0, haxeSost2Ka5ik[0o0] + haxeKa5ikCtama);
+						haxeKa5ikK2f(0o3, haxeSost2Ka5ik[0o3] + haxeKa5ikCtama);
+					}
+					if ( Math.abs(haxeSost2Sefak.right - haxeSost2Ptama) <= haxeQaqun2Sost2 ) {
+						haxeKa5ikK2f(0o1, haxeSost2Ka5ik[0o1] + haxeKa5ikPtama);
+						haxeKa5ikK2f(0o2, haxeSost2Ka5ik[0o2] + haxeKa5ikPtama);
+					}
+				}
 			}
 			const haxeK2fKa5ik = haxeXezWes.ka5ikWes.slice();
 			let haxeSaxeKa5ik = false;
@@ -581,8 +572,7 @@
 		haxeKa5ikCa1araQun2();
 		haxeKa5ikSaxe();
 	};
-	if ( document.readyState === "loading" ) document.addEventListener("DOMContentLoaded", haxeKa5ikVefal, { once: true });
-	else haxeKa5ikVefal();
+	haxeSaxeni(haxeKa5ikVefal);
 	window.addEventListener("resize", haxeKa5ikSaxe, { passive: true });
 	window.addEventListener("load", haxeKa5ikVefal, { once: true });
 	if ( document.fonts && document.fonts.ready ) document.fonts.ready.then(haxeKa5ikSaxe);
@@ -591,10 +581,10 @@
 			let haxeSaxeKa5ik = false;
 			for ( const haxeXezSaxe of haxeXezSaxeCa1ara ) {
 				for ( const haxeXez of haxeXezSaxe.addedNodes ) {
-					if ( haxeXez.nodeType !== 0o1 ) continue;
+					if ( haxeXez.nodeType !== 0o1 || !haxeXez.matches(haxeKa5ikS2bana) ) continue;
 					haxeSaxeKa5ik = true;
 					haxeKa5ikKekQun2(haxeXez);
-					for ( const haxeSost2Xez of haxeXez.querySelectorAll("*") ) haxeKa5ikKekQun2(haxeSost2Xez);
+					for ( const haxeSost2Xez of haxeXez.querySelectorAll(haxeKa5ikS2bana) ) haxeKa5ikKekQun2(haxeSost2Xez);
 				}
 			}
 			if ( haxeSaxeKa5ik ) haxeKa5ikSaxe();
@@ -615,8 +605,7 @@
 			kek.addEventListener("input", () => haxeVem2K2f(kek));
 		});
 	};
-	if ( document.readyState === "loading" ) document.addEventListener("DOMContentLoaded", haxeVem2Vasaxe, { once: true });
-	else haxeVem2Vasaxe();
+	haxeSaxeni(haxeVem2Vasaxe);
 	const haxeGaweLa3e = ( gawe ) => {
 		document.querySelectorAll("[data-gawe-saxe]").forEach(( kek ) => {
 			kek.setAttribute("aria-pressed", kek.dataset.gaweSaxe === gawe ? "true" : "false");
@@ -636,6 +625,31 @@
 		haxeCaqaxaVefal();
 		haxeCa1araSozanu();
 	};
-	if ( document.readyState === "loading" ) document.addEventListener("DOMContentLoaded", haxeVasaxe, { once: true });
-	else haxeVasaxe();
+	haxeSaxeni(haxeVasaxe);
+	const haxeKp6teVasaxe = () => {
+		document.querySelectorAll("maxema.kp6teQatahaq").forEach(( haxeKp6teQatahaq ) => {
+			if ( haxeKp6teQatahaq.dataset.kp6teQatahaqSaxeni === "true" ) return;
+			haxeKp6teQatahaq.dataset.kp6teQatahaqSaxeni = "true";
+			const haxeKp6teCa1ara = [ ...haxeKp6teQatahaq.querySelectorAll(":scope > .kp6teThala") ];
+			const haxeKp6teLa3e = ( haxeKp6te ) => {
+				haxeKp6teCa1ara.forEach(( haxeKp6teKek ) => {
+					const haxeSukfiiq = haxeKp6teKek === haxeKp6te;
+					haxeKp6teKek.classList.toggle("sukf2quthala", haxeSukfiiq);
+					haxeKp6teKek.setAttribute("aria-pressed", String(haxeSukfiiq));
+				});
+			};
+			haxeKp6teCa1ara.forEach(( haxeKp6teKek ) => {
+				haxeKp6teKek.setAttribute("aria-pressed", String(haxeKp6teKek.classList.contains("sukf2quthala")));
+				haxeCa12naK2f(haxeKp6teKek, () => haxeKp6teLa3e(haxeKp6teKek));
+			});
+		});
+	};
+	haxeSaxeni(haxeKp6teVasaxe);
+	haxeSaxeni(() => {
+		document.querySelectorAll("ca12na[aria-pressed]").forEach(( haxeCa12na ) => {
+			if ( haxeCa12na.dataset.ca12naSaxeni === "true" ) return;
+			haxeCa12na.dataset.ca12naSaxeni = "true";
+			haxeCa12naK2f(haxeCa12na, () => haxeCa12na.setAttribute("aria-pressed", String(haxeCa12na.getAttribute("aria-pressed") !== "true")));
+		});
+	});
 })();

@@ -4,10 +4,9 @@ extends RefCounted
 
 class HaxeT2l2MahaQoCa1araSak extends Node2D:
 	var haxeVefal: Callable
-	func _process(_delta: float) -> void:
+	func kf2HaxeVefal() -> void:
 		if haxeVefal.is_valid():
 			haxeVefal.call()
-
 static var haxeTafkaq: float = 0.0
 static var haxeC2w2qSaxe: StringName = &"horizontal-tb"
 static var haxeS2banaSaxe: StringName = &"ltr"
@@ -26,6 +25,7 @@ const HAXE_CAN2K_WAK: float = 7
 const HAXE_CAN2K_L6DA: float = 2
 const HAXE_CAN2K_PET: float = 2
 const HAXE_CAN2K_KA5IK: float = 1
+const HAXE_PAL6_NIITANU: int = 12
 
 const HAXE_HUNANI: Dictionary = {
 	&"t2l2_geles": Color(0, 0, 0, 1),
@@ -50,13 +50,9 @@ const HAXE_1IJE: Dictionary = {
 }
 
 const HAXE_KA5IK: Dictionary = {
-	&"ka5ik": Vector2(0.5, 0.25),
-	&"c2q": Vector2(0.5, 0.5),
-}
-
-const HAXE_KA5IK_KIMEXO: Dictionary = {
-	&"ka5ik": Vector2(3, 1),
-	&"c2q": Vector2(6, 6),
+	&"ka5ik": [ 0.5, 0.25, 3, 1 ],
+	&"c2q": [ 0.5, 0.5, 6, 6 ],
+	&"sukf2quthala": [ 0.5, 0.5, 3, 3 ],
 }
 
 const HAXE_QAQUN2: Dictionary = {
@@ -170,9 +166,34 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"column",
 		&"sefak": &"stretch",
+		&"t2l2": true,
+	},
+	&"sukf2quthala": {
+		&"ksakaLa3os": &"sukf2quthala",
+		&"weh2": &"tanek_3ohe",
+		&"weh2Saxeni": &"",
+		&"weh2C2x": &"",
+		&"kefWeh2": &"kef_geles",
+		&"kefSost2Weh2": &"",
+		&"catu5ek": &"catu5ek_1",
+		&"ka5ik": &"sukf2quthala",
+		&"ka5ikC2x": &"",
+		&"qaqun2SakSaxeni": &"qaqun2_sost2",
+		&"qaqun2SakTlakak": &"qaqun2_sost2",
+		&"qaqun2S2banaSaxeni": &"qaqun2_sost2",
+		&"qaqun2S2banaTlakak": &"qaqun2_sost2",
+		&"qaqun2": &"qaqun2_x2x2q",
+		&"pal6Sak": &"",
+		&"pal6S2bana": &"",
+		&"pal6M2m2Sak": &"",
+		&"pal6M2m2S2bana": &"",
+		&"maha": &"",
+		&"ks2bu": &"",
+		&"kanto": &"column",
+		&"sefak": &"stretch",
+		&"t2l2": true,
 	},
 	&"ca12na": {
 		&"ksakaLa3os": &"ca12na",
@@ -195,9 +216,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"56px",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"cat2ba": {
 		&"ksakaLa3os": &"cat2ba",
@@ -220,9 +241,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"ksaka": {
 		&"ksakaLa3os": &"ksaka",
@@ -245,9 +266,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"maha",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"ksakaKek": {
 		&"ksakaLa3os": &"ksakaKek",
@@ -270,9 +291,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"sak": {
 		&"ksakaLa3os": &"sak",
@@ -295,9 +316,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": false,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": false,
 	},
 	&"flak": {
 		&"ksakaLa3os": &"flak",
@@ -320,9 +341,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"column",
 		&"sefak": &"stretch",
+		&"t2l2": true,
 	},
 	&"sozanu": {
 		&"ksakaLa3os": &"sozanu",
@@ -345,9 +366,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"maha",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"column",
 		&"sefak": &"stretch",
+		&"t2l2": true,
 	},
 	&"cakaxa": {
 		&"ksakaLa3os": &"cakaxa",
@@ -370,9 +391,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"maha",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"vem2": {
 		&"ksakaLa3os": &"vem2",
@@ -395,9 +416,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"sukf2qani": {
 		&"ksakaLa3os": &"sukf2qani",
@@ -420,9 +441,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"weh2": {
 		&"ksakaLa3os": &"weh2",
@@ -445,9 +466,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"cab6tem2": {
 		&"ksakaLa3os": &"cab6tem2",
@@ -470,9 +491,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": true,
 	},
 	&"cab6tem2Kek": {
 		&"ksakaLa3os": &"cab6tem2Kek",
@@ -495,9 +516,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": false,
 		&"kanto": &"row",
 		&"sefak": &"center",
+		&"t2l2": false,
 	},
 	&"c2w2qkuba": {
 		&"ksakaLa3os": &"c2w2qkuba",
@@ -520,9 +541,9 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"row",
 		&"sefak": &"flex-start",
+		&"t2l2": true,
 	},
 	&"thalaN2tase": {
 		&"ksakaLa3os": &"thalaN2tase",
@@ -545,43 +566,27 @@ const HAXE_QO: Dictionary = {
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"maha",
 		&"ks2bu": &"",
-		&"t2l2": true,
 		&"kanto": &"column",
 		&"sefak": &"stretch",
+		&"t2l2": true,
 	},
 }
 
 static func kf2HaxeC2w2qFal1iqai(c2w2q: StringName) -> Dictionary:
 	return HAXE_C2W2Q[c2w2q]
 
+const HAXE_SOZA_K2F: Dictionary = { &"ctamasai": &"ptamasai", &"ptamasai": &"ctamasai", &"soza": &"psaz", &"psaz": &"soza" }
+
 static func kf2HaxeKantoQo(c2w2q: StringName, s2bana: StringName = &"ltr") -> Dictionary:
 	var haxeFal1iqai: Dictionary = kf2HaxeC2w2qFal1iqai(c2w2q)
-	var haxeSakSaxeni: StringName = haxeFal1iqai[&"soza"]
-	var haxeSakTlakak: StringName = haxeFal1iqai[&"psaz"]
-	if kf2HaxeC2w2qS2banaK2f(c2w2q, s2bana):
-		if haxeSakSaxeni == &"ctamasai":
-			haxeSakSaxeni = &"ptamasai"
-		elif haxeSakSaxeni == &"ptamasai":
-			haxeSakSaxeni = &"ctamasai"
-		elif haxeSakSaxeni == &"soza":
-			haxeSakSaxeni = &"psaz"
-		else:
-			haxeSakSaxeni = &"soza"
-		if haxeSakTlakak == &"ctamasai":
-			haxeSakTlakak = &"ptamasai"
-		elif haxeSakTlakak == &"ptamasai":
-			haxeSakTlakak = &"ctamasai"
-		elif haxeSakTlakak == &"soza":
-			haxeSakTlakak = &"psaz"
-		else:
-			haxeSakTlakak = &"soza"
+	var haxeK2f: bool = kf2HaxeC2w2qS2banaK2f(c2w2q, s2bana)
 	return {
 		&"c2w2q": c2w2q,
 		&"s2bana": s2bana,
 		&"sakKanto": haxeFal1iqai[&"sakKanto"],
 		&"s2banaKanto": haxeFal1iqai[&"s2banaKanto"],
-		&"sakSaxeni": haxeSakSaxeni,
-		&"sakTlakak": haxeSakTlakak,
+		&"sakSaxeni": HAXE_SOZA_K2F[haxeFal1iqai[&"soza"]] if haxeK2f else haxeFal1iqai[&"soza"],
+		&"sakTlakak": HAXE_SOZA_K2F[haxeFal1iqai[&"psaz"]] if haxeK2f else haxeFal1iqai[&"psaz"],
 		&"s2banaSaxeni": haxeFal1iqai[&"saxeni"],
 		&"s2banaTlakak": haxeFal1iqai[&"kimexo"],
 		&"tafkaq": haxeFal1iqai[&"tafkaq"],
@@ -659,12 +664,9 @@ static func kf2HaxeKantoK2fKanta(kanta: Node, c2w2q: StringName) -> void:
 	if bool(kanta.get_meta(&"haxeKantoK2f", false)) == haxeKantoK2f:
 		return
 	kanta.set_meta(&"haxeKantoK2f", haxeKantoK2f)
-	var haxeKekCa1ara: Array[Node] = kanta.get_children()
-	for haxeKek in haxeKekCa1ara:
-		kanta.remove_child(haxeKek)
-	haxeKekCa1ara.reverse()
-	for haxeKek in haxeKekCa1ara:
-		kanta.add_child(haxeKek)
+	for haxeKek in kanta.get_children():
+		kanta.move_child(haxeKek, 0)
+
 static func kf2HaxeKantoK2fKuba(malaaxema: Node, c2w2q: StringName) -> void:
 	if malaaxema is VBoxContainer:
 		kf2HaxeKantoK2fKanta(malaaxema, c2w2q)
@@ -690,7 +692,7 @@ static func kf2HaxeC2w2qKantoQoK2f(ptalu: Control, tsef: Control, c2w2q: StringN
 	haxeC2w2qSaxe = c2w2q
 	haxeS2banaSaxe = s2bana
 	kf2HaxeKantoK2fKuba(ptalu, c2w2q)
-	if c2w2q == &"horizontal-bt" or c2w2q == &"vertical-lr":
+	if kf2HaxeKantoK2f(c2w2q):
 		kf2HaxeC2w2qSiraqPsazK2f(ptalu)
 	if tsef.size.x <= 0.0 or tsef.size.y <= 0.0:
 		return
@@ -718,9 +720,10 @@ static func kf2HaxeC2w2qRl(c2w2q: StringName) -> bool:
 	return c2w2q == &"vertical-rl" or c2w2q == &"sideways-rl"
 
 static func kf2HaxeC2w2qS2banaK2f(c2w2q: StringName, s2bana: StringName) -> bool:
-	if c2w2q == &"horizontal-tb" or c2w2q == &"horizontal-bt":
-		return s2bana == &"rtl"
-	return c2w2q == &"vertical-rl" or c2w2q == &"sideways-rl"
+	return kf2HaxeC2w2qRl(c2w2q) if kf2HaxeC2w2qCepu(c2w2q) else s2bana == &"rtl"
+
+static func kf2HaxeTafkaqCepu() -> bool:
+	return haxeTafkaq == 90.0 or haxeTafkaq == 270.0
 
 static func kf2HaxeC2w2qVacepuK2f(k61e: String, c2w2q: StringName, s2bana: StringName) -> String:
 	var haxeCa1ara: PackedStringArray = kf2HaxeVacepu(k61e)
@@ -735,7 +738,7 @@ static func kf2HaxeC2w2qLaqazK2f(haxeQoK2fKek: PanelContainer, c2w2q: StringName
 		haxeQoK2fKek.remove_child(haxeKek)
 		haxeKek.queue_free()
 	var haxeQoQaqun2: int = int(float(HAXE_QAQUN2[&"qaqun2_x2x2q"]))
-	haxeQoK2fKek.custom_minimum_size = Vector2(160 if c2w2q == &"horizontal-tb" or c2w2q == &"horizontal-bt" else 320, 0)
+	haxeQoK2fKek.custom_minimum_size = Vector2(160 if not kf2HaxeC2w2qCepu(c2w2q) else 320, 0)
 	var haxeKanta: VBoxContainer = VBoxContainer.new()
 	haxeKanta.add_theme_constant_override(&"separation", haxeQoQaqun2)
 	haxeQoK2fKek.add_child(haxeKanta)
@@ -756,6 +759,8 @@ static func kf2HaxeC2w2qLaqazK2f(haxeQoK2fKek: PanelContainer, c2w2q: StringName
 	kf2HaxeKantoK2fKanta(haxeKanta, c2w2q)
 	kf2HaxeC2w2qQoK61eKubaK2f(haxeQoK2fKek, haxeTafkaq)
 
+const HAXE_K61E_WEH2_CA1ARA: Array[StringName] = [&"font_color", &"font_shadow_color", &"font_outline_color", &"font_placeholder_color", &"font_hover_color", &"font_pressed_color", &"font_focus_color", &"font_hover_pressed_color", &"font_disabled_color"]
+
 static func kf2HaxeC2w2qQoK61eCiik(tazu: Control, tafkaq: float, cepu: bool = false) -> void:
 	if tazu.has_meta(&"haxeC2w2qQoK61eCiik"):
 		return
@@ -765,22 +770,10 @@ static func kf2HaxeC2w2qQoK61eCiik(tazu: Control, tafkaq: float, cepu: bool = fa
 	tazu.set_meta(&"haxeC2w2qHagaQoPal6", tazu.get_theme_font_size(&"font_size"))
 	if cepu:
 		tazu.add_theme_font_size_override(&"font_size", 1)
-	if tazu is Label:
-		tazu.add_theme_color_override(&"font_color", Color(0, 0, 0, 0))
-		tazu.add_theme_color_override(&"font_shadow_color", Color(0, 0, 0, 0))
-		tazu.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0))
-	elif tazu is Button:
-		for haxeWeh2Ksaka in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_focus_color", &"font_hover_pressed_color", &"font_disabled_color"]:
-			tazu.add_theme_color_override(haxeWeh2Ksaka, Color(0, 0, 0, 0))
-	elif tazu is LineEdit:
-		tazu.add_theme_color_override(&"font_color", Color(0, 0, 0, 0))
-		tazu.add_theme_color_override(&"font_placeholder_color", Color(0, 0, 0, 0))
-	elif tazu is TextEdit:
-		tazu.add_theme_color_override(&"font_color", Color(0, 0, 0, 0))
-		tazu.add_theme_color_override(&"font_placeholder_color", Color(0, 0, 0, 0))
-	var haxeSozanuKekRuva: GDScript = preload("res://ſɭɘэ ɭʃɔ ſɭɹ ſןɹ.gd")
+	for haxeWeh2Ksaka in HAXE_K61E_WEH2_CA1ARA:
+		tazu.add_theme_color_override(haxeWeh2Ksaka, Color.TRANSPARENT)
 	var haxeSozanuKek: Control = Control.new()
-	haxeSozanuKek.set_script(haxeSozanuKekRuva)
+	haxeSozanuKek.set_script(preload("res://ſɭɘэ ɭʃɔ ſɭɹ ſןɹ.gd"))
 	haxeSozanuKek.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	haxeSozanuKek.set_meta(&"haxeC2w2qQoK61eSozanuKek", true)
 	haxeSozanuKek.set(&"haxe1iq", tazu)
@@ -789,39 +782,26 @@ static func kf2HaxeC2w2qQoK61eCiik(tazu: Control, tafkaq: float, cepu: bool = fa
 	tazu.add_child(haxeSozanuKek)
 	haxeSozanuKek.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+static func _kf2HaxeQoK61eCiikKuba(malaaxema: Node, tafkaq: float, cepu: bool) -> void:
+	if malaaxema.has_meta(&"haxeC2w2qQoK61eSozanuKek"):
+		return
+	if malaaxema is Label or malaaxema is Button or malaaxema is LineEdit or malaaxema is TextEdit:
+		kf2HaxeC2w2qQoK61eCiik(malaaxema, tafkaq, cepu)
+	for haxeQoKek in malaaxema.get_children():
+		_kf2HaxeQoK61eCiikKuba(haxeQoKek, tafkaq, cepu)
+
 static func kf2HaxeC2w2qQoK61eKubaK2f(malaaxema: Node, tafkaq: float = -1.0) -> void:
 	var haxeQoTafkaq: float = haxeTafkaq if tafkaq < 0.0 else tafkaq
-	var haxeRtlTafal: bool = (haxeQoTafkaq == 0.0 or haxeQoTafkaq == 180.0) and HaxeWeh2.haxeS2banaSaxe == &"rtl"
-	if haxeQoTafkaq != 90.0 and haxeQoTafkaq != 270.0 and not haxeRtlTafal:
-		return
-	if malaaxema is Control and not malaaxema.has_meta(&"haxeC2w2qQoK61eSozanuKek"):
-		if malaaxema is Label or malaaxema is Button or malaaxema is OptionButton or malaaxema is LineEdit or malaaxema is TextEdit:
-			kf2HaxeC2w2qQoK61eCiik(malaaxema, haxeQoTafkaq)
-	for haxeQoKek in malaaxema.get_children():
-		if haxeQoKek.has_meta(&"haxeC2w2qQoK61eSozanuKek"):
-			continue
-		kf2HaxeC2w2qQoK61eKubaK2f(haxeQoKek, haxeQoTafkaq)
+	if haxeQoTafkaq == 90.0 or haxeQoTafkaq == 270.0 or haxeS2banaSaxe == &"rtl":
+		_kf2HaxeQoK61eCiikKuba(malaaxema, haxeQoTafkaq, false)
 
 static func kf2HaxeC2w2qQoK61eKubaCepuK2f(malaaxema: Node) -> void:
-	if malaaxema is Control and not malaaxema.has_meta(&"haxeC2w2qQoK61eSozanuKek"):
-		if malaaxema is Label or malaaxema is Button or malaaxema is OptionButton or malaaxema is LineEdit or malaaxema is TextEdit:
-			kf2HaxeC2w2qQoK61eCiik(malaaxema, 0.0, true)
-	for haxeQoKek in malaaxema.get_children():
-		if haxeQoKek.has_meta(&"haxeC2w2qQoK61eSozanuKek"):
-			continue
-		kf2HaxeC2w2qQoK61eKubaCepuK2f(haxeQoKek)
+	_kf2HaxeQoK61eCiikKuba(malaaxema, 0.0, true)
 
 static func kf2HaxeKs2buWeh2(haxe1ijesai: bool) -> Color:
 	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
-	var haxeQoSoza: Color = haxeSkexa[&"tanek_c2c2he"]
 	var haxePsaz: Color = haxeSkexa[&"t2l2_w2d2"]
-	var haxeW2d2: float = haxeQoSoza.a + haxePsaz.a * (1.0 - haxeQoSoza.a)
-	if haxeW2d2 <= 0.0:
-		return Color(0, 0, 0, 0)
-	var haxeWela: float = (haxeQoSoza.r * haxeQoSoza.a + haxePsaz.r * haxePsaz.a * (1.0 - haxeQoSoza.a)) / haxeW2d2
-	var haxeLha: float = (haxeQoSoza.g * haxeQoSoza.a + haxePsaz.g * haxePsaz.a * (1.0 - haxeQoSoza.a)) / haxeW2d2
-	var haxeC2s2k: float = (haxeQoSoza.b * haxeQoSoza.a + haxePsaz.b * haxePsaz.a * (1.0 - haxeQoSoza.a)) / haxeW2d2
-	return Color(haxeWela, haxeLha, haxeC2s2k, haxeW2d2)
+	return haxePsaz.blend(haxeSkexa[&"tanek_c2c2he"])
 
 static func kf2HaxeQoWeh2(qo: Dictionary, haxe1ijesai: bool) -> Color:
 	if qo[&"ks2bu"] != &"":
@@ -830,30 +810,36 @@ static func kf2HaxeQoWeh2(qo: Dictionary, haxe1ijesai: bool) -> Color:
 	return haxeSkexa[qo[&"weh2"]]
 
 static func kf2HaxeKa5ikPal6(ka5ik: StringName, haxeQoPal6: Vector2, haxeRupa: bool = false) -> Vector2:
-	var haxePal6 = HAXE_KA5IK[ka5ik]
-	var haxeKekQoCsara: Array = haxePal6 if typeof(haxePal6) == TYPE_ARRAY else [haxePal6.x, haxePal6.y] if typeof(haxePal6) == TYPE_VECTOR2 else [float(haxePal6), float(haxePal6)]
+	var haxePal6: Array = HAXE_KA5IK[ka5ik]
 	var haxePuf2: float = float(HAXE_QAQUN2[&"qaqun2_puf2"])
-	var haxeTlakak: Vector2 = HAXE_KA5IK_KIMEXO[ka5ik]
-	var haxeQoHat: float = maxf(minf(haxeQoPal6.x, haxeQoPal6.y), 0.0)
-	var haxeR1: float = minf(haxeQoHat * float(haxeKekQoCsara[0]), haxePuf2 * haxeTlakak.x)
-	var haxeR2: float = minf(haxeQoHat * float(haxeKekQoCsara[1] if haxeKekQoCsara.size() > 1 else haxeKekQoCsara[0]), haxePuf2 * haxeTlakak.y)
-	if not haxeRupa and (haxeTafkaq == 90.0 or haxeTafkaq == 270.0):
+	var haxeSefiniAla: bool = haxeQoPal6.x > 0.0 and haxeQoPal6.x < INF
+	var haxeL6daAla: bool = haxeQoPal6.y > 0.0 and haxeQoPal6.y < INF
+	var haxeQoHat: float = minf(haxeQoPal6.x, haxeQoPal6.y) if haxeSefiniAla and haxeL6daAla else (haxeQoPal6.x if haxeSefiniAla else (haxeQoPal6.y if haxeL6daAla else 0.0))
+	var haxeR1: float = minf(haxeQoHat * float(haxePal6[0]), haxePuf2 * float(haxePal6[2]))
+	var haxeR2: float = minf(haxeQoHat * float(haxePal6[1]), haxePuf2 * float(haxePal6[3]))
+	if not haxeRupa and kf2HaxeTafkaqCepu():
 		return Vector2(haxeR2, haxeR1)
 	return Vector2(haxeR1, haxeR2)
 
 static func kf2HaxeRupaKa5ikPal6(ka5ik: StringName, haxeQoPal6: Vector2) -> Vector2:
-	var haxePal6 = HAXE_KA5IK[ka5ik]
-	var haxeKekQoCsara: Array = haxePal6 if typeof(haxePal6) == TYPE_ARRAY else [haxePal6.x, haxePal6.y] if typeof(haxePal6) == TYPE_VECTOR2 else [float(haxePal6), float(haxePal6)]
-	var haxePuf2: float = float(HAXE_QAQUN2[&"qaqun2_puf2"])
-	var haxeTlakak: Vector2 = HAXE_KA5IK_KIMEXO[ka5ik]
-	var haxeQoHat: float = maxf(minf(haxeQoPal6.x, haxeQoPal6.y), 0.0)
-	var haxeR1: float = minf(haxeQoHat * float(haxeKekQoCsara[0]), haxePuf2 * haxeTlakak.x)
-	var haxeR2: float = minf(haxeQoHat * float(haxeKekQoCsara[1] if haxeKekQoCsara.size() > 1 else haxeKekQoCsara[0]), haxePuf2 * haxeTlakak.y)
-	return Vector2(haxeR1, haxeR2)
+	return kf2HaxeKa5ikPal6(ka5ik, haxeQoPal6, true)
 
-static func kf2HaxeKa5ikQoKa5ikHat(ka5ik: StringName, haxeQoPal6: Vector2, haxeRupa: bool = false) -> Array:
+static func kf2HaxeKa5ikQoKa5ikHat(ka5ik: StringName, haxeQoPal6: Vector2, haxeRupa: bool = false) -> Vector4:
 	var haxePal6: Vector2 = kf2HaxeKa5ikPal6(ka5ik, haxeQoPal6, haxeRupa)
-	return [float(haxePal6.x), float(haxePal6.y), float(haxePal6.x), float(haxePal6.y)]
+	return Vector4(haxePal6.x, haxePal6.y, haxePal6.x, haxePal6.y)
+
+static func kf2HaxeKa5ikKubaQo(kuba: StyleBoxFlat) -> Vector4:
+	return Vector4(kuba.corner_radius_top_left, kuba.corner_radius_top_right, kuba.corner_radius_bottom_right, kuba.corner_radius_bottom_left)
+
+static func kf2HaxeKa5ikK2f(kuba: StyleBoxFlat, haxeKa5ik: Vector4) -> bool:
+	var haxePal6: Vector4 = haxeKa5ik.round()
+	if kf2HaxeKa5ikKubaQo(kuba) == haxePal6:
+		return false
+	kuba.corner_radius_top_left = int(haxePal6.x)
+	kuba.corner_radius_top_right = int(haxePal6.y)
+	kuba.corner_radius_bottom_right = int(haxePal6.z)
+	kuba.corner_radius_bottom_left = int(haxePal6.w)
+	return true
 
 static func kf2HaxeGodotQoT2l2Kek(malaaxema: Node) -> int:
 	var haxeQoT2l2Kek: int = 0
@@ -879,28 +865,11 @@ static func kf2HaxeKa5ikSiigawe(tazu: Control, kuba: StyleBoxFlat, ka5ik: String
 	if tazu == null or not is_instance_valid(tazu):
 		return
 	var haxeN2kQo: int = tazu.get_instance_id()
-	var haxeAraq: Dictionary = HaxeWeh2.haxeKa5ikQoVepabok.get(haxeN2kQo, {})
-	if haxeAraq.is_empty():
-		haxeAraq = { &"tazu": weakref(tazu), &"kxawaCsara": [], &"habatajii": -1 }
-		HaxeWeh2.haxeKa5ikQoVepabok[haxeN2kQo] = haxeAraq
-		tazu.resized.connect(func() -> void:
-			HaxeWeh2.kf2HaxeKa5ikSaxeniK2fe()
-		)
-	var haxeNatakatomasai: Array = haxeAraq[&"kxawaCsara"]
-	var haxeSakKekN2k: int = -1
-	for haxeN2k in range(haxeNatakatomasai.size()):
-		if haxeNatakatomasai[haxeN2k][&"kuba"] == kuba:
-			haxeSakKekN2k = haxeN2k
-			break
-	if haxeSakKekN2k < 0:
-		haxeNatakatomasai.append({ &"kuba": kuba, &"skexa": ka5ik, &"rupa": haxeRupa })
-		haxeSakKekN2k = haxeNatakatomasai.size() - 1
-	else:
-		haxeNatakatomasai[haxeSakKekN2k][&"skexa"] = ka5ik
-		haxeNatakatomasai[haxeSakKekN2k][&"rupa"] = haxeRupa
-	if int(haxeAraq[&"habatajii"]) < 0:
-		haxeAraq[&"habatajii"] = haxeSakKekN2k
-	HaxeWeh2.kf2HaxeKa5ikSaxeniK2fe()
+	if not haxeKa5ikQoVepabok.has(haxeN2kQo):
+		haxeKa5ikQoVepabok[haxeN2kQo] = { &"tazu": weakref(tazu), &"kxawaCsara": [] }
+		tazu.resized.connect(kf2HaxeKa5ikSaxeniK2fe)
+	haxeKa5ikQoVepabok[haxeN2kQo][&"kxawaCsara"].append({ &"kuba": weakref(kuba), &"skexa": ka5ik, &"rupa": haxeRupa })
+	kf2HaxeKa5ikSaxeniK2fe()
 
 static func kf2HaxeKa5ikQaqun2Pal6(tazu: Control) -> Control:
 	var haxeQaqun2Pal6: Control = tazu
@@ -915,132 +884,80 @@ static func kf2HaxeKa5ikQaqun2Pal6(tazu: Control) -> Control:
 	return haxeTafkaqKek if haxeTafkaqKek != null else haxeQaqun2Pal6
 
 static func kf2HaxeKa5ikQoQun2() -> void:
-	var haxeCatlaqCsara: Array = HaxeWeh2.haxeKa5ikQoVepabok.keys()
-	var haxeAraqHat: Array = []
-	for haxeCatlaq in haxeCatlaqCsara:
-		var haxeAraq: Dictionary = HaxeWeh2.haxeKa5ikQoVepabok[haxeCatlaq]
+	var haxeAraqHat: Array[Dictionary] = []
+	var haxeAraqK2fQoQoK2fKek: Dictionary = {}
+	for haxeCatlaq in haxeKa5ikQoVepabok.keys():
+		var haxeAraq: Dictionary = haxeKa5ikQoVepabok[haxeCatlaq]
 		var haxeQoK2fKek: Control = haxeAraq[&"tazu"].get_ref() as Control
-		if haxeQoK2fKek == null or not is_instance_valid(haxeQoK2fKek):
-			HaxeWeh2.haxeKa5ikQoVepabok.erase(haxeCatlaq)
+		if haxeQoK2fKek == null:
+			haxeKa5ikQoVepabok.erase(haxeCatlaq)
 			continue
-		if not haxeQoK2fKek.is_inside_tree() or haxeQoK2fKek.size.x <= 0.0 or haxeQoK2fKek.size.y <= 0.0:
-			continue
-		var haxeSost2: int = int(haxeAraq[&"habatajii"])
+		haxeAraq[&"kxawaCsara"] = haxeAraq[&"kxawaCsara"].filter(func(haxeXiila: Dictionary) -> bool: return haxeXiila[&"kuba"].get_ref() != null)
 		var haxeNatakatomasai: Array = haxeAraq[&"kxawaCsara"]
-		if haxeSost2 < 0 or haxeSost2 >= haxeNatakatomasai.size():
-			continue
-		var haxeXiila: Dictionary = haxeNatakatomasai[haxeSost2]
 		var haxeQoPal6: Vector2 = haxeQoK2fKek.size
-		var haxeKuba: StyleBoxFlat = haxeXiila[&"kuba"]
-		var haxeQaqun2Pal6: Control = HaxeWeh2.kf2HaxeKa5ikQaqun2Pal6(haxeQoK2fKek)
-		var haxeXf: Transform2D = haxeQaqun2Pal6.get_global_transform().affine_inverse() * haxeQoK2fKek.get_global_transform()
-		haxeAraqHat.append({
+		if haxeNatakatomasai.is_empty() or not haxeQoK2fKek.is_inside_tree() or haxeQoPal6.x <= 0.0 or haxeQoPal6.y <= 0.0:
+			continue
+		var haxeXiila: Dictionary = haxeNatakatomasai[0]
+		var haxeKuba: StyleBoxFlat = haxeXiila[&"kuba"].get_ref()
+		var haxeXf: Transform2D = kf2HaxeKa5ikQaqun2Pal6(haxeQoK2fKek).get_global_transform().affine_inverse() * haxeQoK2fKek.get_global_transform()
+		var haxeRaqa: Rect2 = Rect2(haxeXf.origin, haxeQoPal6)
+		var haxeSak: Dictionary = {
 			&"control": haxeQoK2fKek,
 			&"kxawaCsara": haxeNatakatomasai,
-			&"habatajii": haxeSost2,
-			&"size": haxeQoPal6,
-			&"raqa": Rect2(haxeXf.origin, haxeQoPal6),
-			&"margin": Vector4(haxeKuba.content_margin_left, haxeKuba.content_margin_top, haxeKuba.content_margin_right, haxeKuba.content_margin_bottom),
-			&"ciina": HaxeWeh2.kf2HaxeGodotQoT2l2Kek(haxeQoK2fKek),
+			&"raqa": haxeRaqa,
+			&"bana": haxeRaqa.grow_individual(-haxeKuba.content_margin_left, -haxeKuba.content_margin_top, -haxeKuba.content_margin_right, -haxeKuba.content_margin_bottom),
+			&"ciina": kf2HaxeGodotQoT2l2Kek(haxeQoK2fKek),
 			&"visible": haxeQoK2fKek.is_visible_in_tree() and haxeQoK2fKek.modulate.a > 0.0,
-			&"k2feKek": HaxeWeh2.kf2HaxeKa5ikQoKa5ikHat(haxeXiila[&"skexa"], haxeQoPal6, haxeXiila[&"rupa"]),
-		})
-	if haxeAraqHat.is_empty():
-		return
-	haxeAraqHat.sort_custom(func(haxeA: Dictionary, haxeB: Dictionary) -> bool: return int(haxeA[&"ciina"]) > int(haxeB[&"ciina"]) )
-	var haxeAraqK2fQoQoK2fKek: Dictionary = {}
+			&"k2feKek": kf2HaxeKa5ikQoKa5ikHat(haxeXiila[&"skexa"], haxeQoPal6, haxeXiila[&"rupa"]),
+			&"tsiizo": [],
+		}
+		haxeAraqHat.append(haxeSak)
+		haxeAraqK2fQoQoK2fKek[haxeQoK2fKek] = haxeSak
+	haxeAraqHat.sort_custom(func(haxeA: Dictionary, haxeB: Dictionary) -> bool: return haxeA[&"ciina"] > haxeB[&"ciina"])
 	for haxeSak in haxeAraqHat:
-		haxeAraqK2fQoQoK2fKek[haxeSak[&"control"].get_instance_id()] = haxeSak
-	var haxePiica: Dictionary = {}
-	for haxeSak in haxeAraqHat:
-		var haxeAlaHat: bool = false
-		for haxeR in haxeSak[&"k2feKek"]:
-			if float(haxeR) > 0.0:
-				haxeAlaHat = true
-		if not haxeAlaHat:
+		if not haxeSak[&"visible"] or haxeSak[&"k2feKek"] == Vector4.ZERO:
 			continue
 		var haxeKubaP6zuk: Node = haxeSak[&"control"].get_parent()
 		while haxeKubaP6zuk != null:
-			var haxeKubaP6zukN2kQo: int = haxeKubaP6zuk.get_instance_id()
-			if haxeAraqK2fQoQoK2fKek.has(haxeKubaP6zukN2kQo):
-				if not haxePiica.has(haxeKubaP6zukN2kQo):
-					haxePiica[haxeKubaP6zukN2kQo] = []
-				haxePiica[haxeKubaP6zukN2kQo].append(haxeSak)
+			if haxeAraqK2fQoQoK2fKek.has(haxeKubaP6zuk):
+				haxeAraqK2fQoQoK2fKek[haxeKubaP6zuk][&"tsiizo"].append(haxeSak)
 			haxeKubaP6zuk = haxeKubaP6zuk.get_parent()
-	var haxeTol: float = 2.0
-	for haxeN2k in range(haxeAraqHat.size()):
-		var haxeSak: Dictionary = haxeAraqHat[haxeN2k]
-		if not bool(haxeSak[&"visible"]):
-			continue
-		var haxeQoKa5ikKek: Array = haxeSak[&"k2feKek"]
-		var haxeAlaHat: bool = false
-		for haxeR in haxeQoKa5ikKek:
-			if float(haxeR) > 0.0:
-				haxeAlaHat = true
-		if not haxeAlaHat:
-			continue
-		var haxeQoK2fKek: Control = haxeSak[&"control"]
-		var haxeWelaLha: Rect2 = haxeSak[&"raqa"]
-		var haxeQaqun2Kuba: Vector4 = haxeSak[&"margin"]
-		var haxeQoHunaniCtama: float = haxeWelaLha.position.x + haxeQaqun2Kuba.x
-		var haxeQoHunaniQoSoza: float = haxeWelaLha.position.y + haxeQaqun2Kuba.y
-		var haxeQoHunaniPtama: float = haxeWelaLha.end.x - haxeQaqun2Kuba.z
-		var haxeQoHunaniPsaz: float = haxeWelaLha.end.y - haxeQaqun2Kuba.w
-		var haxeSakN2kQo: int = haxeQoK2fKek.get_instance_id()
-		if not haxePiica.has(haxeSakN2kQo):
-			continue
-		var haxeSaxeKekCsara: Array = haxePiica[haxeSakN2kQo]
-		var haxeTlakak: Array = [-1.0, -1.0, -1.0, -1.0]
-		for haxeAlaKek in haxeSaxeKekCsara:
-			if not bool(haxeAlaKek[&"visible"]):
-				continue
-			var haxeAlaKekQoKa5ikKek: Array = haxeAlaKek[&"k2feKek"]
-			var haxeAlaKekAlaHat: bool = false
-			for haxeR in haxeAlaKekQoKa5ikKek:
-				if float(haxeR) > 0.0:
-					haxeAlaKekAlaHat = true
-			if not haxeAlaKekAlaHat:
-				continue
-			var haxeOWelaLha: Rect2 = haxeAlaKek[&"raqa"]
-			var haxeDxCtama: float = haxeOWelaLha.position.x - haxeWelaLha.position.x
-			var haxeDxPtama: float = haxeWelaLha.end.x - haxeOWelaLha.end.x
-			var haxeDyQoSoza: float = haxeOWelaLha.position.y - haxeWelaLha.position.y
-			var haxeDyPsaz: float = haxeWelaLha.end.y - haxeOWelaLha.end.y
-			if absf(haxeOWelaLha.position.x - haxeQoHunaniCtama) <= haxeTol and absf(haxeOWelaLha.position.y - haxeQoHunaniQoSoza) <= haxeTol:
-				haxeTlakak[0] = maxf(float(haxeTlakak[0]), float(haxeAlaKekQoKa5ikKek[0]) + minf(haxeDxCtama, haxeDyQoSoza))
-			if absf(haxeOWelaLha.end.x - haxeQoHunaniPtama) <= haxeTol and absf(haxeOWelaLha.position.y - haxeQoHunaniQoSoza) <= haxeTol:
-				haxeTlakak[1] = maxf(float(haxeTlakak[1]), float(haxeAlaKekQoKa5ikKek[1]) + minf(haxeDxPtama, haxeDyQoSoza))
-			if absf(haxeOWelaLha.end.x - haxeQoHunaniPtama) <= haxeTol and absf(haxeOWelaLha.end.y - haxeQoHunaniPsaz) <= haxeTol:
-				haxeTlakak[2] = maxf(float(haxeTlakak[2]), float(haxeAlaKekQoKa5ikKek[2]) + minf(haxeDxPtama, haxeDyPsaz))
-			if absf(haxeOWelaLha.position.x - haxeQoHunaniCtama) <= haxeTol and absf(haxeOWelaLha.end.y - haxeQoHunaniPsaz) <= haxeTol:
-				haxeTlakak[3] = maxf(float(haxeTlakak[3]), float(haxeAlaKekQoKa5ikKek[3]) + minf(haxeDxCtama, haxeDyPsaz))
-		for haxeC in range(4):
-			if float(haxeTlakak[haxeC]) >= 0.0 and float(haxeTlakak[haxeC]) < float(haxeQoKa5ikKek[haxeC]):
-				haxeQoKa5ikKek[haxeC] = haxeTlakak[haxeC]
 	for haxeSak in haxeAraqHat:
+		if haxeSak[&"visible"] and not haxeSak[&"tsiizo"].is_empty():
+			haxeSak[&"k2feKek"] = _kf2HaxeKa5ikTsiizoK2f(haxeSak)
 		var haxeQoK2fKek: Control = haxeSak[&"control"]
 		var haxeNatakatomasai: Array = haxeSak[&"kxawaCsara"]
-		var haxeSost2: int = int(haxeSak[&"habatajii"])
-		var haxeQoPal6: Vector2 = haxeSak[&"size"]
-		var haxeK2feCsara: Array = haxeSak[&"k2feKek"]
-		for haxeTi in range(haxeNatakatomasai.size()):
-			var haxeSakKek: Dictionary = haxeNatakatomasai[haxeTi]
-			var haxePal6: Vector2 = kf2HaxeKa5ikPal6(haxeSakKek[&"skexa"], haxeQoPal6, haxeSakKek[&"rupa"]) 
-			var haxeQoKa5ikCsara: Array = [float(haxePal6.x), float(haxePal6.y), float(haxePal6.x), float(haxePal6.y)]
-			if haxeTi == haxeSost2:
-				haxeQoKa5ikCsara = haxeK2feCsara
-			var haxeR0: int = int(round(float(haxeQoKa5ikCsara[0])))
-			var haxeR1: int = int(round(float(haxeQoKa5ikCsara[1])))
-			var haxeR2: int = int(round(float(haxeQoKa5ikCsara[2])))
-			var haxeR3: int = int(round(float(haxeQoKa5ikCsara[3])))
-			var haxeKuba: StyleBoxFlat = haxeSakKek[&"kuba"]
-			if haxeKuba.corner_radius_top_left != haxeR0 or haxeKuba.corner_radius_top_right != haxeR1 or haxeKuba.corner_radius_bottom_right != haxeR2 or haxeKuba.corner_radius_bottom_left != haxeR3:
-				haxeKuba.corner_radius_top_left = haxeR0
-				haxeKuba.corner_radius_top_right = haxeR1
-				haxeKuba.corner_radius_bottom_right = haxeR2
-				haxeKuba.corner_radius_bottom_left = haxeR3
-				haxeKuba.emit_changed()
-		haxeQoK2fKek.queue_redraw()
+		var haxeKekQo: bool = false
+		for haxeN2k in haxeNatakatomasai.size():
+			var haxeXiila: Dictionary = haxeNatakatomasai[haxeN2k]
+			var haxeKa5ik: Vector4 = haxeSak[&"k2feKek"] if haxeN2k == 0 else kf2HaxeKa5ikQoKa5ikHat(haxeXiila[&"skexa"], haxeQoK2fKek.size, haxeXiila[&"rupa"])
+			haxeKekQo = kf2HaxeKa5ikK2f(haxeXiila[&"kuba"].get_ref(), haxeKa5ik) or haxeKekQo
+		if haxeKekQo:
+			haxeQoK2fKek.queue_redraw()
+
+static func _kf2HaxeKa5ikTsiizoK2f(haxeSak: Dictionary) -> Vector4:
+	const HAXE_TOL: float = 2.0
+	var haxeRaqa: Rect2 = haxeSak[&"raqa"]
+	var haxeBana: Rect2 = haxeSak[&"bana"]
+	var haxeKa5ik: Vector4 = haxeSak[&"k2feKek"]
+	var haxeTlakak: Vector4 = Vector4(-1.0, -1.0, -1.0, -1.0)
+	for haxeAlaKek in haxeSak[&"tsiizo"]:
+		var haxeKek: Rect2 = haxeAlaKek[&"raqa"]
+		var haxeKa5ikKek: Vector4 = haxeAlaKek[&"k2feKek"]
+		for haxeN2k in 4:
+			var haxeCtama: bool = haxeN2k == 0 or haxeN2k == 3
+			var haxeQoSoza: bool = haxeN2k < 2
+			var haxeBanaTapu: float = haxeKek.position.x - haxeBana.position.x if haxeCtama else haxeBana.end.x - haxeKek.end.x
+			var haxeBanaCepu: float = haxeKek.position.y - haxeBana.position.y if haxeQoSoza else haxeBana.end.y - haxeKek.end.y
+			if absf(haxeBanaTapu) > HAXE_TOL or absf(haxeBanaCepu) > HAXE_TOL:
+				continue
+			var haxeTapu: float = haxeKek.position.x - haxeRaqa.position.x if haxeCtama else haxeRaqa.end.x - haxeKek.end.x
+			var haxeCepu: float = haxeKek.position.y - haxeRaqa.position.y if haxeQoSoza else haxeRaqa.end.y - haxeKek.end.y
+			haxeTlakak[haxeN2k] = maxf(haxeTlakak[haxeN2k], haxeKa5ikKek[haxeN2k] + minf(haxeTapu, haxeCepu))
+	for haxeN2k in 4:
+		if haxeTlakak[haxeN2k] >= 0.0:
+			haxeKa5ik[haxeN2k] = minf(haxeKa5ik[haxeN2k], haxeTlakak[haxeN2k])
+	return haxeKa5ik
 
 static func kf2HaxeQoSozanuQo(kanto: StringName) -> StringName:
 	if kanto == &"soza": return &"cakaxa"
@@ -1048,17 +965,16 @@ static func kf2HaxeQoSozanuQo(kanto: StringName) -> StringName:
 	return &"sozanu"
 
 static func kf2HaxeQoSozanuQoQaqun2() -> float: return float(HAXE_QAQUN2[&"qaqun2_puf2"])
-static func kf2HaxeQoSozanuKantoS2bana() -> float: return float(HAXE_QAQUN2[&"qaqun2_puf2"]) * 3.0
+static func kf2HaxeQoSozanuKantoS2bana() -> float: return float(HAXE_QAQUN2[&"qaqun2_puf2"]) * 7.0
 static func kf2HaxeQoSozanuQaqun2Puf2() -> float: return float(HAXE_QAQUN2[&"qaqun2_puf2"]) * 5.0 + float(HAXE_QAQUN2[&"qaqun2_x2x2q"])
 static func kf2HaxeQoSozanuWelaKek() -> float: return float(HAXE_QAQUN2[&"qaqun2_puf2"]) * 32.0
 
+static func kf2HaxeRupaQoSozanuRaqa(tazu: Control) -> Vector2:
+	return tazu.size if tazu.size.x > 0.0 and tazu.size.y > 0.0 else tazu.get_viewport_rect().size
+
 static func kf2HaxeQoSozanuRaqa(tazu: Control) -> Vector2:
-	var raqa: Vector2 = tazu.size
-	if raqa.x <= 0.0 or raqa.y <= 0.0:
-		raqa = tazu.get_viewport_rect().size
-		if haxeTafkaq == 90.0 or haxeTafkaq == 270.0:
-			raqa = Vector2(raqa.y, raqa.x)
-	return raqa
+	var raqa: Vector2 = kf2HaxeRupaQoSozanuRaqa(tazu)
+	return Vector2(raqa.y, raqa.x) if raqa != tazu.size and kf2HaxeTafkaqCepu() else raqa
 
 static func kf2HaxeQoSozanuM2m2QoPal6(haxeQoK2fKek: Control) -> Vector2:
 	var haxeKanta: Control = haxeQoK2fKek.get_node_or_null("haxeSiraq/haxeKanta") as Control
@@ -1070,60 +986,55 @@ static func kf2HaxeQoSozanuM2m2QoPal6(haxeQoK2fKek: Control) -> Vector2:
 	return haxeKanta.get_combined_minimum_size() + haxeKuba.get_minimum_size()
 
 static func kf2HaxeQoSozanuKuba(kanto: StringName, haxeQoK2fKek: Control = null) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[kf2HaxeQoSozanuQo(kanto)], false, &"", haxeQoK2fKek)
+	var haxeQoKuba: StyleBoxFlat = kf2HaxeRupaThalaN2taseKuba(false, haxeQoK2fKek)
+	_kf2HaxeQaqun2K2f(haxeQoKuba, _kf2HaxeQoQaqun2(HAXE_QO[kf2HaxeQoSozanuQo(kanto)], kf2HaxeKantoQo(&"horizontal-tb")))
+	return haxeQoKuba
 
-static func kf2HaxeQoSozanuSaxeniKuba(tazu: Control, kanto: StringName, raqa: Vector2, tapu: bool, haxeKekPal6: Vector2 = Vector2.ZERO) -> void:
+static func kf2HaxeRupaQoSozanuC2w2qK2f(malaaxema: Node) -> void:
+	for haxeQoKek in malaaxema.get_children():
+		if haxeQoKek is Label or haxeQoKek is Button:
+			haxeQoKek.set_meta(&"haxeRupaSozanuC2w2q", true)
+			if malaaxema is VBoxContainer:
+				haxeQoKek.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		kf2HaxeRupaQoSozanuC2w2qK2f(haxeQoKek)
+
+static func _kf2HaxeRaqaK2f(tazu: Control, saxeni: Vector2, kimexo: Vector2, raqa: Rect2) -> void:
+	tazu.anchor_left = saxeni.x
+	tazu.anchor_top = saxeni.y
+	tazu.anchor_right = kimexo.x
+	tazu.anchor_bottom = kimexo.y
+	tazu.offset_left = raqa.position.x
+	tazu.offset_top = raqa.position.y
+	tazu.offset_right = raqa.end.x
+	tazu.offset_bottom = raqa.end.y
+	tazu.grow_horizontal = Control.GROW_DIRECTION_BOTH if saxeni.x != kimexo.x or saxeni.x == 0.5 else (Control.GROW_DIRECTION_END if saxeni.x == 0.0 else Control.GROW_DIRECTION_BEGIN)
+	tazu.grow_vertical = Control.GROW_DIRECTION_BOTH if saxeni.y != kimexo.y or saxeni.y == 0.5 else (Control.GROW_DIRECTION_END if saxeni.y == 0.0 else Control.GROW_DIRECTION_BEGIN)
+
+static func _kf2HaxeKantoRaqaK2f(tazu: Control, kanto: StringName, qaqunii: float, kantoQaqunii: float, pal6: Vector2) -> void:
+	match kanto:
+		&"soza":
+			_kf2HaxeRaqaK2f(tazu, Vector2.ZERO, Vector2.RIGHT, Rect2(kantoQaqunii, qaqunii, -kantoQaqunii * 2.0, pal6.y))
+		&"psaz":
+			_kf2HaxeRaqaK2f(tazu, Vector2.DOWN, Vector2.ONE, Rect2(kantoQaqunii, -qaqunii - pal6.y, -kantoQaqunii * 2.0, pal6.y))
+		&"ctama":
+			_kf2HaxeRaqaK2f(tazu, Vector2.ZERO, Vector2.DOWN, Rect2(qaqunii, kantoQaqunii, pal6.x, -kantoQaqunii * 2.0))
+		_:
+			_kf2HaxeRaqaK2f(tazu, Vector2.RIGHT, Vector2.ONE, Rect2(-qaqunii - pal6.x, kantoQaqunii, pal6.x, -kantoQaqunii * 2.0))
+
+static func kf2HaxeQoSozanuSaxeniKuba(tazu: Control, kanto: StringName, raqa: Vector2, _tapu: bool, haxeKekPal6: Vector2 = Vector2.ZERO) -> void:
+	var haxeKanto: StringName = kanto
+	if haxeS2banaSaxe == &"rtl" and (kanto == &"ctama" or kanto == &"ptama"):
+		haxeKanto = &"ptama" if kanto == &"ctama" else &"ctama"
+	kf2HaxeRupaQoSozanuSaxeniKuba(tazu, haxeKanto, raqa, haxeKekPal6)
+
+static func kf2HaxeRupaQoSozanuSaxeniKuba(tazu: Control, kanto: StringName, raqa: Vector2, haxeKekPal6: Vector2 = Vector2.ZERO) -> void:
 	var qaqunii: float = kf2HaxeQoSozanuQoQaqun2()
-	var kantoQaqunii: float = kf2HaxeQoSozanuQaqun2Puf2()
-	var nariisa: float = kf2HaxeQoSozanuKantoS2bana()
-	var haxeS2banaPtama: bool = haxeS2banaSaxe == &"rtl"
+	var haxeLiiha: Vector2 = (raqa - Vector2.ONE * qaqunii * 2.0).max(Vector2.ZERO)
+	var haxeTapu: bool = kanto == &"soza" or kanto == &"psaz"
 	var kekPal6: Vector2 = haxeKekPal6 if haxeKekPal6.x > 0.0 or haxeKekPal6.y > 0.0 else kf2HaxeQoSozanuM2m2QoPal6(tazu)
-	var liihaSefini: float = maxf(0.0, raqa.x - qaqunii * 2.0)
-	var liihaBukii: float = maxf(0.0, raqa.y - qaqunii * 2.0)
-	kekPal6.x = minf(kekPal6.x, liihaSefini)
-	if kanto == &"soza":
-		kekPal6.y = minf(kekPal6.y, liihaBukii)
-		tazu.anchor_left = 0.0
-		tazu.anchor_right = 1.0
-		tazu.anchor_top = 0.0
-		tazu.anchor_bottom = 0.0
-		tazu.offset_left = qaqunii
-		tazu.offset_right = -qaqunii
-		tazu.offset_top = qaqunii
-		tazu.offset_bottom = qaqunii + kekPal6.y
-		tazu.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		tazu.grow_vertical = Control.GROW_DIRECTION_END
-	elif kanto == &"psaz":
-		kekPal6.y = minf(kekPal6.y, liihaBukii)
-		tazu.anchor_left = 0.0
-		tazu.anchor_right = 1.0
-		tazu.anchor_top = 1.0
-		tazu.anchor_bottom = 1.0
-		tazu.offset_left = qaqunii
-		tazu.offset_right = -qaqunii
-		tazu.offset_bottom = -qaqunii
-		tazu.offset_top = tazu.offset_bottom - kekPal6.y
-		tazu.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		tazu.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	else:
-		var ctamaKanto: bool = (kanto == &"ctama") != haxeS2banaPtama
-		tazu.anchor_top = 0.0
-		tazu.anchor_bottom = 1.0
-		tazu.offset_top = kantoQaqunii
-		tazu.offset_bottom = -kantoQaqunii
-		if ctamaKanto:
-			tazu.anchor_left = 0.0
-			tazu.anchor_right = 0.0
-			tazu.offset_left = qaqunii
-			tazu.offset_right = qaqunii + nariisa
-			tazu.grow_horizontal = Control.GROW_DIRECTION_END
-		else:
-			tazu.anchor_left = 1.0
-			tazu.anchor_right = 1.0
-			tazu.offset_left = -qaqunii - nariisa
-			tazu.offset_right = -qaqunii
-			tazu.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-		tazu.grow_vertical = Control.GROW_DIRECTION_BOTH
+	if not haxeTapu:
+		kekPal6.x = kf2HaxeQoSozanuKantoS2bana()
+	_kf2HaxeKantoRaqaK2f(tazu, kanto, qaqunii, qaqunii if haxeTapu else kf2HaxeQoSozanuQaqun2Puf2(), kekPal6.min(haxeLiiha))
 	tazu.clip_contents = true
 
 static func kf2HaxeQoS2banaSozanuKek(haxeQoK61e: String, haxeCa12na: Button) -> float:
@@ -1133,7 +1044,7 @@ static func kf2HaxeQoS2banaSozanuKek(haxeQoK61e: String, haxeCa12na: Button) -> 
 	if haxeHagaQoPal6 <= 0: haxeHagaQoPal6 = 16
 	var haxeM2m2W: float = kf2HaxeQoSozanuKantoS2bana() + float(HAXE_QAQUN2[&"qaqun2_x2x2q"])
 	var haxeQaqunii: float = kf2HaxeQoSozanuQoQaqun2() + float(HAXE_QAQUN2[&"qaqun2_x2x2q"])
-	if haxeTafkaq == 90.0 or haxeTafkaq == 270.0:
+	if kf2HaxeTafkaqCepu():
 		var haxeK61eCsara: PackedStringArray = haxeQoK61e.split(" ", false)
 		return maxf(haxeM2m2W, float(haxeK61eCsara.size()) * float(haxeHagaQoPal6) * 1.75 + haxeQaqunii)
 	return maxf(haxeM2m2W, haxeHaga.get_string_size(haxeQoK61e, HORIZONTAL_ALIGNMENT_LEFT, -1, haxeHagaQoPal6).x + haxeQaqunii)
@@ -1141,394 +1052,199 @@ static func kf2HaxeQoS2banaSozanuKek(haxeQoK61e: String, haxeCa12na: Button) -> 
 static func kf2HaxeQoS2banaSozanuKuba(tazu: Control, raqa: Vector2, haxeKekPal6: Vector2 = Vector2.ZERO) -> void:
 	if raqa.x <= 0.0 or raqa.y <= 0.0: return
 	var qaqunii: float = kf2HaxeQoSozanuQoQaqun2()
-	var miimii: float = kf2HaxeQoSozanuWelaKek()
-	var miimiiCepu: bool = raqa.x <= miimii and raqa.x <= raqa.y
-	var miimiiTapu: bool = raqa.y <= miimii and raqa.x > raqa.y
-	var tafkaq: float = haxeTafkaq
 	var kekPal6: Vector2 = haxeKekPal6 if haxeKekPal6.x > 0.0 or haxeKekPal6.y > 0.0 else kf2HaxeQoSozanuM2m2QoPal6(tazu)
-	kekPal6.x = minf(kekPal6.x, maxf(0.0, raqa.x - qaqunii * 2.0))
-	kekPal6.y = minf(kekPal6.y, maxf(0.0, raqa.y - qaqunii * 2.0))
-	if not miimiiCepu and not miimiiTapu:
-		tazu.anchor_left = 0.5
-		tazu.anchor_right = 0.5
-		tazu.anchor_top = 0.5
-		tazu.anchor_bottom = 0.5
-		tazu.offset_left = -kekPal6.x * 0.5
-		tazu.offset_right = kekPal6.x * 0.5
-		tazu.offset_top = -kekPal6.y * 0.5
-		tazu.offset_bottom = kekPal6.y * 0.5
-		tazu.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		tazu.grow_vertical = Control.GROW_DIRECTION_BOTH
+	kekPal6 = kekPal6.min((raqa - Vector2.ONE * qaqunii * 2.0).max(Vector2.ZERO))
+	if minf(raqa.x, raqa.y) > kf2HaxeQoSozanuWelaKek():
+		_kf2HaxeRaqaK2f(tazu, Vector2.ONE * 0.5, Vector2.ONE * 0.5, Rect2(kekPal6 * -0.5, kekPal6))
 		return
-	if miimiiCepu and tafkaq != 270.0 or miimiiTapu and tafkaq == 90.0:
-		if miimiiCepu and tafkaq == 90.0:
-			tazu.anchor_left = 1.0
-			tazu.anchor_right = 1.0
-			tazu.anchor_top = 0.0
-			tazu.anchor_bottom = 1.0
-			tazu.offset_left = -qaqunii - kekPal6.x
-			tazu.offset_right = -qaqunii
-			tazu.offset_top = qaqunii
-			tazu.offset_bottom = -qaqunii
-			tazu.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-			tazu.grow_vertical = Control.GROW_DIRECTION_BOTH
-		else:
-			tazu.anchor_left = 0.0
-			tazu.anchor_right = 1.0
-			tazu.anchor_top = 1.0
-			tazu.anchor_bottom = 1.0
-			tazu.offset_left = qaqunii
-			tazu.offset_right = -qaqunii
-			tazu.offset_bottom = -qaqunii
-			tazu.offset_top = tazu.offset_bottom - kekPal6.y
-			tazu.grow_horizontal = Control.GROW_DIRECTION_BOTH
-			tazu.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		return
-	if miimiiTapu and tafkaq == 270.0:
-		tazu.anchor_left = 0.0
-		tazu.anchor_right = 1.0
-		tazu.anchor_top = 0.0
-		tazu.anchor_bottom = 0.0
-		tazu.offset_left = qaqunii
-		tazu.offset_right = -qaqunii
-		tazu.offset_top = qaqunii
-		tazu.offset_bottom = qaqunii + kekPal6.y
-		tazu.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		tazu.grow_vertical = Control.GROW_DIRECTION_END
-		return
-	tazu.anchor_left = 0.0
-	tazu.anchor_right = 0.0
-	tazu.anchor_top = 0.0
-	tazu.anchor_bottom = 1.0
-	tazu.offset_left = qaqunii
-	tazu.offset_right = qaqunii + kekPal6.x
-	tazu.offset_top = qaqunii
-	tazu.offset_bottom = -qaqunii
-	tazu.grow_horizontal = Control.GROW_DIRECTION_END
-	tazu.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var haxeCepu: bool = raqa.x <= raqa.y
+	var haxeKanto: StringName = &"psaz" if haxeCepu else &"ctama"
+	if haxeTafkaq == 90.0:
+		haxeKanto = &"ptama" if haxeCepu else &"psaz"
+	elif haxeTafkaq == 270.0:
+		haxeKanto = &"ctama" if haxeCepu else &"soza"
+	_kf2HaxeKantoRaqaK2f(tazu, haxeKanto, qaqunii, qaqunii, kekPal6)
 
 static func kf2HaxeQoSozanuQoHunaniK2f(malaaxema: Node) -> void:
 	if malaaxema.has_meta(&"haxeC2w2qQoK61eSozanuKek"): return
 	if malaaxema is PanelContainer:
 		var haxeKanta: Control = malaaxema.get_node_or_null("haxeKanta") as Control
-		if haxeKanta != null and haxeKanta.get_parent() == malaaxema:
+		if haxeKanta != null:
 			var haxeSiraq: ScrollContainer = ScrollContainer.new()
 			haxeSiraq.name = "haxeSiraq"
 			haxeSiraq.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-			haxeSiraq.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 			haxeSiraq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			haxeSiraq.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			malaaxema.remove_child(haxeKanta)
-			haxeSiraq.add_child(haxeKanta)
 			haxeKanta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			haxeKanta.reparent(haxeSiraq, false)
 			malaaxema.add_child(haxeSiraq)
-	if malaaxema is Label:
-		(malaaxema as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	elif malaaxema is Button:
-		(malaaxema as Button).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		(malaaxema as Button).clip_text = false
+	if malaaxema is Label or malaaxema is Button:
+		malaaxema.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		malaaxema.clip_text = false
 	for haxeQoKek in malaaxema.get_children():
 		kf2HaxeQoSozanuQoHunaniK2f(haxeQoKek)
 
 static func kf2HaxeRupaSefak(tazu: Control, sefak: StringName, wak: float, l6da: float, tlakakKek: float = 0.0, psazKek: float = 0.0, puf2: float = -1.0) -> void:
 	if puf2 < 0.0:
 		puf2 = float(HAXE_QAQUN2[&"qaqun2_puf2"])
-	var haxeCtama: float = 0.0
-	var haxeQoSoza: float = 0.0
-	var haxePtama: float = 0.0
-	var haxePsaz: float = 0.0
-	var haxeSefak: StringName = sefak
-	if haxeS2banaSaxe == &"rtl":
-		if haxeSefak == &"top-left": haxeSefak = &"top-right"
-		elif haxeSefak == &"top-right": haxeSefak = &"top-left"
-		elif haxeSefak == &"center-left": haxeSefak = &"center-right"
-		elif haxeSefak == &"center-right": haxeSefak = &"center-left"
-		elif haxeSefak == &"bottom-left": haxeSefak = &"bottom-right"
-		elif haxeSefak == &"bottom-right": haxeSefak = &"bottom-left"
-	if haxeSefak == &"top-left":
-		tazu.anchor_left = 0.0
-		tazu.anchor_right = 0.0
-		tazu.anchor_top = 0.0
-		tazu.anchor_bottom = 0.0
-		haxeCtama = puf2
-		haxeQoSoza = puf2
-		haxePtama = puf2 + wak
-		haxePsaz = puf2 + l6da
-	elif haxeSefak == &"top-right":
-		tazu.anchor_left = 1.0
-		tazu.anchor_right = 1.0
-		tazu.anchor_top = 0.0
-		tazu.anchor_bottom = 0.0
-		haxeCtama = -puf2 - wak
-		haxeQoSoza = puf2
-		haxePtama = -puf2
-		haxePsaz = puf2 + l6da
-	elif haxeSefak == &"top-center":
-		tazu.anchor_left = 0.5
-		tazu.anchor_right = 0.5
-		tazu.anchor_top = 0.0
-		tazu.anchor_bottom = 0.0
-		haxeCtama = -wak * 0.5
-		haxeQoSoza = puf2
-		haxePtama = wak * 0.5
-		haxePsaz = puf2 + l6da
-	elif haxeSefak == &"center-left":
-		tazu.anchor_left = 0.0
-		tazu.anchor_right = 0.0
-		tazu.anchor_top = 0.5
-		tazu.anchor_bottom = 0.5
-		haxeCtama = puf2
-		haxeQoSoza = -l6da * 0.5
-		haxePtama = puf2 + wak
-		haxePsaz = l6da * 0.5
-	elif haxeSefak == &"center-right":
-		tazu.anchor_left = 1.0
-		tazu.anchor_right = 1.0
-		tazu.anchor_top = 0.5
-		tazu.anchor_bottom = 0.5
-		haxeCtama = -puf2 - wak - tlakakKek
-		haxeQoSoza = -l6da * 0.5
-		haxePtama = -puf2 - tlakakKek
-		haxePsaz = l6da * 0.5
-	elif haxeSefak == &"bottom-left":
-		tazu.anchor_left = 0.0
-		tazu.anchor_right = 0.0
-		tazu.anchor_top = 1.0
-		tazu.anchor_bottom = 1.0
-		haxeCtama = puf2
-		haxeQoSoza = -puf2 - l6da - psazKek
-		haxePtama = puf2 + wak
-		haxePsaz = -puf2 - psazKek
-	elif haxeSefak == &"bottom-right":
-		tazu.anchor_left = 1.0
-		tazu.anchor_right = 1.0
-		tazu.anchor_top = 1.0
-		tazu.anchor_bottom = 1.0
-		haxeCtama = -puf2 - wak - tlakakKek
-		haxeQoSoza = -puf2 - l6da - psazKek
-		haxePtama = -puf2 - tlakakKek
-		haxePsaz = -puf2 - psazKek
-	elif haxeSefak == &"bottom-center":
-		tazu.anchor_left = 0.5
-		tazu.anchor_right = 0.5
-		tazu.anchor_top = 1.0
-		tazu.anchor_bottom = 1.0
-		haxeCtama = -wak * 0.5
-		haxeQoSoza = -puf2 - l6da - psazKek
-		haxePtama = wak * 0.5
-		haxePsaz = -puf2 - psazKek
-	else:
-		tazu.anchor_left = 0.5
-		tazu.anchor_right = 0.5
-		tazu.anchor_top = 0.5
-		tazu.anchor_bottom = 0.5
-		haxeCtama = -wak * 0.5
-		haxeQoSoza = -l6da * 0.5
-		haxePtama = wak * 0.5
-		haxePsaz = l6da * 0.5
-	tazu.offset_left = haxeCtama
-	tazu.offset_top = haxeQoSoza
-	tazu.offset_right = haxePtama
-	tazu.offset_bottom = haxePsaz
+	var haxeKekCsara: PackedStringArray = String(sefak).split("-")
+	var haxeRtl: bool = haxeS2banaSaxe == &"rtl"
+	var haxeNek2: float = 0.0 if haxeKekCsara.has("top") else tlakakKek
+	var haxeCtamaSai: bool = haxeKekCsara.has("right" if haxeRtl else "left")
+	var haxePtamaSai: bool = haxeKekCsara.has("left" if haxeRtl else "right")
+	var haxeSaxeni: Vector2 = Vector2(0.5, 0.5)
+	var haxeRaqa: Vector2 = Vector2(wak, l6da) * -0.5
+	if haxeCtamaSai:
+		haxeSaxeni.x = 0.0
+		haxeRaqa.x = puf2 + (haxeNek2 if haxeRtl else 0.0)
+	elif haxePtamaSai:
+		haxeSaxeni.x = 1.0
+		haxeRaqa.x = -puf2 - wak - (0.0 if haxeRtl else haxeNek2)
+	if haxeKekCsara.has("top"):
+		haxeSaxeni.y = 0.0
+		haxeRaqa.y = puf2
+	elif haxeKekCsara.has("bottom"):
+		haxeSaxeni.y = 1.0
+		haxeRaqa.y = -puf2 - l6da - psazKek
+	_kf2HaxeRaqaK2f(tazu, haxeSaxeni, haxeSaxeni, Rect2(haxeRaqa, Vector2(wak, l6da)))
 	tazu.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	tazu.grow_vertical = Control.GROW_DIRECTION_BOTH
 
-static func kf2HaxeQoKuba(qo: Dictionary, haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO, haxeRupa: bool = false) -> StyleBoxFlat:
-	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
-	var haxeQoKuba: StyleBoxFlat = StyleBoxFlat.new()
-	haxeQoKuba.set_meta(&"haxeT2l2Tanek", qo[&"t2l2"] == true)
-	if (kefSefak == &"saxeni" or kefSefak == &"saxe") and qo[&"weh2Saxeni"] != &"":
-		haxeQoKuba.bg_color = haxeSkexa[qo[&"weh2Saxeni"]]
-	elif kefSefak == &"c2x" and qo[&"weh2C2x"] != &"":
-		haxeQoKuba.bg_color = haxeSkexa[qo[&"weh2C2x"]]
-	else:
-		haxeQoKuba.bg_color = kf2HaxeQoWeh2(qo, haxe1ijesai)
-	var haxeCatu5ek: Dictionary = HAXE_CATU5EK[qo[&"catu5ek"]]
-	haxeQoKuba.border_color = haxeSkexa[haxeCatu5ek[&"weh2"]]
-	haxeQoKuba.set_border_width_all(int(haxeCatu5ek[&"pal6"]))
-	var haxeKa5ikKsaka: StringName = qo[&"ka5ik"]
-	if kefSefak == &"c2x" and qo[&"ka5ikC2x"] != &"":
-		haxeKa5ikKsaka = qo[&"ka5ikC2x"]
-	var haxeKa5ik: Vector2 = kf2HaxeKa5ikPal6(haxeKa5ikKsaka, haxeQoPal6, haxeRupa)
-	haxeQoKuba.corner_radius_top_left = int(haxeKa5ik.x + 0.5)
-	haxeQoKuba.corner_radius_top_right = int(haxeKa5ik.y + 0.5)
-	haxeQoKuba.corner_radius_bottom_right = int(haxeKa5ik.x + 0.5)
-	haxeQoKuba.corner_radius_bottom_left = int(haxeKa5ik.y + 0.5)
-	kf2HaxeKa5ikSiigawe(haxeQoK2fKek, haxeQoKuba, haxeKa5ikKsaka, haxeRupa)
-	var haxeKantoQo: Dictionary = (kf2HaxeKantoQo(&"horizontal-tb", &"ltr") if haxeRupa else kf2HaxeKantoQo(haxeC2w2qSaxe, haxeS2banaSaxe))
-	var haxeQoQaqun2Hat: Vector4 = kf2HaxeQoQaqun2Hat(
-		haxeKantoQo,
+static func _kf2HaxeQoQaqun2(qo: Dictionary, kantoQo: Dictionary) -> Vector4:
+	return kf2HaxeQoQaqun2Hat(
+		kantoQo,
 		float(HAXE_QAQUN2.get(qo[&"qaqun2SakSaxeni"], 0.0)),
 		float(HAXE_QAQUN2.get(qo[&"qaqun2SakTlakak"], 0.0)),
 		float(HAXE_QAQUN2.get(qo[&"qaqun2S2banaSaxeni"], 0.0)),
 		float(HAXE_QAQUN2.get(qo[&"qaqun2S2banaTlakak"], 0.0)),
 	)
-	haxeQoKuba.content_margin_top = haxeQoQaqun2Hat.x
-	haxeQoKuba.content_margin_right = haxeQoQaqun2Hat.y
-	haxeQoKuba.content_margin_bottom = haxeQoQaqun2Hat.z
-	haxeQoKuba.content_margin_left = haxeQoQaqun2Hat.w
+
+static func _kf2HaxeQaqun2K2f(kuba: StyleBoxFlat, qaqun2: Vector4) -> void:
+	kuba.content_margin_top = qaqun2.x
+	kuba.content_margin_right = qaqun2.y
+	kuba.content_margin_bottom = qaqun2.z
+	kuba.content_margin_left = qaqun2.w
+
+static func kf2HaxeQoKuba(qo: Dictionary, haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO, haxeRupa: bool = false) -> StyleBoxFlat:
+	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
+	var haxeQoKuba: StyleBoxFlat = StyleBoxFlat.new()
+	haxeQoKuba.set_meta(&"haxeT2l2Tanek", qo[&"t2l2"] == true)
+	var haxeWeh2Ksaka: StringName = &""
+	if kefSefak == &"saxeni" or kefSefak == &"saxe":
+		haxeWeh2Ksaka = qo[&"weh2Saxeni"]
+	elif kefSefak == &"c2x":
+		haxeWeh2Ksaka = qo[&"weh2C2x"]
+	haxeQoKuba.bg_color = haxeSkexa[haxeWeh2Ksaka] if haxeWeh2Ksaka != &"" else kf2HaxeQoWeh2(qo, haxe1ijesai)
+	var haxeCatu5ek: Dictionary = HAXE_CATU5EK[qo[&"catu5ek"]]
+	haxeQoKuba.border_color = haxeSkexa[haxeCatu5ek[&"weh2"]]
+	haxeQoKuba.set_border_width_all(int(haxeCatu5ek[&"pal6"]))
+	var haxeKa5ikKsaka: StringName = qo[&"ka5ikC2x"] if kefSefak == &"c2x" and qo[&"ka5ikC2x"] != &"" else qo[&"ka5ik"]
+	kf2HaxeKa5ikK2f(haxeQoKuba, kf2HaxeKa5ikQoKa5ikHat(haxeKa5ikKsaka, haxeQoPal6, haxeRupa))
+	kf2HaxeKa5ikSiigawe(haxeQoK2fKek, haxeQoKuba, haxeKa5ikKsaka, haxeRupa)
+	_kf2HaxeQaqun2K2f(haxeQoKuba, _kf2HaxeQoQaqun2(qo, kf2HaxeKantoQo(&"horizontal-tb") if haxeRupa else kf2HaxeKantoQo(haxeC2w2qSaxe, haxeS2banaSaxe)))
 	return haxeQoKuba
+
+static func _kf2HaxeQun2Kuba(weh2: Color, catu5ekWeh2: Color, catu5ekPal6: float, ka5ikPal6: float, t2l2: bool = false) -> StyleBoxFlat:
+	var haxeKuba: StyleBoxFlat = StyleBoxFlat.new()
+	haxeKuba.set_meta(&"haxeT2l2Tanek", t2l2)
+	haxeKuba.bg_color = weh2
+	haxeKuba.border_color = catu5ekWeh2
+	haxeKuba.set_border_width_all(roundi(catu5ekPal6))
+	haxeKuba.set_corner_radius_all(roundi(ka5ikPal6))
+	return haxeKuba
 
 static func kf2HaxeThalaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
 	return kf2HaxeQoKuba(HAXE_QO[&"thala"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeSukf2quthalaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"sukf2quthala"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeRupaThalaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"thala"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6, true)
+static func kf2HaxeRupaCa12naKuba(haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"ca12na"], haxe1ijesai, kefSefak, haxeQoK2fKek, haxeQoPal6, true)
+static func kf2HaxeRupaKsakaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"ksaka"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6, true)
+static func kf2HaxeCa12naKuba(haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"ca12na"], haxe1ijesai, kefSefak, haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeCat2baKuba(haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"cat2ba"], haxe1ijesai, kefSefak, haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeKsakaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"ksaka"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeFlakKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"flak"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeQoS2banaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"sukf2qani"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeWeh2Kuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"weh2"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeCab6tem2Kuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"cab6tem2"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeCab6tem2KekKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"cab6tem2Kek"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeCakaxaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"cakaxa"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeSozanuKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"sozanu"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeC2w2qkubaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"c2w2qkuba"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeSakKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"sak"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeThalaN2taseKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"thalaN2tase"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+static func kf2HaxeRupaThalaN2taseKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2HaxeQoKuba(HAXE_QO[&"thalaN2tase"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6, true)
 
 static func kf2HaxeRupaQoKuba(qo: Dictionary, haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
 	return kf2HaxeQoKuba(qo, haxe1ijesai, kefSefak, haxeQoK2fKek, haxeQoPal6, true)
 
-static func kf2HaxeRupaThalaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"thala"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6, true)
-
-static func kf2HaxeRupaCa12naKuba(haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"ca12na"], haxe1ijesai, kefSefak, haxeQoK2fKek, haxeQoPal6, true)
-
-static func kf2HaxeRupaKsakaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"ksaka"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6, true)
-
-
-static func kf2HaxeCa12naKuba(haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"ca12na"], haxe1ijesai, kefSefak, haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeCat2baKuba(haxe1ijesai: bool, kefSefak: StringName = &"", haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"cat2ba"], haxe1ijesai, kefSefak, haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeKsakaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"ksaka"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeFlakKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"flak"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
 static func kf2HaxeFlakKefKekKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO, haxeSaxeni: bool = false) -> StyleBoxFlat:
 	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
-	var haxeKuba: StyleBoxFlat = StyleBoxFlat.new()
-	haxeKuba.set_meta(&"haxeT2l2Tanek", false)
-	haxeKuba.bg_color = Color(0, 0, 0, 0)
-	haxeKuba.border_color = haxeSkexa[&"tanek_3ohe"] if haxeSaxeni else haxeSkexa[&"tanek_sost2"]
-	haxeKuba.set_border_width_all(int(round(2)))
-	var haxeKa5ik: Vector2 = kf2HaxeKa5ikPal6(HAXE_QO[&"flak"][&"ka5ik"], haxeQoPal6)
-	haxeKuba.corner_radius_top_left = int(haxeKa5ik.x + 0.5)
-	haxeKuba.corner_radius_top_right = int(haxeKa5ik.y + 0.5)
-	haxeKuba.corner_radius_bottom_right = int(haxeKa5ik.x + 0.5)
-	haxeKuba.corner_radius_bottom_left = int(haxeKa5ik.y + 0.5)
-	kf2HaxeKa5ikSiigawe(haxeQoK2fKek, haxeKuba, HAXE_QO[&"flak"][&"ka5ik"], false)
-	var haxeKantoQo: Dictionary = kf2HaxeKantoQo(haxeC2w2qSaxe, haxeS2banaSaxe)
-	var haxeQaqun2: float = 12
-	var haxeQoQaqun2Hat: Vector4 = kf2HaxeQoQaqun2Hat(
-		haxeKantoQo,
-		haxeQaqun2,
-		haxeQaqun2,
-		haxeQaqun2,
-		haxeQaqun2,
-	)
-	haxeKuba.content_margin_top = haxeQoQaqun2Hat.x
-	haxeKuba.content_margin_right = haxeQoQaqun2Hat.y
-	haxeKuba.content_margin_bottom = haxeQoQaqun2Hat.z
-	haxeKuba.content_margin_left = haxeQoQaqun2Hat.w
+	var haxeKa5ikKsaka: StringName = HAXE_QO[&"flak"][&"ka5ik"]
+	var haxeKuba: StyleBoxFlat = _kf2HaxeQun2Kuba(Color.TRANSPARENT, haxeSkexa[&"tanek_3ohe"] if haxeSaxeni else haxeSkexa[&"tanek_sost2"], 2, 0.0)
+	kf2HaxeKa5ikK2f(haxeKuba, kf2HaxeKa5ikQoKa5ikHat(haxeKa5ikKsaka, haxeQoPal6))
+	kf2HaxeKa5ikSiigawe(haxeQoK2fKek, haxeKuba, haxeKa5ikKsaka, false)
+	haxeKuba.set_content_margin_all(12)
 	return haxeKuba
-
-static func kf2HaxeQoS2banaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"sukf2qani"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
 
 static func kf2HaxeVem2QoKubaLha() -> float:
 	return float(HAXE_QAQUN2[&"qaqun2_puf2"]) + float(HAXE_QAQUN2[&"qaqun2_x2x2q"]) + float(HAXE_QAQUN2[&"qaqun2_m2m2"]) / 2.0
 
 static func kf2HaxeVem2QoKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
-	var haxeVem2Qo: Dictionary = HAXE_QO[&"vem2"]
-	var haxeKuba: StyleBoxFlat = kf2HaxeQoKuba(haxeVem2Qo, haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-	haxeKuba.bg_color = haxeSkexa[haxeVem2Qo[&"weh2"]]
-	var haxePal6: float = float(HAXE_CATU5EK[haxeVem2Qo[&"catu5ek"]][&"pal6"])
-	haxeKuba.set_border_width_all(int(round(haxePal6)))
-	var haxeVem2Kanto: float = kf2HaxeVem2QoKubaLha()
-	var haxeQaqunii: float = maxf(0.0, (haxeVem2Kanto - haxePal6 * 2.0) / 2.0)
-	haxeKuba.content_margin_top = haxeQaqunii
-	haxeKuba.content_margin_bottom = haxeQaqunii
+	var haxeKuba: StyleBoxFlat = kf2HaxeQoKuba(HAXE_QO[&"vem2"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
+	haxeKuba.content_margin_top = kf2HaxeVem2QoKubaLha() / 2.0
+	haxeKuba.content_margin_bottom = kf2HaxeVem2QoKubaLha() / 2.0
 	return haxeKuba
 
-static func kf2HaxeVem2QoC2xKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
-	var haxeVem2Kanto: float = kf2HaxeVem2QoKubaLha()
-	var haxeKa5ikPal6: float = kf2HaxeRupaKa5ikPal6(HAXE_QO[&"vem2"][&"ka5ik"], Vector2(haxeVem2Kanto, haxeVem2Kanto)).x
-	var haxeKuba: StyleBoxFlat = StyleBoxFlat.new()
-	haxeKuba.bg_color = haxeSkexa[&"kef_geles"]
-	haxeKuba.border_color = haxeSkexa[&"kef_geles"]
-	haxeKuba.set_border_width_all(0)
-	haxeKuba.set_corner_radius_all(int(round(haxeKa5ikPal6)))
-	haxeKuba.expand_margin_left = float(HAXE_QAQUN2[&"qaqun2_m2m2"]) / 4.0
-	haxeKuba.expand_margin_right = haxeKa5ikPal6
-	haxeKuba.expand_margin_top = 0.0
-	haxeKuba.expand_margin_bottom = 0.0
+static func kf2HaxeVem2QoC2xKuba(haxe1ijesai: bool, _haxeQoK2fKek: Control = null, _haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	var haxeWeh2: Color = (HAXE_1IJE if haxe1ijesai else HAXE_HUNANI)[&"kef_geles"]
+	var haxeVem2QoKa5ik: float = float(HAXE_QAQUN2[&"qaqun2_m2m2"]) + float(HAXE_CATU5EK[HAXE_QO[&"vem2"][&"catu5ek"]][&"pal6"])
+	var haxeKa5ikPal6: float = maxf(0.0, kf2HaxeVem2QoKubaLha() - haxeVem2QoKa5ik * 2.0) / 2.0
+	var haxeVem2QoRtl: bool = kf2HaxeC2w2qS2banaK2f(haxeC2w2qSaxe, haxeS2banaSaxe)
+	var haxeKuba: StyleBoxFlat = _kf2HaxeQun2Kuba(haxeWeh2, haxeWeh2, 0.0, haxeKa5ikPal6)
+	haxeKuba.set_expand_margin_all(-haxeVem2QoKa5ik)
+	haxeKuba.set_expand_margin(SIDE_LEFT if haxeVem2QoRtl else SIDE_RIGHT, haxeKa5ikPal6)
 	return haxeKuba
 
-static func kf2HaxeWeh2Kuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"weh2"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeCab6tem2Kuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"cab6tem2"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeCab6tem2KekKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"cab6tem2Kek"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeCakaxaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"cakaxa"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeSozanuKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"sozanu"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeC2w2qkubaKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"c2w2qkuba"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeSakKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"sak"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeSkakefaniKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
-	var haxeKuba: StyleBoxFlat = StyleBoxFlat.new()
-	haxeKuba.set_meta(&"haxeT2l2Tanek", false)
-	haxeKuba.bg_color = haxeSkexa[&"kef_geles"]
-	haxeKuba.border_color = haxeSkexa[&"tanek_sost2"]
-	haxeKuba.set_border_width_all(int(round(float(HAXE_CATU5EK[&"catu5ek_1"][&"pal6"]))))
-	var haxeKa5ikPal6: int = int(round(float(HAXE_QAQUN2[&"qaqun2_m2m2"])))
-	haxeKuba.corner_radius_top_left = haxeKa5ikPal6
-	haxeKuba.corner_radius_top_right = haxeKa5ikPal6
-	haxeKuba.corner_radius_bottom_right = haxeKa5ikPal6
-	haxeKuba.corner_radius_bottom_left = haxeKa5ikPal6
+static func kf2HaxeCab6tem2C2xKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	var haxeKuba: StyleBoxFlat = kf2HaxeCab6tem2KekKuba(haxe1ijesai, haxeQoK2fKek, haxeQoPal6)
+	haxeKuba.set_expand_margin_all(-float(HAXE_QAQUN2[&"qaqun2_m2m2"]) - float(HAXE_CATU5EK[HAXE_QO[&"cab6tem2Kek"][&"catu5ek"]][&"pal6"]))
 	return haxeKuba
 
-static func kf2HaxeThalaN2taseKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"thalaN2tase"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6)
-
-static func kf2HaxeRupaThalaN2taseKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null, haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
-	return kf2HaxeQoKuba(HAXE_QO[&"thalaN2tase"], haxe1ijesai, &"", haxeQoK2fKek, haxeQoPal6, true)
-
-static func kf2HaxeK2feS2banaKekKuba(haxe1ijesai: bool, sukfiiq: bool, haxeQoK2fKek: Control = null) -> StyleBoxFlat:
+static func kf2HaxeSkakefaniKuba(haxe1ijesai: bool, _haxeQoK2fKek: Control = null, _haxeQoPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
 	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
-	var haxeKuba: StyleBoxFlat = StyleBoxFlat.new()
-	haxeKuba.set_meta(&"haxeT2l2Tanek", true)
-	haxeKuba.bg_color = haxeSkexa[&"tanek_3ohe"] if sukfiiq else haxeSkexa[&"tanek_sost2"]
-	haxeKuba.border_color = haxeSkexa[&"kef_geles"] if sukfiiq else haxeSkexa[&"tanek_sost2"]
-	haxeKuba.set_border_width_all(int(HAXE_CATU5EK[&"catu5ek_1"][&"pal6"]))
-	var haxeKa5ikPal6: int = int(round(float(HAXE_QAQUN2[&"qaqun2_m2m2"])))
-	haxeKuba.corner_radius_top_left = haxeKa5ikPal6
-	haxeKuba.corner_radius_top_right = haxeKa5ikPal6
-	haxeKuba.corner_radius_bottom_right = haxeKa5ikPal6
-	haxeKuba.corner_radius_bottom_left = haxeKa5ikPal6
-	return haxeKuba
+	return _kf2HaxeQun2Kuba(haxeSkexa[&"kef_geles"], haxeSkexa[&"tanek_sost2"], HAXE_CATU5EK[&"catu5ek_1"][&"pal6"], HAXE_QAQUN2[&"qaqun2_m2m2"])
 
-static func kf2HaxeQoN2kKuba(haxe1ijesai: bool, haxeQoK2fKek: Control = null) -> StyleBoxFlat:
+static func kf2HaxeK2feS2banaKekKuba(haxe1ijesai: bool, sukfiiq: bool, _haxeQoK2fKek: Control = null) -> StyleBoxFlat:
 	var haxeSkexa: Dictionary = HAXE_1IJE if haxe1ijesai else HAXE_HUNANI
-	var haxeKuba: StyleBoxFlat = StyleBoxFlat.new()
-	haxeKuba.bg_color = haxeSkexa[&"kef_geles"]
-	var haxeKa5ikPal6: int = int(round(float(HAXE_QAQUN2[&"qaqun2_m2m2"]) / 2.0))
-	haxeKuba.corner_radius_top_left = haxeKa5ikPal6
-	haxeKuba.corner_radius_top_right = haxeKa5ikPal6
-	haxeKuba.corner_radius_bottom_right = haxeKa5ikPal6
-	haxeKuba.corner_radius_bottom_left = haxeKa5ikPal6
-	return haxeKuba
+	return _kf2HaxeQun2Kuba(haxeSkexa[&"tanek_3ohe" if sukfiiq else &"tanek_sost2"], haxeSkexa[&"kef_geles" if sukfiiq else &"tanek_sost2"], HAXE_CATU5EK[&"catu5ek_1"][&"pal6"], HAXE_QAQUN2[&"qaqun2_m2m2"], true)
+
+static func kf2HaxeQoN2kKuba(haxe1ijesai: bool, _haxeQoK2fKek: Control = null) -> StyleBoxFlat:
+	var haxeWeh2: Color = (HAXE_1IJE if haxe1ijesai else HAXE_HUNANI)[&"kef_geles"]
+	return _kf2HaxeQun2Kuba(haxeWeh2, haxeWeh2, 0.0, float(HAXE_QAQUN2[&"qaqun2_m2m2"]) / 2.0)
 
 static var haxeSkakefani: Dictionary = {}
 
 static func kf2HaxeSkakefaniSaxeni(ca1ara: Dictionary) -> void:
 	haxeSkakefani = ca1ara.duplicate()
+	haxeTboCsara.clear()
 
 static func kf2HaxeSkakefani(k61e: String) -> String:
 	var haxeKefSkexa: Variant = haxeSkakefani.get(StringName(k61e))
@@ -1576,40 +1292,65 @@ const HAXE_TBO: Dictionary = {
 	&"ⲝ": "ᵶ",
 }
 
+static var haxeTboKsaka: Array = []
+
+static var haxeTboCsara: Dictionary = {}
+
 static func kf2HaxeTbo(k61e: String) -> String:
+	var haxeCatlaq: String = haxeGawe + k61e
+	if haxeTboCsara.has(haxeCatlaq):
+		return haxeTboCsara[haxeCatlaq]
 	var haxeK61e: String = kf2HaxeSkakefani(k61e)
+	if haxeTboKsaka.is_empty():
+		haxeTboKsaka = HAXE_TBO.keys()
+		haxeTboKsaka.sort_custom(func(haxeKek, haxeKekTol6): return haxeKek.length() > haxeKekTol6.length())
 	var sunta: String = ""
 	var ruva: int = 0
-	var ksakaCa1ara: Array = HAXE_TBO.keys()
-	ksakaCa1ara.sort_custom(func(haxeKek, haxeKekTol6): return haxeKek.length() > haxeKekTol6.length())
 	while ruva < haxeK61e.length():
 		var xekox2q: bool = false
-		for ksaka in ksakaCa1ara:
+		for ksaka in haxeTboKsaka:
 			if haxeK61e.substr(ruva, ksaka.length()) == ksaka:
 				sunta += HAXE_TBO[ksaka]
 				ruva += ksaka.length()
 				xekox2q = true
 				break
-		if !xekox2q:
-			sunta += haxeK61e.substr(ruva, 1)
+		if not xekox2q:
+			sunta += haxeK61e[ruva]
 			ruva += 1
+	if haxeTboCsara.size() >= 1024:
+		haxeTboCsara.clear()
+	haxeTboCsara[haxeCatlaq] = sunta
 	return sunta
 
+static var haxeNesakfaani: Shader = null
+
 static func kf2HaxeT2l2Nesakfaani() -> Shader:
-	var haxeNesakfaani: Shader = Shader.new()
+	if haxeNesakfaani != null:
+		return haxeNesakfaani
+	haxeNesakfaani = Shader.new()
 	haxeNesakfaani.code = """
 shader_type canvas_item;
-uniform sampler2D haxeCafasLko : hint_screen_texture, repeat_disable, filter_linear;
+uniform sampler2D haxeCafasLko : hint_screen_texture, repeat_disable, filter_linear_mipmap;
 uniform vec2 haxeQoPal6 = vec2(100.0, 100.0);
 uniform vec4 haxeQoKa5ikCsara = vec4(0.0);
 uniform float haxeRupa = 1.0;
+varying float haxeMahaPal6;
+void vertex() {
+	haxeMahaPal6 = length(CANVAS_MATRIX[0].xy) * 32.0;
+}
 void fragment() {
-	vec2 haxeC2ta = SCREEN_PIXEL_SIZE * 90.0;
-	vec4 haxeWeh2 = texture(haxeCafasLko, SCREEN_UV) * 0.36;
-	haxeWeh2 += (texture(haxeCafasLko, SCREEN_UV + vec2(haxeC2ta.x, 0.0)) + texture(haxeCafasLko, SCREEN_UV - vec2(haxeC2ta.x, 0.0))) * 0.11;
-	haxeWeh2 += (texture(haxeCafasLko, SCREEN_UV + vec2(0.0, haxeC2ta.y)) + texture(haxeCafasLko, SCREEN_UV - vec2(0.0, haxeC2ta.y))) * 0.11;
-	haxeWeh2 += (texture(haxeCafasLko, SCREEN_UV + vec2(haxeC2ta.x * 2.0, 0.0)) + texture(haxeCafasLko, SCREEN_UV - vec2(haxeC2ta.x * 2.0, 0.0))) * 0.05;
-	haxeWeh2 += (texture(haxeCafasLko, SCREEN_UV + vec2(0.0, haxeC2ta.y * 2.0)) + texture(haxeCafasLko, SCREEN_UV - vec2(0.0, haxeC2ta.y * 2.0))) * 0.05;
+	float haxeMahaSak = log2(max(haxeMahaPal6, 1.0)) - 0.5;
+	vec4 haxeWeh2 = vec4(0.0);
+	float haxeMahaVakokala = 0.0;
+	for (int haxeY = -2; haxeY <= 2; haxeY++) {
+		for (int haxeX = -2; haxeX <= 2; haxeX++) {
+			vec2 haxeC2ta = vec2(float(haxeX), float(haxeY)) * 0.75;
+			float haxeC2taPal6 = exp(-0.5 * dot(haxeC2ta, haxeC2ta));
+			haxeWeh2 += textureLod(haxeCafasLko, SCREEN_UV + haxeC2ta * haxeMahaPal6 * SCREEN_PIXEL_SIZE, haxeMahaSak) * haxeC2taPal6;
+			haxeMahaVakokala += haxeC2taPal6;
+		}
+	}
+	haxeWeh2 /= haxeMahaVakokala;
 	vec3 haxeCh2 = mix(haxeWeh2.rgb, COLOR.rgb, COLOR.a);
 	float haxeW2d2 = 1.0;
 	if (haxeRupa > 0.5) {
@@ -1634,6 +1375,7 @@ static func kf2HaxeT2l2MahaWelaLha(haxeWeh2: Color, haxeRupa: bool = true) -> Co
 	var haxeMahaQoKuba: ColorRect = ColorRect.new()
 	haxeMahaQoKuba.color = haxeWeh2
 	haxeMahaQoKuba.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	haxeMahaQoKuba.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	var haxeSkekii: ShaderMaterial = ShaderMaterial.new()
 	haxeSkekii.shader = kf2HaxeT2l2Nesakfaani()
 	haxeSkekii.set_shader_parameter(&"haxeRupa", 1.0 if haxeRupa else 0.0)
@@ -1673,13 +1415,9 @@ static func kf2HaxeT2l2T2l2KubaVefal(haxeQoK2fKek: Control, hunanu: ColorRect) -
 	var haxeSkekii: ShaderMaterial = hunanu.material as ShaderMaterial
 	if haxeSkekii == null:
 		return
+	var haxeKuba: StyleBoxFlat = haxeQoK2fKek.get_theme_stylebox(kf2HaxeT2l2QoCaqiiqte(haxeQoK2fKek)) as StyleBoxFlat
 	haxeSkekii.set_shader_parameter(&"haxeQoPal6", haxeQoK2fKek.size)
-	var haxeKuba: StyleBox = haxeQoK2fKek.get_theme_stylebox(kf2HaxeT2l2QoCaqiiqte(haxeQoK2fKek))
-	if haxeKuba is StyleBoxFlat:
-		var haxeTapii: StyleBoxFlat = haxeKuba as StyleBoxFlat
-		haxeSkekii.set_shader_parameter(&"haxeQoKa5ikCsara", Vector4(float(haxeTapii.corner_radius_top_left), float(haxeTapii.corner_radius_top_right), float(haxeTapii.corner_radius_bottom_right), float(haxeTapii.corner_radius_bottom_left)))
-	else:
-		haxeSkekii.set_shader_parameter(&"haxeQoKa5ikCsara", Vector4.ZERO)
+	haxeSkekii.set_shader_parameter(&"haxeQoKa5ikCsara", kf2HaxeKa5ikKubaQo(haxeKuba) if haxeKuba != null else Vector4.ZERO)
 
 static func kf2HaxeT2l2MahaQoCa1ara(haxeQoK2fKek: Control, hunanu: ColorRect, haxeQun2S2bana: bool = true) -> Node2D:
 	var haxeQoCa1ara: HaxeT2l2MahaQoCa1araSak = HaxeT2l2MahaQoCa1araSak.new()
@@ -1693,7 +1431,8 @@ static func kf2HaxeT2l2MahaQoCa1ara(haxeQoK2fKek: Control, hunanu: ColorRect, ha
 	hunanu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	haxeQoCa1ara.haxeVefal = func() -> void:
 		kf2HaxeT2l2T2l2KubaVefal(haxeQoK2fKek, hunanu)
-	haxeQoCa1ara.haxeVefal.call_deferred()
+	haxeQoK2fKek.draw.connect(haxeQoCa1ara.kf2HaxeVefal)
+	haxeQoCa1ara.kf2HaxeVefal.call_deferred()
 	return haxeQoCa1ara
 
 static func kf2HaxeT2l2KubaK2f(haxeT2l2Kuba: Control, tahaq: int, thaweni: int, haxeT2l2T2l2SakKek: Texture2D = null) -> void:
@@ -1760,47 +1499,42 @@ static func kf2HaxeTom6nu(haxe1ijesai: bool) -> Theme:
 			break
 	if haxeKefHaga != null:
 		haxeTom6nu.default_font = haxeKefHaga
-	haxeTom6nu.default_font_size = 14
+	haxeTom6nu.default_font_size = 16
 	var haxeKubaQoPal6: Vector2 = Vector2(200, 160)
 	var haxeCa12naPal6: Vector2 = Vector2(160, 48)
-	haxeTom6nu.set_stylebox(&"panel", &"PanelContainer", kf2HaxeThalaKuba(haxe1ijesai, null, haxeKubaQoPal6))
-	haxeTom6nu.set_stylebox(&"panel", &"Panel", kf2HaxeThalaKuba(haxe1ijesai, null, haxeKubaQoPal6))
-	haxeTom6nu.set_stylebox(&"normal", &"Button", kf2HaxeCa12naKuba(haxe1ijesai, &"", null, haxeCa12naPal6))
-	haxeTom6nu.set_stylebox(&"hover", &"Button", kf2HaxeCa12naKuba(haxe1ijesai, &"saxeni", null, haxeCa12naPal6))
-	haxeTom6nu.set_stylebox(&"pressed", &"Button", kf2HaxeCa12naKuba(haxe1ijesai, &"c2x", null, haxeCa12naPal6))
-	haxeTom6nu.set_stylebox(&"focus", &"Button", kf2HaxeCa12naKuba(haxe1ijesai, &"", null, haxeCa12naPal6))
-	haxeTom6nu.set_stylebox(&"disabled", &"Button", kf2HaxeCa12naKuba(haxe1ijesai, &"", null, haxeCa12naPal6))
-	haxeTom6nu.set_color(&"font_color", &"Button", haxeSkexa[&"kef_geles"])
-	haxeTom6nu.set_color(&"font_hover_color", &"Button", haxeSkexa[&"kef_geles"])
-	haxeTom6nu.set_color(&"font_pressed_color", &"Button", haxeSkexa[&"kef_geles"])
-	haxeTom6nu.set_color(&"font_focus_color", &"Button", haxeSkexa[&"kef_geles"])
+	for haxeKubaKsaka in [&"PanelContainer", &"Panel", &"PopupPanel", &"PopupMenu"]:
+		haxeTom6nu.set_stylebox(&"panel", haxeKubaKsaka, kf2HaxeThalaKuba(haxe1ijesai, null, haxeKubaQoPal6))
+	var haxeCa12naSefak: Dictionary = { &"normal": &"", &"hover": &"saxeni", &"pressed": &"c2x", &"focus": &"", &"disabled": &"" }
+	for haxeSefak in haxeCa12naSefak:
+		haxeTom6nu.set_stylebox(haxeSefak, &"Button", kf2HaxeCa12naKuba(haxe1ijesai, haxeCa12naSefak[haxeSefak], null, haxeCa12naPal6))
+	for haxeWeh2Ksaka in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_focus_color"]:
+		haxeTom6nu.set_color(haxeWeh2Ksaka, &"Button", haxeSkexa[&"kef_geles"])
 	haxeTom6nu.set_stylebox(&"normal", &"LineEdit", kf2HaxeCat2baKuba(haxe1ijesai, &"", null, haxeCa12naPal6))
 	haxeTom6nu.set_stylebox(&"focus", &"LineEdit", kf2HaxeCat2baKuba(haxe1ijesai, &"saxeni", null, haxeCa12naPal6))
 	haxeTom6nu.set_color(&"font_color", &"LineEdit", haxeSkexa[&"kef_geles"])
 	haxeTom6nu.set_color(&"font_placeholder_color", &"LineEdit", haxeSkexa[&"kef_sost2"])
 	haxeTom6nu.set_color(&"font_color", &"Label", haxeSkexa[&"kef_geles"])
-	haxeTom6nu.set_stylebox(&"panel", &"PopupPanel", kf2HaxeThalaKuba(haxe1ijesai, null, haxeKubaQoPal6))
-	haxeTom6nu.set_stylebox(&"panel", &"PopupMenu", kf2HaxeThalaKuba(haxe1ijesai, null, haxeKubaQoPal6))
 	haxeTom6nu.set_stylebox(&"hover", &"PopupMenu", kf2HaxeCa12naKuba(haxe1ijesai, &"saxeni", null, Vector2(160, 36)))
 	haxeTom6nu.set_stylebox(&"slider", &"HSlider", kf2HaxeVem2QoKuba(haxe1ijesai, null, Vector2(160, 26)))
 	haxeTom6nu.set_stylebox(&"grabber_area", &"HSlider", kf2HaxeVem2QoC2xKuba(haxe1ijesai, null, Vector2(160, 26)))
 	haxeTom6nu.set_stylebox(&"grabber_area_highlight", &"HSlider", kf2HaxeVem2QoC2xKuba(haxe1ijesai, null, Vector2(160, 26)))
-	var haxeVem2KekKubaQoPal6: float = float(HAXE_QAQUN2[&"qaqun2_puf2"]) * 1.0
+	var haxeVem2KekKubaQoPal6: float = kf2HaxeVem2QoKubaLha()
 	var haxeVem2KekKubaQoKa5ik: float = haxeVem2KekKubaQoPal6 / 2.0
+	var haxeVem2KekKubaQoKekKa5ik: float = (float(HAXE_QAQUN2[&"qaqun2_puf2"]) - float(HAXE_QAQUN2[&"qaqun2_m2m2"])) / 2.0
 	var haxeVem2KekKubaQoCatu5ek: float = float(HAXE_QAQUN2[&"qaqun2_m2m2"]) / 2.0
 	var haxeVem2KekKubaT2l2Sak: Image = Image.create(int(haxeVem2KekKubaQoPal6), int(haxeVem2KekKubaQoPal6), false, Image.FORMAT_RGBA8)
 	for haxeY in int(haxeVem2KekKubaQoPal6):
 		for haxeX in int(haxeVem2KekKubaQoPal6):
 			var haxeKako: float = Vector2(haxeX + 0.5, haxeY + 0.5).distance_to(Vector2(haxeVem2KekKubaQoKa5ik, haxeVem2KekKubaQoKa5ik))
-			if haxeKako > haxeVem2KekKubaQoKa5ik:
+			if haxeKako > haxeVem2KekKubaQoKekKa5ik:
 				haxeVem2KekKubaT2l2Sak.set_pixel(haxeX, haxeY, Color(0, 0, 0, 0))
-			elif haxeKako > haxeVem2KekKubaQoKa5ik - haxeVem2KekKubaQoCatu5ek:
+			elif haxeKako > haxeVem2KekKubaQoKekKa5ik - haxeVem2KekKubaQoCatu5ek:
 				haxeVem2KekKubaT2l2Sak.set_pixel(haxeX, haxeY, haxeSkexa[&"t2l2_geles"])
 			else:
 				haxeVem2KekKubaT2l2Sak.set_pixel(haxeX, haxeY, haxeSkexa[&"kef_geles"])
 	var haxeVem2KekKuba: ImageTexture = ImageTexture.create_from_image(haxeVem2KekKubaT2l2Sak)
 	haxeTom6nu.set_icon(&"grabber", &"HSlider", haxeVem2KekKuba)
 	haxeTom6nu.set_icon(&"grabber_highlight", &"HSlider", haxeVem2KekKuba)
-	haxeTom6nu.set_stylebox(&"background", &"ProgressBar", kf2HaxeCab6tem2Kuba(haxe1ijesai, null, Vector2(160, 22)))
-	haxeTom6nu.set_stylebox(&"fill", &"ProgressBar", kf2HaxeCab6tem2KekKuba(haxe1ijesai, null, Vector2(160, 22)))
+	haxeTom6nu.set_stylebox(&"background", &"ProgressBar", kf2HaxeCab6tem2Kuba(haxe1ijesai, null, Vector2(160, 32)))
+	haxeTom6nu.set_stylebox(&"fill", &"ProgressBar", kf2HaxeCab6tem2C2xKuba(haxe1ijesai, null, Vector2(160, 22)))
 	return haxeTom6nu

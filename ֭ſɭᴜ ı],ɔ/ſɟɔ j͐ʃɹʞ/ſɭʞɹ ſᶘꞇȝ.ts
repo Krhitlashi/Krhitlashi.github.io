@@ -4,8 +4,10 @@ import { fileURLToPath } from "node:url";
 // ⟪ ſɭʞɹ ʌ ſᶘꞇȝ ⟅ 🎨 ⟫
 
 import {
+	b6tem2Pse12Ca1ara,
 	b6tem2Pse12SakPal6,
 	b6tem2Qaqun2Pal6,
+	b6tem2Skexa1ije,
 	HAXE_CSS_S2BANA_CA1ARA,
 	HAXE_KA5IK_HAT,
 	HAXE_SKEXA_HAT,
@@ -15,10 +17,18 @@ import {
 	HAXE_MAHA_S2YOT2BA,
 	HAXE_QO_CA1ARA,
 	HAXE_CAN2K,
+	HAXE_K61E_QO,
+	HAXE_QO_SOZANU_KANTO_SEFINI,
+	HAXE_QO_SOZANU_KANTO_WAK,
+	HAXE_QO_SOZANU_QAQUN2_KEK,
+	HAXE_QO_SOZANU_WELA_KEK,
+	HAXE_KEF_HAGA_CA1ARA,
+	HAXE_KEF_HAGA_TAPU,
 	kf2HaxeFlakKefKekWeh2,
 	kf2HaxeQo,
 	kf2HaxeQoCss,
 	kf2HaxeQoK2fe,
+	kf2HaxeQoPal6,
 	kf2HaxeQoS2bana,
 	kf2HaxeQoT2l2,
 } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
@@ -31,13 +41,10 @@ const haxeCa12naC2xKekCaku1o = haxeCa12naS2bana.s2bana.map((haxeS2bana) => haxeS
 const haxeCa12naC2xKekCaku1oKek = haxeCa12naS2bana.s2bana.map((haxeS2bana) => haxeS2bana + "[aria-pressed=\"true\"].caku1o *").join(", ");
 
 function kf2HaxeCssSak2(skexa: HaxeSkexa, haxe1ijesai: boolean, qaqun2: string): string {
-	let weh2 = haxe1ijesai ? skexa["1ije"] : skexa.hunani;
+	let weh2 = haxe1ijesai ? b6tem2Skexa1ije(skexa) : skexa.hunani;
 	if ( skexa.pal6 === "pse12" ) {
-		const haxeKek = /^([0-9]+)\/([0-9]+)He$/.exec(weh2.trim());
-		if ( !haxeKek ) {
-			throw new Error("Pse12 " + weh2);
-		}
-		weh2 = "calc(1s * " + b6tem2Pse12SakPal6(weh2.trim()) + " * " + haxeKek[0o1] + " / " + haxeKek[0o2] + ")";
+		const [ soza, psaz ] = b6tem2Pse12Ca1ara(weh2);
+		weh2 = "calc(1s * " + b6tem2Pse12SakPal6(weh2) + " * " + soza + " / " + psaz + ")";
 	} else if ( skexa.pal6 === "ka5ik" ) {
 		const haxeKa5ik = HAXE_KA5IK_HAT.get(skexa.ksakaLa3os);
 		if ( !haxeKa5ik ) {
@@ -61,21 +68,12 @@ function kf2HaxeCss(skexaCa1ara: ReadonlyArray<ReadonlyArray<HaxeSkexa>>, haxe1i
 }
 
 export function k2fHaxeCss(): string {
-	const hunaniS2bana = HAXE_CSS_S2BANA_CA1ARA.map((s2bana) =>
-		s2bana.map((ksakaLa3os) => {
-			const skexa = HAXE_SKEXA_HAT.get(ksakaLa3os);
-			if ( !skexa ) {
-				throw new Error("Skexa " + ksakaLa3os);
-			}
-			return skexa;
-		}),
-	);
 	return [
 		kf2HaxeCssHaga(),
 		"/* ſɭɹ ſᶘɔ ʌ ſᶘꞇȝ ⟅ */",
 		":root {",
 		"\tcolor-scheme: light dark;",
-		kf2HaxeCss(hunaniS2bana, false),
+		kf2HaxeCss(HAXE_CSS_S2BANA_CA1ARA, false),
 		"}",
 		kf2HaxeQoCss(),
 		kf2HaxeCssKek(),
@@ -110,35 +108,80 @@ function kf2HaxeCssHaga(): string {
 	return ca1ara.join("\n");
 }
 
+function kf2HaxeVem2Css(haxePal6: string, haxeCepu: boolean, haxeK2f: boolean): string[] {
+	const haxePuf2 = kf2HaxeQoK2fe("qaqun2_puf2");
+	const haxeX2x2q = kf2HaxeQoK2fe("qaqun2_x2x2q");
+	const haxeM2m2 = kf2HaxeQoK2fe("qaqun2_m2m2");
+	const haxeVem2KekPal6 = "calc(" + haxePuf2 + " + " + haxeX2x2q + " + " + haxeM2m2 + " / 2)";
+	const haxeVem2KekQoKa5ik = "calc(" + haxeVem2KekPal6 + " / 2)";
+	const haxeVem2P2t6zo = "calc((" + haxeVem2KekPal6 + " - " + haxePuf2 + ") / 2)";
+	const haxeRuva = "calc(var(--haxeVem2, 0.5) * (100% - " + haxeVem2KekPal6 + "))";
+	const haxeSefak = haxeK2f ? "calc(100% - " + haxeVem2KekQoKa5ik + ")" : haxeVem2KekQoKa5ik;
+	const haxeThumb = haxeK2f ? "calc(100% - " + haxeVem2KekQoKa5ik + " - " + haxeRuva + ")" : "calc(" + haxeVem2KekQoKa5ik + " + " + haxeRuva + ")";
+	const kf2HaxeP2t6zo = (haxeSefakKek: string): string =>
+		"radial-gradient(circle at " + haxeSefakKek + ", " + haxePal6 + " 0, " + haxePal6 + " " + haxeX2x2q + ", transparent " + haxeX2x2q + ")";
+	const haxeT2l2 = "linear-gradient(" + haxePal6 + ", " + haxePal6 + ")";
+	if ( haxeCepu ) {
+		return [
+			"background-image: " + kf2HaxeP2t6zo("50% " + haxeSefak) + ", " + kf2HaxeP2t6zo("50% " + haxeThumb) + ", " + haxeT2l2 + ";",
+			"background-size: 100% 100%, 100% 100%, " + haxePuf2 + " " + haxeRuva + ";",
+			"background-position: 0 0, 0 0, left " + haxeVem2P2t6zo + " " + (haxeK2f ? "bottom " : "top ") + haxeVem2KekQoKa5ik + ";",
+		];
+	}
+	return [
+		"background-image: " + kf2HaxeP2t6zo(haxeSefak + " 50%") + ", " + kf2HaxeP2t6zo(haxeThumb + " 50%") + ", " + haxeT2l2 + ";",
+		"background-size: 100% 100%, 100% 100%, " + haxeRuva + " " + haxePuf2 + ";",
+		"background-position: 0 0, 0 0, " + (haxeK2f ? "right " : "left ") + haxeVem2KekQoKa5ik + " top " + haxeVem2P2t6zo + ";",
+	];
+}
+
 function kf2HaxeCssKek(): string {
 	const tanek = kf2HaxeQoK2fe("tanek_sost2");
 	const tanek2 = kf2HaxeQoK2fe("tanek_3ohe");
-	const tanekkele = kf2HaxeQoK2fe("tanek_c2c2he");
 	const kef = kf2HaxeQoK2fe("kef_geles");
 	const kef2 = kf2HaxeQoK2fe("kef_sost2");
 	const t2l2 = kf2HaxeQoK2fe("t2l2_geles");
 	const sakpo = kf2HaxeQoK2fe("catu5ek_1");
-	const sakpo2 = kf2HaxeQoK2fe("catu5ek_2");
 	const maha = kf2HaxeQoK2fe("maha");
-	const ks2bu = kf2HaxeQoK2fe("ks2bu");
 	const qaqun2 = kf2HaxeQoK2fe("qaqun2_x2x2q");
 	const qaqun2Sost2 = kf2HaxeQoK2fe("qaqun2_sost2");
 	const qaqun2Puf2 = kf2HaxeQoK2fe("qaqun2_puf2");
 	const qaqun2M2m2 = kf2HaxeQoK2fe("qaqun2_m2m2");
-	const qaqun2Kanto = "calc(" + qaqun2Puf2 + " * 5 + " + qaqun2 + ")";
-	const qaqun2KantoWak = "calc(" + qaqun2Puf2 + " * 3)";
-	const sost2Wak = String(b6tem2Qaqun2Pal6("qaqun2_puf2") * 32) + "px";
+	const qaqun2Kanto = "calc(" + qaqun2Puf2 + " * " + HAXE_QO_SOZANU_QAQUN2_KEK + " + " + qaqun2 + ")";
+	const qaqun2KantoWak = "calc(" + qaqun2Puf2 + " * " + HAXE_QO_SOZANU_KANTO_SEFINI + ")";
+	const kf2HaxeSozanuKanto = (s2bana: string, kanto: string): string[] => {
+		const haxeTapu = kanto === "top" || kanto === "bottom";
+		return [
+			s2bana + " {",
+			"\t" + kanto + ": " + qaqun2Puf2 + ";",
+			...( haxeTapu ? [ "left", "right" ] : [ "top", "bottom" ] ).map((haxeKanto) => "\t" + haxeKanto + ": " + ( haxeTapu ? qaqun2Puf2 : qaqun2Kanto ) + ";"),
+			...( haxeTapu ? [] : [
+				"\twidth: " + qaqun2KantoWak + ";",
+				"\toverflow-y: auto;",
+				"\toverflow-x: hidden;",
+				"\tscrollbar-width: none;",
+			] ),
+			"\tz-index: 9;",
+			"}",
+		];
+	};
+	const sost2Wak = String(b6tem2Qaqun2Pal6("qaqun2_puf2") * HAXE_QO_SOZANU_WELA_KEK) + "px";
 	const pse12 = kf2HaxeQoK2fe("pse12_sost2");
 	const pse12Puf2 = kf2HaxeQoK2fe("pse12_puf2");
 	const pse12M2m2 = kf2HaxeQoK2fe("pse12_m2m2");
-	const kef1ije = HAXE_SKEXA_HAT.get("kef_geles")!["1ije"];
-	const t2l21ije = HAXE_SKEXA_HAT.get("t2l2_geles")!["1ije"];
+	const kef1ije = b6tem2Skexa1ije(HAXE_SKEXA_HAT.get("kef_geles")!);
+	const t2l21ije = b6tem2Skexa1ije(HAXE_SKEXA_HAT.get("t2l2_geles")!);
 	const ka5ik = kf2HaxeQoK2fe("ka5ik");
 	const c2q = kf2HaxeQoK2fe("c2q");
-		const ca1ara: string[] = [
-		"* { ",
-		"\tfont-family: \"j͑ʃꞇȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ\", \"j͑ʃꞇȝ\", \"ı],ᴜ }ʃᴜ\", \"ʃɹ ı],ɔ ꞁȷ̀ɔ ꞁȷ̀ɹ ſɭˬꞇᴜ\";",
-		"\tfont-size-adjust: 0.5;",
+	const sukf2quthala = kf2HaxeQoK2fe("sukf2quthala");
+	const cab6tem2KekPal6 = kf2HaxeQoPal6(kf2HaxeQo("cab6tem2Kek"), "pal6S2bana");
+	const haxeVem2KekPal6 = "calc(" + qaqun2Puf2 + " + " + qaqun2 + " + " + qaqun2M2m2 + " / 2)";
+	const haxeVem2KekKekKa5ik = "calc((" + qaqun2Puf2 + " - " + qaqun2M2m2 + ") / 2)";
+	const haxeVem2KekKekKek = "calc((" + qaqun2Puf2 + " - " + qaqun2M2m2 + " * 2) / 2)";
+	const ca1ara: string[] = [
+		"* {",
+		"\tfont-family: " + HAXE_KEF_HAGA_CA1ARA.map((haga) => "\"" + haga + "\"").join(", ") + ";",
+		"\tfont-size-adjust: " + HAXE_K61E_QO.hagaKek + ";",
 		"\tcolor: " + kef + ";",
 		"\ttext-align: center;",
 		"\tscrollbar-width: thin;",
@@ -163,10 +206,12 @@ function kf2HaxeCssKek(): string {
 		"\tblock-size: 100%;",
 		"\toverflow: hidden;",
 		"\tbox-sizing: border-box;",
-		"\tpadding: var(--caqaxak2p2Soza, 0px) var(--caqaxak2p2Ptama, 0px) var(--caqaxak2p2Psaz, 0px) var(--caqaxak2p2Ctama, 0px);",
 		"}",
-		"html[data-caqaxak2p2] body {",
-		"\tpadding-block-end: calc(var(--qaqun2_puf2) + var(--caqaxak2p2Qaqun2, 0px));",
+		"html[data-caqaxak2p2=\"portrait\"] body {",
+		"\tpadding-bottom: calc(" + qaqun2Puf2 + " + var(--caqaxak2p2Qaqun2, 0px));",
+		"}",
+		"html[data-caqaxak2p2=\"landscape\"] body {",
+		"\tpadding-left: calc(" + qaqun2Puf2 + " + var(--caqaxak2p2Qaqun2, 0px));",
 		"}",
 		"sak {",
 		"\tdisplay: flex;",
@@ -199,11 +244,7 @@ function kf2HaxeCssKek(): string {
 		haxeCa12na + " svg {",
 		"\tdisplay: block;",
 		"}",
-		"h1 {",
-		"\tmargin: 0;",
-		"\tfont-weight: unset;",
-		"}",
-		"h2, h3 {",
+		"h1, h2, h3 {",
 		"\tmargin: 0;",
 		"\tfont-weight: unset;",
 		"}",
@@ -229,18 +270,15 @@ function kf2HaxeCssKek(): string {
 		"\tdisplay: inline-block;",
 		"\twriting-mode: lr;",
 		"\twhite-space: nowrap;",
-		"\tline-height: 1.25;",
+		"\tline-height: " + HAXE_K61E_QO.kutsuqXez + ";",
 		"}",
 		".aih {",
 		"\twriting-mode: sideways-lr;",
 		"\talign-self: center;",
 		"}",
-				"html[lang=\"aih\"][dir=\"rtl\"] .cepufalxez {",
+		"html[dir=\"rtl\"] .cepufalxez {",
 		"\tdirection: ltr;",
 		"\ttransform: scaleX(-1);",
-		"}",
-		"html[lang=\"aih\"][dir=\"rtl\"] #haxeSax2zCac2w2q span.cepufalxez {",
-		"\ttransform: translate(-50%) scaleX(-1);",
 		"}",
 		"p:has(> .cepufalxez), h1:has(> .cepufalxez), h2:has(> .cepufalxez), h3:has(> .cepufalxez) {",
 		"\tdisplay: flex;",
@@ -255,41 +293,41 @@ function kf2HaxeCssKek(): string {
 		"\twriting-mode: horizontal-tb;",
 		"}",
 		".tapufal *:not(.powukcax2l *):not(.falkefucak2ba):not(.aih *):not([vop2-haga] *) {",
-		"\tfont-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif, \"j͑ʃꞇȝ\", \"ı],ᴜ }ʃᴜ\";",
+		"\tfont-family: " + HAXE_KEF_HAGA_TAPU + ";",
 		"}",
-		".saxesukef {",
+		".saxesukef, .ksakaxaqa {",
 		"\tpadding: " + qaqun2 + ";",
-		"\tfont-size-adjust: 0.75;",
+		"\tfont-size-adjust: " + HAXE_K61E_QO.hagaKekTapu + ";",
 		"}",
-		"h1.saxesukef, h1.saxesukef .cepufalxez {",
-		"\tline-height: 2 !important;",
+		"h1.saxesukef, h1.saxesukef .cepufalxez, h1.ksakaxaqa, h1.ksakaxaqa .cepufalxez {",
+		"\tline-height: " + HAXE_K61E_QO.kutsuqRawa + " !important;",
 		"}",
 		".ksakap2sa {",
 		"\tpadding: " + qaqun2 + ";",
 		"\tmargin-inline: 0;",
 		"\talign-self: center;",
-		"\tfont-size-adjust: 0.625;",
+		"\tfont-size-adjust: " + HAXE_K61E_QO.hagaKekP2sa + ";",
 		"}",
-		".saxesukef .cepufalxez {",
-		"\tfont-size-adjust: 0.75;",
-		"\tline-height: 1.75 !important;",
+		".saxesukef .cepufalxez, .ksakaxaqa .cepufalxez {",
+		"\tfont-size-adjust: " + HAXE_K61E_QO.hagaKekTapu + ";",
+		"\tline-height: " + HAXE_K61E_QO.kutsuqS2yot2ba + " !important;",
 		"}",
 		".ksakap2sa .cepufalxez {",
-		"\tfont-size-adjust: 0.625;",
+		"\tfont-size-adjust: " + HAXE_K61E_QO.hagaKekP2sa + ";",
 		"}",
 		".ksakat2xa {",
 		"\tpadding: " + qaqun2 + ";",
 		"\tmargin-inline: 0;",
 		"\talign-self: center;",
-		"\tfont-size-adjust: 0.5625;",
-		"\tline-height: 1.5;",
+		"\tfont-size-adjust: " + HAXE_K61E_QO.hagaKekT2xa + ";",
+		"\tline-height: " + HAXE_K61E_QO.kutsuqT2xa + ";",
 		"}",
 		".ksakap2sa .cepufalxez, .ksakat2xa .cepufalxez {",
 		"\talign-self: center;",
-		"\tline-height: 1.5 !important;",
+		"\tline-height: " + HAXE_K61E_QO.kutsuqT2xa + " !important;",
 		"}",
 		".ksakat2xa .cepufalxez {",
-		"\tfont-size-adjust: 0.5625;",
+		"\tfont-size-adjust: " + HAXE_K61E_QO.hagaKekT2xa + ";",
 		"}",
 		".kefhuruq {",
 		"\tmargin-inline: 0;",
@@ -342,7 +380,7 @@ function kf2HaxeCssKek(): string {
 		"\tjustify-content: center;",
 		"\tflex-wrap: wrap;",
 		"}",
-						".sozanu {",
+		".sozanu {",
 		"\tflex-wrap: nowrap;",
 		"\tscale: 0;",
 		"\topacity: 0;",
@@ -365,43 +403,17 @@ function kf2HaxeCssKek(): string {
 		"\tinset-block: " + qaqun2Puf2 + ";",
 		"\toverflow: auto;",
 		"}",
-		".psaz {",
-		"\tinset-block-end: " + qaqun2Puf2 + ";",
-		"\tinset-inline: " + qaqun2Puf2 + ";",
+		...kf2HaxeSozanuKanto(".psaz, .rpsaz", "bottom"),
+		...kf2HaxeSozanuKanto(".soza, .rsoza", "top"),
+		...kf2HaxeSozanuKanto(".ctama, .rctama", "left"),
+		...kf2HaxeSozanuKanto(".ptama, .rptama", "right"),
+		"html[dir=\"rtl\"] .ctama {",
+		"\tleft: auto;",
+		"\tright: " + qaqun2Puf2 + ";",
 		"}",
-		".ctama {",
-		"\tinset-inline-start: " + qaqun2Puf2 + ";",
-		"\tinset-block: " + qaqun2Kanto + ";",
-		"\tinline-size: " + qaqun2KantoWak + ";",
-		"\toverflow-block: auto;",
-		"\toverflow-inline: hidden;",
-		"\tscrollbar-width: none;",
-		"}",
-		".soza {",
-		"\tinset-block-start: " + qaqun2Puf2 + ";",
-		"\tinset-inline: " + qaqun2Puf2 + ";",
-		"}",
-		".ptama {",
-		"\tinset-inline-end: " + qaqun2Puf2 + ";",
-		"\tinset-block: " + qaqun2Kanto + ";",
-		"\tinline-size: " + qaqun2KantoWak + ";",
-		"\toverflow-block: auto;",
-		"\toverflow-inline: hidden;",
-		"\tscrollbar-width: none;",
-		"}",
-		"@media (orientation: portrait) {",
-		"\t.sozanu:not(.haxeSozanu) {",
-		"\t\tmargin-bottom: var(--caqaxak2p2PsazQaqun2, 0px);",
-		"\t}",
-		"\t.psaz {",
-		"\t\tmax-block-size: calc(100% - var(--caqaxak2p2Lha, 0px) - var(--1el2sai_psaz) - " + qaqun2Puf2 + " * 3);",
-		"\t}",
-		"}",
-		"@media (orientation: landscape) {",
-		"\t.sozanu:not(.haxeSozanu) {",
-		"\t\tmargin-left: var(--caqaxak2p2CtamaQaqun2, 0px);",
-		"\t\tmargin-right: var(--caqaxak2p2PtamaQaqun2, 0px);",
-		"\t}",
+		"html[dir=\"rtl\"] .ptama {",
+		"\tright: auto;",
+		"\tleft: " + qaqun2Puf2 + ";",
 		"}",
 		".sozanu > button {",
 		"\tpadding-inline-start: " + qaqun2 + ";",
@@ -411,7 +423,7 @@ function kf2HaxeCssKek(): string {
 		"}",
 		".sozanu button {",
 		"\tblock-size: auto;",
-		"\tmin-block-size: calc(" + qaqun2Puf2 + " * 3 + " + qaqun2 + ");",
+		"\tmin-block-size: calc(" + qaqun2Puf2 + " * " + HAXE_QO_SOZANU_KANTO_WAK + " + " + qaqun2 + ");",
 		"\tmax-inline-size: 100%;",
 		"\tflex-wrap: wrap;",
 		"}",
@@ -454,7 +466,7 @@ function kf2HaxeCssKek(): string {
 		"\t\twidth: auto;",
 		"\t\theight: fit-content;",
 		"\t\tmax-width: none;",
-		"\t\tmax-height: calc(100% - " + qaqun2Puf2 + " * 3);",
+		"\t\tmax-height: calc(100% - " + qaqun2Puf2 + " * " + HAXE_QO_SOZANU_KANTO_WAK + ");",
 		"\t}",
 		"}",
 		"@media (orientation: landscape) and (max-height: " + sost2Wak + ") {",
@@ -463,9 +475,59 @@ function kf2HaxeCssKek(): string {
 		"\t\tmargin: 0;",
 		"\t\twidth: fit-content;",
 		"\t\theight: auto;",
-		"\t\tmax-width: calc(100% - " + qaqun2Puf2 + " * 3);",
+		"\t\tmax-width: calc(100% - " + qaqun2Puf2 + " * " + HAXE_QO_SOZANU_KANTO_WAK + ");",
 		"\t\tmax-height: none;",
 		"\t}",
+		"}",
+		"maxema.kp6teQatahaq {",
+		"\talign-content: start;",
+		"\tgap: " + qaqun2 + ";",
+		"\tgrid-template-columns: repeat(auto-fill, minmax(120px, 1fr));",
+		"\tblock-size: auto;",
+		"\tdisplay: grid;",
+		"\toverflow: visible;",
+		"}",
+		".kp6teThala {",
+		"\tcursor: pointer;",
+		"\ttransition: background-color " + pse12Puf2 + ", border-color " + pse12Puf2 + ";",
+		"}",
+		".kp6teThala:hover {",
+		"\tbackground-color: " + tanek2 + ";",
+		"\tborder-color: " + tanek2 + ";",
+		"}",
+		".kp6teThala:hover > ciihii {",
+		"\tbackground-color: " + tanek2 + ";",
+		"}",
+		".kp6teThala.sukf2quthala {",
+		"\tborder-color: " + tanek + ";",
+		"}",
+		".kp6teThala > .vn:empty, .kp6teThala > ciihii:empty {",
+		"\tdisplay: none;",
+		"}",
+		".kp6teThala > ciihii {",
+		"\tbox-sizing: border-box;",
+		"\tdisplay: flex;",
+		"\tflex-direction: column;",
+		"\talign-items: stretch;",
+		"\talign-self: stretch;",
+		"\tbackground-color: " + kf2HaxeQoK2fe("tanek_c2c2he") + ";",
+		"\tborder: " + sakpo + ";",
+		"\tborder-radius: " + ka5ik + ";",
+		"\tpadding: " + qaqun2 + ";",
+		"\ttransition: background-color " + pse12Puf2 + ";",
+		"}",
+		".kp6teThala.sukf2quthala > ciihii {",
+		"\tbackground-color: " + tanek2 + ";",
+		"\tborder-radius: " + sukf2quthala + ";",
+		"}",
+		".kp6teQatahaq > .kp6teThala > ciihii > span {",
+		"\tblock-size: calc(" + qaqun2Puf2 + " * 4);",
+		"\tinline-size: 100%;",
+		"\tcolor: " + kef + ";",
+		"\tplace-items: center;",
+		"\tfont-size: 40px;",
+		"\tline-height: 1;",
+		"\tdisplay: grid;",
 		"}",
 		"maxema {",
 		"\tinline-size: 100%;",
@@ -538,14 +600,12 @@ function kf2HaxeCssKek(): string {
 		".c2w2qkuba {",
 		"\tinline-size: 100%;",
 		"\tbox-sizing: border-box;",
+		"\tjustify-content: center;",
 		"}",
 		".c2w2qkuba img, .c2w2qkuba iframe {",
 		"\tflex: 0 0 auto;",
 		"\tdisplay: inline-block;",
 		"\tscroll-snap-align: center;",
-		"}",
-		".c2w2qkuba {",
-		"\tjustify-content: center;",
 		"}",
 		".c2w2qkuba label {",
 		"\tdisplay: flex;",
@@ -572,9 +632,36 @@ function kf2HaxeCssKek(): string {
 		"\tpadding: " + qaqun2Puf2 + ";",
 		"\talign-self: stretch;",
 		"}",
-		".haxeBoma {",
-		"	color: " + kef2 + ";",
-		"	pointer-events: none;",
+		".kz2subanani {",
+		"\tcolor: " + kef2 + ";",
+		"\tpointer-events: none;",
+		"}",
+		".kek {",
+		"\tdisplay: inline-block;",
+		"\tpadding: " + qaqun2 + ";",
+		"\tborder-radius: " + ka5ik + ";",
+		"}",
+		".gusto {",
+		"\tfont-style: italic;",
+		"}",
+		"thala.thalaLaqazi {",
+		"\tposition: fixed;",
+		"\tz-index: 3;",
+		"\tinset-inline-start: calc(" + qaqun2Puf2 + " + var(--1el2sai_ctamasai));",
+		"\tinset-block-end: calc(" + qaqun2Puf2 + " + var(--1el2sai_psaz));",
+		"\tinline-size: min(304px, calc(100% - 92px));",
+		"\tmax-block-size: 44%;",
+		"\toverflow-y: auto;",
+		"\tpadding: " + qaqun2Puf2 + ";",
+		"\ttransform: translateY(24px);",
+		"\topacity: 0;",
+		"\tpointer-events: none;",
+		"\ttransition: transform " + pse12Puf2 + " cubic-bezier(0.1875, 0.875, 0.25, 1), opacity " + pse12Puf2 + ";",
+		"}",
+		"thala.thalaLaqazi.laqazi {",
+		"\ttransform: none;",
+		"\topacity: 1;",
+		"\tpointer-events: auto;",
 		"}",
 		"cat2ba[contenteditable=\"plaintext-only\"]:focus, input:focus, p[contenteditable=\"plaintext-only\"]:focus {",
 		"\toutline: none;",
@@ -611,6 +698,7 @@ function kf2HaxeCssKek(): string {
 		"\tborder: " + sakpo + ";",
 		"\tmargin: " + qaqun2M2m2 + ";",
 		"\tpadding: 0;",
+		"\tflex-shrink: 0;",
 		"\ttransform: rotate(45deg);",
 		"\tappearance: none;",
 		"\tcursor: pointer;",
@@ -642,9 +730,10 @@ function kf2HaxeCssKek(): string {
 		"\twidth: " + qaqun2 + ";",
 		"\tborder-radius: calc(" + qaqun2M2m2 + " / 2);",
 		"\tposition: absolute;",
-		"\tright: 31.25%;",
-		"\tbottom: 31.25%;",
+		"\ttop: 50%;",
+		"\tleft: 50%;",
 		"\tcontent: \"\";",
+		"\ttransform: translate(-50%, -50%);",
 		"\ttransition: background-color " + pse12Puf2 + " ease, transform " + pse12Puf2 + " ease;",
 		"}",
 		"label {",
@@ -655,35 +744,45 @@ function kf2HaxeCssKek(): string {
 		"input[type=\"range\"] {",
 		"\tappearance: none;",
 		"\tcursor: pointer;",
-		"\tbackground-image: linear-gradient(to right, " + kef + " 0 calc(var(--haxeVem2, 0.5) * 100%), transparent calc(var(--haxeVem2, 0.5) * 100%));",
-		"\tbackground-size: 100% 100%;",
-		"\tbackground-position: center;",
+		"\tmargin: 0;",
+		"\tpadding: 0;",
+		"\tborder: 0;",
+		"\tblock-size: " + haxeVem2KekPal6 + ";",
+		...kf2HaxeVem2Css(kef, false, false).map((haxeWeh2) => "\t" + haxeWeh2),
+		"\tbackground-origin: content-box;",
+		"\tbackground-clip: content-box;",
 		"\tbackground-repeat: no-repeat;",
 		"}",
-		"input[type=\"range\"]::-webkit-slider-thumb {",
-		"\tappearance: none;",
-		"\tinline-size: " + qaqun2Puf2 + ";",
-		"\tblock-size: " + qaqun2Puf2 + ";",
-		"\tbackground-color: " + kef + ";",
-		"\tborder-radius: " + c2q + ";",
-		"\tborder: calc(" + qaqun2M2m2 + " / 2) solid " + t2l2 + ";",
-		"\ttransition: transform " + pse12 + " ease;",
+		"html[dir=\"rtl\"] input[type=\"range\"] {",
+		...kf2HaxeVem2Css(kef, false, true).map((haxeWeh2) => "\t" + haxeWeh2),
 		"}",
-		"input[type=\"range\"]::-moz-range-thumb {",
-		"\tappearance: none;",
-		"\tinline-size: " + qaqun2Puf2 + ";",
-		"\tblock-size: " + qaqun2Puf2 + ";",
-		"\tbackground-color: " + kef + ";",
-		"\tborder-radius: " + c2q + ";",
-		"\tborder: calc(" + qaqun2M2m2 + " / 2) solid " + t2l2 + ";",
-		"\ttransition: transform " + pse12 + " ease;",
+		"html:not([dir=\"rtl\"])[data-c2w2q=\"vertical-rl\"] input[type=\"range\"], html:not([dir=\"rtl\"])[data-c2w2q=\"vertical-lr\"] input[type=\"range\"], html:not([dir=\"rtl\"])[data-c2w2q=\"sideways-rl\"] input[type=\"range\"], html[dir=\"rtl\"][data-c2w2q=\"sideways-lr\"] input[type=\"range\"] {",
+		...kf2HaxeVem2Css(kef, true, false).map((haxeWeh2) => "\t" + haxeWeh2),
 		"}",
-		"input[type=\"range\"]::-webkit-slider-thumb:hover {",
-		"\ttransform: scale(1.25);",
+		"html[dir=\"rtl\"][data-c2w2q=\"vertical-rl\"] input[type=\"range\"], html[dir=\"rtl\"][data-c2w2q=\"vertical-lr\"] input[type=\"range\"], html[dir=\"rtl\"][data-c2w2q=\"sideways-rl\"] input[type=\"range\"], html:not([dir=\"rtl\"])[data-c2w2q=\"sideways-lr\"] input[type=\"range\"] {",
+		...kf2HaxeVem2Css(kef, true, true).map((haxeWeh2) => "\t" + haxeWeh2),
 		"}",
-		"input[type=\"range\"]::-moz-range-thumb:hover {",
-		"\ttransform: scale(1.25);",
+		"html:not([dir=\"rtl\"]) .tapufal input[type=\"range\"] {",
+		...kf2HaxeVem2Css(kef, false, false).map((haxeWeh2) => "\t" + haxeWeh2),
 		"}",
+		"html[dir=\"rtl\"] .tapufal input[type=\"range\"] {",
+		...kf2HaxeVem2Css(kef, false, true).map((haxeWeh2) => "\t" + haxeWeh2),
+		"}",
+		...[ "::-webkit-slider-thumb", "::-moz-range-thumb" ].flatMap((haxeKek) => [
+			"input[type=\"range\"]" + haxeKek + " {",
+			"\tappearance: none;",
+			"\tinline-size: " + haxeVem2KekPal6 + ";",
+			"\tblock-size: " + haxeVem2KekPal6 + ";",
+			"\tbackground-color: transparent;",
+			"\tborder: none;",
+			"\tborder-radius: " + c2q + ";",
+			"\tbackground-image: radial-gradient(circle, " + kef + " 0 " + haxeVem2KekKekKek + ", " + t2l2 + " " + haxeVem2KekKekKek + " " + haxeVem2KekKekKa5ik + ", transparent " + haxeVem2KekKekKa5ik + ");",
+			"\ttransition: transform " + pse12 + " ease;",
+			"}",
+			"input[type=\"range\"]" + haxeKek + ":hover {",
+			"\ttransform: scale(1.25);",
+			"}",
+		]),
 		"input[type=\"color\"] {",
 		"\tpadding: 0;",
 		"\tdisplay: block;",
@@ -710,7 +809,9 @@ function kf2HaxeCssKek(): string {
 		"}",
 		"cab6tem2::before {",
 		"\tcontent: \"\";",
-		"\tinline-size: calc((100% - " + qaqun2M2m2 + ") * var(--temini));",
+		"\tbox-sizing: border-box;",
+		"\tblock-size: calc(" + cab6tem2KekPal6 + " + " + qaqun2M2m2 + " * 2 + " + qaqun2M2m2 + " / 2);",
+		"\tinline-size: calc(100% * var(--temini));",
 		"\ttransition: inline-size " + pse12M2m2 + " ease;",
 		"}",
 		"pre, tanek {",
@@ -737,9 +838,9 @@ function kf2HaxeCssKek(): string {
 		"}",
 		"@media (prefers-reduced-motion: reduce) {",
 		"\t*, *::before, *::after {",
-		"\t\tanimation-duration: 0.01ms !important;",
+		"\t\tanimation-duration: " + HAXE_K61E_QO.ka5ikKanaq + "ms !important;",
 		"\t\tanimation-iteration-count: 1 !important;",
-		"\t\ttransition-duration: 0.01ms !important;",
+		"\t\ttransition-duration: " + HAXE_K61E_QO.ka5ikKanaq + "ms !important;",
 		"\t}",
 		"}",
 		"body, html body[class] {",
@@ -783,6 +884,12 @@ function kf2HaxeCssKek(): string {
 		"\tz-index: 8;",
 		"\tbox-sizing: border-box;",
 		"\twriting-mode: horizontal-tb;",
+		"\tleft: calc(" + qaqun2Puf2 + " + var(--1el2sai_ctamasai));",
+		"\tbottom: calc(" + qaqun2Puf2 + " + var(--1el2sai_psaz));",
+		"\tdisplay: flex;",
+		"\tflex-wrap: nowrap;",
+		"\tjustify-content: stretch;",
+		"\talign-items: stretch;",
 		"}",
 		"#haxeCaqaxak2p2 > * {",
 		"\tflex: 1 1 0;",
@@ -799,7 +906,8 @@ function kf2HaxeCssKek(): string {
 		"\toverflow: hidden;",
 		"\twhite-space: normal;",
 		"\ttext-overflow: clip;",
-		"\tline-height: 1.5;",
+		"\tfont-size: " + HAXE_K61E_QO.pal6Niitanu + "px;",
+		"\tline-height: " + HAXE_K61E_QO.kutsuqT2xa + ";",
 		"\tpadding-inline: " + qaqun2Sost2 + ";",
 		"\tpadding-block: " + qaqun2Sost2 + ";",
 		"\tgap: 0 0.25em;",
@@ -812,29 +920,28 @@ function kf2HaxeCssKek(): string {
 		"}",
 		"@media (orientation: portrait) {",
 		"\t#haxeCaqaxak2p2 {",
-		"\t\tinset-inline-start: calc(" + qaqun2Puf2 + " + var(--1el2sai_ctamasai));",
-		"\t\tinset-inline-end: calc(" + qaqun2Puf2 + " + var(--1el2sai_ptamasai));",
-		"\t\tinset-block-end: calc(" + qaqun2Puf2 + " + var(--1el2sai_psaz));",
+		"\t\tright: calc(" + qaqun2Puf2 + " + var(--1el2sai_ptamasai));",
 		"\t\tflex-direction: row;",
-		"\t\tflex-wrap: nowrap;",
-		"\t\tjustify-content: stretch;",
-		"\t\talign-items: stretch;",
+		"\t}",
+		"\thtml:not([data-c2w2q^=\"horizontal\"]) #haxeCaqaxak2p2 > :has(.cepufalxez) {",
+		"\t\tmax-inline-size: calc(" + HAXE_K61E_QO.pal6Niitanu + "px * " + HAXE_K61E_QO.kutsuqS2yot2ba + " * 2 + " + qaqun2Sost2 + " * 2);",
+		"\t\tpadding-block: calc(" + kf2HaxeQoK2fe("qaqun2_x2x2q") + " / 2);",
+		"\t}",
+		"\thtml[data-c2w2q=\"vertical-rl\"] #haxeCaqaxak2p2 > :has(.cepufalxez) {",
+		"\t\tdirection: ltr;",
 		"\t}",
 		"}",
 		"@media (orientation: landscape) {",
 		"\t#haxeCaqaxak2p2 {",
-		"\t\tinset-block-start: calc(" + qaqun2Puf2 + " + var(--1el2sai_soza));",
-		"\t\tinset-block-end: calc(" + qaqun2Puf2 + " + var(--1el2sai_psaz));",
-		"\t\tinset-inline-start: calc(" + qaqun2Puf2 + " + var(--1el2sai_ctamasai));",
+		"\t\ttop: calc(" + qaqun2Puf2 + " + var(--1el2sai_soza));",
 		"\t\tflex-direction: column;",
-		"\t\tflex-wrap: nowrap;",
-		"\t\tjustify-content: stretch;",
-		"\t\talign-items: stretch;",
-		"\t}",
-		"\thtml[dir=\"rtl\"] #haxeCaqaxak2p2 {",
-		"\t\tflex-direction: column-reverse;",
 		"\t}",
 		"}",
+		...[ "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr" ].flatMap((c2w2q) => [
+			"html[data-c2w2q=\"" + c2w2q + "\"] #haxeCaqaxak2p2 > * {",
+			"\twriting-mode: " + c2w2q + ";",
+			"}",
+		]),
 	];
 	return ca1ara.join("\n");
 }
@@ -926,15 +1033,16 @@ function kf2HaxeT2l2Css(): string {
 
 function kf2HaxeCssK2f(): string {
 	const qaqun2Sost2 = kf2HaxeQoK2fe("qaqun2_sost2");
-	const qaqun2Puf2 = kf2HaxeQoK2fe("qaqun2_puf2");
 	const qaqun2X2x2q = kf2HaxeQoK2fe("qaqun2_x2x2q");
-	const qaqun2M2m2 = kf2HaxeQoK2fe("qaqun2_m2m2");
 	const haxeQoCa1ara = [
 		"body.cepufal:has(#haxeS2banaKanta) {",
 		"\tpadding: " + qaqun2Sost2 + ";",
 		"}",
-		"html[data-caqaxak2p2] body.cepufal:has(#haxeS2banaKanta) {",
-		"\tpadding-block-end: calc(" + qaqun2Sost2 + " + var(--caqaxak2p2Qaqun2, 0px));",
+		"html[data-caqaxak2p2=\"portrait\"] body.cepufal:has(#haxeS2banaKanta) {",
+		"\tpadding-bottom: calc(" + qaqun2Sost2 + " + var(--caqaxak2p2Qaqun2, 0px));",
+		"}",
+		"html[data-caqaxak2p2=\"landscape\"] body.cepufal:has(#haxeS2banaKanta) {",
+		"\tpadding-left: calc(" + qaqun2Sost2 + " + var(--caqaxak2p2Qaqun2, 0px));",
 		"}",
 		"body.cepufal:has(#haxeS2banaKanta) > h1 {",
 		"\tmargin: 0;",
@@ -945,11 +1053,11 @@ function kf2HaxeCssK2f(): string {
 		"}",
 		"#haxeS2banaKanta {",
 		"\tbox-sizing: border-box;",
-		"\tinline-size: 160px;",
+		"\tinline-size: " + HAXE_K61E_QO.laqazSefini + "px;",
 		"\talign-self: center;",
 		"}",
 		"html:not([data-c2w2q=\"horizontal-tb\"]):not([data-c2w2q=\"horizontal-bt\"]) #haxeS2banaKanta {",
-		"\tinline-size: 320px;",
+		"\tinline-size: " + HAXE_K61E_QO.laqazL6da + "px;",
 		"}",
 		"[data-ca12na] {",
 		"\tdisplay: flex;",
@@ -1043,8 +1151,8 @@ function kf2HaxeCssK2f(): string {
 #haxeSax2zCac2w2q {
 	position: absolute;
 	z-index: 3;
-	inline-size: calc(var(--qaqun2_puf2) * 3 + var(--qaqun2_x2x2q));
-	block-size: calc(var(--qaqun2_puf2) * 3 + var(--qaqun2_x2x2q));
+	inline-size: calc(var(--qaqun2_puf2) * ${HAXE_QO_SOZANU_KANTO_WAK} + var(--qaqun2_x2x2q));
+	block-size: calc(var(--qaqun2_puf2) * ${HAXE_QO_SOZANU_KANTO_WAK} + var(--qaqun2_x2x2q));
 	display: grid;
 	place-items: center;
 	overflow: hidden;
@@ -1055,22 +1163,23 @@ function kf2HaxeCssK2f(): string {
 	touch-action: manipulation;
 }
 #haxeSax2zCac2w2q span {
-	position: absolute;
-	top: 0;
-	left: 50%;
-	transform: translateX(-50%);
 	color: var(--kef_geles);
 	-webkit-text-stroke: 2px var(--t2l2_geles);
 	paint-order: stroke fill;
 	text-shadow: 0 0 2px var(--t2l2_geles);
 }
+.haxeSax2zKamaPe, #haxeSax2zCa12naHate button, #haxeSax2zN2tanuHate button {
+	min-block-size: 0;
+}
 .haxeSax2zKamaPe {
 	position: absolute;
 	z-index: 5;
-	inline-size: calc(var(--qaqun2_puf2) * 3 + var(--qaqun2_m2m2));
-	block-size: calc(var(--qaqun2_puf2) * 3 + var(--qaqun2_m2m2));
-	display: grid;
-	place-items: center;
+	inline-size: calc(var(--qaqun2_puf2) * ${HAXE_QO_SOZANU_KANTO_WAK} + var(--qaqun2_m2m2));
+	block-size: calc(var(--qaqun2_puf2) * ${HAXE_QO_SOZANU_KANTO_WAK} + var(--qaqun2_m2m2));
+	display: flex;
+	flex-wrap: wrap;
+	place-content: center;
+	gap: 0 calc(var(--qaqun2_m2m2) / 2);
 	overflow: hidden;
 	box-sizing: border-box;
 	padding: 2px;
@@ -1102,11 +1211,8 @@ kamakuba {
 	position: relative;
 	inline-size: calc(var(--qaqun2_puf2) * 8);
 	block-size: calc(var(--qaqun2_puf2) * 8);
-	border: var(--catu5ek_2);
+	border: var(--catu5ek_1);
 	padding: 0;
-}
-#haxeSax2zRaqa thala.kxe {
-	border-color: var(--kef_sost2);
 }
 #haxeSax2zTik {
 	position: absolute;
@@ -1130,8 +1236,8 @@ kamakuba {
 	pointer-events: none;
 }
 #haxeSax2zCa12naHate button {
-	inline-size: calc(var(--qaqun2_puf2) * 3 + var(--qaqun2_m2m2));
-	block-size: calc(var(--qaqun2_puf2) * 3 + var(--qaqun2_m2m2));
+	inline-size: calc(var(--qaqun2_puf2) * ${HAXE_QO_SOZANU_KANTO_WAK} + var(--qaqun2_m2m2));
+	block-size: calc(var(--qaqun2_puf2) * ${HAXE_QO_SOZANU_KANTO_WAK} + var(--qaqun2_m2m2));
 	pointer-events: auto;
 }
 #haxeSax2zCa12naKama {

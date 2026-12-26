@@ -197,26 +197,6 @@ export function kf2HaxeQaqun2(
 	return qaqun2;
 }
 
-export function kf2HaxeCiihii(
-	kantoQo: HaxeKantoQo,
-	sakSaxeni: number,
-	sakTlakak: number,
-	s2banaSaxeni: number,
-	s2banaTlakak: number,
-): Record<HaxeSoza, number> {
-	const ciihii: Record<HaxeSoza, number> = {
-		soza: 0o0,
-		psaz: 0o0,
-		ctamasai: 0o0,
-		ptamasai: 0o0,
-	};
-	ciihii[kantoQo.sakSaxeni] = sakSaxeni;
-	ciihii[kantoQo.sakTlakak] = sakTlakak;
-	ciihii[kantoQo.s2banaSaxeni] = s2banaSaxeni;
-	ciihii[kantoQo.s2banaTlakak] = s2banaTlakak;
-	return ciihii;
-}
-
 export function kf2HaxeSefak(
 	s2bana: HaxeC2w2qS2bana,
 	sakSefak: HaxeSefakQo,
@@ -233,15 +213,6 @@ export function kf2HaxeSefak(
 
 export function kf2Haxe1el2saiK2fe(soza: HaxeSoza): string {
 	return HAXE_1EL2SAI_K2FE[soza];
-}
-
-export function kf2Haxe1el2saiKantoK2fe(kantoQo: HaxeKantoQo): Readonly<Record<keyof Haxe1el2saiKantoQo, string>> {
-	return {
-		sakSaxeni: kf2Haxe1el2saiK2fe(kantoQo.sakSaxeni),
-		sakTlakak: kf2Haxe1el2saiK2fe(kantoQo.sakTlakak),
-		s2banaSaxeni: kf2Haxe1el2saiK2fe(kantoQo.s2banaSaxeni),
-		s2banaTlakak: kf2Haxe1el2saiK2fe(kantoQo.s2banaTlakak),
-	};
 }
 
 export function kf2Haxe1el2saiKantoQo(
