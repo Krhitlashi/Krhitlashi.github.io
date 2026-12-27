@@ -1,4 +1,4 @@
-// ⟪ ſɭʞɹ ſןw ʌ k6h6 ⟅ 🧱 ⟫
+// ⟪ ſɭʞɹ ʌ ֭ſɭᴜ ſɟᴜ j͑ʃ'ɜ ſןɹ ⟅ 🧱 ⟫
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -14,7 +14,6 @@ export * from "./j͑ʃɹ }ʃɹ ɭʃᴜ/ſɭʞɹ ſᶘꞇȝ.ts";
 export * from "./j͑ʃɔ ֭ſɭɔ j͑ʃᶗ‹ᴜ/ſɭʞɹ ſᶘꞇȝ.ts";
 export * from "./ſɭʞɹ ſןw ſᶘɔⅎ }ʃꞇ.ts";
 
-// ⟪ ſɭʞɹ ſןw ʌ k6h6 ⟅ 🧱 ⟫
 // --k6h6 <k6h6> writes all files under that tree root.
 // --saxeni <ksaka> <saxeniK6h6> writes one file to that exact file path.
 
@@ -46,10 +45,10 @@ if ( process.argv[0o1] && resolve(process.argv[0o1]) === fileURLToPath(import.me
 		k2fK6h6Ca1ara(saxeniK6h6, s2bana);
 		haxeK2f = true;
 	}
-	for ( let haxeI = 0o0; haxeI < ca1ara.length; haxeI++ ) {
-		const haxeSak = ca1ara[haxeI];
+	for ( let haxeN2k = 0o0; haxeN2k < ca1ara.length; haxeN2k++ ) {
+		const haxeSak = ca1ara[haxeN2k];
 		if ( haxeSak === "--k6h6" ) {
-			const k6h6Sak = ca1ara[++haxeI];
+			const k6h6Sak = ca1ara[++haxeN2k];
 			if ( !k6h6Sak ) {
 				throw new Error("K6h6");
 			}
@@ -59,8 +58,8 @@ if ( process.argv[0o1] && resolve(process.argv[0o1]) === fileURLToPath(import.me
 			continue;
 		}
 		if ( haxeSak === "--saxeni" ) {
-			const ksaka = ca1ara[++haxeI];
-			const saxeniK6h6Sak = ca1ara[++haxeI];
+			const ksaka = ca1ara[++haxeN2k];
+			const saxeniK6h6Sak = ca1ara[++haxeN2k];
 			if ( !ksaka || !saxeniK6h6Sak ) {
 				throw new Error("Saxeni");
 			}

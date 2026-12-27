@@ -89,7 +89,7 @@ func _draw() -> void:
 	haxePtama = -1.0 if HaxeWeh2.haxeS2banaSaxe == &"rtl" else 1.0
 	if haxeCepu:
 		_haxeCepuTahaq()
-	elif haxeTafkaq == 0.0 or haxe1iq.has_meta(&"haxeRupaSozanuC2w2q"):
+	elif haxeTafkaq == 0.0:
 		_haxeTapuTahaq()
 	else:
 		_haxeC2w2qTahaq()
@@ -97,10 +97,8 @@ func _draw() -> void:
 
 func _haxeTapuTahaq() -> void:
 	var haxeHunani: Color = _haxeHunani()
-	var haxeRupaTapu: bool = haxeTafkaq == 0.0
-	var haxePuf2: float = haxe1iq.get_theme_stylebox(&"normal").get_margin(SIDE_LEFT) if haxeRupaTapu and not haxe1iq is Label else 0.0
-	var haxeRaqa: Vector2 = size if haxeRupaTapu else Vector2(size.y, size.x)
-	var haxeRaqaSefini: float = maxf(haxeRaqa.x - haxePuf2 * 2.0, 1.0)
+	var haxePuf2: float = haxe1iq.get_theme_stylebox(&"normal").get_margin(SIDE_LEFT) if not haxe1iq is Label else 0.0
+	var haxeRaqaSefini: float = maxf(size.x - haxePuf2 * 2.0, 1.0)
 	var haxeQaqun2: float = float(haxeHagaPal6) * HAXE_X2X2Q
 	haxeKantoCa1ara = [[]]
 	haxeKantoSefiniCa1ara = [0.0]
@@ -116,17 +114,17 @@ func _haxeTapuTahaq() -> void:
 		haxeKantoSefiniCa1ara[haxeKanto] = haxeL2ha
 	var haxeSak: float = haxeHaga.get_height(haxeHagaPal6)
 	var haxeLha: float = haxeSak * float(haxeKantoCa1ara.size())
-	var haxePal6: float = minf(1.0, minf(haxeRaqaSefini / maxf(_haxeVakokala(haxeKantoSefiniCa1ara), 1.0), maxf(haxeRaqa.y, 1.0) / maxf(haxeLha, 1.0)))
+	var haxePal6: float = minf(1.0, minf(haxeRaqaSefini / maxf(_haxeVakokala(haxeKantoSefiniCa1ara), 1.0), maxf(size.y, 1.0) / maxf(haxeLha, 1.0)))
 	for haxeKanto in haxeKantoCa1ara.size():
 		var haxeL2ha: float = haxeKantoSefiniCa1ara[haxeKanto] * haxePal6
-		var haxeRaqaKek: float = haxePuf2 + (_haxeSaxeni(haxeRaqaSefini, haxeL2ha) if haxeRupaTapu else (haxeRaqaSefini - haxeL2ha) * 0.5)
+		var haxeRaqaKek: float = haxePuf2 + _haxeSaxeni(haxeRaqaSefini, haxeL2ha)
 		var haxeKekCa1ara: Array = haxeKantoCa1ara[haxeKanto]
-		if haxeRupaTapu and haxePtama < 0.0:
+		if haxePtama < 0.0:
 			haxeKekCa1ara.reverse()
 		for haxeN2k in haxeKekCa1ara:
 			var haxeSefini: float = haxeSefiniCa1ara[haxeN2k] * haxePal6
-			var haxeSost2: Vector2 = Vector2(haxeRaqaKek + haxeSefini * 0.5, haxeRaqa.y * 0.5 + ((float(haxeKanto) + 0.5) * haxeSak - haxeLha * 0.5) * haxePal6)
-			_haxeTahaq(haxeN2k, haxeSost2 if haxeRupaTapu else Vector2(haxeSost2.y, haxeSost2.x), haxePal6, haxeHunani)
+			var haxeSost2: Vector2 = Vector2(haxeRaqaKek + haxeSefini * 0.5, size.y * 0.5 + ((float(haxeKanto) + 0.5) * haxeSak - haxeLha * 0.5) * haxePal6)
+			_haxeTahaq(haxeN2k, haxeSost2, haxePal6, haxeHunani)
 			haxeRaqaKek += haxeSefini + haxeQaqun2 * haxePal6
 
 func _haxeC2w2qTahaq() -> void:
@@ -176,7 +174,7 @@ func _haxeCepuTahaq() -> void:
 	var haxeL2ha: Vector2 = haxeL2haPal6
 	var haxePal6: float = minf(1.0, minf(haxeRaqa.x / maxf(haxeL2ha.x, 1.0), haxeRaqa.y / maxf(haxeL2ha.y, 1.0)))
 	var haxeSakTlakak: int = haxeKantoCa1ara[0].size() - 1
-	var haxePsaz: bool = HaxeWeh2.haxeC2w2qSaxe in [&"sideways-rl", &"sideways-lr", &"horizontal-bt"]
+	var haxePsaz: bool = HaxeWeh2.kf2HaxeC2w2qPsaz(HaxeWeh2.haxeC2w2qSaxe)
 	var haxeRaqaKek: float = haxeL2ha.x * -0.5
 	for haxeKanto in haxeKantoCa1ara.size():
 		for haxeRuva in haxeKantoCa1ara[haxeKanto].size():

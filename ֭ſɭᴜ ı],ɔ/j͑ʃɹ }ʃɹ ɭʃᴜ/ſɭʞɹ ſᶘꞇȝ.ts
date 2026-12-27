@@ -1,10 +1,10 @@
 // ⟪ ſɭʞɹ ʌ ſᶘꞇȝ ⟅ 🐦 ⟫
 
 import { b6tem2SakCa1ara, b6tem2Pse12SakPal6, b6tem2ArgbWeh2,
-	b6tem2Catu5ekWeh2, b6tem2Catu5ekPal6, b6tem2Skexa1ije,
-	b6tem2MahaPal6, HAXE_KA5IK_CA1ARA, HAXE_SKEXA_CA1ARA, HAXE_TBO_CA1ARA } from "../ſɭʞɹ j͑ʃƽɔ ı],ᴜ.ts";
-import { HAXE_C2W2Q_CA1ARA } from "../ſɭʞɹ ſɟɹ ᶅſɹȝ.ts";
-import { HAXE_MAHA_S2YOT2BA, HAXE_QO_CA1ARA, HAXE_CAN2K, HAXE_K61E_QO, HAXE_QO_SOZANU_KANTO_SEFINI, HAXE_QO_SOZANU_QAQUN2_KEK, HAXE_QO_SOZANU_WELA_KEK, kf2HaxeFlakQaqun2, kf2HaxeFlakKefKekPal6, kf2HaxeFlakKefKekQaqun2, kf2HaxeFlakKefKekWeh2, kf2HaxeQo, kf2HaxeQoPal6, kf2HaxeQoQaqun2Ca1ara, kf2HaxeQoT2l2 } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
+	b6tem2Catu5ekWeh2, b6tem2Catu5ekPal6, b6tem2SkexaCa1ara, b6tem2SkexaHunani,
+	b6tem2MahaPal6, HAXE_KA5IK_CA1ARA, HAXE_TBO_CA1ARA } from "../ſɭʞɹ j͑ʃƽɔ ı],ᴜ.ts";
+import { kf2HaxeC2w2qFal1iqaiCa1ara } from "../ſɭʞɹ ſɟɹ ᶅſɹȝ.ts";
+import { HAXE_MAHA_S2YOT2BA, HAXE_QO_CA1ARA, HAXE_CAN2K, HAXE_K61E_QO, HAXE_QO_SOZANU_WELA_KEK, HAXE_SIRAQ_KANTO, kf2HaxeFlakQaqun2, kf2HaxeFlakKefKekPal6, kf2HaxeFlakKefKekQaqun2, kf2HaxeFlakKefKekWeh2, kf2HaxeQo, kf2HaxeQoPal6, kf2HaxeQoQaqun2Ca1ara, kf2HaxeQoT2l2 } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
 
 function k2fFlutterDartCa1ara(haxeSak2: string): string[] {
 	return haxeSak2.replace(/\r/g, "").replace(/^\n/, "").split("\n");
@@ -15,40 +15,11 @@ function k2fFlutterWeh2(weh2: string): string {
 }
 
 function k2fFlutterWeh2Ca1ara(haxe1ijesai: boolean): string[] {
-	const ca1ara: string[] = [];
-	for ( const skexa of HAXE_SKEXA_CA1ARA ) {
-		if ( skexa.pal6 !== "weh2" ) {
-			continue;
-		}
-		const weh2 = haxe1ijesai ? b6tem2Skexa1ije(skexa) : skexa.hunani;
-		if ( !weh2.trim().startsWith("#") ) {
-			continue;
-		}
-		ca1ara.push("\t\t'" + skexa.ksakaLa3os + "': " + k2fFlutterWeh2(weh2) + ",");
-	}
-	return ca1ara;
+	return b6tem2SkexaCa1ara("weh2", (skexa) => "\t\t'" + skexa.ksakaLa3os + "': " + k2fFlutterWeh2(b6tem2SkexaHunani(skexa, haxe1ijesai)) + ",");
 }
 
 function k2fFlutterFal1iqaiCa1ara(): string[] {
-	const haxeC2w2q = (c2w2q: string): string => {
-		const ca1ara = c2w2q.split("-");
-		const soza = ca1ara[0o0]!;
-		const kimexo = ca1ara[0o1]!;
-		return "HaxeC2w2q." + soza + kimexo.charAt(0o0).toUpperCase() + kimexo.slice(0o1);
-	};
-	const haxeKanto = (kanto: string): string => "HaxeKanto." + kanto;
-	const haxeSoza = (soza: string): string => "HaxeSoza." + soza;
-	return HAXE_C2W2Q_CA1ARA.map((fal1iqai) =>
-		"\t" + haxeC2w2q(fal1iqai.c2w2q) + ": HaxeC2w2qFal1iqai(" +
-		haxeC2w2q(fal1iqai.c2w2q) + ", " +
-		haxeKanto(fal1iqai.sakKanto) + ", " +
-		haxeKanto(fal1iqai.s2banaKanto) + ", " +
-		haxeSoza(fal1iqai.soza) + ", " +
-		haxeSoza(fal1iqai.psaz) + ", " +
-		haxeSoza(fal1iqai.saxeni) + ", " +
-		haxeSoza(fal1iqai.kimexo) + ", " +
-		fal1iqai.tafkaq + "),",
-	);
+	return kf2HaxeC2w2qFal1iqaiCa1ara((c2w2q) => c2w2q.replace(/-./, (sak2) => sak2.charAt(0o1).toUpperCase()), ": ").map((fal1iqai) => "\t" + fal1iqai);
 }
 
 function k2fFlutterHaba(ksakaLa3os: string, haxeKsaka: string): string[] {
@@ -58,7 +29,7 @@ function k2fFlutterHaba(ksakaLa3os: string, haxeKsaka: string): string[] {
 	return [
 		"\tstatic BoxDecoration " + haxeKsaka + "(bool haxe1ijesai, double haxeSefini, double haxeL6da, {bool haxeRupa = false}) {",
 		"\t\tfinal haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);",
-		"\t\treturn BoxDecoration(",
+		"\t\treturn HaxeHaba(",
 		"\t\t\tcolor: " + (qo.ks2bu ? "HaxeWeh2.kf2HaxeKs2buWeh2(haxe1ijesai)" : "haxeSkexa['" + qo.weh2 + "']") + ",",
 		"\t\t\tborder: Border.all(color: haxeSkexa['" + catu5ekWeh2 + "']!, width: " + catu5ekPal6 + "),",
 		"\t\t\tborderRadius: HaxeWeh2.kf2HaxeKa5ikCatu5ek('" + qo.ka5ik + "', haxeSefini, haxeL6da, haxeRupa: haxeRupa),",
@@ -70,8 +41,9 @@ function k2fFlutterHaba(ksakaLa3os: string, haxeKsaka: string): string[] {
 function k2fFlutterFlakKefHaba(): string[] {
 	return [
 		"\tstatic BoxDecoration kf2HaxeFlakKefHaba(bool haxe1ijesai, double haxeSefini, double haxeL6da, {bool haxeRupa = false, bool haxeSaxeni = false}) {",
+		"\t\tHaxeWeh2.haxeQoKa5ikKakzik?.xez = true;",
 		"\t\tfinal haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);",
-		"\t\treturn BoxDecoration(",
+		"\t\treturn HaxeHaba(",
 		"\t\t\tcolor: const Color(0x00000000),",
 		"\t\t\tborder: Border.all(color: haxeSkexa[haxeSaxeni ? '" + kf2HaxeFlakKefKekWeh2(true) + "' : '" + kf2HaxeFlakKefKekWeh2(false) + "']!, width: " + kf2HaxeFlakKefKekPal6() + "),",
 		"\t\t\tborderRadius: HaxeWeh2.kf2HaxeKa5ikCatu5ek('" + kf2HaxeQo("flak").ka5ik + "', haxeSefini, haxeL6da, haxeRupa: haxeRupa),",
@@ -105,23 +77,9 @@ function k2fFlutterSteb(ksakaLa3os: string): string {
 }
 
 export function k2fHaxeFlutterDart(): string {
-	const qaqun2: string[] = [];
-	const pse12: string[] = [];
-	const catu5ek: string[] = [];
-	for ( const skexa of HAXE_SKEXA_CA1ARA ) {
-		const skek2 = skexa.hunani;
-		if ( skexa.pal6 === "qaqun2" ) {
-			qaqun2.push("\t\t'" + skexa.ksakaLa3os + "': " + b6tem2SakCa1ara(skek2)[0o0] + ",");
-		}
-		if ( skexa.pal6 === "pse12" ) {
-			pse12.push("\t\t'" + skexa.ksakaLa3os + "': " + b6tem2Pse12SakPal6(skek2) + ",");
-		}
-		if ( skexa.pal6 === "catu5ek" ) {
-			catu5ek.push(
-				"\t\t'" + skexa.ksakaLa3os + "': HaxeCatu5ek(" + b6tem2Catu5ekPal6(skexa.ksakaLa3os) + ", '" + (skexa.catu5ekWeh2 ?? "") + "'),"
-			);
-		}
-	}
+	const qaqun2 = b6tem2SkexaCa1ara("qaqun2", (skexa) => "\t\t'" + skexa.ksakaLa3os + "': " + b6tem2SakCa1ara(skexa.hunani)[0o0] + ",");
+	const pse12 = b6tem2SkexaCa1ara("pse12", (skexa) => "\t\t'" + skexa.ksakaLa3os + "': " + b6tem2Pse12SakPal6(skexa.hunani) + ",");
+	const catu5ek = b6tem2SkexaCa1ara("catu5ek", (skexa) => "\t\t'" + skexa.ksakaLa3os + "': HaxeCatu5ek(" + b6tem2Catu5ekPal6(skexa.ksakaLa3os) + ", '" + b6tem2Catu5ekWeh2(skexa.ksakaLa3os) + "'),");
 	const ca12na = kf2HaxeQo("ca12na");
 	const ksakaKek = kf2HaxeQo("ksakaKek");
 	const haxeVem2Qo = kf2HaxeQo("vem2");
@@ -199,9 +157,239 @@ export function k2fHaxeFlutterDart(): string {
 		"\tfinal String weh2;",
 		"}",
 		"",
+		"abstract class _HaxeSiraqKef extends RenderProxyBox {",
+		"\tdouble haxeSaxeni = double.negativeInfinity;",
+		"\tdouble haxeKimexo = double.infinity;",
+		"\tbool haxeTapu = false;",
+		"\tdouble kf2HaxeLha(Size haxePal6) => haxeTapu ? haxePal6.width : haxePal6.height;",
+		"\tdouble kf2HaxeRaqa(Offset haxeRaqa) => haxeTapu ? haxeRaqa.dx : haxeRaqa.dy;",
+		"}",
+		"",
+		"class _HaxeSiraqSakHat extends SingleChildRenderObjectWidget {",
+		"\tconst _HaxeSiraqSakHat({ required this.haxeQaqun2, this.haxeTapu = false, required super.child });",
+		"\tfinal EdgeInsets haxeQaqun2;",
+		"\tfinal bool haxeTapu;",
+		"\t@override",
+		"\tRenderObject createRenderObject(BuildContext context) => _HaxeSiraqSakHatKuba(haxeQaqun2, haxeTapu);",
+		"\t@override",
+		"\tvoid updateRenderObject(BuildContext context, covariant _HaxeSiraqSakHatKuba renderObject) => renderObject.haxeQaqun2 = haxeQaqun2;",
+		"}",
+		"",
+		"class _HaxeSiraqSakHatKuba extends _HaxeSiraqKef {",
+		"\t_HaxeSiraqSakHatKuba(this._haxeQaqun2, bool haxeTapu) {",
+		"\t\tthis.haxeTapu = haxeTapu;",
+		"\t}",
+		"\tEdgeInsets _haxeQaqun2;",
+		"\tset haxeQaqun2(EdgeInsets haxeSaxe) {",
+		"\t\tif (_haxeQaqun2 == haxeSaxe) return;",
+		"\t\t_haxeQaqun2 = haxeSaxe;",
+		"\t\tmarkNeedsPaint();",
+		"\t}",
+		"\t@override",
+		"\tvoid paint(PaintingContext context, Offset offset) {",
+		"\t\tfinal RenderObject? haxeKuba = RenderAbstractViewport.maybeOf(this);",
+		"\t\tif (haxeKuba is RenderBox) {",
+		"\t\t\tfinal double haxeSoza = kf2HaxeRaqa(MatrixUtils.transformPoint(getTransformTo(haxeKuba), Offset.zero));",
+		"\t\t\thaxeSaxeni = (haxeTapu ? _haxeQaqun2.left : _haxeQaqun2.top) - haxeSoza;",
+		"\t\t\thaxeKimexo = kf2HaxeLha(haxeKuba.size) - (haxeTapu ? _haxeQaqun2.right : _haxeQaqun2.bottom) - haxeSoza;",
+		"\t\t}",
+		"\t\tsuper.paint(context, offset);",
+		"\t}",
+		"}",
+		"",
+		"class HaxeSiraqKek extends SingleChildRenderObjectWidget {",
+		"\tconst HaxeSiraqKek({ super.key, required super.child }) : _haxeSak = null;",
+		"\tconst HaxeSiraqKek._(this._haxeSak, { required super.child });",
+		"\tfinal _HaxeQoKa5ikSak? _haxeSak;",
+		"\t@override",
+		"\tRenderObject createRenderObject(BuildContext context) => _HaxeSiraqKekKuba(_haxeSak);",
+		"\t@override",
+		"\tvoid updateRenderObject(BuildContext context, covariant _HaxeSiraqKekKuba renderObject) => renderObject.haxeSak = _haxeSak;",
+		"}",
+		"",
+		"class _HaxeSiraqKekKuba extends _HaxeSiraqKef {",
+		"\t_HaxeSiraqKekKuba(this.haxeSak);",
+		"\t_HaxeQoKa5ikSak? haxeSak;",
+		"\t_HaxeSiraqKef? haxeP2sa;",
+		"",
+		"\t@override",
+		"\tvoid attach(PipelineOwner owner) {",
+		"\t\tsuper.attach(owner);",
+		"\t\tRenderObject? haxeKuba = parent;",
+		"\t\twhile (haxeKuba != null && haxeKuba is! _HaxeSiraqKef) haxeKuba = haxeKuba.parent;",
+		"\t\thaxeP2sa = haxeKuba as _HaxeSiraqKef?;",
+		"\t}",
+		"",
+		"\t@override",
+		"\tvoid detach() {",
+		"\t\thaxeP2sa = null;",
+		"\t\tsuper.detach();",
+		"\t}",
+		"",
+		"\t@override",
+		"\tvoid performLayout() {",
+		"\t\tsuper.performLayout();",
+		"\t\tfinal _HaxePal6K2fThaweni? haxeThaweni = haxeSak?.thaweni;",
+		"\t\tif (haxeThaweni?.haxePal6 == null || haxeThaweni!.haxePal6 == size) return;",
+		"\t\tWidgetsBinding.instance.addPostFrameCallback((_) => haxeThaweni.kf2HaxePal6Saxe());",
+		"\t}",
+		"",
+		"\tdouble kf2HaxeSoza() {",
+		"\t\tdouble haxeSoza = 0;",
+		"\t\tfor (RenderObject haxeKuba = this; !identical(haxeKuba, haxeP2sa); haxeKuba = haxeKuba.parent!) {",
+		"\t\t\tfinal ParentData? haxeSefak = haxeKuba.parentData;",
+		"\t\t\tif (haxeSefak is BoxParentData) haxeSoza += kf2HaxeRaqa(haxeSefak.offset);",
+		"\t\t}",
+		"\t\treturn haxeSoza;",
+		"\t}",
+		"",
+		"\tList<double> kf2HaxeKa5ik(_HaxeQoKa5ikSak haxeSak, double haxeKantoLha, double haxeM2m2, double haxePal6) {",
+		"\t\tfinal double haxePuf2 = HaxeWeh2.haxeQaqun2['qaqun2_puf2']! * " + HAXE_SIRAQ_KANTO.puf2 + ";",
+		"\t\tfinal double haxePuf2Kek = kf2HaxeLha(size).clamp(0.0, haxePuf2);",
+		"\t\tfinal double haxeWela = haxeTapu ? size.height : size.width;",
+		"\t\tfinal double haxeSost2 = (haxeKantoLha < haxeWela ? haxeKantoLha : haxeWela) / 2;",
+		"\t\tfinal double haxeKa5ikPal6 = (haxePuf2Kek > haxeM2m2 ? (haxePuf2Kek - haxeKantoLha) / (haxePuf2Kek - haxeM2m2) : (1 - haxePal6) * 2).clamp(0.0, 1.0);",
+		"\t\tfinal List<double> haxeCa1ara = haxeSak.kefHaba && haxeSak.k2feKek.length == 4 ? haxeSak.k2feKek : HaxeWeh2.kf2HaxeKa5ikQoKa5ikS2banaQo(haxeSak.saxeSkexa!, size.width, size.height, haxeRupa: haxeSak.saxeRupa);",
+		"\t\tfinal List<double> haxeKa5ikHat = haxeTapu ? [haxeCa1ara[0] + haxeCa1ara[1], haxeCa1ara[2] + haxeCa1ara[3]] : [haxeCa1ara[0] + haxeCa1ara[3], haxeCa1ara[1] + haxeCa1ara[2]];",
+		"\t\tfinal double haxeKa5ikM2m2 = (haxeKantoLha / (haxeKa5ikHat[0] > haxeKa5ikHat[1] ? haxeKa5ikHat[0] : haxeKa5ikHat[1])).clamp(0.0, 1.0);",
+		"\t\treturn haxeCa1ara.map((double haxeKa5ik) => haxeKa5ik * haxeKa5ikM2m2 + (haxeSost2 - haxeKa5ik * haxeKa5ikM2m2) * haxeKa5ikPal6 * haxeKa5ikPal6).toList();",
+		"\t}",
+		"",
+		"\t@override",
+		"\tvoid paint(PaintingContext context, Offset offset) {",
+		"\t\tfinal _HaxeSiraqKantoC2x? haxeKantoSaxe = _HaxeSiraqKantoC2x.haxeKantoC2x;",
+		"\t\t_HaxeSiraqKantoC2x.haxeKantoC2x = null;",
+		"\t\tkf2HaxeSiraqKantoK2f(context, offset);",
+		"\t\t_HaxeSiraqKantoC2x.haxeKantoC2x = haxeKantoSaxe;",
+		"\t}",
+		"",
+		"\tvoid kf2HaxeSiraqKantoK2f(PaintingContext context, Offset offset) {",
+		"\t\thaxeSaxeni = double.negativeInfinity;",
+		"\t\thaxeKimexo = double.infinity;",
+		"\t\tfinal _HaxeSiraqKef? haxeP2sa = this.haxeP2sa;",
+		"\t\thaxeTapu = haxeP2sa?.haxeTapu ?? false;",
+		"\t\tfinal double haxeLha = kf2HaxeLha(size);",
+		"\t\tif (haxeP2sa == null || haxeLha <= 0 || (haxeP2sa.haxeSaxeni.isInfinite && haxeP2sa.haxeKimexo.isInfinite)) return super.paint(context, offset);",
+		"\t\tfinal double haxeSoza = kf2HaxeSoza();",
+		"\t\tfinal double haxeKantoSaxeni = haxeP2sa.haxeSaxeni - haxeSoza;",
+		"\t\tfinal double haxeKantoKimexo = haxeP2sa.haxeKimexo - haxeSoza;",
+		"\t\tfinal double haxeKekSaxeni = haxeKantoSaxeni > 0 ? haxeKantoSaxeni : 0;",
+		"\t\tfinal double haxeKekKimexo = haxeKantoKimexo < haxeLha ? haxeKantoKimexo : haxeLha;",
+		"\t\tfinal double haxeKekLha = haxeKekKimexo - haxeKekSaxeni;",
+		"\t\tif (haxeKekLha >= haxeLha - 0.5) return super.paint(context, offset);",
+		"\t\tfinal _HaxeQoKa5ikSak? haxeSak = this.haxeSak;",
+		"\t\tfinal bool haxeKuba = haxeSak?.saxeSkexa != null;",
+		"\t\tif (haxeSak != null && !haxeKuba) {",
+		"\t\t\thaxeSaxeni = haxeKantoSaxeni;",
+		"\t\t\thaxeKimexo = haxeKantoKimexo;",
+		"\t\t\treturn super.paint(context, offset);",
+		"\t\t}",
+		"\t\tif (haxeKekLha <= 0) return;",
+		"\t\tfinal double haxePuf2 = HaxeWeh2.haxeQaqun2['qaqun2_puf2']!;",
+		"\t\tfinal double haxeM2m2 = !haxeKuba && haxeLha <= haxePuf2 * " + HAXE_SIRAQ_KANTO.kef + " ? haxeLha : (haxeLha - (haxeSak?.xez ?? false ? HaxeWeh2.haxeQaqun2['qaqun2_sost2']! * 2 : haxeLha)).clamp(haxeLha.clamp(0.0, haxePuf2 * " + HAXE_SIRAQ_KANTO.m2m2 + "), haxeLha);",
+		"\t\tfinal double haxePal6 = (haxeKekLha / haxeM2m2).clamp(0.0, 1.0);",
+		"\t\tfinal double haxeKantoLha = haxeKekLha > haxeM2m2 ? haxeKekLha : haxeM2m2;",
+		"\t\tfinal double haxeSost2 = (haxeKekSaxeni + haxeKekKimexo) / 2;",
+		"\t\tfinal bool haxeXez = haxeSak?.xez ?? false;",
+		"\t\tfinal double haxeKantoSoza = haxeXez ? (haxeLha - haxeKantoLha) / 2 : (haxeSost2 - haxeKantoLha / 2).clamp(0.0, haxeLha - haxeKantoLha);",
+		"\t\tif (haxeKuba && !haxeXez) {",
+		"\t\t\tfinal double haxeQaqun2Kek = HaxeWeh2.haxeQaqun2['qaqun2_sost2']!.clamp(0.0, haxeKekLha / " + HAXE_SIRAQ_KANTO.qaqun2 + ");",
+		"\t\t\tif (haxeKantoSaxeni > 0) haxeSaxeni = haxeKekSaxeni + haxeQaqun2Kek;",
+		"\t\t\tif (haxeKantoKimexo < haxeLha) haxeKimexo = haxeKekKimexo - haxeQaqun2Kek;",
+		"\t\t}",
+		"\t\tfinal Rect haxeKanto = haxeTapu ? Rect.fromLTWH(haxeKantoSoza, 0, haxeKantoLha, size.height) : Rect.fromLTWH(0, haxeKantoSoza, size.width, haxeKantoLha);",
+		"\t\tfinal List<double>? haxeKa5ik = haxeKuba ? kf2HaxeKa5ik(haxeSak!, haxeKantoLha, haxeM2m2, haxePal6) : null;",
+		"\t\tfinal RRect? haxeKantoKek = haxeKa5ik == null ? null : RRect.fromRectAndCorners(haxeKanto, topLeft: Radius.circular(haxeKa5ik[0]), topRight: Radius.circular(haxeKa5ik[1]), bottomRight: Radius.circular(haxeKa5ik[2]), bottomLeft: Radius.circular(haxeKa5ik[3]));",
+		"\t\t_HaxeSiraqKantoC2x.haxeKantoC2x = _HaxeSiraqKantoC2x(size, haxeKantoKek, needsCompositing ? haxePal6 : 1);",
+		"\t\tvoid haxeKekK2f(PaintingContext haxeQo, Offset haxeRaqa) {",
+		"\t\t\tif (haxeKa5ik == null || haxeKantoKek == null) {",
+		"\t\t\t\tif (haxeKantoLha >= haxeLha) return super.paint(haxeQo, haxeRaqa);",
+		"\t\t\t\thaxeQo.pushClipRect(needsCompositing, haxeRaqa, haxeKanto, super.paint);",
+		"\t\t\t\treturn;",
+		"\t\t\t}",
+		"\t\t\thaxeQo.pushClipRRect(needsCompositing, haxeRaqa, haxeKanto, haxeKantoKek, super.paint);",
+		"\t\t}",
+		"\t\tfinal double haxeRaqaKek = haxeSost2 - (haxeKantoSoza + haxeKantoLha / 2) * haxePal6;",
+		"\t\tif (haxePal6 >= 1) return haxeKekK2f(context, haxeTapu ? offset.translate(haxeRaqaKek, 0) : offset.translate(0, haxeRaqaKek));",
+		"\t\tfinal Matrix4 haxeTafkaq = (haxeTapu ? Matrix4.translationValues(haxeRaqaKek, size.height / 2 * (1 - haxePal6), 0) : Matrix4.translationValues(size.width / 2 * (1 - haxePal6), haxeRaqaKek, 0))..scaleByDouble(haxePal6, haxePal6, 1, 1);",
+		"\t\tvoid haxeS2yot2ba(PaintingContext haxeQo, Offset haxeRaqa) => haxeQo.pushTransform(needsCompositing, haxeRaqa, haxeTafkaq, haxeKekK2f);",
+		"\t\tif (needsCompositing) return haxeS2yot2ba(context, offset);",
+		"\t\tcontext.canvas.saveLayer(offset & size, Paint()..color = Color.fromRGBO(0, 0, 0, haxePal6));",
+		"\t\thaxeS2yot2ba(context, offset);",
+		"\t\tcontext.canvas.restore();",
+		"\t}",
+		"}",
+		"",
+		"class _HaxeSiraqKantoC2x {",
+		"\tconst _HaxeSiraqKantoC2x(this.haxePal6, this.haxeKanto, this.haxeKef);",
+		"\tstatic _HaxeSiraqKantoC2x? haxeKantoC2x;",
+		"\tfinal Size haxePal6;",
+		"\tfinal RRect? haxeKanto;",
+		"\tfinal double haxeKef;",
+		"}",
+		"",
+		"class _HaxeSiraqT2l2 extends SingleChildRenderObjectWidget {",
+		"\tconst _HaxeSiraqT2l2({ this.haxeKa5ik, required super.child });",
+		"\tfinal BorderRadius? haxeKa5ik;",
+		"\t@override",
+		"\tRenderObject createRenderObject(BuildContext context) => _HaxeSiraqT2l2Kuba(haxeKa5ik);",
+		"\t@override",
+		"\tvoid updateRenderObject(BuildContext context, covariant _HaxeSiraqT2l2Kuba renderObject) => renderObject.haxeKa5ik = haxeKa5ik;",
+		"}",
+		"",
+		"class _HaxeSiraqT2l2Kuba extends RenderProxyBox {",
+		"\t_HaxeSiraqT2l2Kuba(this._haxeKa5ik);",
+		"\tBorderRadius? _haxeKa5ik;",
+		"\tset haxeKa5ik(BorderRadius? haxeSaxe) {",
+		"\t\tif (_haxeKa5ik == haxeSaxe) return;",
+		"\t\t_haxeKa5ik = haxeSaxe;",
+		"\t\tmarkNeedsPaint();",
+		"\t}",
+		"\t@override",
+		"\tvoid paint(PaintingContext context, Offset offset) {",
+		"\t\tfinal _HaxeSiraqKantoC2x? haxeKantoC2x = _HaxeSiraqKantoC2x.haxeKantoC2x;",
+		"\t\tfinal BorderRadius? haxeKa5ik = _haxeKa5ik;",
+		"\t\tif (haxeKa5ik != null) {",
+		"\t\t\tfinal Rect haxeKuba = Offset.zero & size;",
+		"\t\t\tcontext.pushClipRRect(needsCompositing, offset, haxeKuba, (haxeKantoC2x?.haxePal6 == size ? haxeKantoC2x?.haxeKanto : null) ?? haxeKa5ik.toRRect(haxeKuba), super.paint);",
+		"\t\t} else if (haxeKantoC2x != null && haxeKantoC2x.haxeKef < 1) {",
+		"\t\t\tcontext.pushOpacity(offset, (haxeKantoC2x.haxeKef * 255).round(), super.paint);",
+		"\t\t} else {",
+		"\t\t\tsuper.paint(context, offset);",
+		"\t\t}",
+		"\t}",
+		"}",
+		"",
+		"class HaxeHaba extends BoxDecoration {",
+		"\tconst HaxeHaba({ super.color, super.border, super.borderRadius });",
+		"\t@override",
+		"\tBoxPainter createBoxPainter([VoidCallback? onChanged]) => _HaxeHabaK2f(this, super.createBoxPainter(onChanged));",
+		"}",
+		"",
+		"class _HaxeHabaK2f extends BoxPainter {",
+		"\t_HaxeHabaK2f(this.haxeHaba, this.haxeP6zuk);",
+		"\tfinal HaxeHaba haxeHaba;",
+		"\tfinal BoxPainter haxeP6zuk;",
+		"\t@override",
+		"\tvoid paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {",
+		"\t\tfinal _HaxeSiraqKantoC2x? haxeKantoC2x = _HaxeSiraqKantoC2x.haxeKantoC2x;",
+		"\t\tfinal RRect? haxeKanto = haxeKantoC2x?.haxePal6 == configuration.size ? haxeKantoC2x?.haxeKanto?.shift(offset) : null;",
+		"\t\tif (haxeKanto == null) return haxeP6zuk.paint(canvas, offset, configuration);",
+		"\t\tfinal Color? haxeWeh2 = haxeHaba.color;",
+		"\t\tif (haxeWeh2 != null) canvas.drawRRect(haxeKanto, Paint()..color = haxeWeh2);",
+		"\t\tfinal BoxBorder? haxeCatu5ek = haxeHaba.border;",
+		"\t\tif (haxeCatu5ek != null) canvas.drawRRect(haxeKanto.deflate(haxeCatu5ek.top.width / 2), haxeCatu5ek.top.toPaint());",
+		"\t}",
+		"\t@override",
+		"\tvoid dispose() {",
+		"\t\thaxeP6zuk.dispose();",
+		"\t\tsuper.dispose();",
+		"\t}",
+		"}",
+		"",
 		"class HaxePal6K2f extends StatefulWidget {",
 		"\tconst HaxePal6K2f({super.key, required this.k2fKek});",
-		"\tfinal Widget Function(BuildContext, BoxConstraints, Size) k2fKek;",
+		"\tfinal Widget Function(BuildContext, Size) k2fKek;",
 		"\t@override",
 		"\tState<HaxePal6K2f> createState() => _HaxePal6K2fThaweni();",
 		"}",
@@ -209,6 +397,9 @@ export function k2fHaxeFlutterDart(): string {
 		"class _HaxePal6K2fThaweni extends State<HaxePal6K2f> {",
 		"\tSize? haxePal6;",
 		"\tlate final _HaxeQoKa5ikSak haxeQoKa5ikSak = _HaxeQoKa5ikSak(this);",
+		"\tvoid kf2HaxePal6Saxe() {",
+		"\t\tif (mounted) setState(() {});",
+		"\t}",
 		"\t@override",
 		"\tvoid initState() {",
 		"\t\tsuper.initState();",
@@ -221,7 +412,7 @@ export function k2fHaxeFlutterDart(): string {
 		"\t}",
 		"\t@override",
 		"\tWidget build(BuildContext qaroxema) {",
-		"\t\treturn LayoutBuilder(builder: (qaroxema, pal6Sefak) {",
+		"\t\treturn HaxeSiraqKek._(haxeQoKa5ikSak, child: Builder(builder: (qaroxema) {",
 		"\t\t\tWidgetsBinding.instance.addPostFrameCallback((_) {",
 		"\t\t\t\tif (!mounted) return;",
 		"\t\t\t\tfinal haxeK2f = qaroxema.findRenderObject();",
@@ -233,15 +424,14 @@ export function k2fHaxeFlutterDart(): string {
 		"\t\t\t\t}",
 		"\t\t\t\tHaxeWeh2.kf2HaxeKa5ikSaxeniK2fe();",
 		"\t\t\t});",
-		"\t\t\tfinal haxePal6Kef = haxePal6 ?? Size(pal6Sefak.hasBoundedWidth ? pal6Sefak.maxWidth : 0, pal6Sefak.hasBoundedHeight ? pal6Sefak.maxHeight : 0);",
 		"\t\t\tfinal haxeNetlakii = HaxeWeh2.haxeQoKa5ikKakzik;",
 		"\t\t\tHaxeWeh2.haxeQoKa5ikKakzik = haxeQoKa5ikSak;",
 		"\t\t\ttry {",
-		"\t\t\t\treturn widget.k2fKek(qaroxema, pal6Sefak, haxePal6Kef);",
+		"\t\t\t\treturn widget.k2fKek(qaroxema, haxePal6 ?? Size.zero);",
 		"\t\t\t} finally {",
 		"\t\t\t\tHaxeWeh2.haxeQoKa5ikKakzik = haxeNetlakii;",
 		"\t\t\t}",
-		"\t\t});",
+		"\t\t}));",
 		"\t}",
 		"}",
 		"",
@@ -251,6 +441,7 @@ export function k2fHaxeFlutterDart(): string {
 		"\tRenderBox? kubaQo;",
 		"\tString? saxeSkexa;",
 		"\tbool saxeRupa = false;",
+		"\tbool xez = false;",
 		"\tbool kefHaba = false;",
 		"\tbool kefFal1iqai = false;",
 		"\tList<double> k2feKek = <double>[];",
@@ -299,9 +490,9 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		final BorderRadius haxeKakzik = haxeQoKa5ik?.resolve(Directionality.of(qaroxema)) ?? BorderRadius.zero;
 		final bool haxeVem2QoKek = qo == 'vem2';
 		final Widget haxeQoHunani = haxeVem2QoKek ? const SizedBox.expand() : child;
-		final Widget haxeWeh2Kuba = haxeKek ? ColoredBox(color: HaxeWeh2.kf2HaxeKs2buWeh2(false), child: haxeQoHunani) : haxeQoHunani;
-		final Widget haxeT2l2Kuba = ClipRRect(
-			borderRadius: haxeKakzik,
+		final Widget haxeWeh2Kuba = _HaxeSiraqT2l2(child: haxeKek ? ColoredBox(color: HaxeWeh2.kf2HaxeKs2buWeh2(false), child: haxeQoHunani) : haxeQoHunani);
+		final Widget haxeT2l2Kuba = _HaxeSiraqT2l2(
+			haxeKa5ik: haxeKakzik,
 			child: haxeSozanu
 				? BackdropFilter(filter: HaxeWeh2.haxeMahaK2f, child: haxeWeh2Kuba)
 				: BackdropFilter.grouped(filter: HaxeWeh2.haxeMahaK2f, child: haxeWeh2Kuba),
@@ -313,7 +504,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 				fit: StackFit.passthrough,
 				children: <Widget>[
 					Positioned.fill(child: haxeT2l2Kuba),
-					child,
+					_HaxeSiraqT2l2(child: child),
 				],
 			),
 		);
@@ -333,7 +524,6 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\tstatic bool haxeRupaQoK61ePsaz = false;",
 		"\tstatic const Set<String> haxeQoSozanuCsara = <String>{ 'cakaxa', 'ksaka', 'sozanu', 'thalaN2tase' };",
 		"\tstatic final ImageFilter haxeMahaK2f = ImageFilter.blur(sigmaX: haxeMahaPal6, sigmaY: haxeMahaPal6);",
-		"\tstatic double haxeQoSozanuNavQaqun2 = 0;",
 		"\tstatic final List<_HaxeQoKa5ikSak> haxeQoKa5ikQoCsara = <_HaxeQoKa5ikSak>[];",
 		"\tstatic _HaxeQoKa5ikSak? haxeQoKa5ikKakzik;",
 		"\tstatic bool haxeQoKa5ikSaxeniK2feKek = false;",
@@ -390,8 +580,6 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\tstatic HaxeKantoQo kf2HaxeKantoQoC2x() => HaxeWeh2.kf2HaxeKantoQo(HaxeWeh2.haxeC2w2qSaxe, HaxeWeh2.haxeS2banaSaxe);",
 		"",
 		"\tstatic double kf2HaxeQoSozanuQoQaqun2() => HaxeWeh2.haxeQaqun2['qaqun2_puf2']!;",
-		"\tstatic double kf2HaxeQoSozanuKantoS2bana() => HaxeWeh2.haxeQaqun2['qaqun2_puf2']! * " + HAXE_QO_SOZANU_KANTO_SEFINI + ";",
-		"\tstatic double kf2HaxeQoSozanuQaqun2Puf2() => HaxeWeh2.haxeQaqun2['qaqun2_puf2']! * " + HAXE_QO_SOZANU_QAQUN2_KEK + " + HaxeWeh2.haxeQaqun2['qaqun2_x2x2q']!;",
 		"\tstatic double kf2HaxeQoSozanuWelaKek() => HaxeWeh2.haxeQaqun2['qaqun2_puf2']! * " + HAXE_QO_SOZANU_WELA_KEK + ";",
 		"\tstatic String kf2HaxeQoSozanuQo(String kanto) => kanto == 'soza' ? 'cakaxa' : (kanto == 'psaz' ? 'ksaka' : 'sozanu');",
 		"",
@@ -403,68 +591,9 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t}",
 		"",
 		...k2fFlutterDartCa1ara(`
-	static Widget kf2HaxeQaqun2Kek(Widget haxeKek) {
-		final double haxeQaqun2 = HaxeWeh2.haxeQaqun2['qaqun2_x2x2q']!;
-		if (haxeQaqun2 <= 0) return haxeKek;
-		bool kf2HaxeQaqun2KekKek(Widget haxeKak) => haxeKak is SizedBox && haxeKak.child == null && ((haxeKak.width ?? 0) != 0 || (haxeKak.height ?? 0) != 0);
-		List<Widget> kf2HaxeQaqun2Ca1ara(List<Widget> ca1ara, {required bool haxeKanto}) {
-			if (ca1ara.length < 2) return ca1ara;
-			final List<Widget> haxe1ara = <Widget>[];
-			bool haxeSaxeniKek = false;
-			for (int haxeI = 0; haxeI < ca1ara.length; haxeI++) {
-				final Widget haxeKak = ca1ara[haxeI];
-				final bool haxeKekKanto = kf2HaxeQaqun2KekKek(haxeKak);
-				if (haxeI > 0 && !haxeKekKanto && !haxeSaxeniKek) haxe1ara.add(haxeKanto ? SizedBox(height: haxeQaqun2) : SizedBox(width: haxeQaqun2));
-				haxe1ara.add(haxeKak);
-				haxeSaxeniKek = haxeKekKanto;
-			}
-			return haxe1ara;
-		}
-		if (haxeKek is Column) {
-			return Column(
-				key: haxeKek.key,
-				mainAxisAlignment: haxeKek.mainAxisAlignment,
-				mainAxisSize: haxeKek.mainAxisSize,
-				crossAxisAlignment: haxeKek.crossAxisAlignment,
-				textDirection: haxeKek.textDirection,
-				verticalDirection: haxeKek.verticalDirection,
-				textBaseline: haxeKek.textBaseline,
-				children: kf2HaxeQaqun2Ca1ara(haxeKek.children, haxeKanto: true),
-			);
-		}
-		if (haxeKek is Row) {
-			return Row(
-				key: haxeKek.key,
-				mainAxisAlignment: haxeKek.mainAxisAlignment,
-				mainAxisSize: haxeKek.mainAxisSize,
-				crossAxisAlignment: haxeKek.crossAxisAlignment,
-				textDirection: haxeKek.textDirection,
-				verticalDirection: haxeKek.verticalDirection,
-				textBaseline: haxeKek.textBaseline,
-				children: kf2HaxeQaqun2Ca1ara(haxeKek.children, haxeKanto: false),
-			);
-		}
-		if (haxeKek is Wrap) {
-			return Wrap(
-				key: haxeKek.key,
-				direction: haxeKek.direction,
-				alignment: haxeKek.alignment,
-				spacing: haxeKek.spacing > 0 ? haxeKek.spacing : haxeQaqun2,
-				runAlignment: haxeKek.runAlignment,
-				runSpacing: haxeKek.runSpacing > 0 ? haxeKek.runSpacing : haxeQaqun2,
-				crossAxisAlignment: haxeKek.crossAxisAlignment,
-				textDirection: haxeKek.textDirection,
-				verticalDirection: haxeKek.verticalDirection,
-				clipBehavior: haxeKek.clipBehavior,
-				children: haxeKek.children,
-			);
-		}
-		return haxeKek;
-	}
-
-	static Widget kf2HaxeQoSozanuKuba({required String kanto, required Widget child, Key? key}) {
-		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, BoxConstraints pal6Sefak, Size haxePal6) {
-			final BoxDecoration haxeHaba = HaxeWeh2.kf2HaxeThalaN2taseHaba(false, haxePal6.width, haxePal6.height, haxeRupa: true);
+	static Widget kf2HaxeQoSozanuKuba({ required String kanto, required List<Widget> haxeCa1ara, Key? key }) {
+		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {
+			final BoxDecoration haxeHaba = HaxeWeh2.kf2HaxeThalaN2taseHaba(false, haxePal6.width, haxePal6.height);
 			return HaxeWeh2.kf2HaxeT2l2Kuba(
 				qo: 'thalaN2tase',
 				haxeHaba: haxeHaba,
@@ -477,80 +606,49 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 							notification.disallowIndicator();
 							return true;
 						},
-						child: SingleChildScrollView(child: HaxeWeh2.kf2HaxeQaqun2Kek(child)),
+						child: HaxeWeh2.kf2HaxeSiraq(haxeKek: HaxeWeh2.kf2HaxeKanta(haxeCa1ara)),
 					),
 				),
 			);
 		});
 	}`),
 		"",
-		"\tstatic Widget kf2HaxeQoSozanuSozaKek(BuildContext qaroxema, String kanto, Widget haxeQoKek) {",
-		"\t\tfinal bool rtl = HaxeWeh2.haxeS2banaSaxe == HaxeC2w2qS2bana.rtl;",
-		"\t\tfinal String haxeKantoKek = !rtl ? kanto : (kanto == 'ctama' ? 'ptama' : (kanto == 'ptama' ? 'ctama' : kanto));",
-		"\t\treturn Positioned.fill(child: HaxeWeh2.kf2HaxeRupaQoSozanuSozaKek(haxeKantoKek, haxeQoKek));",
+		"\tstatic const List<String> haxeKantoCsara = <String>['soza', 'ptama', 'psaz', 'ctama'];",
+		"",
+		"\tstatic Widget kf2HaxeQoSozanuSozaKek(String kanto, Widget haxeQoKek) {",
+		"\t\tfinal bool haxeRtl = HaxeWeh2.haxeS2banaSaxe == HaxeC2w2qS2bana.rtl;",
+		"\t\treturn HaxeWeh2.kf2HaxeRupaQoSozanuSozaKek(!haxeRtl ? kanto : (kanto == 'ctama' ? 'ptama' : (kanto == 'ptama' ? 'ctama' : kanto)), haxeQoKek);",
 		"\t}",
 		"",
 		"\tstatic Widget kf2HaxeRupaQoSozanuSozaKek(String kanto, Widget haxeQoKek) {",
-		"\t\tfinal double qaqunii = HaxeWeh2.kf2HaxeQoSozanuQoQaqun2();",
-		"\t\tfinal double kantoQaqunii = HaxeWeh2.kf2HaxeQoSozanuQaqun2Puf2();",
-		"\t\treturn LayoutBuilder(builder: (BuildContext qaroxema, BoxConstraints pal6Sefak) {",
-		"\t\t\tif (kanto == 'soza' || kanto == 'psaz') {",
-		"\t\t\t\tfinal double liihaBukii = (pal6Sefak.maxHeight - qaqunii * 2).clamp(0.0, double.infinity);",
-		"\t\t\t\treturn Stack(children: <Widget>[Positioned(",
-		"\t\t\t\t\ttop: kanto == 'soza' ? qaqunii : null,",
-		"\t\t\t\t\tbottom: kanto == 'psaz' ? qaqunii : null,",
-		"\t\t\t\t\tleft: qaqunii,",
-		"\t\t\t\t\tright: qaqunii,",
-		"\t\t\t\t\tchild: ConstrainedBox(constraints: BoxConstraints(maxHeight: liihaBukii), child: haxeQoKek),",
-		"\t\t\t\t)]);",
-		"\t\t\t}",
-		"\t\t\treturn Stack(children: <Widget>[Positioned(",
-		"\t\t\t\ttop: kantoQaqunii,",
-		"\t\t\t\tbottom: kantoQaqunii,",
-		"\t\t\t\tleft: kanto == 'ctama' ? qaqunii : null,",
-		"\t\t\t\tright: kanto == 'ptama' ? qaqunii : null,",
-		"\t\t\t\twidth: HaxeWeh2.kf2HaxeQoSozanuKantoS2bana().clamp(0.0, (pal6Sefak.maxWidth - qaqunii * 2).clamp(0.0, double.infinity)),",
-		"\t\t\t\tchild: haxeQoKek,",
-		"\t\t\t)]);",
-		"\t\t});",
-		"\t}",
-		"\tstatic bool kf2HaxeQoSozanuWelaCepu(Size size) => size.width <= HaxeWeh2.kf2HaxeQoSozanuWelaKek() && size.width <= size.height;",
-		"\tstatic bool kf2HaxeQoSozanuWelaTapu(Size size) => size.height <= HaxeWeh2.kf2HaxeQoSozanuWelaKek() && size.width > size.height;",
-		"",
-		"\tstatic bool kf2HaxeQoSozanuQoK61e(BuildContext qaroxema) {",
-		"\t\tfinal haxeKubaHat = View.of(qaroxema);",
-		"\t\tfinal Size haxeQoPal6 = haxeKubaHat.physicalSize / haxeKubaHat.devicePixelRatio;",
-		"\t\tfinal int haxeFal1iqaiPal6 = HaxeWeh2.haxeC2w2qFal1iqaiPal6;",
-		"\t\treturn (HaxeWeh2.kf2HaxeQoSozanuWelaCepu(haxeQoPal6) && haxeFal1iqaiPal6 == 0) || (HaxeWeh2.kf2HaxeQoSozanuWelaTapu(haxeQoPal6) && haxeFal1iqaiPal6 != 0);",
+		"\t\tfinal int haxeN2k = haxeKantoCsara.indexOf(kanto);",
+		"\t\tfinal String haxeKanto = haxeN2k < 0 ? kanto : haxeKantoCsara[(haxeN2k - HaxeWeh2.haxeC2w2qFal1iqaiPal6) % 4];",
+		"\t\tfinal (Alignment haxeSefak, double? haxeSefini, double? haxeLha) = switch (haxeKanto) {",
+		"\t\t\t'soza' => (Alignment.topCenter, double.infinity, null),",
+		"\t\t\t'psaz' => (Alignment.bottomCenter, double.infinity, null),",
+		"\t\t\t'ctama' => (Alignment.centerLeft, null, double.infinity),",
+		"\t\t\t'ptama' => (Alignment.centerRight, null, double.infinity),",
+		"\t\t\t_ => (Alignment.center, null, null),",
+		"\t\t};",
+		"\t\tfinal Widget haxeKuba = SizedBox(width: haxeSefini, height: haxeLha, child: haxeQoKek);",
+		"\t\treturn Padding(padding: EdgeInsets.all(HaxeWeh2.kf2HaxeQoSozanuQoQaqun2()), child: Align(alignment: haxeSefak, child: haxeSefini == null ? IntrinsicWidth(child: haxeKuba) : haxeKuba));",
 		"\t}",
 		"",
 		"\tstatic Widget kf2HaxeQoS2banaSozanuKuba(BuildContext qaroxema, Widget haxeQoSozanu) {",
-		"\t\tfinal haxeKubaHat = View.of(qaroxema);",
-		"\t\tfinal Size haxeKubaHatQoPal6 = haxeKubaHat.physicalSize / haxeKubaHat.devicePixelRatio;",
-		"\t\tfinal bool haxeWelaCepu = HaxeWeh2.kf2HaxeQoSozanuWelaCepu(haxeKubaHatQoPal6);",
-		"\t\tfinal bool haxeWelaTapu = HaxeWeh2.kf2HaxeQoSozanuWelaTapu(haxeKubaHatQoPal6);",
-		"\t\tfinal int haxeFal1iqaiPal6 = HaxeWeh2.haxeC2w2qFal1iqaiPal6;",
-		"\t\tfinal double haxeQoQaqun2 = HaxeWeh2.kf2HaxeQoSozanuQoQaqun2();",
-		"\t\treturn Positioned.fill(child: LayoutBuilder(builder: (BuildContext qaroxema, BoxConstraints pal6Sefak) {",
-		"\t\t\tfinal double haxePuf2W = (pal6Sefak.maxWidth - haxeQoQaqun2 * 2).clamp(0.0, double.infinity);",
-		"\t\t\tfinal double haxePuf2H = (pal6Sefak.maxHeight - haxeQoQaqun2 * 2).clamp(0.0, double.infinity);",
-		"\t\t\tfinal Widget haxeTlakakKuba = ConstrainedBox(constraints: BoxConstraints(maxWidth: haxePuf2W, maxHeight: haxePuf2H), child: haxeQoSozanu);",
-		"\t\t\tif (!haxeWelaCepu && !haxeWelaTapu) return Center(child: haxeTlakakKuba);",
-		"\t\t\tfinal HaxeSoza haxeKanto = haxeFal1iqaiPal6 == 0",
-		"\t\t\t\t? (haxeWelaCepu ? HaxeSoza.psaz : HaxeSoza.ctamasai)",
-		"\t\t\t\t: (haxeFal1iqaiPal6 == 1",
-		"\t\t\t\t\t? (haxeWelaCepu ? HaxeSoza.ptamasai : HaxeSoza.psaz)",
-		"\t\t\t\t\t: (haxeWelaCepu ? HaxeSoza.ctamasai : HaxeSoza.soza));",
-		"\t\t\treturn Stack(children: <Widget>[Positioned(",
-		"\t\t\t\tleft: haxeKanto == HaxeSoza.ptamasai ? null : haxeQoQaqun2,",
-		"\t\t\t\tright: haxeKanto == HaxeSoza.ctamasai ? null : haxeQoQaqun2,",
-		"\t\t\t\ttop: haxeKanto == HaxeSoza.psaz ? null : haxeQoQaqun2,",
-		"\t\t\t\tbottom: haxeKanto == HaxeSoza.soza ? null : haxeQoQaqun2 + (haxeWelaCepu && haxeFal1iqaiPal6 == 0 ? HaxeWeh2.haxeQoSozanuNavQaqun2 : 0),",
-		"\t\t\t\tchild: haxeTlakakKuba,",
-		"\t\t\t)]);",
-		"\t\t}));",
+		"\t\tfinal Size haxePal6 = MediaQuery.sizeOf(qaroxema);",
+		"\t\tfinal bool haxeCepu = (haxePal6.width <= haxePal6.height) == HaxeWeh2.haxeC2w2qFal1iqaiPal6.isEven;",
+		"\t\treturn HaxeWeh2.kf2HaxeRupaQoSozanuSozaKek(haxePal6.shortestSide > HaxeWeh2.kf2HaxeQoSozanuWelaKek() ? 'sost2' : (haxeCepu ? 'psaz' : 'ctama'), haxeQoSozanu);",
 		"\t}",
 		"",
+		"\tstatic Widget kf2HaxeQoSozanuCafas(BuildContext qaroxema, { required Widget haxeKek, required VoidCallback haxePete }) {",
+		"\t\treturn RotatedBox(quarterTurns: HaxeWeh2.haxeC2w2qFal1iqaiPal6, child: Padding(",
+		"\t\t\tpadding: MediaQuery.paddingOf(qaroxema),",
+		"\t\t\tchild: Stack(fit: StackFit.expand, children: <Widget>[",
+		"\t\t\t\tGestureDetector(behavior: HitTestBehavior.opaque, onTap: haxePete),",
+		"\t\t\t\thaxeKek,",
+		"\t\t\t]),",
+		"\t\t));",
+		"\t}",
 		"\tstatic HaxeKantoQo kf2HaxeKantoQo(HaxeC2w2q c2w2q, [HaxeC2w2qS2bana s2bana = HaxeC2w2qS2bana.ltr]) {",
 		"\t\tfinal haxeFal1iqai = HaxeWeh2.kf2HaxeC2w2qFal1iqai(c2w2q);",
 		"\t\tHaxeSoza vfok(HaxeSoza haxeSoza) {",
@@ -697,9 +795,9 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\tstatic bool kf2HaxeC2w2qRl(HaxeC2w2q c2w2q) => c2w2q == HaxeC2w2q.verticalRl || c2w2q == HaxeC2w2q.sidewaysRl;",
 		"",
-		"\tstatic bool kf2HaxeC2w2qS2banaK2f(HaxeC2w2q c2w2q, HaxeC2w2qS2bana s2bana) {",
-		"\t\treturn HaxeWeh2.kf2HaxeC2w2qCepu(c2w2q) ? HaxeWeh2.kf2HaxeC2w2qRl(c2w2q) : s2bana == HaxeC2w2qS2bana.rtl;",
-		"\t}",
+		"\tstatic bool kf2HaxeC2w2qPsaz(HaxeC2w2q c2w2q) => c2w2q == HaxeC2w2q.sidewaysRl || c2w2q == HaxeC2w2q.sidewaysLr || c2w2q == HaxeC2w2q.horizontalBt;",
+		"",
+		"\tstatic bool kf2HaxeC2w2qS2banaK2f(HaxeC2w2q c2w2q, HaxeC2w2qS2bana s2bana) => HaxeWeh2.kf2HaxeC2w2qCepu(c2w2q) ? HaxeWeh2.kf2HaxeC2w2qRl(c2w2q) : s2bana == HaxeC2w2qS2bana.rtl;",
 		"",
 		"\tstatic String kf2HaxeC2w2qVacepuK2f(String k61e, HaxeC2w2q c2w2q, HaxeC2w2qS2bana s2bana) {",
 		"\t\tfinal List<String> haxeCa1ara = HaxeWeh2.kf2HaxeVacepu(k61e);",
@@ -707,47 +805,8 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\treturn haxeKekCa1ara.join(HaxeWeh2.kf2HaxeC2w2qCepu(c2w2q) ? '\\n' : ' ');",
 		"\t}",
 		"",
-		...k2fFlutterDartCa1ara(`
-	static Widget kf2HaxeC2w2qLaqaz({required HaxeC2w2q c2w2q, required HaxeC2w2qS2bana s2bana}) {
-		final haxeKantoQo = HaxeWeh2.kf2HaxeKantoQo(c2w2q, s2bana);
-		final double haxeQoQaqun2 = HaxeWeh2.haxeQaqun2['qaqun2_x2x2q']!;
-		final haxeSkexa = HaxeWeh2.kf2HaxeSkexa(false);
-		final TextStyle haxeKefQo = HaxeWeh2.kf2HaxeKefQo(weh2: haxeSkexa['kef_geles']);
-		final double haxeSefini = (c2w2q == HaxeC2w2q.horizontalTb || c2w2q == HaxeC2w2q.horizontalBt) ? ${HAXE_K61E_QO.laqazSefini} : ${HAXE_K61E_QO.laqazL6da};
-		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, BoxConstraints pal6Sefak, Size haxePal6) {
-			final BoxDecoration haxeHaba = HaxeWeh2.kf2HaxeThalaHaba(false, haxePal6.width, haxePal6.height);
-			return HaxeWeh2.kf2HaxeT2l2Kuba(
-				qo: 'thala',
-				haxeHaba: haxeHaba,
-				child: Container(
-					width: haxeSefini,
-					decoration: haxeHaba,
-					padding: HaxeWeh2.kf2HaxeQaqun2(haxeKantoQo, ${HAXE_K61E_QO.laqazQaqun2}, ${HAXE_K61E_QO.laqazQaqun2}),
-					child: Column(
-						crossAxisAlignment: CrossAxisAlignment.stretch,
-						children: <Widget>[
-							HaxeWeh2.kf2HaxeQoK61e('ſɭw ʃᴜ j͑ʃᴜꞇ ʌ ſɭɔ˞ᴜ ſɭᴜ', textAlign: TextAlign.center, katakano: haxeKefQo),
-							SizedBox(height: haxeQoQaqun2),
-							HaxePal6K2f(k2fKek: (BuildContext qaroxema, BoxConstraints pal6Sefak, Size haxePal6) => TextField(
-								textAlign: TextAlign.center,
-								style: haxeKefQo,
-								decoration: HaxeWeh2.kf2HaxeCat2baHaba(false, haxePal6.width, haxePal6.height).copyWith(hint: HaxeWeh2.kf2HaxeQoK61e('j͑ʃɹ ʃᴜ }ʃᴜ }ʃꞇ', katakano: haxeKefQo.copyWith(color: haxeSkexa['kef_sost2']))),
-							)),
-							SizedBox(height: haxeQoQaqun2),
-							HaxePal6K2f(k2fKek: (BuildContext qaroxema, BoxConstraints pal6Sefak, Size haxePal6) => FilledButton(
-								style: HaxeWeh2.kf2HaxeCa12naQo(false, haxePal6.width, haxePal6.height),
-								onPressed: () {},
-								child: HaxeWeh2.kf2HaxeQoK61e('ſ͔ɭɔ j͐ʃɔɔ˞ ʌ ſɟᴜ ſᶘɹ }ʃᴜ', textAlign: TextAlign.center, katakano: haxeKefQo),
-							)),
-						],
-					),
-				),
-			);
-		});
-	}`),
-		"",
 		"\tstatic Widget kf2HaxeC2w2qKantoQo({required Widget haxeKek, required HaxeC2w2q c2w2q, required HaxeC2w2qS2bana s2bana}) {",
-		"\t\tfinal int haxeFal1iqaiPal6 = c2w2q == HaxeC2w2q.sidewaysLr ? 3 : ((c2w2q == HaxeC2w2q.horizontalTb || c2w2q == HaxeC2w2q.horizontalBt) ? 0 : 1);",
+		"\t\tfinal int haxeFal1iqaiPal6 = c2w2q == HaxeC2w2q.sidewaysLr ? 3 : (HaxeWeh2.kf2HaxeC2w2qCepu(c2w2q) ? 1 : 0);",
 		"\t\tHaxeWeh2.haxeC2w2qFal1iqaiPal6 = haxeFal1iqaiPal6;",
 		"\t\tHaxeWeh2.haxeC2w2qSaxe = c2w2q;",
 		"\t\ts2bana = HaxeWeh2.kf2HaxeC2w2qS2banaK2f(c2w2q, s2bana) ? HaxeC2w2qS2bana.rtl : HaxeC2w2qS2bana.ltr;",
@@ -757,18 +816,18 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\t\treturn BackdropGroup(child: Directionality(textDirection: haxeCiiwiiq, child: haxeKek));",
 		"\t\t}",
 		"\t\treturn LayoutBuilder(builder: (BuildContext qaroxema, BoxConstraints pal6Sefak) {",
-		"\t\t\tfinal MediaQueryData haxeMq = MediaQuery.of(qaroxema);",
+		"\t\t\tfinal MediaQueryData haxeQaxem2Qo = MediaQuery.of(qaroxema);",
 		"\t\t\tEdgeInsets kf2HaxeTafkaq(EdgeInsets haxeQaqunii) => haxeFal1iqaiPal6 == 1",
 		"\t\t\t\t? EdgeInsets.fromLTRB(haxeQaqunii.top, haxeQaqunii.right, haxeQaqunii.bottom, haxeQaqunii.left)",
 		"\t\t\t\t: EdgeInsets.fromLTRB(haxeQaqunii.bottom, haxeQaqunii.left, haxeQaqunii.top, haxeQaqunii.right);",
 		"\t\t\treturn RotatedBox(",
 		"\t\t\t\tquarterTurns: haxeFal1iqaiPal6,",
 		"\t\t\t\tchild: MediaQuery(",
-		"\t\t\t\t\tdata: haxeMq.copyWith(",
+		"\t\t\t\t\tdata: haxeQaxem2Qo.copyWith(",
 		"\t\t\t\t\t\tsize: Size(pal6Sefak.maxHeight, pal6Sefak.maxWidth),",
-		"\t\t\t\t\t\tpadding: kf2HaxeTafkaq(haxeMq.padding),",
-		"\t\t\t\t\t\tviewPadding: kf2HaxeTafkaq(haxeMq.viewPadding),",
-		"\t\t\t\t\t\tviewInsets: kf2HaxeTafkaq(haxeMq.viewInsets),",
+		"\t\t\t\t\t\tpadding: kf2HaxeTafkaq(haxeQaxem2Qo.padding),",
+		"\t\t\t\t\t\tviewPadding: kf2HaxeTafkaq(haxeQaxem2Qo.viewPadding),",
+		"\t\t\t\t\t\tviewInsets: kf2HaxeTafkaq(haxeQaxem2Qo.viewInsets),",
 		"\t\t\t\t\t),",
 		"\t\t\t\t\tchild: BackdropGroup(child: Directionality(textDirection: haxeCiiwiiq, child: haxeKek)),",
 		"\t\t\t\t),",
@@ -784,7 +843,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\tfinal bool haxeQun2 = !haxeRtl && (haxeKekQo || haxeFal1iqaiPal6 == 0);",
 		"\t\tfinal List<String> haxeKekS2banaQo = haxeQun2 ? const <String>[] : HaxeWeh2.kf2HaxeXezCa1ara(haxeK61eTbo);",
 		"\t\tif (haxeKekS2banaQo.isEmpty) {",
-		"\t\t\treturn Text(haxeK61eTbo, key: key, style: katakano, textAlign: textAlign ?? TextAlign.center, softWrap: softWrap, overflow: overflow, maxLines: maxLines, textScaler: textScaler, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, textDirection: textDirection, selectionColor: selectionColor);",
+		"\t\t\treturn HaxeSiraqKek(child: Text(haxeK61eTbo, key: key, style: katakano, textAlign: textAlign ?? TextAlign.center, softWrap: softWrap, overflow: overflow, maxLines: maxLines, textScaler: textScaler, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, textDirection: textDirection, selectionColor: selectionColor));",
 		"\t\t}",
 		"\t\tfinal List<String> haxeCa1ara = haxeRtl ? haxeKekS2banaQo.reversed.toList() : haxeKekS2banaQo;",
 		"\t\tfinal TextAlign haxeQoSefak = textAlign ?? TextAlign.center;",
@@ -794,23 +853,23 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\tfinal double haxeK61eKek = haxeHagaQoPal6 * " + HAXE_K61E_QO.pal6S2yot2ba + ";",
 		"\t\tfinal double haxeQaqun2Pal6 = haxeHagaQoPal6 * " + HAXE_K61E_QO.pal6Qaqun2S2yot2ba + ";",
 		"\t\tif (haxeFal1iqaiPal6 == 0) {",
-		"\t\t\treturn Wrap(spacing: haxeQaqun2Pal6, textDirection: TextDirection.rtl, alignment: haxeQoSefak == TextAlign.center ? WrapAlignment.center : WrapAlignment.start, crossAxisAlignment: WrapCrossAlignment.center, children: <Widget>[",
+		"\t\t\treturn HaxeSiraqKek(child: Wrap(spacing: haxeQaqun2Pal6, textDirection: TextDirection.rtl, alignment: haxeQoSefak == TextAlign.center ? WrapAlignment.center : WrapAlignment.start, crossAxisAlignment: WrapCrossAlignment.center, children: <Widget>[",
 		"\t\t\t\tfor (final String haxeXez in haxeKekS2banaQo) FittedBox(fit: BoxFit.scaleDown, child: Transform.flip(flipX: true, child: Text(haxeXez, style: katakano, textDirection: TextDirection.ltr, softWrap: false, maxLines: 1, textScaler: textScaler))),",
-		"\t\t\t]);",
+		"\t\t\t]));",
 		"\t\t}",
 		"\t\tfinal List<Widget> haxeK61eCsara = <Widget>[];",
-		"\t\tfor (int haxeI = 0; haxeI < haxeCa1ara.length; haxeI++) {",
-		"\t\t\tif (haxeI > 0) haxeK61eCsara.add(SizedBox(width: haxeQaqun2Pal6));",
-		"\t\t\tfinal Widget haxeK61eKekQo = SizedBox(height: haxeK61eKek, child: Center(child: Text(haxeCa1ara[haxeI], style: katakano, textDirection: TextDirection.ltr, textAlign: TextAlign.center, softWrap: false, maxLines: 1, overflow: TextOverflow.visible, textScaler: textScaler)));",
+		"\t\tfor (int haxeN2k = 0; haxeN2k < haxeCa1ara.length; haxeN2k++) {",
+		"\t\t\tif (haxeN2k > 0) haxeK61eCsara.add(SizedBox(width: haxeQaqun2Pal6));",
+		"\t\t\tfinal Widget haxeK61eKekQo = SizedBox(height: haxeK61eKek, child: Center(child: Text(haxeCa1ara[haxeN2k], style: katakano, textDirection: TextDirection.ltr, textAlign: TextAlign.center, softWrap: false, maxLines: 1, overflow: TextOverflow.visible, textScaler: textScaler)));",
 		"\t\t\thaxeK61eCsara.add(RotatedBox(quarterTurns: haxeHagaFal1iqai, child: Transform.flip(flipX: haxeRtl, child: haxeK61eKekQo)));",
 		"\t\t}",
 		"\t\tfinal Widget haxeKantoKek = Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: haxeTcii, textDirection: TextDirection.ltr, crossAxisAlignment: CrossAxisAlignment.center, children: haxeK61eCsara);",
-		"\t\treturn FittedBox(fit: BoxFit.scaleDown, alignment: haxeKubaQoSefak, child: haxeKantoKek);",
+		"\t\treturn HaxeSiraqKek(child: FittedBox(fit: BoxFit.scaleDown, alignment: haxeKubaQoSefak, child: haxeKantoKek));",
 		"\t}",
 		"",
 		"\tstatic Widget kf2HaxeRupaQoK61e(String k61e, {Key? key, TextStyle? katakano, TextAlign? textAlign, bool? softWrap, TextOverflow? overflow, int? maxLines, TextScaler? textScaler, Locale? locale, StrutStyle? strutStyle, TextWidthBasis? textWidthBasis, TextHeightBehavior? textHeightBehavior, TextDirection? textDirection, Color? selectionColor, bool? haxeCepu}) {",
 		"\t\tif (haxeCepu ?? HaxeWeh2.haxeRupaQoK61eCepu) {",
-		"\t\t\treturn HaxeWeh2.kf2HaxeRupaCepuQoK61e(k61e, key: key, katakano: katakano, textAlign: textAlign, textScaler: textScaler);",
+		"\t\t\treturn HaxeSiraqKek(child: HaxeWeh2.kf2HaxeRupaCepuQoK61e(k61e, key: key, katakano: katakano, textAlign: textAlign, textScaler: textScaler));",
 		"\t\t}",
 		"\t\treturn kf2HaxeQoK61e(k61e, key: key, katakano: katakano, textAlign: textAlign, softWrap: softWrap, overflow: overflow, maxLines: maxLines, textScaler: textScaler, locale: locale, strutStyle: strutStyle, textWidthBasis: textWidthBasis, textHeightBehavior: textHeightBehavior, textDirection: textDirection, selectionColor: selectionColor, haxeRupa: true);",
 		"\t}",
@@ -827,23 +886,23 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\t\tfinal double haxeQoQaqun2 = haxeHagaQoPal6 * " + HAXE_K61E_QO.pal6Qaqun2S2yot2ba + ";",
 		"\t\t\tfinal TextScaler haxePal6KekQoHat = textScaler ?? TextScaler.noScaling;",
 		"\t\t\tfinal List<double> haxeWelaHat = haxeCa1ara.map((String haxeK61eKekQo) => HaxeWeh2.kf2HaxeK61ePal6(haxeK61eKekQo, haxeK61eKekQoQo, haxeS2yot2ba: haxePal6KekQoHat).width).toList();",
-		"\t\t\tfinal double haxePuf2H = pal6Sefak.hasBoundedHeight ? pal6Sefak.maxHeight : haxeKutsuq * " + HAXE_K61E_QO.pal6Rawa + ".0;",
-		"\t\t\tfinal int haxePuf2KantoPal6 = (haxePuf2H / haxeKutsuq).floor().clamp(haxeCa1ara.length < 2 ? 1 : 2, haxeCa1ara.length);",
+		"\t\t\tfinal double haxePuf2Lha = pal6Sefak.hasBoundedHeight ? pal6Sefak.maxHeight : haxeKutsuq * " + HAXE_K61E_QO.pal6Rawa + ".0;",
+		"\t\t\tfinal int haxePuf2KantoPal6 = (haxePuf2Lha / haxeKutsuq).floor().clamp(haxeCa1ara.length < 2 ? 1 : 2, haxeCa1ara.length);",
 		"\t\t\tfinal int haxeKantoKekPal6 = (haxeCa1ara.length / haxePuf2KantoPal6).ceil().clamp(1, haxeCa1ara.length);",
 		"\t\t\tfinal int haxeKantoPal6 = (haxeCa1ara.length / haxeKantoKekPal6).ceil();",
 		"\t\t\tfinal List<Widget> haxeKantoCsara = <Widget>[];",
 		"\t\t\tfinal List<double> haxeKantoKekWela = <double>[];",
 		"\t\t\tint haxeN2kKek = 0;",
-		"\t\t\tfor (int haxeC = 0; haxeC < haxeKantoKekPal6 && haxeN2kKek < haxeCa1ara.length; haxeC++) {",
+		"\t\t\tfor (int haxeKantoN2k = 0; haxeKantoN2k < haxeKantoKekPal6 && haxeN2kKek < haxeCa1ara.length; haxeKantoN2k++) {",
 		"\t\t\t\tfinal int haxeKekTlakak = haxeCa1ara.length - haxeN2kKek;",
-		"\t\t\t\tfinal int haxeKantoTlakak = haxeKantoKekPal6 - haxeC;",
+		"\t\t\t\tfinal int haxeKantoTlakak = haxeKantoKekPal6 - haxeKantoN2k;",
 		"\t\t\t\tfinal int haxePal6Kek = (haxeKekTlakak / haxeKantoTlakak).ceil();",
 		"\t\t\t\tdouble haxeKantoKekSefini = 0.0;",
 		"\t\t\t\tfinal List<Widget> haxeKutsuqCsara = <Widget>[];",
-		"\t\t\t\tfor (int haxeR = 0; haxeR < haxePal6Kek && haxeN2kKek < haxeCa1ara.length; haxeR++) {",
+		"\t\t\t\tfor (int haxeKekN2k = 0; haxeKekN2k < haxePal6Kek && haxeN2kKek < haxeCa1ara.length; haxeKekN2k++) {",
 		"\t\t\t\t\tfinal String haxeK61eKekQo = haxeCa1ara[haxeN2kKek];",
-		"\t\t\t\t\tfinal double haxeK61eKekQoW = haxeWelaHat[haxeN2kKek];",
-		"\t\t\t\t\tif (haxeKantoKekSefini < haxeK61eKekQoW) haxeKantoKekSefini = haxeK61eKekQoW;",
+		"\t\t\t\t\tfinal double haxeK61eKekQoSefini = haxeWelaHat[haxeN2kKek];",
+		"\t\t\t\t\tif (haxeKantoKekSefini < haxeK61eKekQoSefini) haxeKantoKekSefini = haxeK61eKekQoSefini;",
 		"\t\t\t\t\thaxeKutsuqCsara.add(SizedBox(height: haxeKutsuq, child: Center(child: Transform.flip(flipX: HaxeWeh2.haxeRupaQoK61eRtl, child: Text(haxeK61eKekQo, style: haxeK61eKekQoQo, textDirection: TextDirection.ltr, textAlign: TextAlign.center, softWrap: false, maxLines: 1, textScaler: textScaler)))));",
 		"\t\t\t\t\thaxeN2kKek++;",
 		"\t\t\t\t}",
@@ -851,17 +910,17 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\t\t\thaxeKantoCsara.add(SizedBox(width: haxeKantoKekSefini, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.center, children: haxeKutsuqCsara)));",
 		"\t\t\t}",
 		"\t\t\tfinal List<Widget> haxeKantoTsiizo = <Widget>[];",
-		"\t\t\tdouble haxeQoPal6HatW = 0.0;",
-		"\t\t\tfor (int haxeCi = 0; haxeCi < haxeKantoCsara.length; haxeCi++) {",
-		"\t\t\t\tfinal int haxeC = HaxeWeh2.haxeRupaQoK61eRtl ? haxeKantoCsara.length - 1 - haxeCi : haxeCi;",
-		"\t\t\t\tif (haxeCi > 0) { haxeKantoTsiizo.add(SizedBox(width: haxeQoQaqun2)); haxeQoPal6HatW += haxeQoQaqun2; }",
-		"\t\t\t\tfinal double haxeKantoKekSefini = haxeKantoKekWela[haxeC];",
-		"\t\t\t\thaxeQoPal6HatW += haxeKantoKekSefini;",
-		"\t\t\t\thaxeKantoTsiizo.add(haxeKantoCsara[haxeC]);",
+		"\t\t\tdouble haxeQoPal6HatSefini = 0.0;",
+		"\t\t\tfor (int haxeTona = 0; haxeTona < haxeKantoCsara.length; haxeTona++) {",
+		"\t\t\t\tfinal int haxeKantoN2k = HaxeWeh2.haxeRupaQoK61eRtl ? haxeKantoCsara.length - 1 - haxeTona : haxeTona;",
+		"\t\t\t\tif (haxeTona > 0) { haxeKantoTsiizo.add(SizedBox(width: haxeQoQaqun2)); haxeQoPal6HatSefini += haxeQoQaqun2; }",
+		"\t\t\t\tfinal double haxeKantoKekSefini = haxeKantoKekWela[haxeKantoN2k];",
+		"\t\t\t\thaxeQoPal6HatSefini += haxeKantoKekSefini;",
+		"\t\t\t\thaxeKantoTsiizo.add(haxeKantoCsara[haxeKantoN2k]);",
 		"\t\t\t}",
-		"\t\t\tfinal double haxeQoPal6HatH = haxeKantoPal6 * haxeKutsuq;",
+		"\t\t\tfinal double haxeQoPal6HatLha = haxeKantoPal6 * haxeKutsuq;",
 		"\t\t\tfinal AlignmentGeometry haxeQoSefak = (textAlign == null || textAlign == TextAlign.center) ? Alignment.center : ((textAlign == TextAlign.right || textAlign == TextAlign.end) ? Alignment.centerRight : Alignment.centerLeft);",
-		"\t\t\tfinal Widget haxeQoK61eKuba = SizedBox(width: haxeQoPal6HatW, height: haxeQoPal6HatH, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: haxeKantoTsiizo));",
+		"\t\t\tfinal Widget haxeQoK61eKuba = SizedBox(width: haxeQoPal6HatSefini, height: haxeQoPal6HatLha, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: haxeKantoTsiizo));",
 		"\t\t\tif (!pal6Sefak.hasBoundedWidth && !pal6Sefak.hasBoundedHeight) return haxeQoK61eKuba;",
 		"\t\t\treturn FittedBox(fit: BoxFit.scaleDown, alignment: haxeQoSefak, child: haxeQoK61eKuba);",
 		"\t\t});",
@@ -875,22 +934,18 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\tfinal double haxeQoHat = haxeSefiniAla && haxeL6daAla",
 		"\t\t\t? (haxeSefini < haxeL6da ? haxeSefini : haxeL6da)",
 		"\t\t\t: (haxeSefiniAla ? haxeSefini : (haxeL6daAla ? haxeL6da : 0.0));",
-		"\t\tfinal haxeTlakak1 = haxePuf2 * haxePal6[2];",
-		"\t\tfinal haxeTlakak2 = haxePuf2 * haxePal6[3];",
-		"\t\tfinal haxeR1raw = haxePal6[0] * haxeQoHat;",
-		"\t\tfinal haxeR2raw = (haxePal6.length > 2 ? haxePal6[1] : haxePal6[0]) * haxeQoHat;",
-		"\t\tfinal haxeR1 = haxeR1raw < haxeTlakak1 ? haxeR1raw : haxeTlakak1;",
-		"\t\tfinal haxeR2 = haxeR2raw < haxeTlakak2 ? haxeR2raw : haxeTlakak2;",
+		"\t\tfinal double haxeWela = (haxePal6[0] * haxeQoHat).clamp(0.0, haxePuf2 * haxePal6[2]);",
+		"\t\tfinal double haxeLha = (haxePal6[1] * haxeQoHat).clamp(0.0, haxePuf2 * haxePal6[3]);",
 		"\t\tfinal bool haxeXesaka = !haxeRupa && HaxeWeh2.haxeC2w2qFal1iqaiPal6 != 0;",
 		"\t\treturn haxeXesaka",
-		"\t\t\t? <double>[haxeR2, haxeR1, haxeR2, haxeR1]",
-		"\t\t\t: <double>[haxeR1, haxeR2, haxeR1, haxeR2];",
+		"\t\t\t? <double>[haxeLha, haxeWela, haxeLha, haxeWela]",
+		"\t\t\t: <double>[haxeWela, haxeLha, haxeWela, haxeLha];",
 		"\t}",
 		"",
-		"\tstatic bool kf2HaxeQoKa5ikKantiistif(List<double> haxeA, List<double> haxeB) {",
-		"\t\tif (haxeA.length != haxeB.length) return false;",
-		"\t\tfor (int haxeN2k = 0; haxeN2k < haxeA.length; haxeN2k++) {",
-		"\t\t\tif ((haxeA[haxeN2k] - haxeB[haxeN2k]).abs() >= " + HAXE_K61E_QO.ka5ikKanaq + ") return false;",
+		"\tstatic bool kf2HaxeQoKa5ikKantiistif(List<double> haxeSaxeni, List<double> haxeTlakak) {",
+		"\t\tif (haxeSaxeni.length != haxeTlakak.length) return false;",
+		"\t\tfor (int haxeN2k = 0; haxeN2k < haxeSaxeni.length; haxeN2k++) {",
+		"\t\t\tif ((haxeSaxeni[haxeN2k] - haxeTlakak[haxeN2k]).abs() >= " + HAXE_K61E_QO.ka5ikKanaq + ") return false;",
 		"\t\t}",
 		"\t\treturn true;",
 		"\t}",
@@ -923,12 +978,12 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\tstatic RenderObject kf2HaxeQoKa5ikQaqun2Pal6(RenderBox haxeKuba) {",
 		"\t\tRenderObject haxeQaqun2Pal6 = haxeKuba;",
 		"\t\tRenderObject haxeCutluKek = haxeKuba;",
-		"\t\tfinal Matrix4 haxeM = Matrix4.identity();",
+		"\t\tfinal Matrix4 haxeTafkaqKek = Matrix4.identity();",
 		"\t\twhile (haxeCutluKek.parent != null) {",
 		"\t\t\tfinal RenderObject haxeKubaP6zuk = haxeCutluKek.parent!;",
-		"\t\t\thaxeM.setIdentity();",
-		"\t\t\thaxeKubaP6zuk.applyPaintTransform(haxeCutluKek, haxeM);",
-		"\t\t\tif ((haxeM.storage[0] - 1).abs() > 1e-6 || haxeM.storage[1].abs() > 1e-6 || haxeM.storage[4].abs() > 1e-6 || (haxeM.storage[5] - 1).abs() > 1e-6) break;",
+		"\t\t\thaxeTafkaqKek.setIdentity();",
+		"\t\t\thaxeKubaP6zuk.applyPaintTransform(haxeCutluKek, haxeTafkaqKek);",
+		"\t\t\tif ((haxeTafkaqKek.storage[0] - 1).abs() > 1e-6 || haxeTafkaqKek.storage[1].abs() > 1e-6 || haxeTafkaqKek.storage[4].abs() > 1e-6 || (haxeTafkaqKek.storage[5] - 1).abs() > 1e-6) break;",
 		"\t\t\thaxeCutluKek = haxeKubaP6zuk;",
 		"\t\t\thaxeQaqun2Pal6 = haxeCutluKek;",
 		"\t\t}",
@@ -947,8 +1002,8 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\t\tfinal String? haxeRuva = haxeSak.saxeSkexa;",
 		"\t\t\tif (haxeKuba == null || haxeRuva == null || !haxeKuba.attached || !haxeKuba.hasSize) continue;",
 		"\t\t\tfinal RenderObject haxeQaqun2Pal6 = HaxeWeh2.kf2HaxeQoKa5ikQaqun2Pal6(haxeKuba);",
-		"\t\t\tfinal Matrix4 haxeXf = haxeKuba.getTransformTo(haxeQaqun2Pal6);",
-		"\t\t\tfinal Offset haxeSaksiq = MatrixUtils.transformPoint(haxeXf, Offset.zero);",
+		"\t\t\tfinal Matrix4 haxeCaxo = haxeKuba.getTransformTo(haxeQaqun2Pal6);",
+		"\t\t\tfinal Offset haxeSaksiq = MatrixUtils.transformPoint(haxeCaxo, Offset.zero);",
 		"\t\t\tfinal Rect haxeWelaLha = haxeSaksiq & haxeKuba.size;",
 		"\t\t\tif (haxeWelaLha.width <= 0 || haxeWelaLha.height <= 0) continue;",
 		"\t\t\tfinal EdgeInsets haxeQaqunii = HaxeWeh2.kf2HaxeQoKa5ikQaqun2Kek(haxeKuba, haxeMoto);",
@@ -957,7 +1012,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\t\thaxeAraqHat.add(_HaxeQoKa5ikAraq(haxeSak, haxeKuba, haxeWelaLha, haxeQoHunani, haxeKuba.depth, haxeQoHat, List<double>.from(haxeQoHat)));",
 		"\t\t}",
 		"\t\tif (haxeAraqHat.isEmpty) return;",
-		"\t\thaxeAraqHat.sort((_HaxeQoKa5ikAraq haxeA, _HaxeQoKa5ikAraq haxeB) => haxeB.ciina.compareTo(haxeA.ciina));",
+		"\t\thaxeAraqHat.sort((_HaxeQoKa5ikAraq haxeSaxeni, _HaxeQoKa5ikAraq haxeTlakak) => haxeTlakak.ciina.compareTo(haxeSaxeni.ciina));",
 		"\t\tfinal Map<RenderObject, _HaxeQoKa5ikAraq> haxeAraqK2fQoKuba = <RenderObject, _HaxeQoKa5ikAraq>{};",
 		"\t\tfor (final _HaxeQoKa5ikAraq haxeAraq in haxeAraqHat) {",
 		"\t\t\thaxeAraqK2fQoKuba[haxeAraq.kubaQo] = haxeAraq;",
@@ -973,7 +1028,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\t\t\thaxePutse = haxeKubaP6zukKuba.parent;",
 		"\t\t\t}",
 		"\t\t}",
-		"\t\tconst double haxeTol = 2.0;",
+		"\t\tconst double haxeXekuxa = 2.0;",
 		"\t\tfor (final _HaxeQoKa5ikAraq haxeAraq in haxeAraqHat) {",
 		"\t\t\tfinal List<double> haxeK2feCsara = haxeAraq.k2feKek;",
 		"\t\t\tfinal List<_HaxeQoKa5ikAraq>? haxeQoKa5ikTsiizo = haxePiica[haxeAraq.kubaQo];",
@@ -981,13 +1036,13 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\t\tfinal List<double> haxeTlakakHat = <double>[-1, -1, -1, -1];",
 		"\t\t\tfor (final _HaxeQoKa5ikAraq haxeAlaKek in haxeQoKa5ikTsiizo) {",
 		"\t\t\t\tif (!kf2HaxeAla(haxeAlaKek.k2feKek)) continue;",
-		"\t\t\t\tfinal Rect haxeOWelaLha = haxeAlaKek.raqa;",
+		"\t\t\t\tfinal Rect haxeAlaRaqa = haxeAlaKek.raqa;",
 		"\t\t\t\tfor (int haxeKa5ikKek = 0; haxeKa5ikKek < 4; haxeKa5ikKek++) {",
 		"\t\t\t\t\tfinal bool haxeCtama = haxeKa5ikKek == 0 || haxeKa5ikKek == 3;",
 		"\t\t\t\t\tfinal bool haxeQoSoza = haxeKa5ikKek < 2;",
-		"\t\t\t\t\tdouble kf2HaxeTapu(Rect haxeKubaKek) => haxeCtama ? haxeOWelaLha.left - haxeKubaKek.left : haxeKubaKek.right - haxeOWelaLha.right;",
-		"\t\t\t\t\tdouble kf2HaxeCepu(Rect haxeKubaKek) => haxeQoSoza ? haxeOWelaLha.top - haxeKubaKek.top : haxeKubaKek.bottom - haxeOWelaLha.bottom;",
-		"\t\t\t\t\tif (kf2HaxeTapu(haxeAraq.bana).abs() > haxeTol || kf2HaxeCepu(haxeAraq.bana).abs() > haxeTol) continue;",
+		"\t\t\t\t\tdouble kf2HaxeTapu(Rect haxeKubaKek) => haxeCtama ? haxeAlaRaqa.left - haxeKubaKek.left : haxeKubaKek.right - haxeAlaRaqa.right;",
+		"\t\t\t\t\tdouble kf2HaxeCepu(Rect haxeKubaKek) => haxeQoSoza ? haxeAlaRaqa.top - haxeKubaKek.top : haxeKubaKek.bottom - haxeAlaRaqa.bottom;",
+		"\t\t\t\t\tif (kf2HaxeTapu(haxeAraq.bana).abs() > haxeXekuxa || kf2HaxeCepu(haxeAraq.bana).abs() > haxeXekuxa) continue;",
 		"\t\t\t\t\tfinal double haxeTapu = kf2HaxeTapu(haxeAraq.raqa);",
 		"\t\t\t\t\tfinal double haxeCepu = kf2HaxeCepu(haxeAraq.raqa);",
 		"\t\t\t\t\tfinal double haxeTlakak = haxeAlaKek.k2feKek[haxeKa5ikKek] + (haxeTapu < haxeCepu ? haxeTapu : haxeCepu);",
@@ -1099,6 +1154,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"",
 		...k2fFlutterDartCa1ara(`
 	static ButtonStyle kf2HaxeQoCa12naQo(bool haxe1ijesai, double haxeSefini, double haxeL6da, {required bool haxeRupa, required String weh2, required String saxeni, required String c2x, required String kef, required String catu5ek, required String ka5ik, required String ka5ikC2x, required EdgeInsetsGeometry haxeQaqun2Kek, required Size haxeM2m2}) {
+		HaxeWeh2.haxeQoKa5ikKakzik?.xez = true;
 		final haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);
 		return ButtonStyle(
 			backgroundColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> haxeSefak) {
@@ -1122,6 +1178,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 	}
 
 	static InputDecoration kf2HaxeQoCat2baHaba(bool haxe1ijesai, double haxeSefini, double haxeL6da, {required String weh2, required String kefSost2, required String catu5ek, required String ka5ik, required EdgeInsetsGeometry haxeQaqun2Kek}) {
+		HaxeWeh2.haxeQoKa5ikKakzik?.xez = true;
 		final haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);
 		final OutlineInputBorder haxeCatu5ek = OutlineInputBorder(borderRadius: HaxeWeh2.kf2HaxeKa5ikCatu5ek(ka5ik, haxeSefini, haxeL6da), borderSide: HaxeWeh2.kf2HaxeCatu5ekQoCatu5ek(catu5ek, haxe1ijesai));
 		return InputDecoration(
@@ -1141,7 +1198,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\t\treturn HaxeWeh2.kf2HaxeCa12naQo(haxe1ijesai, haxeSefini, haxeL6da, haxeRupa: true).copyWith(minimumSize: WidgetStatePropertyAll<Size>(Size.zero), padding: WidgetStatePropertyAll<EdgeInsetsGeometry>(EdgeInsets.zero));",
 		"\t}",
 		"",
-		...k2fFlutterCa12naQo("ksakaKek", "kf2HaxeKsakaKekQo", ksakaKekPal6Sak + ", 0"),
+		...k2fFlutterCa12naQo("ksakaKek", "kf2HaxeKsakaKekQo", ksakaKekPal6Sak + ", " + ca12naPal6M2m2),
 		"",
 		...k2fFlutterCat2baHaba("cat2ba", "kf2HaxeCat2baHaba"),
 		"",
@@ -1149,7 +1206,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\tstatic BoxDecoration kf2HaxeK2feS2banaKekHaba(bool haxe1ijesai, bool sukfiiq, double haxeSefini, double haxeL6da) {",
 		"\t\tfinal haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);",
-		"\t\treturn BoxDecoration(",
+		"\t\treturn HaxeHaba(",
 		"\t\t\tcolor: sukfiiq ? haxeSkexa['tanek_3ohe'] : haxeSkexa['tanek_sost2'],",
 		"\t\t\tborder: Border.all(color: sukfiiq ? haxeSkexa['kef_geles']! : haxeSkexa['tanek_sost2']!, width: " + k2feS2banaKekCatu5ekPal6 + "),",
 		"\t\t\tborderRadius: BorderRadius.circular(HaxeWeh2.haxeQaqun2['qaqun2_m2m2']!),",
@@ -1158,7 +1215,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\tstatic BoxDecoration kf2HaxeQoN2kHaba(bool haxe1ijesai) {",
 		"\t\tfinal haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);",
-		"\t\treturn BoxDecoration(color: haxeSkexa['kef_geles'], borderRadius: BorderRadius.circular(HaxeWeh2.haxeQaqun2['qaqun2_m2m2']! / 2));",
+		"\t\treturn HaxeHaba(color: haxeSkexa['kef_geles'], borderRadius: BorderRadius.circular(HaxeWeh2.haxeQaqun2['qaqun2_m2m2']! / 2));",
 		"\t}",
 		"",
 		"\tstatic double kf2HaxeVem2QoLha() => HaxeWeh2.haxeQaqun2['qaqun2_puf2']! + HaxeWeh2.haxeQaqun2['qaqun2_x2x2q']! + HaxeWeh2.haxeQaqun2['qaqun2_m2m2']! / 2;",
@@ -1166,7 +1223,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"\tstatic BoxDecoration kf2HaxeSkakefaniHaba(bool haxe1ijesai) {",
 		"\t\tfinal haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);",
 		"\t\tfinal HaxeCatu5ek haxeCatu5ek = HaxeWeh2.haxeCatu5ek['catu5ek_1']!;",
-		"\t\treturn BoxDecoration(",
+		"\t\treturn HaxeHaba(",
 		"\t\t\tcolor: haxeSkexa['kef_geles'],",
 		"\t\t\tborder: Border.all(color: haxeSkexa[haxeCatu5ek.weh2]!, width: haxeCatu5ek.pal6),",
 		"\t\t\tborderRadius: BorderRadius.circular(HaxeWeh2.haxeQaqun2['qaqun2_m2m2']!),",
@@ -1175,7 +1232,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\tstatic BoxDecoration kf2HaxeCan2kKantoKubaHaba(bool haxe1ijesai) {",
 		"\t\tfinal haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);",
-		"\t\treturn BoxDecoration(color: haxeSkexa['kef_geles'], borderRadius: BorderRadius.circular(HaxeWeh2.haxeCan2kKa5ik));",
+		"\t\treturn HaxeHaba(color: haxeSkexa['kef_geles'], borderRadius: BorderRadius.circular(HaxeWeh2.haxeCan2kKa5ik));",
 		"\t}",
 		"",
 		"\tstatic Widget kf2HaxeCan2kKantoKuba(bool haxe1ijesai, double haxeSefini, double haxeL6da) {",
@@ -1201,7 +1258,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		...k2fFlutterDartCa1ara(`
 	static Widget kf2HaxeCab6tem2({required double haxeVem2Kek, bool haxe1ijesai = false}) {
 		final haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);
-		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, BoxConstraints pal6Sefak, Size haxePal6) {
+		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {
 			final BoxDecoration haxeHaba = HaxeWeh2.kf2HaxeCab6tem2Haba(haxe1ijesai, haxePal6.width, haxePal6.height);
 			final HaxeCatu5ek haxeCab6tem2KekCatu5ek = HaxeWeh2.haxeCatu5ek['catu5ek_hunani']!;
 			final double haxeCab6tem2KekLha = ${cab6tem2KekPal6} + ${cab6tem2Pad[2]} + ${cab6tem2Pad[3]} + haxeCab6tem2KekCatu5ek.pal6 * 2;
@@ -1230,9 +1287,94 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		});
 	}`),
 		"",
+		...[
+		"\tstatic bool get haxeKantoK2f => HaxeWeh2.haxeC2w2qSaxe == HaxeC2w2q.verticalLr || HaxeWeh2.haxeC2w2qSaxe == HaxeC2w2q.horizontalBt;",
+		"",
+		"\tstatic Widget kf2HaxeKanta(List<Widget> haxeCa1ara) {",
+		"\t\treturn Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, verticalDirection: HaxeWeh2.haxeKantoK2f ? VerticalDirection.up : VerticalDirection.down, spacing: HaxeWeh2.haxeQaqun2['qaqun2_x2x2q']!, children: haxeCa1ara);",
+		"\t}",
+		"",
+		"\tstatic Widget kf2HaxeKantaTapu(List<Widget> haxeCa1ara) {",
+		"\t\treturn Row(mainAxisAlignment: MainAxisAlignment.center, spacing: HaxeWeh2.haxeQaqun2['qaqun2_x2x2q']!, children: haxeCa1ara);",
+		"\t}",
+		"",
+		"\tstatic Widget kf2HaxeSiraq({ required Widget haxeKek, EdgeInsets haxeQaqun2 = EdgeInsets.zero, EdgeInsets haxeQaqun2Sost2 = EdgeInsets.zero }) {",
+		"\t\treturn SingleChildScrollView(reverse: HaxeWeh2.haxeKantoK2f, padding: haxeQaqun2 + haxeQaqun2Sost2, child: _HaxeSiraqSakHat(haxeQaqun2: haxeQaqun2, child: haxeKek));",
+		"\t}",
+		"",
+		"\tstatic Widget kf2HaxeSiraqTapu(List<Widget> haxeCa1ara) {",
+		"\t\treturn HaxeSiraqKek(child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: _HaxeSiraqSakHat(haxeQaqun2: EdgeInsets.zero, haxeTapu: true, child: HaxeWeh2.kf2HaxeKantaTapu(haxeCa1ara))));",
+		"\t}",
+		"",
+		"\tstatic Widget kf2HaxeSiraqKanta(BuildContext qaroxema, { required List<Widget> haxeCa1ara }) {",
+		"\t\tfinal EdgeInsets haxeSakHat = MediaQuery.viewPaddingOf(qaroxema);",
+		"\t\tfinal EdgeInsets haxeSakHatKek = MediaQuery.paddingOf(qaroxema);",
+		"\t\treturn HaxeWeh2.kf2HaxeSiraq(",
+		"\t\t\thaxeQaqun2: haxeSakHat + EdgeInsets.all(HaxeWeh2.haxeQaqun2['qaqun2_sost2']!),",
+		"\t\t\thaxeQaqun2Sost2: haxeSakHatKek - haxeSakHat,",
+		"\t\t\thaxeKek: HaxeWeh2.kf2HaxeKanta(haxeCa1ara),",
+		"\t\t);",
+		"\t}",
+		"\tstatic Widget kf2HaxeKef(String haxeK61e, [double haxePal6 = 16]) => HaxeWeh2.kf2HaxeQoK61e(haxeK61e, textAlign: TextAlign.center, katakano: TextStyle(fontSize: haxePal6));",
+		"",
+		"\tstatic Widget kf2HaxeThala(List<Widget> haxeCa1ara, { bool haxe1ijesai = false }) {",
+		"\t\treturn HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {",
+		"\t\t\tfinal BoxDecoration haxeHaba = HaxeWeh2.kf2HaxeThalaHaba(haxe1ijesai, haxePal6.width, haxePal6.height);",
+		"\t\t\treturn HaxeWeh2.kf2HaxeT2l2Kuba(",
+		"\t\t\t\tqo: 'thala',",
+		"\t\t\t\thaxeHaba: haxeHaba,",
+		"\t\t\t\tchild: Container(decoration: haxeHaba, padding: EdgeInsets.all(HaxeWeh2.haxeQaqun2['qaqun2_sost2']!), child: HaxeWeh2.kf2HaxeKanta(haxeCa1ara)),",
+		"\t\t\t);",
+		"\t\t});",
+		"\t}",
+		"",
+		"\tstatic Widget kf2HaxeThalaHate(List<Widget> haxeCa1ara) {",
+		"\t\treturn IntrinsicHeight(child: Row(",
+		"\t\t\tcrossAxisAlignment: CrossAxisAlignment.stretch,",
+		"\t\t\tspacing: HaxeWeh2.haxeQaqun2['qaqun2_x2x2q']!,",
+		"\t\t\tchildren: <Widget>[for (final Widget haxeKek in haxeCa1ara) Expanded(child: haxeKek)],",
+		"\t\t));",
+		"\t}",
+		"",
+		"\tstatic Widget kf2HaxeCa12na(String haxeK61e, { required VoidCallback? haxePete, Key? haxeKsaka, bool haxeSukfiiq = false, bool haxeRupa = false, bool haxe1ijesai = false }) {",
+		"\t\treturn HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {",
+		"\t\t\tfinal BorderRadius haxeKa5ik = HaxeWeh2.kf2HaxeKa5ikCatu5ek('ka5ik', haxePal6.width, haxePal6.height);",
+		"\t\t\tButtonStyle haxeQo = HaxeWeh2.kf2HaxeCa12naQo(haxe1ijesai, haxePal6.width, haxePal6.height);",
+		"\t\t\tif (haxeSukfiiq) {",
+		"\t\t\t\thaxeQo = haxeQo.copyWith(",
+		"\t\t\t\t\tbackgroundColor: WidgetStatePropertyAll<Color>(HaxeWeh2.kf2HaxeSkexa(haxe1ijesai)['tanek_3ohe']!),",
+		"\t\t\t\t\tshape: WidgetStatePropertyAll<OutlinedBorder>(RoundedRectangleBorder(borderRadius: HaxeWeh2.kf2HaxeKa5ikCatu5ek('c2q', haxePal6.width, haxePal6.height))),",
+		"\t\t\t\t);",
+		"\t\t\t}",
+		"\t\t\treturn HaxeWeh2.kf2HaxeT2l2T2l2Kuba(",
+		"\t\t\t\tqo: 'ca12na',",
+		"\t\t\t\thaxeQoKa5ik: haxeKa5ik,",
+		"\t\t\t\tchild: FilledButton(",
+		"\t\t\t\t\tkey: haxeKsaka,",
+		"\t\t\t\t\tstyle: haxeQo,",
+		"\t\t\t\t\tonPressed: haxePete,",
+		"\t\t\t\t\tchild: haxeRupa ? HaxeWeh2.kf2HaxeRupaQoK61e(haxeK61e, textAlign: TextAlign.center) : HaxeWeh2.kf2HaxeQoK61e(haxeK61e, textAlign: TextAlign.center),",
+		"\t\t\t\t),",
+		"\t\t\t);",
+		"\t\t});",
+		"\t}",
+		"",
+		"\tstatic Widget kf2HaxeCat2ba(String haxeK61e, { bool haxe1ijesai = false }) {",
+		"\t\treturn HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) => HaxeWeh2.kf2HaxeT2l2T2l2Kuba(",
+		"\t\t\tqo: 'cat2ba',",
+		"\t\t\thaxeQoKa5ik: HaxeWeh2.kf2HaxeCat2baQoKa5ik(haxePal6.width, haxePal6.height),",
+		"\t\t\tchild: TextField(",
+		"\t\t\t\ttextAlign: TextAlign.center,",
+		"\t\t\t\ttextAlignVertical: TextAlignVertical.center,",
+		"\t\t\t\tstyle: HaxeWeh2.kf2HaxeKefQo(weh2: HaxeWeh2.kf2HaxeSkexa(haxe1ijesai)['kef_geles']),",
+		"\t\t\t\tdecoration: HaxeWeh2.kf2HaxeCat2baHaba(haxe1ijesai, haxePal6.width, haxePal6.height).copyWith(hint: HaxeWeh2.kf2HaxeQoK61e(haxeK61e, katakano: TextStyle(color: HaxeWeh2.kf2HaxeSkexa(haxe1ijesai)['kef_sost2']))),",
+		"\t\t\t),",
+		"\t\t));",
+		"\t}",
+		],
 		...k2fFlutterDartCa1ara(`
 	static Widget kf2HaxeKsaka({required Widget haxeKek, bool haxe1ijesai = false, bool haxeRupa = false}) {
-		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, BoxConstraints pal6Sefak, Size haxePal6) {
+		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {
 			final BoxDecoration haxeHaba = HaxeWeh2.kf2HaxeKsakaHaba(haxe1ijesai, haxePal6.width, haxePal6.height, haxeRupa: haxeRupa);
 			return HaxeWeh2.kf2HaxeT2l2Kuba(
 				qo: 'ksaka',
@@ -1240,7 +1382,7 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 				child: Container(
 					padding: EdgeInsetsDirectional.fromSTEB(${ksakaQaqun2[0]}, ${ksakaQaqun2[2]}, ${ksakaQaqun2[1]}, ${ksakaQaqun2[3]}),
 					decoration: haxeHaba,
-					child: HaxeWeh2.kf2HaxeQaqun2Kek(haxeKek),
+					child: haxeKek,
 				),
 			);
 		});
@@ -1284,18 +1426,14 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\tstatic final List<String> haxeTboKsaka = haxeTbo.keys.toList()..sort((haxeKek, haxeKekTol6) => haxeKekTol6.length.compareTo(haxeKek.length));",
 		"",
-		"\tstatic Map<String, List<String>> haxeSkakefani = <String, List<String>>{};",
+		"\tstatic Map<String, String> haxeSkakefani = const <String, String>{};",
 		"",
-		"\tstatic void kf2HaxeSkakefaniSaxeni(Map<String, List<String>> ca1ara) {",
-		"\t\thaxeSkakefani = Map<String, List<String>>.from(ca1ara);",
+		"\tstatic void kf2HaxeSkakefaniSaxeni(Map<String, String> ca1ara) {",
+		"\t\thaxeSkakefani = ca1ara;",
 		"\t\thaxeTboCsara.clear();",
 		"\t}",
 		"",
-		"\tstatic String kf2HaxeSkakefani(String k61e) {",
-		"\t\tfinal List<String>? haxeKefSkexa = haxeSkakefani[k61e];",
-		"\t\tif (haxeKefSkexa == null) return k61e;",
-		"\t\treturn haxeGawe == 'en' ? haxeKefSkexa[1] : haxeKefSkexa[0];",
-		"\t}",
+		"\tstatic String kf2HaxeSkakefani(String k61e) => haxeGawe == 'en' ? haxeSkakefani[k61e] ?? k61e : k61e;",
 		"",
 		"\tstatic final Map<(String, String), String> haxeTboCsara = <(String, String), String>{};",
 		"",

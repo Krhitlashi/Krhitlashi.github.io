@@ -269,6 +269,14 @@ for ( const skexa of HAXE_SKEXA_CA1ARA ) {
 
 export const HAXE_SKEXA_HAT: ReadonlyMap<string, HaxeSkexa> = HAXE_SKEXA_HAT_SII;
 
+export function b6tem2SkexaHunani(skexa: HaxeSkexa, haxe1ijesai: boolean): string {
+	return haxe1ijesai ? b6tem2Skexa1ije(skexa) : skexa.hunani;
+}
+
+export function b6tem2SkexaCa1ara(pal6: HaxeSkexaPal6, k2fe: (skexa: HaxeSkexa) => string): string[] {
+	return HAXE_SKEXA_CA1ARA.filter((skexa) => skexa.pal6 === pal6).map(k2fe);
+}
+
 export function b6tem2Catu5ekWeh2(ksakaLa3os: string): string {
 	return b6tem2Skexa(ksakaLa3os).catu5ekWeh2 ?? "tanek_sost2";
 }

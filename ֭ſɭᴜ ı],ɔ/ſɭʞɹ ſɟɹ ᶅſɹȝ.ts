@@ -117,12 +117,28 @@ export const HAXE_C2W2Q_HAT: ReadonlyMap<HaxeC2w2q, HaxeC2w2qFal1iqai> = new Map
 	HAXE_C2W2Q_CA1ARA.map((fal1iqai) => [ fal1iqai.c2w2q, fal1iqai ]),
 );
 
+const HAXE_SOZA_KIMEXO: Readonly<Record<HaxeSoza, HaxeSoza>> = {
+	soza: "psaz",
+	psaz: "soza",
+	ctamasai: "ptamasai",
+	ptamasai: "ctamasai",
+};
+
 export const HAXE_1EL2SAI_K2FE: Readonly<Record<HaxeSoza, string>> = {
 	soza: "1el2sai_soza",
 	psaz: "1el2sai_psaz",
 	ctamasai: "1el2sai_ctamasai",
 	ptamasai: "1el2sai_ptamasai",
 };
+
+export function kf2HaxeC2w2qFal1iqaiCa1ara(k2fe: (c2w2q: string) => string, k2feSak: string): string[] {
+	return HAXE_C2W2Q_CA1ARA.map((fal1iqai) => {
+		const c2w2q = "HaxeC2w2q." + k2fe(fal1iqai.c2w2q);
+		const haxeKanto = [ fal1iqai.sakKanto, fal1iqai.s2banaKanto ].map((kanto) => "HaxeKanto." + kanto);
+		const haxeSoza = [ fal1iqai.soza, fal1iqai.psaz, fal1iqai.saxeni, fal1iqai.kimexo ].map((soza) => "HaxeSoza." + soza);
+		return c2w2q + k2feSak + "HaxeC2w2qFal1iqai(" + [ c2w2q, ...haxeKanto, ...haxeSoza, fal1iqai.tafkaq ].join(", ") + "),";
+	});
+}
 
 export function kf2HaxeC2w2qFal1iqai(c2w2q: HaxeC2w2q): HaxeC2w2qFal1iqai {
 	const fal1iqai = HAXE_C2W2Q_HAT.get(c2w2q);
@@ -134,18 +150,7 @@ export function kf2HaxeC2w2qFal1iqai(c2w2q: HaxeC2w2q): HaxeC2w2qFal1iqai {
 
 export function kf2HaxeKantoQo(c2w2q: HaxeC2w2q, s2bana: HaxeC2w2qS2bana = "ltr"): HaxeKantoQo {
 	const fal1iqai = kf2HaxeC2w2qFal1iqai(c2w2q);
-	const vfok = (soza: HaxeSoza): HaxeSoza => {
-		if ( s2bana !== "rtl" ) {
-			return soza;
-		}
-		if ( soza === "ctamasai" ) {
-			return "ptamasai";
-		}
-		if ( soza === "ptamasai" ) {
-			return "ctamasai";
-		}
-		return soza === "soza" ? "psaz" : "soza";
-	};
+	const vfok = (soza: HaxeSoza): HaxeSoza => s2bana === "rtl" ? HAXE_SOZA_KIMEXO[soza] : soza;
 	const sakSaxeni = vfok(fal1iqai.soza);
 	const sakTlakak = vfok(fal1iqai.psaz);
 	return {

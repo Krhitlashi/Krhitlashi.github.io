@@ -24,9 +24,13 @@ import android.graphics.drawable.StateListDrawable
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.TextView
 import android.view.WindowInsets
 
 enum class HaxeC2w2q(val k2fe: String) {
@@ -85,12 +89,13 @@ private class HaxeT2l2AraqKekK2fe(
 	private val haxeTafkaqQun2 = Matrix()
 	private fun haxeQoKa5ikCsara(): FloatArray? {
 		val haxeK2fe = if (haxeNeksaba is StateListDrawable) haxeNeksaba.current else haxeNeksaba
-		return (haxeK2fe as? GradientDrawable)?.cornerRadii?.takeIf { it.size == 8 && it.any { haxeR -> haxeR > 0f } }
+		return (haxeK2fe as? GradientDrawable)?.cornerRadii?.takeIf { it.size == 8 && it.any { haxeKa5ikPal6 -> haxeKa5ikPal6 > 0f } }
 	}
 	private fun haxeTafkaqK2f(canvas: Canvas) {
 		if (android.os.Build.VERSION.SDK_INT >= 29) {
 			haxeTafkaqKek.reset()
 			haxeKubaHat.transformMatrixToGlobal(haxeTafkaqKek)
+			haxeKubaHat.animationMatrix?.let { haxeTafkaqKek.preConcat(it) }
 			if (haxeTafkaqKek.invert(haxeTafkaqQun2)) canvas.concat(haxeTafkaqQun2)
 			return
 		}
@@ -220,9 +225,9 @@ abstract class HaxeQoK61eHat(protected val haxeCa1ara: List<String>) : Replaceme
 		fm.bottom = fm.descent
 		fm.leading = 0
 	}
-	protected fun haxeK61eK2f(canvas: Canvas, haxeK61e: String, haxeCx: Float, haxeCy: Float, haxeTafkaq: Float, haxePal6: Float, haxeRtl: Boolean, haxeWeh2: Paint) {
+	protected fun haxeK61eK2f(canvas: Canvas, haxeK61e: String, haxeRaqaX: Float, haxeRaqaY: Float, haxeTafkaq: Float, haxePal6: Float, haxeRtl: Boolean, haxeWeh2: Paint) {
 		canvas.save()
-		canvas.translate(haxeCx, haxeCy)
+		canvas.translate(haxeRaqaX, haxeRaqaY)
 		if (haxeTafkaq != 0f) canvas.rotate(haxeTafkaq)
 		canvas.scale(if (haxeRtl) -haxePal6 else haxePal6, haxePal6)
 		canvas.drawText(haxeK61e, 0f, -(haxeWeh2.ascent() + haxeWeh2.descent()) * 0.5f, haxeWeh2)
@@ -266,7 +271,7 @@ class HaxeRupaRtlQoK61eHat(haxeKef: String) : HaxeQoK61eHat(listOf(haxeKef)) {
 	}
 }
 
-class HaxeRupaC2w2qQoK61eHat(private val haxeKubaHat: android.widget.TextView, haxeK61e: String, private val haxeTafkaq: Int) : HaxeQoK61eHat(kf2HaxeCepuK2f(haxeK61e)) {
+class HaxeRupaC2w2qQoK61eHat(private val haxeKubaHat: TextView, haxeK61e: String, private val haxeTafkaq: Int) : HaxeQoK61eHat(kf2HaxeCepuK2f(haxeK61e)) {
 	private val haxeKutsuqPal6: Float = 1.75f
 	private val haxeQaqun2Pal6Pal6: Float = 0.25f
 	private var haxeKantoPal6 = 0
@@ -296,47 +301,47 @@ class HaxeRupaC2w2qQoK61eHat(private val haxeKubaHat: android.widget.TextView, h
 			haxeKantoKekSaxeni = IntArray(haxeKantoKekPal6 + 1)
 		}
 		var haxeN2k = 0
-		for (haxeC in 0 until haxeKantoKekPal6) {
-			val haxeKekTlakak = haxeKantoKekPal6 - haxeC
+		for (haxeKantoN2k in 0 until haxeKantoKekPal6) {
+			val haxeKekTlakak = haxeKantoKekPal6 - haxeKantoN2k
 			val haxeTlakak = haxeN2k + (haxeCa1ara.size - haxeN2k + haxeKekTlakak - 1) / haxeKekTlakak
 			var haxeKantoKekSefini = 0f
 			while (haxeN2k < haxeTlakak) haxeKantoKekSefini = maxOf(haxeKantoKekSefini, haxeWelaHat[haxeN2k++])
-			haxeKantoKekWela[haxeC] = haxeKantoKekSefini
-			haxeKantoKekSaxeni[haxeC + 1] = haxeTlakak
+			haxeKantoKekWela[haxeKantoN2k] = haxeKantoKekSefini
+			haxeKantoKekSaxeni[haxeKantoN2k + 1] = haxeTlakak
 		}
 		return haxeKantoKekWela.sum() + paint.textSize * haxeQaqun2Pal6Pal6 * (haxeKantoKekPal6 - 1)
 	}
-	private fun haxeQoHunaniPal6(haxeLpPal6: Int, haxeKubaPal6: Int, haxeQaqun2: Int, haxeQoPal6: Float): Float {
-		val haxePal6 = if (haxeLpPal6 > 0) haxeLpPal6.toFloat() else if (haxeKubaPal6 > 0) haxeKubaPal6.toFloat() else haxeQoPal6
+	private fun haxeQoHunaniPal6(haxeSefakPal6: Int, haxeKubaPal6: Int, haxeQaqun2: Int, haxeQoPal6: Float): Float {
+		val haxePal6 = if (haxeSefakPal6 > 0) haxeSefakPal6.toFloat() else if (haxeKubaPal6 > 0) haxeKubaPal6.toFloat() else haxeQoPal6
 		return minOf(haxeQoPal6, (haxePal6 - haxeQaqun2).coerceAtLeast(1f))
 	}
-	private fun haxeQoHunaniW(haxeQoPal6: Float): Float = haxeQoHunaniPal6(haxeKubaHat.layoutParams?.width ?: 0, haxeKubaHat.width, haxeKubaHat.paddingLeft + haxeKubaHat.paddingRight, haxeQoPal6)
-	private fun haxeQoHunaniH(haxeQoPal6: Float): Float = haxeQoHunaniPal6(haxeKubaHat.layoutParams?.height ?: 0, haxeKubaHat.height, haxeKubaHat.paddingTop + haxeKubaHat.paddingBottom, haxeQoPal6)
+	private fun haxeQoHunaniSefini(haxeQoPal6: Float): Float = haxeQoHunaniPal6(haxeKubaHat.layoutParams?.width ?: 0, haxeKubaHat.width, haxeKubaHat.paddingLeft + haxeKubaHat.paddingRight, haxeQoPal6)
+	private fun haxeQoHunaniLha(haxeQoPal6: Float): Float = haxeQoHunaniPal6(haxeKubaHat.layoutParams?.height ?: 0, haxeKubaHat.height, haxeKubaHat.paddingTop + haxeKubaHat.paddingBottom, haxeQoPal6)
 	override fun haxeSefini(paint: Paint, fm: Paint.FontMetricsInt?): Float {
-		val haxeQoPal6HatW = haxeKantoKekK2f(paint)
+		val haxeQoPal6HatSefini = haxeKantoKekK2f(paint)
 		haxeKutsuqK2f(fm, haxeKantoPal6 * paint.textSize * haxeKutsuqPal6)
-		return haxeQoHunaniW(haxeQoPal6HatW)
+		return haxeQoHunaniSefini(haxeQoPal6HatSefini)
 	}
 	override fun draw(canvas: Canvas, text: CharSequence, saxe: Int, tlakak: Int, x: Float, soza: Int, y: Int, psaz: Int, paint: Paint) {
 		if (haxeCa1ara.isEmpty()) return
 		val haxeWeh2 = haxeK2feWeh2K2f(paint)
 		val haxeKutsuq = paint.textSize * haxeKutsuqPal6
-		val haxeQoPal6HatW = haxeKantoKekK2f(paint).coerceAtLeast(1f)
-		val haxeQoPal6HatH = haxeKutsuq * haxeKantoPal6
-		val haxeQoK61eHatW = haxeQoHunaniW(haxeQoPal6HatW)
-		val haxePal6KekQo = minOf(1f, haxeQoK61eHatW / haxeQoPal6HatW, haxeQoHunaniH(haxeQoPal6HatH) / haxeQoPal6HatH)
-		val haxeSaxeniY = ((soza + psaz) - haxeQoPal6HatH * haxePal6KekQo) * 0.5f
+		val haxeQoPal6HatSefini = haxeKantoKekK2f(paint).coerceAtLeast(1f)
+		val haxeQoPal6HatLha = haxeKutsuq * haxeKantoPal6
+		val haxeQoK61eHatSefini = haxeQoHunaniSefini(haxeQoPal6HatSefini)
+		val haxePal6KekQo = minOf(1f, haxeQoK61eHatSefini / haxeQoPal6HatSefini, haxeQoHunaniLha(haxeQoPal6HatLha) / haxeQoPal6HatLha)
+		val haxeSaxeniSoza = ((soza + psaz) - haxeQoPal6HatLha * haxePal6KekQo) * 0.5f
 		val haxeRtl = HaxeWeh2.haxeRupaRtl
-		var haxeX = x + (haxeQoK61eHatW - haxeQoPal6HatW * haxePal6KekQo) * 0.5f
+		var haxeSaxeniCtama = x + (haxeQoK61eHatSefini - haxeQoPal6HatSefini * haxePal6KekQo) * 0.5f
 		for (haxeTona in haxeKantoKekWela.indices) {
-			val haxeC = if (haxeRtl) haxeKantoKekWela.lastIndex - haxeTona else haxeTona
-			val haxeKantoKekSefini = haxeKantoKekWela[haxeC] * haxePal6KekQo
-			for (haxeN2k in haxeKantoKekSaxeni[haxeC] until haxeKantoKekSaxeni[haxeC + 1]) {
-				val haxeR = haxeN2k - haxeKantoKekSaxeni[haxeC]
-				val haxeK2feKekR = if (HaxeWeh2.haxeRupaPsaz) haxeKantoPal6 - 1 - haxeR else haxeR
-				haxeK61eK2f(canvas, haxeCa1ara[haxeN2k], haxeX + haxeKantoKekSefini * 0.5f, haxeSaxeniY + (haxeK2feKekR + 0.5f) * haxeKutsuq * haxePal6KekQo, 0f, haxePal6KekQo, haxeRtl, haxeWeh2)
+			val haxeKantoN2k = if (haxeRtl) haxeKantoKekWela.lastIndex - haxeTona else haxeTona
+			val haxeKantoKekSefini = haxeKantoKekWela[haxeKantoN2k] * haxePal6KekQo
+			for (haxeN2k in haxeKantoKekSaxeni[haxeKantoN2k] until haxeKantoKekSaxeni[haxeKantoN2k + 1]) {
+				val haxeKekN2k = haxeN2k - haxeKantoKekSaxeni[haxeKantoN2k]
+				val haxeK2feKekN2k = if (HaxeWeh2.haxeRupaPsaz) haxeKantoPal6 - 1 - haxeKekN2k else haxeKekN2k
+				haxeK61eK2f(canvas, haxeCa1ara[haxeN2k], haxeSaxeniCtama + haxeKantoKekSefini * 0.5f, haxeSaxeniSoza + (haxeK2feKekN2k + 0.5f) * haxeKutsuq * haxePal6KekQo, 0f, haxePal6KekQo, haxeRtl, haxeWeh2)
 			}
-			haxeX += haxeKantoKekSefini + paint.textSize * haxeQaqun2Pal6Pal6 * haxePal6KekQo
+			haxeSaxeniCtama += haxeKantoKekSefini + paint.textSize * haxeQaqun2Pal6Pal6 * haxePal6KekQo
 		}
 	}
 }
@@ -492,47 +497,71 @@ object HaxeWeh2 {
 
 	fun kf2HaxeKantoQoC2x(): HaxeKantoQo = kf2HaxeKantoQo(haxeC2w2qSaxe, haxeS2banaSaxe)
 	fun kf2HaxeQoSozanuQoQaqun2(kubani: Float): Int = (kf2HaxeQaqun2Skexa("qaqun2_puf2") * kubani).toInt()
-	fun kf2HaxeQoSozanuKantoS2bana(kubani: Float): Int = (kf2HaxeQaqun2Skexa("qaqun2_puf2") * 7 * kubani).toInt()
-	fun kf2HaxeQoSozanuQaqun2Puf2(kubani: Float): Int = ((kf2HaxeQaqun2Skexa("qaqun2_puf2") * 5 + kf2HaxeQaqun2Skexa("qaqun2_x2x2q")) * kubani).toInt()
 	fun kf2HaxeQoSozanuWelaKek(): Float = kf2HaxeQaqun2Skexa("qaqun2_puf2") * 32f
 	fun kf2HaxeQoSozanuQo(kanto: String): String = when (kanto) { "soza" -> "cakaxa"; "psaz" -> "ksaka"; else -> "sozanu" }
 
 	fun kf2HaxeQoSozanuQoHunani(niitanu: ScrollView): LinearLayout = niitanu.getChildAt(0) as LinearLayout
 
-	fun kf2HaxeQoSozanuSaxe(qaroxema: Context, kanto: String, kubani: Float, tapu: Boolean = false, haxeKnahe: Int = Gravity.NO_GRAVITY): ScrollView {
+	fun kf2HaxeQoSozanuSaxe(qaroxema: Context, kanto: String, kubani: Float): ScrollView {
 		val vasiiflof = ScrollView(qaroxema)
-		vasiiflof.isFillViewport = false
-		vasiiflof.background = kf2HaxeRupaThalaN2tase(vasiiflof, false, kubani)
+		vasiiflof.background = kf2HaxeThalaN2tase(vasiiflof, false, kubani)
 		kf2HaxeQoQaqun2Kek(vasiiflof, HAXE_QO.getValue(kf2HaxeQoSozanuQo(kanto)), kf2HaxeKantoQoC2x(), kubani)
 		val niitanu = LinearLayout(qaroxema)
-		niitanu.orientation = if (tapu) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
-		if (haxeKnahe != Gravity.NO_GRAVITY) niitanu.gravity = haxeKnahe
+		niitanu.orientation = LinearLayout.VERTICAL
+		if (kf2HaxeKantoK2f(haxeC2w2qSaxe)) niitanu.gravity = Gravity.BOTTOM
+		vasiiflof.isFillViewport = true
 		vasiiflof.addView(niitanu, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
-		val haxeQoSozanuXehate = if ((kanto == "ctama" || kanto == "ptama") && kf2HaxeC2w2qCepu(haxeC2w2qSaxe)) "haxeQoSozanuQoCa1ara" else "haxeQoSozanu"
-		vasiiflof.tag = haxeQoSozanuXehate
-		niitanu.tag = haxeQoSozanuXehate
 		vasiiflof.visibility = View.GONE
+		kf2HaxeSiraqKantoK2f(vasiiflof)
 		return vasiiflof
 	}
 
-	fun kf2HaxeQoSozanuCa1araQo(kanto: String, kubani: Float, niitanuKek: Int = 0): FrameLayout.LayoutParams {
-		val haxeRtl = haxeS2banaSaxe == HaxeC2w2qS2bana.rtl
-		val ptaluKek = kf2HaxeRupaQoSozanuCa1araQo(if (haxeRtl && kanto == "ctama") "ptama" else if (haxeRtl && kanto == "ptama") "ctama" else kanto, kubani)
-		if (kanto == "psaz") ptaluKek.bottomMargin += niitanuKek
-		return ptaluKek
-	}
+	fun kf2HaxeQoSozanuCa1araQo(kanto: String, kubani: Float): FrameLayout.LayoutParams = kf2HaxeRupaQoSozanuCa1araQo(if (!haxeRupaRtl) kanto else when (kanto) { "ctama" -> "ptama"; "ptama" -> "ctama"; else -> kanto }, kubani)
 
 	fun kf2HaxeRupaQoSozanuCa1araQo(kanto: String, kubani: Float): FrameLayout.LayoutParams {
-		val tapu = kanto == "soza" || kanto == "psaz"
+		val haxeKanto = kf2HaxeTafkaqQoSoza(HAXE_KANTO_CSARA, kanto)
+		val haxeTapu = haxeKanto == "soza" || haxeKanto == "psaz"
+		val ptaluKek = FrameLayout.LayoutParams(
+			if (haxeTapu) FrameLayout.LayoutParams.MATCH_PARENT else FrameLayout.LayoutParams.WRAP_CONTENT,
+			if (haxeTapu) FrameLayout.LayoutParams.WRAP_CONTENT else FrameLayout.LayoutParams.MATCH_PARENT,
+			when (haxeKanto) { "soza" -> Gravity.TOP; "psaz" -> Gravity.BOTTOM; "ctama" -> Gravity.LEFT; "ptama" -> Gravity.RIGHT; else -> Gravity.CENTER },
+		)
+		if (haxeKanto !in HAXE_KANTO_CSARA) ptaluKek.height = FrameLayout.LayoutParams.WRAP_CONTENT
 		val qaqunii = kf2HaxeQoSozanuQoQaqun2(kubani)
-		val kantoQaqunii = if (tapu) qaqunii else kf2HaxeQoSozanuQaqun2Puf2(kubani)
-		val ptaluKek = if (tapu) FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
-			else FrameLayout.LayoutParams(kf2HaxeQoSozanuKantoS2bana(kubani), FrameLayout.LayoutParams.MATCH_PARENT)
-		ptaluKek.gravity = when (kanto) { "soza" -> Gravity.TOP; "psaz" -> Gravity.BOTTOM; "ctama" -> Gravity.LEFT; else -> Gravity.RIGHT }
-		ptaluKek.setMargins(qaqunii, kantoQaqunii, qaqunii, kantoQaqunii)
+		ptaluKek.setMargins(qaqunii, qaqunii, qaqunii, qaqunii)
 		return ptaluKek
 	}
 
+	fun kf2HaxeQoS2banaSozanuCa1araQo(qaroxema: Context): FrameLayout.LayoutParams {
+		val haxePal6 = qaroxema.resources.displayMetrics
+		val haxeCepu = haxePal6.widthPixels <= haxePal6.heightPixels
+		val haxeKanto = if (minOf(haxePal6.widthPixels, haxePal6.heightPixels) / haxePal6.density > kf2HaxeQoSozanuWelaKek()) "sost2" else if (haxeCepu) "psaz" else "ctama"
+		return kf2HaxeRupaQoSozanuCa1araQo(haxeKanto, haxePal6.density)
+	}
+
+	fun kf2HaxeQoSozanuCafas(haxeCaxema: FrameLayout, haxeNiitanu: View, haxeNiitanuSoza: String): FrameLayout {
+		val haxeCafas = FrameLayout(haxeCaxema.context)
+		val haxeKuba = kf2HaxeC2w2qQoSakHat(haxeCaxema.context, haxeCafas, haxeC2w2qSaxe, haxeS2banaSaxe)
+		val haxeSefak = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
+		val haxeQaqun2 = kf2HaxeQoSozanuQoQaqun2(haxeCaxema.resources.displayMetrics.density)
+		haxeCafas.setOnHierarchyChangeListener(object : ViewGroup.OnHierarchyChangeListener {
+			override fun onChildViewAdded(maxema: View, tsiizo: View) {
+				kf2HaxeKantoK2fKanta(tsiizo, haxeC2w2qSaxe)
+				kf2HaxeT2l2AraqFal1iqai(tsiizo)
+			}
+			override fun onChildViewRemoved(maxema: View, tsiizo: View) {}
+		})
+		haxeNiitanu.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+			val haxeCtama = if (haxeNiitanuSoza == "left") haxeNiitanu.width + haxeQaqun2 else 0
+			val haxePsaz = if (haxeNiitanuSoza == "left") 0 else haxeNiitanu.height + haxeQaqun2
+			if (haxeSefak.leftMargin != haxeCtama || haxeSefak.bottomMargin != haxePsaz) {
+				haxeSefak.setMargins(haxeCtama, 0, 0, haxePsaz)
+				haxeKuba.post { haxeKuba.layoutParams = haxeSefak }
+			}
+		}
+		haxeCaxema.addView(haxeKuba, haxeSefak)
+		return haxeCafas
+	}
 	fun kf2HaxeQoSozanuNiitanuQaqun2(niitanuTazu: View, haxeQoSozanuCsara: List<View>, kubani: Float) {
 		val niitanuKuba = android.graphics.Rect()
 		niitanuTazu.getGlobalVisibleRect(niitanuKuba)
@@ -570,50 +599,6 @@ object HaxeWeh2 {
 		}
 	}
 
-	fun kf2HaxeQoSozanuTafal(): Boolean = kf2HaxeC2w2qCepu(haxeC2w2qSaxe)
-	fun kf2HaxeQoSozanuQoS2banaKantoQoCiiwiiq(): Int = kf2HaxeKantoQoCiiwiiq(haxeC2w2qSaxe, haxeS2banaSaxe)
-	fun kf2HaxeQoSozanuS2banaKuba(niitanu: View, niitanuTazu: View?, kubani: Float) {
-		val haxeCafasKek = niitanu.resources.displayMetrics
-		val haxeSefiniCafas = haxeCafasKek.widthPixels / kubani
-		val haxeL6daCafas = haxeCafasKek.heightPixels / kubani
-		val miimii = kf2HaxeQoSozanuWelaKek()
-		val miimiiCepu = haxeSefiniCafas <= miimii && haxeSefiniCafas <= haxeL6daCafas
-		val miimiiTapu = haxeL6daCafas <= miimii && haxeSefiniCafas > haxeL6daCafas
-		val qaqunii = kf2HaxeQoSozanuQoQaqun2(kubani)
-		val caxema = niitanu.parent as? FrameLayout
-		val caxemaSefini = caxema?.width ?: haxeCafasKek.widthPixels
-		val caxemaBukii = caxema?.height ?: haxeCafasKek.heightPixels
-		val ptaluKek = FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT)
-		niitanu.translationX = 0f
-		niitanu.translationY = 0f
-		if (miimiiCepu) {
-			ptaluKek.width = FrameLayout.LayoutParams.MATCH_PARENT
-			ptaluKek.height = FrameLayout.LayoutParams.WRAP_CONTENT
-			ptaluKek.gravity = Gravity.BOTTOM or Gravity.START
-			ptaluKek.setMargins(qaqunii, qaqunii, qaqunii, (niitanuTazu?.height ?: 0) + qaqunii * 2)
-		} else if (miimiiTapu) {
-			ptaluKek.width = FrameLayout.LayoutParams.WRAP_CONTENT
-			ptaluKek.height = (caxemaBukii - qaqunii * 2).coerceAtLeast(1)
-			ptaluKek.gravity = Gravity.TOP or Gravity.START
-			ptaluKek.setMargins(qaqunii, qaqunii, qaqunii, qaqunii)
-		} else {
-			ptaluKek.gravity = Gravity.CENTER
-			ptaluKek.setMargins(qaqunii, qaqunii, qaqunii, qaqunii)
-		}
-		if (niitanu is ScrollView) {
-			niitanu.isFillViewport = false
-			val haxeQoKek = niitanu.getChildAt(0)
-			if (haxeQoKek != null) {
-				val haxeQoKekCa1araQo = haxeQoKek.layoutParams
-				if (haxeQoKekCa1araQo != null && haxeQoKekCa1araQo.height != FrameLayout.LayoutParams.WRAP_CONTENT) {
-					haxeQoKekCa1araQo.height = FrameLayout.LayoutParams.WRAP_CONTENT
-					haxeQoKek.layoutParams = haxeQoKekCa1araQo
-				}
-			}
-		}
-		niitanu.layoutParams = ptaluKek
-	}
-
 	fun kf2Haxe1el2saiKantoQo(kantoQo: HaxeKantoQo, haxe1el2sai: Map<HaxeSoza, Int>): Haxe1el2saiKantoQo {
 		return Haxe1el2saiKantoQo(
 			haxe1el2sai.getValue(kantoQo.sakSaxeni),
@@ -636,22 +621,29 @@ object HaxeWeh2 {
 
 	fun kf2HaxeTafkaq(c2w2q: HaxeC2w2q): Float = kf2HaxeC2w2qFal1iqai(c2w2q).tafkaq.toFloat()
 
+	val HAXE_KANTO_CSARA = listOf("soza", "ptama", "psaz", "ctama")
+
+	fun kf2HaxeTafkaqQoSoza(haxeSozaCsara: List<String>, haxeSoza: String): String {
+		val haxeN2k = haxeSozaCsara.indexOf(haxeSoza)
+		return if (haxeN2k < 0) haxeSoza else haxeSozaCsara[(haxeN2k - haxeTafkaq / 90).mod(4)]
+	}
+
 	fun kf2HaxeRupaKnaheutaz(soza: String): Int {
 		val haxeSoza = if (haxeRupaRtl) soza.replace("left", "__l").replace("right", "left").replace("__l", "right").replace("start", "__s").replace("end", "start").replace("__s", "end") else soza
 		val haxeKekCsara = haxeSoza.split("-")
-		var haxeTapuGravity: Int = 0
-		var haxeCepuGravity: Int = 0
+		var haxeTapuSefak: Int = 0
+		var haxeCepuSefak: Int = 0
 		for (haxeSozaQoKek in haxeKekCsara) {
-			if (haxeSozaQoKek == "left") haxeTapuGravity = Gravity.LEFT
-			else if (haxeSozaQoKek == "right") haxeTapuGravity = Gravity.RIGHT
-			else if (haxeSozaQoKek == "top") haxeCepuGravity = Gravity.TOP
-			else if (haxeSozaQoKek == "bottom") haxeCepuGravity = Gravity.BOTTOM
+			if (haxeSozaQoKek == "left") haxeTapuSefak = Gravity.LEFT
+			else if (haxeSozaQoKek == "right") haxeTapuSefak = Gravity.RIGHT
+			else if (haxeSozaQoKek == "top") haxeCepuSefak = Gravity.TOP
+			else if (haxeSozaQoKek == "bottom") haxeCepuSefak = Gravity.BOTTOM
 		}
 		if ("center" in haxeKekCsara) {
-			if (haxeTapuGravity == 0) haxeTapuGravity = Gravity.CENTER_HORIZONTAL
-			if (haxeCepuGravity == 0) haxeCepuGravity = Gravity.CENTER_VERTICAL
+			if (haxeTapuSefak == 0) haxeTapuSefak = Gravity.CENTER_HORIZONTAL
+			if (haxeCepuSefak == 0) haxeCepuSefak = Gravity.CENTER_VERTICAL
 		}
-		return haxeTapuGravity or haxeCepuGravity
+		return haxeTapuSefak or haxeCepuSefak
 	}
 
 	fun kf2HaxeRupaSefak(wak: Int, l6da: Int, soza: String, kubani: Float, haxePtamaQaqun2: Int = 0, psazKek: Int = 0): FrameLayout.LayoutParams {
@@ -678,6 +670,8 @@ object HaxeWeh2 {
 
 	fun kf2HaxeC2w2qRl(c2w2q: HaxeC2w2q): Boolean = c2w2q == HaxeC2w2q.vertical_rl || c2w2q == HaxeC2w2q.sideways_rl
 
+	fun kf2HaxeC2w2qPsaz(c2w2q: HaxeC2w2q): Boolean = c2w2q == HaxeC2w2q.sideways_rl || c2w2q == HaxeC2w2q.sideways_lr || c2w2q == HaxeC2w2q.horizontal_bt
+
 	fun kf2HaxeNiitanuSoza(qaroxema: Context): String =
 		if (qaroxema.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) "left" else "bottom"
 
@@ -690,12 +684,9 @@ object HaxeWeh2 {
 		return haxeKekCa1ara.joinToString(if (kf2HaxeC2w2qCepu(c2w2q)) "\n" else " ")
 	}
 
-	private fun kf2HaxeQoSozanuXehate(tazu: View): Boolean = tazu.tag == "haxeQoSozanu" || tazu.tag == "haxeQoSozanuQoCa1ara"
-
 	fun kf2HaxeKantoK2fKanta(tazu: View, c2w2q: HaxeC2w2q) {
 		val haxeKantoK2f = kf2HaxeKantoK2f(c2w2q)
 		fun haxeQoQun2(haxeTazu: View) {
-			if (c2w2q == HaxeC2w2q.horizontal_bt && kf2HaxeQoSozanuXehate(haxeTazu)) return
 			if (haxeTazu is android.widget.LinearLayout && haxeTazu.orientation == android.widget.LinearLayout.VERTICAL) {
 				if ((haxeKantoK2fHat[haxeTazu] ?: false) != haxeKantoK2f) {
 					haxeKantoK2fHat[haxeTazu] = haxeKantoK2f
@@ -712,7 +703,7 @@ object HaxeWeh2 {
 					for (haxeKek in haxeKekCa1ara.reversed()) haxeTazu.addView(haxeKek)
 				}
 			}
-			if (haxeTazu is ViewGroup) for (haxeI in 0 until haxeTazu.childCount) haxeQoQun2(haxeTazu.getChildAt(haxeI))
+			if (haxeTazu is ViewGroup) for (haxeN2k in 0 until haxeTazu.childCount) haxeQoQun2(haxeTazu.getChildAt(haxeN2k))
 		}
 		haxeQoQun2(tazu)
 	}
@@ -780,20 +771,20 @@ object HaxeWeh2 {
 		val haxeKiife = haxeQoKa5ik * 2 + 1
 		for (haxeKanto in 0 until haxeKantoPal6) {
 			val haxeSaxeniN2k = haxeKanto * haxeKantoSefak
-			var haxeA = 0
-			var haxeR = 0
-			var haxeG = 0
-			var haxeB = 0
+			var haxeW2d2 = 0
+			var haxeWela = 0
+			var haxeLha = 0
+			var haxeC2s2k = 0
 			fun haxeSakK2f(haxeN2k: Int, haxeCiiwiiq: Int) {
 				val haxeCiita = haxeSaxeni[haxeSaxeniN2k + haxeN2k.coerceIn(0, haxePal6 - 1) * haxeSefak]
-				haxeA += haxeCiiwiiq * (haxeCiita ushr 24)
-				haxeR += haxeCiiwiiq * ((haxeCiita ushr 16) and 0xFF)
-				haxeG += haxeCiiwiiq * ((haxeCiita ushr 8) and 0xFF)
-				haxeB += haxeCiiwiiq * (haxeCiita and 0xFF)
+				haxeW2d2 += haxeCiiwiiq * (haxeCiita ushr 24)
+				haxeWela += haxeCiiwiiq * ((haxeCiita ushr 16) and 0xFF)
+				haxeLha += haxeCiiwiiq * ((haxeCiita ushr 8) and 0xFF)
+				haxeC2s2k += haxeCiiwiiq * (haxeCiita and 0xFF)
 			}
 			for (haxeN2k in -haxeQoKa5ik..haxeQoKa5ik) haxeSakK2f(haxeN2k, 1)
 			for (haxeN2k in 0 until haxePal6) {
-				haxeTlakak[haxeSaxeniN2k + haxeN2k * haxeSefak] = ((haxeA / haxeKiife) shl 24) or ((haxeR / haxeKiife) shl 16) or ((haxeG / haxeKiife) shl 8) or (haxeB / haxeKiife)
+				haxeTlakak[haxeSaxeniN2k + haxeN2k * haxeSefak] = ((haxeW2d2 / haxeKiife) shl 24) or ((haxeWela / haxeKiife) shl 16) or ((haxeLha / haxeKiife) shl 8) or (haxeC2s2k / haxeKiife)
 				haxeSakK2f(haxeN2k + haxeQoKa5ik + 1, 1)
 				haxeSakK2f(haxeN2k - haxeQoKa5ik, -1)
 			}
@@ -801,22 +792,22 @@ object HaxeWeh2 {
 	}
 
 	private fun kf2HaxeT2l2MahaT2l2K2fe(haxeT2l2K2fe: Bitmap): Bitmap {
-		val haxeW = 128
-		val haxeH = (haxeT2l2K2fe.height * haxeW / haxeT2l2K2fe.width).coerceAtLeast(2)
-		val haxePal6KekQoKek = Bitmap.createScaledBitmap(haxeT2l2K2fe, haxeW, haxeH, true)
+		val haxeSefiniKek = 128
+		val haxeLhaKek = (haxeT2l2K2fe.height * haxeSefiniKek / haxeT2l2K2fe.width).coerceAtLeast(2)
+		val haxePal6KekQoKek = Bitmap.createScaledBitmap(haxeT2l2K2fe, haxeSefiniKek, haxeLhaKek, true)
 		val haxeTahaqK2fe = haxePal6KekQoKek.copy(Bitmap.Config.ARGB_8888, true)
-		val haxeCiitaCsara = IntArray(haxeW * haxeH)
-		haxeTahaqK2fe.getPixels(haxeCiitaCsara, 0, haxeW, 0, 0, haxeW, haxeH)
-		val haxeKekTset = IntArray(haxeW * haxeH)
+		val haxeCiitaCsara = IntArray(haxeSefiniKek * haxeLhaKek)
+		haxeTahaqK2fe.getPixels(haxeCiitaCsara, 0, haxeSefiniKek, 0, 0, haxeSefiniKek, haxeLhaKek)
+		val haxeKekTset = IntArray(haxeSefiniKek * haxeLhaKek)
 		val haxePal6K2f = android.content.res.Resources.getSystem().displayMetrics
-		val haxeSefini = maxOf(haxePal6K2f.widthPixels.toFloat(), haxePal6K2f.heightPixels.toFloat() * haxeW / haxeH, 1f) / haxePal6K2f.density
-		val haxeMahaPal6 = 32f * haxeW / haxeSefini
+		val haxeSefini = maxOf(haxePal6K2f.widthPixels.toFloat(), haxePal6K2f.heightPixels.toFloat() * haxeSefiniKek / haxeLhaKek, 1f) / haxePal6K2f.density
+		val haxeMahaPal6 = 32f * haxeSefiniKek / haxeSefini
 		val haxeQoKa5ik = ((kotlin.math.sqrt(4f * haxeMahaPal6 * haxeMahaPal6 + 1f) - 1f) / 2f + 0.5f).toInt().coerceAtLeast(1)
 		repeat(3) {
-			kf2HaxeMahaKekK2f(haxeCiitaCsara, haxeKekTset, haxeH, haxeW, haxeW, 1, haxeQoKa5ik)
-			kf2HaxeMahaKekK2f(haxeKekTset, haxeCiitaCsara, haxeW, 1, haxeH, haxeW, haxeQoKa5ik)
+			kf2HaxeMahaKekK2f(haxeCiitaCsara, haxeKekTset, haxeLhaKek, haxeSefiniKek, haxeSefiniKek, 1, haxeQoKa5ik)
+			kf2HaxeMahaKekK2f(haxeKekTset, haxeCiitaCsara, haxeSefiniKek, 1, haxeLhaKek, haxeSefiniKek, haxeQoKa5ik)
 		}
-		haxeTahaqK2fe.setPixels(haxeCiitaCsara, 0, haxeW, 0, 0, haxeW, haxeH)
+		haxeTahaqK2fe.setPixels(haxeCiitaCsara, 0, haxeSefiniKek, 0, 0, haxeSefiniKek, haxeLhaKek)
 		return haxeTahaqK2fe
 	}
 
@@ -881,10 +872,10 @@ object HaxeWeh2 {
 	fun kf2HaxeT2l2AraqFal1iqai(tazu: View, haxeKubaFal1iqai: Boolean = false) {
 		if (haxeT2l2Saxe != HaxeT2l2.tahaq || haxeT2l2S2yot2baSaxe != HaxeT2l2S2yot2ba.kek) return
 		val haxeT2l2Kuba = haxeT2l2T2l2KubaHat[tazu] == true
-		val haxeBg = tazu.background
-		if (!haxeKubaFal1iqai && haxeT2l2Kuba && haxeBg != null) kf2HaxeT2l2Neq2q(tazu, haxeBg)
+		val haxeT2l2Weh2 = tazu.background
+		if (!haxeKubaFal1iqai && haxeT2l2Kuba && haxeT2l2Weh2 != null) kf2HaxeT2l2Neq2q(tazu, haxeT2l2Weh2)
 		val haxeQoKubaKek = haxeKubaFal1iqai || haxeT2l2Kuba
-		if (tazu is ViewGroup) for (haxeI in 0 until tazu.childCount) kf2HaxeT2l2AraqFal1iqai(tazu.getChildAt(haxeI), haxeQoKubaKek)
+		if (tazu is ViewGroup) for (haxeN2k in 0 until tazu.childCount) kf2HaxeT2l2AraqFal1iqai(tazu.getChildAt(haxeN2k), haxeQoKubaKek)
 	}
 
 	fun kf2HaxeC2w2qQoSakHat(qaroxema: Context, tsef: View, c2w2q: HaxeC2w2q, s2bana: HaxeC2w2qS2bana): FrameLayout {
@@ -898,8 +889,8 @@ object HaxeWeh2 {
 		haxePiil.addView(tsef, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 		kf2HaxeC2w2qKantaK2f(tsef, c2w2q)
 		kf2HaxeC2w2qQoSakHatK2f(haxePiil, tsef, c2w2q, s2bana)
-		haxePiil.addOnLayoutChangeListener { _, haxeL, haxeT, haxeR, haxeB, haxeOL, haxeOT, haxeOR, haxeOB ->
-			if ((haxeR - haxeL) != (haxeOR - haxeOL) || (haxeB - haxeT) != (haxeOB - haxeOT)) {
+		haxePiil.addOnLayoutChangeListener { _, haxeCtama, haxeSoza, haxePtama, haxePsaz, haxeSaxeniCtama, haxeSaxeniSoza, haxeSaxeniPtama, haxeSaxeniPsaz ->
+			if ((haxePtama - haxeCtama) != (haxeSaxeniPtama - haxeSaxeniCtama) || (haxePsaz - haxeSoza) != (haxeSaxeniPsaz - haxeSaxeniSoza)) {
 				haxePiil.post { kf2HaxeC2w2qQoSakHatK2f(haxePiil, tsef, c2w2q, s2bana) }
 			}
 		}
@@ -918,20 +909,12 @@ object HaxeWeh2 {
 		kf2HaxeT2l2AraqFal1iqai(haxeCaqaxak2p2)
 		val haxeSiraqHat = mutableListOf<ScrollView>()
 		fun kf2HaxeSiraqM2m2(haxeKubaHat: View) {
-			if (haxeKubaHat is ScrollView && !kf2HaxeQoSozanuXehate(haxeKubaHat)) haxeSiraqHat.add(haxeKubaHat)
+			if (haxeKubaHat is ScrollView) haxeSiraqHat.add(haxeKubaHat)
 			if (haxeKubaHat.background is HaxeT2l2KubaKekK2fe) haxeKubaHat.background = ColorDrawable(Color.TRANSPARENT)
-			if (haxeKubaHat is android.view.ViewGroup) for (haxeI in 0 until haxeKubaHat.childCount) kf2HaxeSiraqM2m2(haxeKubaHat.getChildAt(haxeI))
+			if (haxeKubaHat is android.view.ViewGroup) for (haxeN2k in 0 until haxeKubaHat.childCount) kf2HaxeSiraqM2m2(haxeKubaHat.getChildAt(haxeN2k))
 		}
 		kf2HaxeSiraqM2m2(bana)
 		val haxeQoHatQaqun2Kek = mutableMapOf<View, IntArray>()
-		fun haxeSozaKek(haxeKubaSozaSozaKek: String): String {
-			val haxeQoTafkaq = ((haxeTafkaq % 360) + 360) % 360
-			var haxeSozaKekKsaka = haxeKubaSozaSozaKek
-			if (haxeQoTafkaq == 90) haxeSozaKekKsaka = when (haxeKubaSozaSozaKek) { "bottom" -> "right"; "left" -> "bottom"; "top" -> "left"; else -> "top" }
-			else if (haxeQoTafkaq == 270) haxeSozaKekKsaka = when (haxeKubaSozaSozaKek) { "bottom" -> "left"; "right" -> "bottom"; "top" -> "right"; else -> "top" }
-			else if (haxeQoTafkaq == 180) haxeSozaKekKsaka = when (haxeKubaSozaSozaKek) { "bottom" -> "top"; "top" -> "bottom"; "left" -> "right"; else -> "left" }
-			return haxeSozaKekKsaka
-		}
 		fun haxeQoQun2() {
 			if (haxeCaqaxak2p2.width <= 0 && haxeCaqaxak2p2.height <= 0) return
 			val haxeQaqun2Pal6 = (if (haxeNiitanuSoza == "left" || haxeNiitanuSoza == "right") haxeCaqaxak2p2.width else haxeCaqaxak2p2.height) + puf2 * 2
@@ -945,21 +928,21 @@ object HaxeWeh2 {
 				haxeCa1araQo.setMargins(haxeCtamaQaqun2Kuba, haxeQoSozaQaqun2Kuba, haxePtamaQaqun2Kuba, haxePsazQaqun2Kuba)
 				bana.layoutParams = haxeCa1araQo
 			}
-			val haxeLogicalSozaKek = haxeSozaKek(haxeNiitanuSoza)
+			val haxeKantoSozaKek = kf2HaxeTafkaqQoSoza(listOf("top", "right", "bottom", "left"), haxeNiitanuSoza)
 			for (haxeSiraqKek in haxeSiraqHat) {
 				val haxeQoKek = haxeSiraqKek.getChildAt(0) ?: continue
 				val haxeQoHat = haxeQoHatQaqun2Kek.getOrPut(haxeQoKek) { intArrayOf(haxeQoKek.paddingLeft, haxeQoKek.paddingTop, haxeQoKek.paddingRight, haxeQoKek.paddingBottom) }
-				var haxeL = haxeQoHat[0]
-				var haxeT = haxeQoHat[1]
-				var haxeR = haxeQoHat[2]
-				var haxeB = haxeQoHat[3]
-				when (haxeLogicalSozaKek) {
-					"left" -> haxeL += haxeQaqun2Pal6
-					"top" -> haxeT += haxeQaqun2Pal6
-					"right" -> haxeR += haxeQaqun2Pal6
-					else -> haxeB += haxeQaqun2Pal6
+				var haxeCtama = haxeQoHat[0]
+				var haxeSoza = haxeQoHat[1]
+				var haxePtama = haxeQoHat[2]
+				var haxePsaz = haxeQoHat[3]
+				when (haxeKantoSozaKek) {
+					"left" -> haxeCtama += haxeQaqun2Pal6
+					"top" -> haxeSoza += haxeQaqun2Pal6
+					"right" -> haxePtama += haxeQaqun2Pal6
+					else -> haxePsaz += haxeQaqun2Pal6
 				}
-				if (haxeQoKek.paddingLeft != haxeL || haxeQoKek.paddingTop != haxeT || haxeQoKek.paddingRight != haxeR || haxeQoKek.paddingBottom != haxeB) haxeQoKek.setPadding(haxeL, haxeT, haxeR, haxeB)
+				if (haxeQoKek.paddingLeft != haxeCtama || haxeQoKek.paddingTop != haxeSoza || haxeQoKek.paddingRight != haxePtama || haxeQoKek.paddingBottom != haxePsaz) haxeQoKek.setPadding(haxeCtama, haxeSoza, haxePtama, haxePsaz)
 			}
 		}
 		haxeCaqaxak2p2.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> haxeQoQun2() }
@@ -967,12 +950,12 @@ object HaxeWeh2 {
 			override fun onChildViewAdded(maxema: View, tsiizo: View) { kf2HaxeT2l2AraqFal1iqai(tsiizo) }
 			override fun onChildViewRemoved(maxema: View, tsiizo: View) {}
 		})
+		for (haxeSiraqKek in haxeSiraqHat) kf2HaxeSiraqKantoK2f(haxeSiraqKek) { haxeSiraqKek.getChildAt(0)?.let { haxeQoHatQaqun2Kek[it] } }
 		haxeCaxema.post { haxeQoQun2() }
 		return haxeCaxema
 	}
 
 	fun kf2HaxeC2w2qPsazK2f(tsef: View) {
-		if (kf2HaxeQoSozanuXehate(tsef)) return
 		if (tsef is ScrollView) {
 			tsef.post {
 				val haxeQoKek = tsef.getChildAt(0)
@@ -983,7 +966,7 @@ object HaxeWeh2 {
 				}
 			}
 		}
-		if (tsef is ViewGroup) for (haxeI in 0 until tsef.childCount) kf2HaxeC2w2qPsazK2f(tsef.getChildAt(haxeI))
+		if (tsef is ViewGroup) for (haxeN2k in 0 until tsef.childCount) kf2HaxeC2w2qPsazK2f(tsef.getChildAt(haxeN2k))
 	}
 
 	fun kf2HaxeC2w2qKantaK2f(tsef: View, c2w2q: HaxeC2w2q) {
@@ -1024,6 +1007,7 @@ object HaxeWeh2 {
 			tahaq.cornerRadii = pal6
 			return true
 		}
+		fun haxeKantoPal6K2f(pal6: FloatArray?) { tahaq.cornerRadii = pal6 ?: haxePal6 }
 	}
 	private class HaxeKa5ikSak(val tazu: View) {
 		val kxawaCsara = ArrayList<HaxeKa5ikSakKek>()
@@ -1040,12 +1024,169 @@ object HaxeWeh2 {
 	private val haxeKa5ikQoVepabok = java.util.WeakHashMap<View, HaxeKa5ikSak>()
 	private val haxeKa5ikAraqSaxeni = java.util.WeakHashMap<View, Boolean>()
 
+	private class HaxeSiraqKantoKek {
+		var haxeKantoSoza = Int.MIN_VALUE
+		var haxeKantoLha = Int.MIN_VALUE
+		var haxeKantoRaqa = 0f
+		var haxeKantoPal6 = 1f
+		var haxeKantoKa5ik = -1f
+	}
+
+	private class HaxeSiraqKanto(private val haxeSiraq: FrameLayout, private val haxeQoQaqun2: () -> IntArray?) : android.view.ViewTreeObserver.OnPreDrawListener {
+		private val haxePuf2 = kf2HaxeQaqun2Skexa("qaqun2_puf2") * haxeSiraq.resources.displayMetrics.density
+		private val haxeKantoM2m2 = haxePuf2 * 2
+		private val haxeKantoPuf2 = haxePuf2 * 4
+		private val haxeTapu = haxeSiraq is HorizontalScrollView
+		private val haxeTafkaq = Matrix()
+		private val haxeKa5ikCsara = FloatArray(8)
+		private var haxeKekCsara = java.util.IdentityHashMap<View, HaxeSiraqKantoKek>()
+		private var haxeSaxeCsara = java.util.IdentityHashMap<View, HaxeSiraqKantoKek>()
+		private var haxeRaqaSaxe = 0
+
+		private fun haxeSozaQo(tazu: View) = if (haxeTapu) tazu.left else tazu.top
+		private fun haxeLhaQo(tazu: View) = if (haxeTapu) tazu.width else tazu.height
+		private fun haxeQaqun2Saxeni(tazu: View) = if (haxeTapu) tazu.paddingLeft else tazu.paddingTop
+		private fun haxeQaqun2Kimexo(tazu: View) = if (haxeTapu) tazu.paddingRight else tazu.paddingBottom
+
+		override fun onPreDraw(): Boolean {
+			val haxeQoHunani = haxeSiraq.getChildAt(0)
+			if (haxeQoHunani == null || !haxeSiraq.isShown) return true
+			val haxeQaqun2 = haxeQoQaqun2()
+			val haxeRaqa = if (haxeTapu) haxeSiraq.scrollX else haxeSiraq.scrollY
+			val haxeLha = haxeLhaQo(haxeSiraq) - haxeQaqun2Saxeni(haxeSiraq) - haxeQaqun2Kimexo(haxeSiraq)
+			val haxeKekCsaraTbo = haxeSaxeCsara
+			haxeSaxeCsara = haxeKekCsara
+			haxeKekCsara = haxeKekCsaraTbo
+			haxeTsiizoK2f(haxeQoHunani, 0f, haxeRaqa + (haxeQaqun2?.get(1) ?: 0).toFloat(), haxeRaqa + haxeLha - (haxeQaqun2?.get(3) ?: 0).toFloat())
+			for (haxeKek in haxeSaxeCsara.keys) haxeQun2(haxeKek)
+			haxeSaxeCsara.clear()
+			if (haxeRaqa != haxeRaqaSaxe) {
+				haxeRaqaSaxe = haxeRaqa
+				haxeMahaK2f(haxeQoHunani, -haxeRaqa, haxeLha)
+			}
+			return true
+		}
+
+		private fun haxeMahaK2f(tazu: View, haxeSoza: Int, haxeLha: Int) {
+			if (haxeSoza > haxeLha || haxeSoza + haxeLhaQo(tazu) < 0) return
+			if (tazu.background is HaxeT2l2AraqKekK2fe) tazu.invalidate()
+			else if (tazu is ViewGroup) for (haxeN2k in 0 until tazu.childCount) tazu.getChildAt(haxeN2k).let { haxeMahaK2f(it, haxeSoza + haxeSozaQo(it), haxeLha) }
+		}
+
+		private fun haxeTsiizoK2f(tazu: View, haxeSoza: Float, haxeSaxeni: Float, haxeKimexo: Float) {
+			if (tazu is ViewGroup) for (haxeN2k in 0 until tazu.childCount) tazu.getChildAt(haxeN2k).let { haxeKekK2f(it, haxeSoza + haxeSozaQo(it), haxeSaxeni, haxeKimexo) }
+		}
+
+		private fun haxeKekK2f(tazu: View, haxeSoza: Float, haxeSaxeni: Float, haxeKimexo: Float) {
+			if (tazu.visibility != View.VISIBLE || haxeLhaQo(tazu) == 0) return
+			val haxeLha = haxeLhaQo(tazu).toFloat()
+			val haxeKekSaxeni = maxOf(haxeSoza, haxeSaxeni)
+			val haxeKekKimexo = minOf(haxeSoza + haxeLha, haxeKimexo)
+			val haxeKekLha = haxeKekKimexo - haxeKekSaxeni
+			if (haxeKekLha >= haxeLha - 0.5f) return
+			val haxeKa5ik = if (tazu is android.widget.ProgressBar) null else haxeKa5ikQoVepabok[tazu]
+			if (tazu is ViewGroup && haxeKa5ik == null && tazu.background == null && !tazu.isClickable && tazu !is HorizontalScrollView) {
+				haxeTsiizoK2f(tazu, haxeSoza, haxeSaxeni, haxeKimexo)
+				return
+			}
+			val haxeSak = haxeSaxeCsara.remove(tazu) ?: HaxeSiraqKantoKek()
+			haxeKekCsara[tazu] = haxeSak
+			val haxeM2m2 = if (haxeKa5ik == null && haxeLha <= haxePuf2 * 12) haxeLha else if (tazu is TextView) maxOf(haxeLha - haxeQaqun2Saxeni(tazu) - haxeQaqun2Kimexo(tazu), minOf(haxeLha, haxeKantoM2m2)) else minOf(haxeLha, haxeKantoM2m2)
+			val haxePal6 = (haxeKekLha / haxeM2m2).coerceIn(0f, 1f)
+			val haxeKantoLha = maxOf(haxeKekLha, haxeM2m2)
+			val haxeSost2 = (haxeKekSaxeni + haxeKekKimexo) / 2f - haxeSoza
+			val haxeKantoSoza = if (tazu is TextView && haxeKa5ik != null) (haxeLha - haxeKantoLha) / 2f else (haxeSost2 - haxeKantoLha / 2f).coerceIn(0f, haxeLha - haxeKantoLha)
+			haxeSefakK2f(tazu, haxeSak, haxeSost2, haxeKantoSoza + haxeKantoLha / 2f, haxePal6)
+			if (haxePal6 <= 0f) return
+			haxeKubaK2f(tazu, haxeSak, haxeKa5ik, Math.round(haxeKantoSoza), Math.round(haxeKantoLha), haxeM2m2, haxePal6)
+			if (tazu is ViewGroup && haxeKa5ik != null) {
+				val haxeSozaKek = if (haxeSoza < haxeSaxeni) haxeKekSaxeni + minOf(haxeQaqun2Saxeni(tazu).toFloat(), haxeKekLha / 4f) else haxeSoza
+				val haxePsazKek = if (haxeSoza + haxeLha > haxeKimexo) haxeKekKimexo - minOf(haxeQaqun2Kimexo(tazu).toFloat(), haxeKekLha / 4f) else haxeSoza + haxeLha
+				haxeTsiizoK2f(tazu, haxeSoza, haxeSozaKek, haxePsazKek)
+			}
+		}
+
+		private fun haxeSefakK2f(tazu: View, haxeSak: HaxeSiraqKantoKek, haxeSost2: Float, haxeKantoSost2: Float, haxePal6: Float) {
+			val haxeRaqa = haxeSost2 - haxeKantoSost2 * haxePal6
+			if (haxeSak.haxeKantoRaqa == haxeRaqa && haxeSak.haxeKantoPal6 == haxePal6) return
+			haxeSak.haxeKantoRaqa = haxeRaqa
+			haxeSak.haxeKantoPal6 = haxePal6
+			if (android.os.Build.VERSION.SDK_INT >= 29) {
+				if (haxeTapu) haxeTafkaq.setScale(haxePal6, haxePal6, 0f, tazu.height / 2f) else haxeTafkaq.setScale(haxePal6, haxePal6, tazu.width / 2f, 0f)
+				haxeTafkaq.postTranslate(if (haxeTapu) haxeRaqa else 0f, if (haxeTapu) 0f else haxeRaqa)
+				tazu.animationMatrix = if (haxeTafkaq.isIdentity) null else haxeTafkaq
+				tazu.transitionAlpha = haxePal6
+			} else {
+				(haxeRaqa - haxeLhaQo(tazu) / 2f * (1f - haxePal6)).let { if (haxeTapu) tazu.translationX = it else tazu.translationY = it }
+				tazu.scaleX = haxePal6
+				tazu.scaleY = haxePal6
+				tazu.alpha = haxePal6
+			}
+		}
+
+		private fun haxeKubaK2f(tazu: View, haxeSak: HaxeSiraqKantoKek, haxeKa5ik: HaxeKa5ikSak?, haxeKantoSoza: Int, haxeKantoLha: Int, haxeM2m2: Float, haxePal6: Float) {
+			val haxeKubaKek = haxeSak.haxeKantoSoza == haxeKantoSoza && haxeSak.haxeKantoLha == haxeKantoLha
+			haxeSak.haxeKantoSoza = haxeKantoSoza
+			haxeSak.haxeKantoLha = haxeKantoLha
+			val haxeKantoKimexo = haxeKantoSoza + haxeKantoLha
+			val haxeKanto = if (haxeTapu) android.graphics.Rect(haxeKantoSoza, 0, haxeKantoKimexo, tazu.height) else android.graphics.Rect(0, haxeKantoSoza, tazu.width, haxeKantoKimexo)
+			if (haxeKa5ik == null) {
+				if (!haxeKubaKek && haxeKantoLha < haxeLhaQo(tazu)) tazu.clipBounds = haxeKanto
+				return
+			}
+			val haxeKubaQo = tazu.background ?: return
+			if (haxeKubaQo.bounds != haxeKanto) {
+				haxeKubaQo.bounds = haxeKanto
+				tazu.invalidate()
+				haxeSiraq.postInvalidateOnAnimation()
+			}
+			val haxeQoHat = haxeKa5ik.k2feKek ?: return
+			val haxeSost2 = minOf(haxeKantoLha, if (haxeTapu) tazu.height else tazu.width) / 2f
+			val haxePuf2Kek = minOf(haxeLhaQo(tazu).toFloat(), haxeKantoPuf2)
+			val haxeKa5ikKek = (if (haxePuf2Kek > haxeM2m2) (haxePuf2Kek - haxeKantoLha) / (haxePuf2Kek - haxeM2m2) else (1f - haxePal6) * 2f).coerceIn(0f, 1f)
+			if (haxeKubaKek && haxeSak.haxeKantoKa5ik == haxeKa5ikKek) return
+			haxeSak.haxeKantoKa5ik = haxeKa5ikKek
+			val haxeKa5ikHat = if (haxeTapu) maxOf(haxeQoHat[0] + haxeQoHat[1], haxeQoHat[2] + haxeQoHat[3]) else maxOf(haxeQoHat[0] + haxeQoHat[3], haxeQoHat[1] + haxeQoHat[2])
+			val haxeKa5ikM2m2 = minOf(1f, haxeKantoLha / maxOf(1f, haxeKa5ikHat))
+			for (haxeN2k in 0..7) {
+				val haxeKa5ikSaxeni = haxeQoHat[haxeN2k / 2] * haxeKa5ikM2m2
+				haxeKa5ikCsara[haxeN2k] = haxeKa5ikSaxeni + (haxeSost2 - haxeKa5ikSaxeni) * haxeKa5ikKek * haxeKa5ikKek
+			}
+			for (haxeKxawa in haxeKa5ik.kxawaCsara) haxeKxawa.haxeKantoPal6K2f(haxeKa5ikCsara)
+		}
+
+		private fun haxeQun2(tazu: View) {
+			if (android.os.Build.VERSION.SDK_INT >= 29) {
+				tazu.animationMatrix = null
+				tazu.transitionAlpha = 1f
+			} else {
+				tazu.translationX = 0f
+				tazu.translationY = 0f
+				tazu.scaleX = 1f
+				tazu.scaleY = 1f
+				tazu.alpha = 1f
+			}
+			tazu.clipBounds = null
+			val haxeKa5ik = haxeKa5ikQoVepabok[tazu] ?: return
+			tazu.background?.setBounds(0, 0, tazu.width, tazu.height)
+			for (haxeKxawa in haxeKa5ik.kxawaCsara) haxeKxawa.haxeKantoPal6K2f(null)
+			tazu.invalidate()
+		}
+	}
+
+	fun kf2HaxeSiraqKantoK2f(haxeSiraq: FrameLayout, haxeQaqun2: () -> IntArray? = { null }) {
+		val haxeKanto = HaxeSiraqKanto(haxeSiraq, haxeQaqun2)
+		haxeSiraq.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+			override fun onViewAttachedToWindow(tazu: View) { tazu.viewTreeObserver.addOnPreDrawListener(haxeKanto) }
+			override fun onViewDetachedFromWindow(tazu: View) { tazu.viewTreeObserver.removeOnPreDrawListener(haxeKanto) }
+		})
+	}
 	fun kf2HaxeKa5ikCa1ara(ka5ik: String, haxeSefini: Float, haxeL6da: Float, kubani: Float): FloatArray = kf2HaxeKa5ikCa1araK2f(ka5ik, haxeSefini, haxeL6da, kubani, false)
 
 	fun kf2HaxeKa5ikKanaq(ka5ik: String, haxeSefini: Float, haxeL6da: Float, kubani: Float): FloatArray {
 		val haxeCa1ara = kf2HaxeKa5ikCa1ara(ka5ik, haxeSefini, haxeL6da, kubani)
-		val haxeR = haxeCa1ara[0]
-		return floatArrayOf(haxeR, haxeR, haxeR, haxeR, haxeR, haxeR, haxeR, haxeR)
+		val haxeKa5ikPal6 = haxeCa1ara[0]
+		return floatArrayOf(haxeKa5ikPal6, haxeKa5ikPal6, haxeKa5ikPal6, haxeKa5ikPal6, haxeKa5ikPal6, haxeKa5ikPal6, haxeKa5ikPal6, haxeKa5ikPal6)
 	}
 
 	fun kf2HaxeRupaKa5ikCa1ara(ka5ik: String, haxeSefini: Float, haxeL6da: Float, kubani: Float): FloatArray = kf2HaxeKa5ikCa1araK2f(ka5ik, haxeSefini, haxeL6da, kubani, true)
@@ -1131,7 +1272,7 @@ object HaxeWeh2 {
 		val piicaCsara = java.util.IdentityHashMap<View, ArrayList<HaxeKa5ikSak>>()
 		for (malaaxema in malaaxemaCsara) {
 			val k2feKek = malaaxema.k2feKek ?: continue
-			if (k2feKek.all { haxeR -> haxeR <= 0f }) continue
+			if (k2feKek.all { haxeKa5ikPal6 -> haxeKa5ikPal6 <= 0f }) continue
 			var maxemaTazu = malaaxema.tazu.parent
 			while (maxemaTazu is View) {
 				val haxeKubaP6zuk: View = maxemaTazu
@@ -1146,7 +1287,7 @@ object HaxeWeh2 {
 		for (haxeN2k in malaaxemaCsara.indices.reversed()) {
 			val malaaxema = malaaxemaCsara[haxeN2k]
 			val k2feKek = malaaxema.k2feKek ?: continue
-			if (!malaaxema.biix || k2feKek.all { haxeR -> haxeR <= 0f }) continue
+			if (!malaaxema.biix || k2feKek.all { haxeKa5ikPal6 -> haxeKa5ikPal6 <= 0f }) continue
 			val tazu = malaaxema.tazu
 			if (tazu !is ViewGroup) continue
 			val saxeKekCsara = piicaCsara[tazu] ?: continue
@@ -1161,7 +1302,7 @@ object HaxeWeh2 {
 			for (saxeKek in saxeKekCsara) {
 				if (!saxeKek.biix) continue
 				val haxeQoKa5ikKek = saxeKek.k2feKek ?: continue
-				if (haxeQoKa5ikKek.all { haxeR -> haxeR <= 0f }) continue
+				if (haxeQoKa5ikKek.all { haxeKa5ikPal6 -> haxeKa5ikPal6 <= 0f }) continue
 				val qaquniiCtama = saxeKek.ctama - malaaxema.ctama
 				val qaquniiPtama = malaaxema.ptama - saxeKek.ptama
 				val qaquniiSoza = saxeKek.soza - malaaxema.soza
@@ -1273,7 +1414,7 @@ object HaxeWeh2 {
 
 	fun kf2HaxeQoQaqun2Kek(tazu: View, qo: HaxeQo, kantoQo: HaxeKantoQo, kubani: Float) {
 		val haxeLha = qo.pal6M2m2S2bana.removeSuffix("px").toFloatOrNull()
-		if (haxeLha != null && tazu is android.widget.TextView) tazu.minHeight = (haxeLha * kubani).toInt()
+		if (haxeLha != null && tazu is TextView) tazu.minHeight = (haxeLha * kubani).toInt()
 		kf2HaxeQaqun2K2f(tazu, kf2HaxeQoQaqun2Hat(
 			kantoQo,
 			kf2HaxeQaqun2Skexa(qo.qaqun2SakSaxeni) * kubani,
@@ -1301,17 +1442,9 @@ object HaxeWeh2 {
 		return Typeface.DEFAULT
 	}
 
-	val HAXE_SKAKEFANI: MutableMap<String, Pair<String, String>> = mutableMapOf()
+	var haxeSkakefani: Map<String, String> = emptyMap()
 
-	fun kf2HaxeSkakefaniSaxeni(ca1ara: Map<String, Pair<String, String>>) {
-		HAXE_SKAKEFANI.clear()
-		HAXE_SKAKEFANI.putAll(ca1ara)
-	}
-
-	fun kf2HaxeSkakefani(k61e: String): String {
-		val haxeKefSkexa = HAXE_SKAKEFANI[k61e] ?: return k61e
-		return if (haxeGawe == "en") haxeKefSkexa.second else haxeKefSkexa.first
-	}
+	fun kf2HaxeSkakefani(k61e: String): String = if (haxeGawe == "en") haxeSkakefani[k61e] ?: k61e else k61e
 
 	val HAXE_TBO: Map<String, String> = mapOf(
 		"ſן" to "ſꞁ",
@@ -1349,42 +1482,45 @@ object HaxeWeh2 {
 			if (haxeRupaRtl) kf2HaxeRupaRtlQoK61eK2f(tazu)
 			return
 		}
-		if (tazu !is android.widget.TextView || tazu.tag == "haxeKekQo") return
+		if (tazu !is TextView || tazu.tag == "haxeKekQo") return
 		kf2HaxeQoK61eHatK2f(tazu.text) { HaxeC2w2qQoK61eQoK61eHat(it, haxeTafkaq) }?.let { tazu.text = it }
-		if (tazu is android.widget.EditText) kf2HaxeQoK61eHatK2f(tazu.hint) { HaxeC2w2qQoK61eQoK61eHat(it, haxeTafkaq) }?.let { tazu.hint = it }
+		if (tazu is EditText) kf2HaxeQoK61eHatK2f(tazu.hint) { HaxeC2w2qQoK61eQoK61eHat(it, haxeTafkaq) }?.let { tazu.hint = it }
 	}
 
 	fun kf2HaxeRupaC2w2qQoK61eK2f(tazu: View) {
-		if (tazu !is android.widget.TextView || tazu.tag == "haxeKekQo") return
+		if (tazu !is TextView || tazu.tag == "haxeKekQo") return
 		kf2HaxeQoK61eHatK2f(tazu.text) { HaxeRupaC2w2qQoK61eHat(tazu, it, haxeTafkaq) }?.let { tazu.text = it }
 		if (tazu.text.isNotEmpty()) tazu.gravity = Gravity.CENTER
 	}
 
-	fun kf2HaxeRupaRtlQoK61eK2f(tazu: View) {
-		if (tazu !is android.widget.TextView || tazu.tag == "haxeKekQo") return
-		val haxeK61e = tazu.text
-		if (haxeK61e.isNullOrEmpty() || haxeK61e is Spanned && haxeK61e.getSpans(0, haxeK61e.length, HaxeRupaRtlQoK61eHat::class.java).isNotEmpty()) return
+	private fun kf2HaxeRupaRtlQoK61eQo(haxeK61e: CharSequence?): CharSequence? {
+		if (haxeK61e.isNullOrEmpty() || haxeK61e is Spanned && haxeK61e.getSpans(0, haxeK61e.length, HaxeRupaRtlQoK61eHat::class.java).isNotEmpty()) return null
 		val haxeSak2K61e = SpannableStringBuilder("\u202E" + haxeK61e)
 		for (haxeKef in HAXE_KEF_K61E.findAll(haxeSak2K61e)) haxeSak2K61e.setSpan(HaxeRupaRtlQoK61eHat(haxeKef.value), haxeKef.range.first, haxeKef.range.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+		return haxeSak2K61e
+	}
+
+	fun kf2HaxeRupaRtlQoK61eK2f(tazu: View) {
+		if (tazu !is TextView || tazu.tag == "haxeKekQo") return
 		tazu.textDirection = View.TEXT_DIRECTION_RTL
-		tazu.text = haxeSak2K61e
+		kf2HaxeRupaRtlQoK61eQo(tazu.text)?.let { tazu.text = it }
+		kf2HaxeRupaRtlQoK61eQo(tazu.hint)?.let { tazu.hint = it }
 	}
 
 	fun kf2HaxeKefK2f(tazu: View, rupa: Boolean = false, kanto: Boolean = false) {
 		val haga = kf2HaxeKefHaga(tazu.context)
-		fun haxeKekK2f(kek: View, haxeKekQo: Boolean = false) {
-			val haxeQoSozanuQoCa1ara = haxeKekQo || kek.tag == "haxeQoSozanuQoCa1ara"
-			if (kek is android.widget.TextView) {
+		fun haxeKekK2f(kek: View) {
+			if (kek is TextView) {
 				kek.typeface = haga
 				kek.fontFeatureSettings = "liga=1, ccmp=1"
 				kek.text = kf2HaxeTbo(kek.text.toString())
-				if (kek is android.widget.EditText) kek.hint?.let { kek.hint = kf2HaxeTbo(it.toString()) }
-				if (kek is android.widget.Button) kek.isAllCaps = false
+				if (kek is EditText) kek.hint?.let { kek.hint = kf2HaxeTbo(it.toString()) }
+				if (kek is Button) kek.isAllCaps = false
 				if (rupa) {
 					if (kanto) kf2HaxeRupaC2w2qQoK61eK2f(kek) else if (haxeRupaRtl) kf2HaxeRupaRtlQoK61eK2f(kek)
-				} else if (!haxeQoSozanuQoCa1ara) kf2HaxeC2w2qQoK61eK2f(kek)
+				} else kf2HaxeC2w2qQoK61eK2f(kek)
 			}
-			if (kek is ViewGroup) for (haxeN2k in 0 until kek.childCount) haxeKekK2f(kek.getChildAt(haxeN2k), haxeQoSozanuQoCa1ara)
+			if (kek is ViewGroup) for (haxeN2k in 0 until kek.childCount) haxeKekK2f(kek.getChildAt(haxeN2k))
 		}
 		haxeKekK2f(tazu)
 	}
@@ -1411,7 +1547,6 @@ object HaxeWeh2 {
 	fun kf2HaxeKsaka(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("ksaka"), haxe1ijesai, kubani)
 	fun kf2HaxeFlak(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("flak"), haxe1ijesai, kubani)
 	fun kf2HaxeQoS2bana(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("sukf2qani"), haxe1ijesai, kubani)
-	fun kf2HaxeVem2Qo(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("vem2"), haxe1ijesai, kubani)
 	fun kf2HaxeWeh2(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("weh2"), haxe1ijesai, kubani)
 	fun kf2HaxeCab6tem2(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("cab6tem2"), haxe1ijesai, kubani)
 	fun kf2HaxeCab6tem2Kek(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("cab6tem2Kek"), haxe1ijesai, kubani)
@@ -1420,6 +1555,7 @@ object HaxeWeh2 {
 	fun kf2HaxeC2w2qkuba(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("c2w2qkuba"), haxe1ijesai, kubani)
 	fun kf2HaxeSak(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("sak"), haxe1ijesai, kubani)
 	fun kf2HaxeThalaN2tase(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("thalaN2tase"), haxe1ijesai, kubani)
+	fun kf2HaxeVem2Qo(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("vem2"), haxe1ijesai, kubani)
 	fun kf2HaxeCa12naWeh2Kuba(tazu: View, haxe1ijesai: Boolean, kubani: Float): StateListDrawable = kf2HaxeQoWeh2Kuba(tazu, HAXE_QO.getValue("ca12na"), haxe1ijesai, kubani)
 	fun kf2HaxeRupaThala(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("thala"), haxe1ijesai, kubani, true)
 	fun kf2HaxeRupaKsaka(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("ksaka"), haxe1ijesai, kubani, true)
@@ -1457,4 +1593,161 @@ object HaxeWeh2 {
 	}
 
 	fun kf2HaxeQoN2kK2fe(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeSakK2fe(haxe1ijesai, "kef_geles", kf2HaxeQaqun2Skexa("qaqun2_m2m2") / 2 * kubani)
+	fun kf2HaxePal6K2f(tazu: View, pal6: Float = 0.96875f) {
+		tazu.setOnTouchListener { kxawa, haxeCal ->
+			when (haxeCal.actionMasked) {
+				android.view.MotionEvent.ACTION_DOWN -> kxawa.animate().scaleX(pal6).scaleY(pal6).setDuration(60).start()
+				android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> kxawa.animate().scaleX(1f).scaleY(1f).setDuration(60).start()
+			}
+			false
+		}
+	}
+}
+class HaxeKek(private val qaroxema: Context) {
+	val kubani: Float = qaroxema.resources.displayMetrics.density
+	private val haxeKantoQo = HaxeWeh2.kf2HaxeKantoQoC2x()
+
+	fun kf2HaxePal6(pal6: Float): Int = (pal6 * kubani).toInt()
+
+	fun kf2HaxeQaqun2(ksaka: String): Int = kf2HaxePal6(HaxeWeh2.kf2HaxeQaqun2Skexa(ksaka))
+
+	fun <HaxeTazu : View> kf2HaxeKubaK2f(tazu: HaxeTazu, ksaka: String, rupa: Boolean = false): HaxeTazu {
+		val haxeQo = HaxeWeh2.HAXE_QO.getValue(ksaka)
+		tazu.background = if (haxeQo.weh2C2x.isEmpty() && haxeQo.weh2Saxeni.isEmpty()) HaxeWeh2.kf2HaxeQoK2fe(tazu, haxeQo, false, kubani, rupa) else HaxeWeh2.kf2HaxeQoWeh2Kuba(tazu, haxeQo, false, kubani, rupa)
+		HaxeWeh2.kf2HaxeQoQaqun2Kek(tazu, haxeQo, haxeKantoQo, kubani)
+		return tazu
+	}
+
+	fun kf2HaxeSukfiiqKek(haxeSukf2q: Boolean): FrameLayout {
+		val haxeCaxema = FrameLayout(qaroxema)
+		haxeCaxema.clipChildren = false
+		val haxeKuba = View(qaroxema)
+		haxeKuba.rotation = 45f
+		haxeCaxema.addView(haxeKuba, FrameLayout.LayoutParams(kf2HaxePal6(24f), kf2HaxePal6(24f), Gravity.CENTER))
+		val haxeQoN2k = View(qaroxema)
+		haxeQoN2k.background = HaxeWeh2.kf2HaxeQoN2kK2fe(haxeQoN2k, false, kubani)
+		haxeCaxema.addView(haxeQoN2k, FrameLayout.LayoutParams(kf2HaxePal6(if (haxeSukf2q) 8f else 12f), kf2HaxePal6(if (haxeSukf2q) 8f else 3f), Gravity.CENTER))
+		haxeCaxema.isSelected = true
+		fun haxeVecax2l() {
+			haxeKuba.background = HaxeWeh2.kf2HaxeK2feS2banaKekK2fe(haxeKuba, false, haxeCaxema.isSelected, kubani)
+			haxeQoN2k.rotation = if (haxeSukf2q) 45f else if (haxeCaxema.isSelected) 90f else 0f
+			haxeQoN2k.visibility = if (haxeSukf2q && !haxeCaxema.isSelected) View.GONE else View.VISIBLE
+		}
+		haxeCaxema.setOnClickListener {
+			haxeCaxema.isSelected = !haxeCaxema.isSelected
+			haxeVecax2l()
+		}
+		haxeVecax2l()
+		haxeCaxema.layoutParams = LinearLayout.LayoutParams(kf2HaxePal6(40f), kf2HaxePal6(40f))
+		return haxeCaxema
+	}
+
+	fun kf2HaxeKubaKek(ksaka: String, haxeSefini: Float, haxeLha: Float): View {
+		val haxeKuba = kf2HaxeKubaK2f(View(qaroxema), ksaka)
+		haxeKuba.layoutParams = LinearLayout.LayoutParams(if (haxeSefini > 0f) kf2HaxePal6(haxeSefini) else LinearLayout.LayoutParams.MATCH_PARENT, kf2HaxePal6(haxeLha)).apply { gravity = Gravity.CENTER_HORIZONTAL }
+		return haxeKuba
+	}
+
+	private fun <HaxeTazu : TextView> kf2HaxeKefKek(tazu: HaxeTazu, pal6: Float): HaxeTazu {
+		tazu.textSize = pal6
+		tazu.gravity = Gravity.CENTER
+		tazu.minimumWidth = 0
+		tazu.minWidth = 0
+		tazu.setTextColor(HaxeWeh2.HAXE_HUNANI.getValue("kef_geles"))
+		return tazu
+	}
+
+	fun kf2HaxeKef(k61e: String, pal6: Float = 16f): TextView = kf2HaxeKefKek(TextView(qaroxema), pal6).apply { text = k61e }
+
+	fun kf2HaxeCa12na(k61e: String, ksaka: String = "ca12na", rupa: Boolean = false, haxePete: (View) -> Unit = {}): Button {
+		val haxeCa12na = kf2HaxeKefKek(Button(qaroxema), 16f)
+		haxeCa12na.text = k61e
+		haxeCa12na.isAllCaps = false
+		haxeCa12na.includeFontPadding = false
+		kf2HaxeKubaK2f(haxeCa12na, ksaka, rupa)
+		haxeCa12na.setOnClickListener(haxePete)
+		haxeCa12na.minHeight = kf2HaxePal6(HaxeWeh2.HAXE_QO.getValue("ca12na").pal6M2m2S2bana.removeSuffix("px").toFloat())
+		HaxeWeh2.kf2HaxePal6K2f(haxeCa12na)
+		return haxeCa12na
+	}
+
+	fun kf2HaxeSukfiiq(k61e: String, sukfiiq: Boolean, ksaka: String = "ca12na"): Button = kf2HaxeCa12na(k61e, ksaka) { it.isSelected = !it.isSelected }.apply { isSelected = sukfiiq }
+
+	fun kf2HaxeCat2ba(k61e: String): EditText {
+		val haxeCat2ba = kf2HaxeKefKek(EditText(qaroxema), 16f)
+		haxeCat2ba.hint = k61e
+		haxeCat2ba.isSingleLine = true
+		haxeCat2ba.setHintTextColor(HaxeWeh2.HAXE_HUNANI.getValue("kef_sost2"))
+		return kf2HaxeKubaK2f(haxeCat2ba, "cat2ba")
+	}
+
+	fun kf2HaxeKantaK2f(haxeKanta: LinearLayout, vararg haxeCa1ara: View, haxeHate: Boolean = false): LinearLayout {
+		val haxeTapu = haxeKanta.orientation == LinearLayout.HORIZONTAL
+		haxeKanta.isBaselineAligned = false
+		haxeKanta.clipChildren = false
+		for (haxeKek in haxeCa1ara) {
+			val haxeSefak = haxeKek.layoutParams as? LinearLayout.LayoutParams ?: when {
+				haxeHate -> LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+				haxeTapu -> LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+				else -> LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+			}
+			if (haxeKanta.childCount > 0) {
+				if (haxeTapu) haxeSefak.marginStart = kf2HaxeQaqun2("qaqun2_x2x2q") else haxeSefak.topMargin = kf2HaxeQaqun2("qaqun2_x2x2q")
+			}
+			haxeKanta.addView(haxeKek, haxeSefak)
+		}
+		return haxeKanta
+	}
+
+	fun kf2HaxeKanta(vararg haxeCa1ara: View): LinearLayout = kf2HaxeKantaK2f(LinearLayout(qaroxema).apply { orientation = LinearLayout.VERTICAL }, *haxeCa1ara)
+
+	fun kf2HaxeKantaTapu(vararg haxeCa1ara: View): LinearLayout = kf2HaxeKantaK2f(LinearLayout(qaroxema).apply { gravity = Gravity.CENTER }, *haxeCa1ara)
+
+	fun kf2HaxeSiraqTapu(vararg haxeCa1ara: View): HorizontalScrollView {
+		val haxeSiraq = HorizontalScrollView(qaroxema)
+		haxeSiraq.isHorizontalScrollBarEnabled = false
+		haxeSiraq.addView(kf2HaxeKantaTapu(*haxeCa1ara))
+		HaxeWeh2.kf2HaxeSiraqKantoK2f(haxeSiraq)
+		return haxeSiraq
+	}
+
+	fun kf2HaxeThalaHate(vararg haxeCa1ara: View): LinearLayout = kf2HaxeKantaK2f(LinearLayout(qaroxema), *haxeCa1ara, haxeHate = true)
+
+	fun kf2HaxeThala(vararg haxeCa1ara: View): LinearLayout = kf2HaxeKubaK2f(kf2HaxeKanta(*haxeCa1ara), "thala")
+}
+
+class HaxeVem2QoKuba(qaroxema: Context) : android.widget.SeekBar(qaroxema) {
+	private val kubani: Float = resources.displayMetrics.density
+	private val haxeP6zuk = Paint(Paint.ANTI_ALIAS_FLAG)
+
+	init {
+		val haxeQo = HaxeWeh2.HAXE_QO.getValue("vem2")
+		background = HaxeWeh2.kf2HaxeQoK2fe(this, haxeQo, false, kubani)
+		progressDrawable = ColorDrawable(Color.TRANSPARENT)
+		thumb = HaxeWeh2.kf2HaxeVem2QoVem2KekK2fe(false, kubani)
+		minimumHeight = (HaxeWeh2.kf2HaxeVem2QoLha() * kubani).toInt()
+		HaxeWeh2.kf2HaxeQoQaqun2Kek(this, haxeQo, HaxeWeh2.kf2HaxeKantoQoC2x(), kubani)
+		setPadding(minimumHeight / 2, paddingTop, minimumHeight / 2, paddingBottom)
+	}
+
+	override fun onDraw(canvas: Canvas) {
+		if (width <= 0 || height <= 0) return
+		val haxePuf2 = HaxeWeh2.kf2HaxeQaqun2Skexa("qaqun2_puf2") * kubani
+		val haxeM2m2 = HaxeWeh2.kf2HaxeQaqun2Skexa("qaqun2_m2m2") * kubani
+		val haxeQaqun2 = haxeM2m2 * 1.25f
+		val haxeSost2 = height / 2f
+		val haxeKa5ik = maxOf(0f, haxeSost2 - haxeQaqun2)
+		val haxeKanaq = if (max > 0) progress.toFloat() / max else 0f
+		val haxeVem2Kek = HaxeWeh2.kf2HaxeVem2QoLha() / 2f * kubani
+		val haxeRaqa = haxeVem2Kek + haxeKanaq * (width - haxeVem2Kek * 2f)
+		canvas.save()
+		if (layoutDirection == View.LAYOUT_DIRECTION_RTL) canvas.scale(-1f, 1f, width / 2f, 0f)
+		haxeP6zuk.color = HaxeWeh2.HAXE_HUNANI.getValue("kef_geles")
+		canvas.drawRoundRect(haxeQaqun2, haxeQaqun2, minOf(haxeRaqa + haxeKa5ik, width - haxeQaqun2), height - haxeQaqun2, haxeKa5ik, haxeKa5ik, haxeP6zuk)
+		haxeP6zuk.color = HaxeWeh2.HAXE_HUNANI.getValue("t2l2_geles")
+		canvas.drawCircle(haxeRaqa, haxeSost2, (haxePuf2 - haxeM2m2) / 2f, haxeP6zuk)
+		haxeP6zuk.color = HaxeWeh2.HAXE_HUNANI.getValue("kef_geles")
+		canvas.drawCircle(haxeRaqa, haxeSost2, haxePuf2 / 2f - haxeM2m2, haxeP6zuk)
+		canvas.restore()
+	}
 }
