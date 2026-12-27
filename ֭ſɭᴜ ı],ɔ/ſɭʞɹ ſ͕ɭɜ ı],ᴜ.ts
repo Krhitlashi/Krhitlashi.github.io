@@ -68,9 +68,25 @@ export const HAXE_CAN2K = {
 	ka5ik: 1,
 } as const;
 
+export const HAXE_KEF_PAL6 = {
+	ksaka: 0o60,
+	kp6te: 0o50,
+	ksakap2sa: 0o36,
+	ksakat2xa: 0o25,
+	kef: 0o20,
+	niitanu: 0o14,
+} as const;
+
+export const HAXE_K2F_S2YOT2BA = {
+	ca12na: 0.96875,
+	flak: 0.9375,
+	saxe: 0.875,
+	vem2: 1.25,
+} as const;
+
+export const HAXE_K2F_KA5IK = [ 0.25, 0.1, 0.25, 1 ] as const;
+
 export const HAXE_K61E_QO = {
-	pal6: 16,
-	pal6Niitanu: 12,
 	pal6S2yot2ba: 1.55,
 	pal6Qaqun2S2yot2ba: 0.25,
 	pal6Rawa: 3,

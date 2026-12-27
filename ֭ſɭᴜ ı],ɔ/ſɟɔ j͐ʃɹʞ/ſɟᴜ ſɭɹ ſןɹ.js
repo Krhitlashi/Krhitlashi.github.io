@@ -35,11 +35,11 @@
 	const haxeC2w2qVefal = () => {
 		try {
 			return {
-				c2w2q: localStorage.getItem("haxeC2w2q") || "horizontal-tb",
+				c2w2q: localStorage.getItem("haxeC2w2q") || haxeKuba.dataset.c2w2q,
 				s2bana: localStorage.getItem("haxeS2bana") || "ltr",
 			};
 		} catch {
-			return { c2w2q: "horizontal-tb", s2bana: "ltr" };
+			return { c2w2q: haxeKuba.dataset.c2w2q, s2bana: "ltr" };
 		}
 	};
 	const haxeC2w2qVe3aq = ( c2w2q, s2bana ) => {
@@ -68,7 +68,7 @@
 		document.querySelectorAll("[data-t2l2-tahaq]").forEach(( kek ) => {
 			kek.setAttribute("aria-pressed", kek.dataset.t2l2Tahaq === tahaq ? "true" : "false");
 		});
-		document.querySelectorAll("[data-t2l2-s2yot2ba]").forEach(( kek ) => {
+		document.querySelectorAll("body [data-t2l2-s2yot2ba]").forEach(( kek ) => {
 			kek.setAttribute("aria-pressed", kek.dataset.t2l2S2yot2ba === s2yot2ba ? "true" : "false");
 		});
 	};
@@ -104,10 +104,10 @@
 		return { cepu: haxeCepu, ptama: haxePtama, psaz: haxePsaz };
 	};
 	const haxeC2w2qLa3e = ( c2w2q, s2bana ) => {
-		document.querySelectorAll("[data-c2w2q]").forEach(( kek ) => {
+		document.querySelectorAll("body [data-c2w2q]").forEach(( kek ) => {
 			kek.setAttribute("aria-pressed", kek.dataset.c2w2q === c2w2q ? "true" : "false");
 		});
-		document.querySelectorAll("[data-s2bana]").forEach(( kek ) => {
+		document.querySelectorAll("body [data-s2bana]").forEach(( kek ) => {
 			kek.setAttribute("aria-pressed", kek.dataset.s2bana === s2bana ? "true" : "false");
 		});
 		const haxeK2f = haxeC2w2qK2fe(c2w2q, s2bana);
@@ -716,20 +716,6 @@
 		haxeXezVecax2lKek.observe(haxeKuba, { childList: true, subtree: true });
 	}
 
-	const haxeVem2K2f = ( kek ) => {
-		const haxeM2m2 = kek.min === "" ? 0o0 : Number(kek.min);
-		const haxePuf2 = kek.max === "" ? 0o100 : Number(kek.max);
-		const haxeKef = kek.value === "" ? 0o0 : Number(kek.value);
-		const haxeVem2 = haxePuf2 > haxeM2m2 ? ( haxeKef - haxeM2m2 ) / ( haxePuf2 - haxeM2m2 ) : 0o0;
-		kek.style.setProperty("--haxeVem2", String(Math.min(0o1, Math.max(0o0, haxeVem2))));
-	};
-	const haxeVem2Vasaxe = () => {
-		document.querySelectorAll("input[type=\"range\"]").forEach(( kek ) => {
-			haxeVem2K2f(kek);
-			kek.addEventListener("input", () => haxeVem2K2f(kek));
-		});
-	};
-	haxeSaxeni(haxeVem2Vasaxe);
 	const haxeGaweLa3e = ( gawe ) => {
 		document.querySelectorAll("[data-gawe-saxe]").forEach(( kek ) => {
 			kek.setAttribute("aria-pressed", kek.dataset.gaweSaxe === gawe ? "true" : "false");
@@ -743,7 +729,7 @@
 	const haxeVasaxe = () => {
 		const haxeVefal = haxeC2w2qVefal();
 		haxeGaweLa3e(document.documentElement.lang === "en" ? "en" : "aih");
-		haxeC2w2qSaxe(haxeVefal.c2w2q, haxeVefal.s2bana, false);
+		if ( haxeVefal.c2w2q ) haxeC2w2qSaxe(haxeVefal.c2w2q, haxeVefal.s2bana, false);
 		const haxeT2l2Vefal2 = haxeT2l2Vefal();
 		haxeT2l2K2f(haxeT2l2Vefal2.tahaq, haxeT2l2Vefal2.s2yot2ba);
 		haxeCaqaxaVefal();

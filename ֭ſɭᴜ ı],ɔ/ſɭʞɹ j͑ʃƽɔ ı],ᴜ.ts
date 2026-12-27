@@ -347,7 +347,7 @@ export function b6tem2SakCa1ara(pal6: string): number[] {
 	return [ ...pal6.matchAll(/-?\d+(?:\.\d+)?/g) ].map((hat) => Number(hat[0o0]));
 }
 
-export function b6tem2Pse12Ca1ara(weh2: string): readonly [ string, string ] {
+function b6tem2Pse12Ca1ara(weh2: string): readonly [ string, string ] {
 	const haxeKek = /^([0-9]+)\/([0-9]+)He$/.exec(weh2.trim());
 	if ( !haxeKek ) {
 		throw new Error("Pse12 " + weh2);

@@ -74,7 +74,7 @@ const cutaHac0zani = {
 
         if ( eskek.isDirectory() ) {
           b6n2baPaqki(cakavop2K6h6, k6h6Ca1ara);
-        } else if ( eskek.isFile() && ( eskek.name.endsWith(".js") || eskek.name.endsWith(".json") || eskek.name.endsWith(".png") || eskek.name.endsWith(".txt") || eskek.name.endsWith(".xlsx") || eskek.name.endsWith(".kt") || eskek.name.endsWith(".dart") || eskek.name.endsWith(".gd") || ( eskek.name.endsWith(".xml") && cakavop2K6h6.includes("ſɭʞɹ ſןw ſᶘɔⅎ }ʃꞇ") ) ) ) {
+        } else if ( eskek.isFile() && ( eskek.name.endsWith(".js") || eskek.name.endsWith(".json") || eskek.name.endsWith(".png") || eskek.name.endsWith(".txt") || eskek.name.endsWith(".xlsx") || eskek.name.endsWith(".kt") || eskek.name.endsWith(".dart") || eskek.name.endsWith(".gd") || ( eskek.name.endsWith(".xml") && cakavop2K6h6.includes("ſȷᴜ ȏŋᷠᴜ ɭl̀ɹ") ) ) ) {
           k6h6Ca1ara.push(cakavop2K6h6);
         }
       }
@@ -116,6 +116,8 @@ const S2TONA_SAXE_CA1ARA: Record<string, string> = {
   R: "ſɟᴜ j͑ʃᴜƣ̋ ꞁȷ̀ɜ ʃэ ſɟᴜ ſɭɹ.js",
   C: "ſɟᴜ ı],ɹͷ̗.js",
 };
+
+const HAXE_K6H6_CA1ARA = process.env.HAXE_SEF4 ? [ "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/֭ſɭᴜ ı],ɔ ſɭɹ ſןɹ.css", "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſןɹ.js" ] : [ "֭ſɭᴜ ı],ɔ.css" ];
 
 // ⟪ ſɭэ ֭ſɭэ 📃 ⟫
 function tboK6h6(eskek: string | null | undefined): string | null {
@@ -160,7 +162,7 @@ const kefS2Xema: Plugin = {
         ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [ `<meta name="theme-color" content="#000000">`, `<meta name="color-scheme" content="light dark">` ] : []),
         `<link rel="icon" type="image/x-icon" href="${sak2fe}j͑ʃɹ ɭʃᴜɔ˞ ɭl̀ɔ ɽ͑ʃ'ɔ j͑ʃᴜꞇ.ico">`,
         `<link rel="manifest" href="${sak2fe}${haxeSefak}">`,
-        ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [] : [ `<link rel="stylesheet" href="${sak2fe}֭ſɭᴜ ı],ɔ.css">` ]),
+        ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [] : HAXE_K6H6_CA1ARA.map(( k6h6 ) => k6h6.endsWith(".js") ? `<script src="${sak2fe}${k6h6}" defer></script>` : `<link rel="stylesheet" href="${sak2fe}${k6h6}">`)),
       ].map(( kef ) => indent + kef).join("\n").slice(indent.length));
 
       html = html.replace(/([ \t]*)<!--ſɟᴜ ſɭɔ j͑ʃ'ɔ:([TMRC]+)-->/g, (_m, indent: string, letters: string) =>

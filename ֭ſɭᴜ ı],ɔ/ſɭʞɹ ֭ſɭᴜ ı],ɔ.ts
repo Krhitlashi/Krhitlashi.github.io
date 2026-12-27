@@ -14,9 +14,6 @@ export * from "./j͑ʃɹ }ʃɹ ɭʃᴜ/ſɭʞɹ ſᶘꞇȝ.ts";
 export * from "./j͑ʃɔ ֭ſɭɔ j͑ʃᶗ‹ᴜ/ſɭʞɹ ſᶘꞇȝ.ts";
 export * from "./ſɭʞɹ ſןw ſᶘɔⅎ }ʃꞇ.ts";
 
-// --k6h6 <k6h6> writes all files under that tree root.
-// --saxeni <ksaka> <saxeniK6h6> writes one file to that exact file path.
-
 function k2fK6h6Ala(k6h6: string): string {
 	if ( process.platform === "win32" && k6h6.startsWith("/") ) {
 		throw new Error("K6h6 " + k6h6);
@@ -47,6 +44,7 @@ if ( process.argv[0o1] && resolve(process.argv[0o1]) === fileURLToPath(import.me
 	}
 	for ( let haxeN2k = 0o0; haxeN2k < ca1ara.length; haxeN2k++ ) {
 		const haxeSak = ca1ara[haxeN2k];
+		// ſɭʞɹ j͐ʃ ʌ ſɭɹ ſᶘɔ ʌ ſɟᴜ j͑ʃ'ɜ ſןɹ ⟅
 		if ( haxeSak === "--k6h6" ) {
 			const k6h6Sak = ca1ara[++haxeN2k];
 			if ( !k6h6Sak ) {
@@ -57,6 +55,7 @@ if ( process.argv[0o1] && resolve(process.argv[0o1]) === fileURLToPath(import.me
 			haxeK2f = true;
 			continue;
 		}
+		// ſɭʞɹ j͐ʃ ʌ ı],ᴜ ſ͕ɭᴜ ʌ ſɟᴜ j͑ʃ'ɜ ſןɹ ⟅
 		if ( haxeSak === "--saxeni" ) {
 			const ksaka = ca1ara[++haxeN2k];
 			const saxeniK6h6Sak = ca1ara[++haxeN2k];

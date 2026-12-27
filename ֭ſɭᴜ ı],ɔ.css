@@ -190,7 +190,7 @@
 	text-align: center;
 	scrollbar-width: thin;
 }
-*:not(.flak:not(.flak[open])):not(body):not(ariiba):not(.sozanu) {
+*:not(body):not(ariiba):not(.sozanu) {
 	gap: var(--អារេង);
 }
 
@@ -224,7 +224,7 @@ sak {
 	transform: scale(0.875);
 }
 .a3e3a {
-	animation: saxe var(--ព្សេត្សិ) ease-out;
+	animation: saxe var(--ព្សេត្សិ) ease;
 }
 @keyframes saxe {
 	from {
@@ -350,8 +350,7 @@ button, a, ca12na {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	transition: all var(--ព្សេត្សិមិ) ease;
-	
+	transition: background-color var(--ព្សេត្សិមិ) ease, border-radius var(--ព្សេត្សិមិ) ease, transform var(--ព្សេត្សិមិ) ease;
 }
 button {
 	block-size: 56px;
@@ -458,7 +457,7 @@ button.n2tase:hover, button.n2tase[aria-pressed="true"], ca12na.n2tase[aria-pres
 	display: flex;
 	flex-direction: column;
 	gap: var(--អារេងចិ);
-	transition: all var(--ព្សេត្សិ) ease;
+	transition: scale var(--ព្សេត្សិ) ease, opacity var(--ព្សេត្សិ) ease;
 }
 .er2ha {
 	inset: var(--អារេងព៏);
@@ -516,35 +515,47 @@ ksaka button {
 /* ⟪ ſȷͷ̗ᴜƽ 🪗 ⟫ */
 
 .flak {
-	display: flex;
-	flex-direction: column;
-	border-radius: var(--អិត្ភេចិ);
+	background-color: var(--តានេកខេលេ);
+	border-radius: var(--អិត្ភេ);
 	border: var(--សាកព៏);
-	border-width: 2px;
+	padding: var(--អារេង);
+	box-sizing: border-box;
 	min-inline-size: 32px;
 	min-block-size: 32px;
+	display: flex;
+	flex-direction: column;
 	align-items: stretch;
 	align-self: stretch;
-	padding: var(--អារេង);
 }
-.flak:hover {
+.flak::details-content {
+	display: contents;
+}
+.flak > summary {
+	box-sizing: border-box;
+	min-block-size: 48px;
+	border-radius: var(--អិត្ភេមិ);
+	border: 2px solid var(--តានេក);
+	padding: var(--អារេងចិ);
+	transition: border-color var(--ព្សេត្សិ) ease, transform var(--ព្សេត្សិ) ease;
+}
+.flak > summary:hover, .flak[open] > summary {
 	border-color: var(--តានេក២);
-}
-.flak[open]::before {
-	content: "—";
-	align-self: center;
 }
 .c2h2flak {
 	inline-size: 100%;
 	max-block-size: 0;
+	margin-block-start: calc(var(--អារេង) * -1);
 	display: flex;
 	flex-direction: column;
 	opacity: 0;
-	transition: max-block-size var(--ព្សេត្សិ) ease, opacity var(--ព្សេត្សិ) ease;
+	visibility: hidden;
+	transition: max-block-size var(--ព្សេត្សិ) ease, margin-block-start var(--ព្សេត្សិ) ease, opacity var(--ព្សេត្សិ) ease, visibility var(--ព្សេត្សិ) ease;
 }
-.flak[open] .c2h2flak {
+.flak[open] > .c2h2flak {
 	max-block-size: 4096px;
+	margin-block-start: 0;
 	opacity: 1;
+	visibility: visible;
 }
 summary {
 	block-size: 100%;
@@ -700,23 +711,63 @@ label {
 }
 input[type="range"] {
 	appearance: none;
+	box-sizing: border-box;
+	block-size: 26px;
+	margin: 0;
 	background-color: var(--តានេក);
 	border-radius: var(--ចិង);
 	border: var(--សាកព៏);
 	padding: var(--អារេងមិ);
-    cursor: pointer;
+	cursor: pointer;
+	--haxeKanto: to right;
 }
-input[type="range"]::-webkit-slider-thumb, input[type="range"]::-moz-range-thumb {
+input[type="range"]:dir(rtl) {
+	--haxeKanto: to left;
+}
+.cepufal input[type="range"] {
+	--haxeKanto: to top;
+}
+.tapufal input[type="range"] {
+	--haxeKanto: to right;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+	block-size: 16px;
+	border-radius: var(--ចិង);
+	overflow: clip;
+}
+input[type="range"]::-webkit-slider-thumb {
 	appearance: none;
 	inline-size: 16px;
 	block-size: 16px;
-	background-color: var(--ក្ព៏);
-	border-radius: var(--ចិង);
-	border: 2px solid var(--អិតិល);
-	transition: var(--ព្សេត្សិ);
+	border: none;
+	border-radius: 0;
+	background: radial-gradient(circle closest-side, var(--ក្ព៏) 48%, var(--អិតិល) 52% 72%, transparent 76%), radial-gradient(circle closest-side, var(--ក្ព៏) 96%, transparent), linear-gradient(var(--haxeKanto), var(--ក្ព៏) 50%, transparent 0);
+	background-position: center;
+	background-size: 100% 100%;
+	transition: background-size var(--ព្សេត្សិ) ease;
+	border-image: linear-gradient(var(--haxeKanto), var(--ក្ព៏) 50%, transparent 0) 1 / 100vmax / 100vmax;
 }
-input[type="range"]::-webkit-slider-thumb:hover, input[type="range"]::-moz-range-thumb:hover {
-	transform: scale(1.25);
+input[type="range"]::-moz-range-thumb {
+	appearance: none;
+	inline-size: 16px;
+	block-size: 16px;
+	border: none;
+	border-radius: 0;
+	background: radial-gradient(circle closest-side, var(--ក្ព៏) 48%, var(--អិតិល) 52% 72%, transparent 76%), radial-gradient(circle closest-side, var(--ក្ព៏) 96%, transparent), linear-gradient(var(--haxeKanto), var(--ក្ព៏) 50%, transparent 0);
+	background-position: center;
+	background-size: 100% 100%;
+	transition: background-size var(--ព្សេត្សិ) ease;
+}
+input[type="range"]::-moz-range-progress {
+	block-size: 16px;
+	border-radius: var(--ចិង);
+	background-color: var(--ក្ព៏);
+}
+input[type="range"]:hover::-webkit-slider-thumb {
+	background-size: 125% 125%, 100% 100%, 100% 100%;
+}
+input[type="range"]:hover::-moz-range-thumb {
+	background-size: 125% 125%, 100% 100%, 100% 100%;
 }
 input[type="color"] {
 	background-color: var(--តានេក);
@@ -729,7 +780,11 @@ input[type="color"] {
 input[type="color"]::-webkit-color-swatch-wrapper {
 	padding: 0;
 }
-input[type="color"]::-webkit-color-swatch, input[type="color"]::-moz-color-swatch {
+input[type="color"]::-webkit-color-swatch {
+	border: none;
+	border-radius: var(--អិត្ភេមិ);
+}
+input[type="color"]::-moz-color-swatch {
 	border: none;
 	border-radius: var(--អិត្ភេមិ);
 }
@@ -747,11 +802,12 @@ cab6tem2 {
 }
 cab6tem2::before {
 	content: "";
-	block-size: 12px;
+	box-sizing: border-box;
+	block-size: 22px;
 	border-radius: var(--ចិង);
 	background-color: var(--ក្ព៏);
 	border: var(--សាកព៏នេ១);
-	inline-size: calc((100% - 4px) * var(--តេមិនី));
+	inline-size: calc(100% * var(--តេមិនី));
 	transition: inline-size var(--ព្សេត្សិមិ) ease;
 }
 

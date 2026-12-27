@@ -244,7 +244,7 @@ function kz2subanani() {
 function valas() {
   document.body.classList.add("a3e3a");
 
-  const TABINI = 0o300;
+  const TABINI = 0o352;
 
   const haruvacel2fu = document.querySelectorAll("a");
   haruvacel2fu.forEach(function(ruvacel2fu) {

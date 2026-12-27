@@ -490,7 +490,11 @@ class HaxeWeh2 {
 	static const double haxeCan2kL6da = 2;
 	static const double haxeCan2kPet = 2;
 	static const double haxeCan2kKa5ik = 1;
-	static const double haxePal6Niitanu = 12;
+	static const Map<String, double> haxeKefPal6 = <String, double>{ 'ksaka': 48, 'kp6te': 40, 'ksakap2sa': 30, 'ksakat2xa': 21, 'kef': 16, 'niitanu': 12 };
+	static const double haxeSaxeS2yot2ba = 0.875;
+	static const Cubic haxeK2fKa5ik = Cubic(0.25, 0.1, 0.25, 1);
+
+	static Duration kf2HaxePse12(String ksaka) => Duration(microseconds: (HaxeWeh2.haxePse12[ksaka]! * Duration.microsecondsPerSecond).round());
 
 	static Map<String, Color> kf2HaxeSkexa(bool haxe1ijesai) => haxe1ijesai ? HaxeWeh2.haxe1ije : HaxeWeh2.haxeHunani;
 
@@ -514,14 +518,13 @@ class HaxeWeh2 {
 		return HaxeWeh2.kf2HaxeQoQaqun2Hat(kantoQo, 8, 8, 8, 8);
 	}
 
-	static Widget kf2HaxeQoSozanuKuba({ required String kanto, required List<Widget> haxeCa1ara, Key? key }) {
-		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {
+	static Widget kf2HaxeQoSozanuKuba({ required String kanto, required List<Widget> haxeCa1ara, Key? key, bool haxeSaxeni = true, VoidCallback? haxeTlakak }) {
+		return HaxeWeh2.kf2HaxeThaweniK2f(key: key, haxeSaxeni: haxeSaxeni, haxeTlakak: haxeTlakak, haxeKek: HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {
 			final BoxDecoration haxeHaba = HaxeWeh2.kf2HaxeThalaN2taseHaba(false, haxePal6.width, haxePal6.height);
 			return HaxeWeh2.kf2HaxeT2l2Kuba(
 				qo: 'thalaN2tase',
 				haxeHaba: haxeHaba,
 				child: Container(
-					key: key,
 					decoration: haxeHaba,
 					padding: HaxeWeh2.kf2HaxeQoSozanuQaqun2Kek(HaxeWeh2.kf2HaxeQoSozanuQo(kanto)),
 					child: NotificationListener<OverscrollIndicatorNotification>(
@@ -533,7 +536,7 @@ class HaxeWeh2 {
 					),
 				),
 			);
-		});
+		}));
 	}
 
 	static const List<String> haxeKantoCsara = <String>['soza', 'ptama', 'psaz', 'ctama'];
@@ -772,7 +775,7 @@ class HaxeWeh2 {
 		final TextAlign haxeQoSefak = textAlign ?? TextAlign.center;
 		final MainAxisAlignment haxeTcii = haxeQoSefak == TextAlign.center ? MainAxisAlignment.center : ((haxeQoSefak == TextAlign.right || haxeQoSefak == TextAlign.end) ? MainAxisAlignment.end : MainAxisAlignment.start);
 		final AlignmentGeometry haxeKubaQoSefak = haxeQoSefak == TextAlign.center ? Alignment.center : ((haxeQoSefak == TextAlign.right || haxeQoSefak == TextAlign.end) ? Alignment.centerRight : Alignment.centerLeft);
-		final double haxeHagaQoPal6 = katakano?.fontSize ?? 16.0;
+		final double haxeHagaQoPal6 = katakano?.fontSize ?? HaxeWeh2.haxeKefPal6['kef']!;
 		final double haxeK61eKek = haxeHagaQoPal6 * 1.55;
 		final double haxeQaqun2Pal6 = haxeHagaQoPal6 * 0.25;
 		if (haxeFal1iqaiPal6 == 0) {
@@ -804,7 +807,7 @@ class HaxeWeh2 {
 		if (haxeCa1ara.isEmpty) return const SizedBox.shrink();
 		return LayoutBuilder(builder: (BuildContext qaroxema, BoxConstraints pal6Sefak) {
 			final TextStyle haxeK61eKekQoQo = DefaultTextStyle.of(qaroxema).style.merge(katakano);
-			final double haxeHagaQoPal6 = haxeK61eKekQoQo.fontSize ?? 16.0;
+			final double haxeHagaQoPal6 = haxeK61eKekQoQo.fontSize ?? HaxeWeh2.haxeKefPal6['kef']!;
 			final double haxeKutsuq = haxeHagaQoPal6 * 1.75;
 			final double haxeQoQaqun2 = haxeHagaQoPal6 * 0.25;
 			final TextScaler haxePal6KekQoHat = textScaler ?? TextScaler.noScaling;
@@ -1202,6 +1205,7 @@ class HaxeWeh2 {
 			surfaceTintColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
 			shadowColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
 			elevation: const WidgetStatePropertyAll<double>(0),
+			animationDuration: HaxeWeh2.kf2HaxePse12('pse12_m2m2'),
 		);
 	}
 
@@ -1348,7 +1352,7 @@ class HaxeWeh2 {
 			haxeKek: HaxeWeh2.kf2HaxeKanta(haxeCa1ara),
 		);
 	}
-	static Widget kf2HaxeKef(String haxeK61e, [double haxePal6 = 16]) => HaxeWeh2.kf2HaxeQoK61e(haxeK61e, textAlign: TextAlign.center, katakano: TextStyle(fontSize: haxePal6));
+	static Widget kf2HaxeKef(String haxeK61e, [String ksaka = 'kef']) => HaxeWeh2.kf2HaxeQoK61e(haxeK61e, textAlign: TextAlign.center, katakano: TextStyle(fontSize: HaxeWeh2.haxeKefPal6[ksaka]));
 
 	static Widget kf2HaxeThala(List<Widget> haxeCa1ara, { bool haxe1ijesai = false }) {
 		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {
@@ -1369,8 +1373,35 @@ class HaxeWeh2 {
 		));
 	}
 
+	static Widget kf2HaxeThaweniK2f({ Key? key, bool haxeSaxeni = true, double haxeSaxe = 0, VoidCallback? haxeTlakak, required Widget haxeKek }) {
+		return TweenAnimationBuilder<double>(
+			key: key,
+			tween: Tween<double>(begin: haxeSaxe, end: haxeSaxeni ? 1 : 0),
+			duration: HaxeWeh2.kf2HaxePse12('pse12_sost2'),
+			curve: HaxeWeh2.haxeK2fKa5ik,
+			onEnd: haxeSaxeni ? null : haxeTlakak,
+			builder: (BuildContext qaroxema, double haxeVem2, Widget? haxeKek) => Opacity(opacity: haxeVem2, child: Transform.scale(scale: haxeVem2, child: haxeKek)),
+			child: haxeKek,
+		);
+	}
+
+	static Widget kf2HaxeFlakHate({ required bool haxeSaxeni, required Widget haxeKek }) {
+		final double haxeQaqun2 = HaxeWeh2.haxeQaqun2['qaqun2_x2x2q']!;
+		return TweenAnimationBuilder<double>(
+			tween: Tween<double>(end: haxeSaxeni ? 1 : 0),
+			duration: HaxeWeh2.kf2HaxePse12('pse12_sost2'),
+			curve: HaxeWeh2.haxeK2fKa5ik,
+			builder: (BuildContext qaroxema, double haxeVem2, Widget? haxeKek) => haxeVem2 == 0 ? const SizedBox.shrink() : ClipRect(child: Align(
+				alignment: HaxeWeh2.haxeKantoK2f ? Alignment.bottomCenter : Alignment.topCenter,
+				heightFactor: haxeVem2,
+				child: Opacity(opacity: haxeVem2, child: haxeKek),
+			)),
+			child: Padding(padding: HaxeWeh2.haxeKantoK2f ? EdgeInsets.only(bottom: haxeQaqun2) : EdgeInsets.only(top: haxeQaqun2), child: haxeKek),
+		);
+	}
+
 	static Widget kf2HaxeCa12na(String haxeK61e, { required VoidCallback? haxePete, Key? haxeKsaka, bool haxeSukfiiq = false, bool haxeRupa = false, bool haxe1ijesai = false }) {
-		return HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {
+		return HaxeC2xK2f(haxeKek: HaxePal6K2f(k2fKek: (BuildContext qaroxema, Size haxePal6) {
 			final BorderRadius haxeKa5ik = HaxeWeh2.kf2HaxeKa5ikCatu5ek('ka5ik', haxePal6.width, haxePal6.height);
 			ButtonStyle haxeQo = HaxeWeh2.kf2HaxeCa12naQo(haxe1ijesai, haxePal6.width, haxePal6.height);
 			if (haxeSukfiiq) {
@@ -1389,7 +1420,7 @@ class HaxeWeh2 {
 					child: haxeRupa ? HaxeWeh2.kf2HaxeRupaQoK61e(haxeK61e, textAlign: TextAlign.center) : HaxeWeh2.kf2HaxeQoK61e(haxeK61e, textAlign: TextAlign.center),
 				),
 			);
-		});
+		}));
 	}
 
 	static Widget kf2HaxeCat2ba(String haxeK61e, { bool haxe1ijesai = false }) {
@@ -1449,7 +1480,7 @@ class HaxeWeh2 {
 
 	static const List<String> haxeKefHagaKek = <String>['GawekiifKekA', 'GawekiifKekB'];
 
-	static TextStyle kf2HaxeKefQo({Color? weh2, double pal6 = 16}) => TextStyle(fontSize: pal6, color: weh2, fontFamily: haxeKefHaga, fontFamilyFallback: haxeKefHagaKek);
+	static TextStyle kf2HaxeKefQo({Color? weh2, String ksaka = 'kef'}) => TextStyle(fontSize: HaxeWeh2.haxeKefPal6[ksaka], color: weh2, fontFamily: haxeKefHaga, fontFamilyFallback: haxeKefHagaKek);
 
 	static const Map<String, String> haxeTbo = <String, String>{
 		'ſן': 'ſꞁ',
@@ -1513,6 +1544,34 @@ class HaxeWeh2 {
 	}
 }
 
+class HaxeC2xK2f extends StatefulWidget {
+	const HaxeC2xK2f({ super.key, required this.haxeKek, this.haxeS2yot2ba = 0.96875, this.haxePse12 = 'pse12_m2m2' });
+	const HaxeC2xK2f.flak({ super.key, required this.haxeKek }) : haxeS2yot2ba = 0.9375, haxePse12 = 'pse12_sost2';
+
+	final Widget haxeKek;
+	final double haxeS2yot2ba;
+	final String haxePse12;
+
+	@override
+	State<HaxeC2xK2f> createState() => _HaxeC2xK2fThaweni();
+}
+
+class _HaxeC2xK2fThaweni extends State<HaxeC2xK2f> {
+	bool haxeC2x = false;
+
+	void kf2HaxeC2x(bool haxeThaweni) {
+		if (haxeC2x != haxeThaweni) setState(() { haxeC2x = haxeThaweni; });
+	}
+
+	@override
+	Widget build(BuildContext qaroxema) => Listener(
+		onPointerDown: (_) => kf2HaxeC2x(true),
+		onPointerUp: (_) => kf2HaxeC2x(false),
+		onPointerCancel: (_) => kf2HaxeC2x(false),
+		child: AnimatedScale(scale: haxeC2x ? widget.haxeS2yot2ba : 1, duration: HaxeWeh2.kf2HaxePse12(widget.haxePse12), curve: HaxeWeh2.haxeK2fKa5ik, child: widget.haxeKek),
+	);
+}
+
 class HaxeVem2KubaQo extends RoundedRectSliderTrackShape {
 	const HaxeVem2KubaQo({this.haxe1ijesai = false});
 
@@ -1571,8 +1630,9 @@ class HaxeVem2QoVem2KekKubaQo extends SliderComponentShape {
 	@override
 	void paint(PaintingContext qaroxema, Offset center, {required Animation<double> activationAnimation, required Animation<double> enableAnimation, required bool isDiscrete, required TextPainter labelPainter, required RenderBox parentBox, required SliderThemeData sliderTheme, required TextDirection textDirection, required double value, required double textScaleFactor, required Size sizeWithOverflow}) {
 		final haxeSkexa = HaxeWeh2.kf2HaxeSkexa(haxe1ijesai);
-		final double haxeP6zukQoKa5ik = (HaxeWeh2.haxeQaqun2['qaqun2_puf2']! - HaxeWeh2.haxeQaqun2['qaqun2_m2m2']!) / 2;
-		final double haxeTiiqiiWela = HaxeWeh2.haxeQaqun2['qaqun2_m2m2']! / 2;
+		final double haxeS2yot2ba = 1 + 0.25 * HaxeWeh2.haxeK2fKa5ik.transform(activationAnimation.value);
+		final double haxeP6zukQoKa5ik = (HaxeWeh2.haxeQaqun2['qaqun2_puf2']! - HaxeWeh2.haxeQaqun2['qaqun2_m2m2']!) / 2 * haxeS2yot2ba;
+		final double haxeTiiqiiWela = HaxeWeh2.haxeQaqun2['qaqun2_m2m2']! / 2 * haxeS2yot2ba;
 		final haxeP6zuk = Paint()
 			..style = PaintingStyle.fill
 			..color = sliderTheme.thumbColor ?? haxeSkexa['kef_geles']!;
