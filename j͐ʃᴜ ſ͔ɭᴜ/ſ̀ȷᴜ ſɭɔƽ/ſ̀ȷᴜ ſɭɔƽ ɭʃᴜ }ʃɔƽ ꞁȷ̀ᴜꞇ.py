@@ -35,8 +35,8 @@ def kubaM2Kp6Ksaka(ksaka, kubaK2fe):
 
 
 def m2Kp6(kef, laga):
-    kefPointCa1ara, kefEndCa1ara, kefFlagCa1ara = kef.getCoordinates(laga["glyf"])
-    kef.coordinates = GlyphCoordinates([(kefPointSefini, round(kefPointL6da / 0o2)) for (kefPointSefini, kefPointL6da) in kefPointCa1ara])
+    kefN2kCa1ara, kefTlakakCa1ara, kefS2tasCa1ara = kef.getCoordinates(laga["glyf"])
+    kef.coordinates = GlyphCoordinates([(kefN2kSefini, round(kefN2kL6da / 0o2)) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara])
     return kef
 
 
@@ -49,8 +49,8 @@ def kubaCa1aniKp6Ksaka(ksaka, kubaK2fe):
 
 
 def ca1aniKp6(kef, laga):
-    kefPointCa1ara, kefEndCa1ara, kefFlagCa1ara = kef.getCoordinates(laga["glyf"])
-    kef.coordinates = GlyphCoordinates([(kefPointSefini, round(kefPointL6da * 0o11 / 0o16)) for (kefPointSefini, kefPointL6da) in kefPointCa1ara])
+    kefN2kCa1ara, kefTlakakCa1ara, kefS2tasCa1ara = kef.getCoordinates(laga["glyf"])
+    kef.coordinates = GlyphCoordinates([(kefN2kSefini, round(kefN2kL6da * 0o11 / 0o16)) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara])
     return kef
 
 
@@ -134,21 +134,21 @@ def kubaKp6(laga, kp6Ca1ara, kp6Ciru):
 
 
 def k2feK61e(laga):
-    G = laga["GSUB"].table
+    gsubVop2 = laga["GSUB"].table
     fea = "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n"
-    for fr in G.FeatureList.FeatureRecord:
+    for feaKek in gsubVop2.FeatureList.FeatureRecord:
         k2feCa1ara = []
-        for li in fr.Feature.LookupListIndex:
-            lk = G.LookupList.Lookup[li]
-            for st in lk.SubTable:
-                if lk.LookupType == 0o1:
-                    for ksaka in st.mapping:
-                        k2feCa1ara.append(f"  sub {ksaka} by {st.mapping[ksaka]};")
-                elif lk.LookupType == 0o4:
-                    for ksaka in st.ligatures:
-                        for lig in st.ligatures[ksaka]:
-                            k2feCa1ara.append("  sub " + " ".join([ksaka] + list(lig.Component)) + " by " + lig.LigGlyph + ";")
-        fea += f"feature {fr.FeatureTag} {{\n" + "\n".join(k2feCa1ara) + f"\n}} {fr.FeatureTag};\n"
+        for iibaN2k in feaKek.Feature.LookupListIndex:
+            iibaKek = gsubVop2.LookupList.Lookup[iibaN2k]
+            for iibaSost2 in iibaKek.SubTable:
+                if iibaKek.LookupType == 0o1:
+                    for ksaka in iibaSost2.mapping:
+                        k2feCa1ara.append(f"  sub {ksaka} by {iibaSost2.mapping[ksaka]};")
+                elif iibaKek.LookupType == 0o4:
+                    for ksaka in iibaSost2.ligatures:
+                        for kox2qKek in iibaSost2.ligatures[ksaka]:
+                            k2feCa1ara.append("  sub " + " ".join([ksaka] + list(kox2qKek.Component)) + " by " + kox2qKek.LigGlyph + ";")
+        fea += f"feature {feaKek.FeatureTag} {{\n" + "\n".join(k2feCa1ara) + f"\n}} {feaKek.FeatureTag};\n"
     return fea
 
 
@@ -224,45 +224,45 @@ def kubaK2feK61e(laga, kp6Ca1ara):
         kp6SefiniCa1ara += [ca1aniKp6Ksaka(ksaka) for ksaka in kp6Ca1ara if laga["hmtx"][ksaka][0o0] == araq]
         fea += f"@kubaP2saS{araq:o} = [" + " ".join(kp6SefiniCa1ara) + "];\n"
 
-    stackableKsakaCa1ara = set(kp6Ca1ara)
-    stackableKsakaCa1ara.update(m2Kp6Ksaka(ksaka) for ksaka in kp6Ca1ara)
-    stackableKsakaCa1ara.update(ca1aniKp6Ksaka(ksaka) for ksaka in kp6Ca1ara)
+    tanekKsakaCa1ara = set(kp6Ca1ara)
+    tanekKsakaCa1ara.update(m2Kp6Ksaka(ksaka) for ksaka in kp6Ca1ara)
+    tanekKsakaCa1ara.update(ca1aniKp6Ksaka(ksaka) for ksaka in kp6Ca1ara)
     for kubaK2fe in range(0o1, KEMAfiKuba):
-        stackableKsakaCa1ara.update(kubaKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
+        tanekKsakaCa1ara.update(kubaKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
         if kubaHan2kK2fe(kubaK2fe) < 0o2:
-            stackableKsakaCa1ara.update(kubaM2Kp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
+            tanekKsakaCa1ara.update(kubaM2Kp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
         if kubaHan2kK2fe(kubaK2fe) < 0o3:
-            stackableKsakaCa1ara.update(kubaCa1aniKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
-    nonStackCa1ara = [ksaka for ksaka in laga.getGlyphOrder() if ksaka not in stackableKsakaCa1ara]
-    fea += "@nonStack = [" + " ".join(nonStackCa1ara) + "];\n"
+            tanekKsakaCa1ara.update(kubaCa1aniKp6Ksaka(ksaka, kubaK2fe) for ksaka in kp6Ca1ara)
+    ne1aTanekCa1ara = [ksaka for ksaka in laga.getGlyphOrder() if ksaka not in tanekKsakaCa1ara]
+    fea += "@nonStack = [" + " ".join(ne1aTanekCa1ara) + "];\n"
     kubaAraqL6da = UPEM // 0o10
 
     fea += "feature kern {\n  lookup kubaN2k useExtension {\n"
     for l6da in sorted(set(l6daCa1ara.values())):
-        kubaM2Lift = round((SEL6DA + l6da) / 0o2)
+        kubaM2Teqani = round((SEL6DA + l6da) / 0o2)
         fea += f"    pos @kubaP2saL{l6da:o}' <0 {l6da} 0 0>;\n"
-        fea += f"    pos @m2P2saL{l6da:o}' <0 {kubaM2Lift} 0 0>;\n"
-        ca1aniYMax = round((SEL6DA - l6da) * 0o11 / 0o16)
-        ca1aniLift = SEL6DA - ca1aniYMax
-        ca1aniN2kL6da = (ca1aniLift - ARAQ) // 0o2
-        fea += f"    pos @ca1aniP2saL{l6da:o}' <0 {ca1aniLift} 0 0>;\n"
+        fea += f"    pos @m2P2saL{l6da:o}' <0 {kubaM2Teqani} 0 0>;\n"
+        ca1aniSoza = round((SEL6DA - l6da) * 0o11 / 0o16)
+        ca1aniTeqani = SEL6DA - ca1aniSoza
+        ca1aniN2kL6da = (ca1aniTeqani - ARAQ) // 0o2
+        fea += f"    pos @ca1aniP2saL{l6da:o}' <0 {ca1aniTeqani} 0 0>;\n"
         for kubaK2fe in range(0o1, KEMAfiKuba):
             han2kK2fe = kubaHan2kK2fe(kubaK2fe)
             if han2kK2fe == 0o0:
                 kubaL6da = l6da
                 fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' <0 {kubaL6da} 0 0>;\n"
-                fea += f"    pos @kuba{kubaK2fe:o}m2L{l6da:o}' <0 {kubaM2Lift} 0 0>;\n"
-                fea += f"    pos @kuba{kubaK2fe:o}ca1aniL{l6da:o}' <0 {ca1aniLift} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}m2L{l6da:o}' <0 {kubaM2Teqani} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}ca1aniL{l6da:o}' <0 {ca1aniTeqani} 0 0>;\n"
             elif han2kK2fe == 0o1:
                 kubaL6da = l6da - ARAKUBA
                 fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' <0 {kubaL6da} 0 0>;\n"
-                kubaM2L6da = kubaM2Lift - kubaM2Lift // 0o3
-                kubaM2Ca1aniL6da = kubaM2Lift - kubaM2Lift // 0o2
+                kubaM2L6da = kubaM2Teqani - kubaM2Teqani // 0o3
+                kubaM2Ca1aniL6da = kubaM2Teqani - kubaM2Teqani // 0o2
                 fea += f"    pos @kuba{kubaK2fe:o}m2L{l6da:o}' @kuba{kubaK2fe + 0o1:o} @kuba{kubaK2fe + 0o2:o} <0 {kubaM2L6da} 0 0>;\n"
                 fea += f"    pos @kuba{kubaK2fe:o}m2L{l6da:o}' <0 {kubaM2Ca1aniL6da} 0 0>;\n"
-                fea += f"    pos @kuba{kubaK2fe:o}ca1aniL{l6da:o}' <0 {ca1aniLift - ca1aniN2kL6da} 0 0>;\n"
+                fea += f"    pos @kuba{kubaK2fe:o}ca1aniL{l6da:o}' <0 {ca1aniTeqani - ca1aniN2kL6da} 0 0>;\n"
             elif han2kK2fe == 0o2:
-                kubaL6da = kubaM2Lift - 0o2 * kubaM2Lift // 0o3
+                kubaL6da = kubaM2Teqani - 0o2 * kubaM2Teqani // 0o3
                 fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' @kuba{kubaK2fe + 0o1:o} <0 {kubaL6da} 0 0>;\n"
                 fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' <0 {ARAQ} 0 0>;\n"
                 fea += f"    pos @kuba{kubaK2fe:o}ca1aniL{l6da:o}' <0 {ARAQ} 0 0>;\n"
@@ -271,7 +271,7 @@ def kubaK2feK61e(laga, kp6Ca1ara):
                 fea += f"    pos @kuba{kubaK2fe:o}L{l6da:o}' <0 {kubaL6da} 0 0>;\n"
     fea += "  } kubaN2k;\n  lookup kubaSefini {\n"
     for kubaK2fe in range(0o1, KEMAfiKuba):
-        kp6Kefa = " ".join(f"@kuba{k:o}Sefini" for k in range(0o1, kubaK2fe))
+        kp6Kefa = " ".join(f"@kuba{kekK2fe:o}Sefini" for kekK2fe in range(0o1, kubaK2fe))
         for araq in araqCa1ara:
             kubaSefini = f"@kubaP2saS{araq:o}" + (" " + kp6Kefa if kp6Kefa else "")
             if kubaAraqK2fe(kubaK2fe) >= 0o1 and kubaHan2kK2fe(kubaK2fe) == 0o0:
@@ -345,20 +345,20 @@ def keve():
         kefM2 = g2Laga[m2Ksaka]
         kefP2sa.recalcBounds(g2P2sa)
         kefM2.recalcBounds(g2Laga)
-        kefPointCa1ara, kefEndCa1ara, kefFlagCa1ara = kefP2sa.getCoordinates(g2P2sa)
-        kefM2YMax = max(round(kefPointL6da / 0o2) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
-        kefM2YMin = min(round(kefPointL6da / 0o2) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+        kefN2kCa1ara, kefTlakakCa1ara, kefS2tasCa1ara = kefP2sa.getCoordinates(g2P2sa)
+        kefM2Soza = max(round(kefN2kL6da / 0o2) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
+        kefM2Psaz = min(round(kefN2kL6da / 0o2) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
         assert kefM2.xMin == kefP2sa.xMin and kefM2.xMax == kefP2sa.xMax, m2Ksaka
-        assert abs(kefM2.yMax - kefM2YMax) <= 0o1, m2Ksaka
-        assert abs(kefM2.yMin - kefM2YMin) <= 0o1, m2Ksaka
+        assert abs(kefM2.yMax - kefM2Soza) <= 0o1, m2Ksaka
+        assert abs(kefM2.yMin - kefM2Psaz) <= 0o1, m2Ksaka
         ca1aniKsaka = ca1aniKp6Ksaka(ksaka)
         kefCa1ani = g2Laga[ca1aniKsaka]
         kefCa1ani.recalcBounds(g2Laga)
-        kefCa1aniYMax = max(round(kefPointL6da * 0o11 / 0o16) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
-        kefCa1aniYMin = min(round(kefPointL6da * 0o11 / 0o16) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+        kefCa1aniSoza = max(round(kefN2kL6da * 0o11 / 0o16) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
+        kefCa1aniPsaz = min(round(kefN2kL6da * 0o11 / 0o16) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
         assert kefCa1ani.xMin == kefP2sa.xMin and kefCa1ani.xMax == kefP2sa.xMax, ca1aniKsaka
-        assert abs(kefCa1ani.yMax - kefCa1aniYMax) <= 0o1, ca1aniKsaka
-        assert abs(kefCa1ani.yMin - kefCa1aniYMin) <= 0o1, ca1aniKsaka
+        assert abs(kefCa1ani.yMax - kefCa1aniSoza) <= 0o1, ca1aniKsaka
+        assert abs(kefCa1ani.yMin - kefCa1aniPsaz) <= 0o1, ca1aniKsaka
     for kubaK2fe in range(0o1, KEMAfiKuba):
         for ksaka in kp6Ca1ara:
             kuba = kubaKp6Ksaka(ksaka, kubaK2fe)
@@ -367,33 +367,33 @@ def keve():
             kefP2sa.recalcBounds(g2P2sa)
             kefKuba.recalcBounds(g2Laga)
             if kubaHan2kK2fe(kubaK2fe) >= 0o2:
-                kefPointCa1ara, kefEndCa1ara, kefFlagCa1ara = kefP2sa.getCoordinates(g2P2sa)
-                kefM2YMax = max(round(kefPointL6da / 0o2) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
-                kefM2YMin = min(round(kefPointL6da / 0o2) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+                kefN2kCa1ara, kefTlakakCa1ara, kefS2tasCa1ara = kefP2sa.getCoordinates(g2P2sa)
+                kefM2Soza = max(round(kefN2kL6da / 0o2) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
+                kefM2Psaz = min(round(kefN2kL6da / 0o2) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
                 assert kefKuba.xMin == kefP2sa.xMin and kefKuba.xMax == kefP2sa.xMax, kuba
-                assert abs(kefKuba.yMax - kefM2YMax) <= 0o1, kuba
-                assert abs(kefKuba.yMin - kefM2YMin) <= 0o1, kuba
+                assert abs(kefKuba.yMax - kefM2Soza) <= 0o1, kuba
+                assert abs(kefKuba.yMin - kefM2Psaz) <= 0o1, kuba
             else:
                 assert (kefKuba.yMin, kefKuba.yMax, kefKuba.xMin, kefKuba.xMax) == (kefP2sa.yMin, kefP2sa.yMax, kefP2sa.xMin, kefP2sa.xMax), kuba
                 kubaM2 = kubaM2Kp6Ksaka(ksaka, kubaK2fe)
                 kefKubaM2 = g2Laga[kubaM2]
                 kefKubaM2.recalcBounds(g2Laga)
-                kefPointCa1ara, kefEndCa1ara, kefFlagCa1ara = kefP2sa.getCoordinates(g2P2sa)
-                kefM2YMax = max(round(kefPointL6da / 0o2) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
-                kefM2YMin = min(round(kefPointL6da / 0o2) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+                kefN2kCa1ara, kefTlakakCa1ara, kefS2tasCa1ara = kefP2sa.getCoordinates(g2P2sa)
+                kefM2Soza = max(round(kefN2kL6da / 0o2) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
+                kefM2Psaz = min(round(kefN2kL6da / 0o2) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
                 assert kefKubaM2.xMin == kefP2sa.xMin and kefKubaM2.xMax == kefP2sa.xMax, kubaM2
-                assert abs(kefKubaM2.yMax - kefM2YMax) <= 0o1, kubaM2
-                assert abs(kefKubaM2.yMin - kefM2YMin) <= 0o1, kubaM2
+                assert abs(kefKubaM2.yMax - kefM2Soza) <= 0o1, kubaM2
+                assert abs(kefKubaM2.yMin - kefM2Psaz) <= 0o1, kubaM2
             if kubaHan2kK2fe(kubaK2fe) < 0o3:
                 kubaCa1ani = kubaCa1aniKp6Ksaka(ksaka, kubaK2fe)
                 kefKubaCa1ani = g2Laga[kubaCa1ani]
                 kefKubaCa1ani.recalcBounds(g2Laga)
-                kefPointCa1ara, kefEndCa1ara, kefFlagCa1ara = kefP2sa.getCoordinates(g2P2sa)
-                kefCa1aniYMax = max(round(kefPointL6da * 0o11 / 0o16) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
-                kefCa1aniYMin = min(round(kefPointL6da * 0o11 / 0o16) for (kefPointSefini, kefPointL6da) in kefPointCa1ara)
+                kefN2kCa1ara, kefTlakakCa1ara, kefS2tasCa1ara = kefP2sa.getCoordinates(g2P2sa)
+                kefCa1aniSoza = max(round(kefN2kL6da * 0o11 / 0o16) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
+                kefCa1aniPsaz = min(round(kefN2kL6da * 0o11 / 0o16) for (kefN2kSefini, kefN2kL6da) in kefN2kCa1ara)
                 assert kefKubaCa1ani.xMin == kefP2sa.xMin and kefKubaCa1ani.xMax == kefP2sa.xMax, kubaCa1ani
-                assert abs(kefKubaCa1ani.yMax - kefCa1aniYMax) <= 0o1, kubaCa1ani
-                assert abs(kefKubaCa1ani.yMin - kefCa1aniYMin) <= 0o1, kubaCa1ani
+                assert abs(kefKubaCa1ani.yMax - kefCa1aniSoza) <= 0o1, kubaCa1ani
+                assert abs(kefKubaCa1ani.yMin - kefCa1aniPsaz) <= 0o1, kubaCa1ani
     for k61e in (0o1, 0o3, 0o4, 0o6):
         for n2k in kp6Laga["name"].names:
             if n2k.nameID == k61e:
@@ -404,10 +404,10 @@ def keve():
     assert kefFani[0o6] == k6h6P2sa["name"].getDebugName(0o6) + "-Kuba"
     print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ )", ascii(kefFani[0o1]))
     print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ )", ascii(kefFani[0o3]), ascii(kefFani[0o6]))
-    G = kp6Laga["GSUB"].table
-    print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) GSUB", [(fr.FeatureTag, len(fr.Feature.LookupListIndex)) for fr in G.FeatureList.FeatureRecord], "lookups", len(G.LookupList.Lookup))
-    P = kp6Laga["GPOS"].table
-    print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) GPOS", [(fr.FeatureTag, len(fr.Feature.LookupListIndex)) for fr in P.FeatureList.FeatureRecord], "lookups", len(P.LookupList.Lookup), "subs", [len(lk.SubTable) for lk in P.LookupList.Lookup])
+    gsubVop2 = kp6Laga["GSUB"].table
+    print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) GSUB", [(feaKek.FeatureTag, len(feaKek.Feature.LookupListIndex)) for feaKek in gsubVop2.FeatureList.FeatureRecord], "lookups", len(gsubVop2.LookupList.Lookup))
+    gposVop2 = kp6Laga["GPOS"].table
+    print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ ) GPOS", [(feaKek.FeatureTag, len(feaKek.Feature.LookupListIndex)) for feaKek in gposVop2.FeatureList.FeatureRecord], "lookups", len(gposVop2.LookupList.Lookup), "subs", [len(iibaKek.SubTable) for iibaKek in gposVop2.LookupList.Lookup])
     print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ )", kp6Laga["maxp"].numGlyphs, "glyphs", len(kp6Laga.getBestCmap()), "cmap", ascii(K6H6Kuba.name))
 
 

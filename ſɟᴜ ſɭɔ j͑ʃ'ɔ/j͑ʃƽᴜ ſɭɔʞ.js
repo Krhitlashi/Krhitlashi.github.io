@@ -18,26 +18,10 @@ function k2regawe(gawe) {
         if ( kef ) kek.setAttribute("aria-label", kefani(kef));
     });
     oskakefani.forEach(kek => {
-        const kef = kek.dataset.oskakefani;
-        const skakef = skakefaniWes[gawe]?.[kef];
-        const sef4kef = skakefK2fe(skakef || skakefaniWes["aih"]?.[kef] || kef);
-        const k2h2Mal6xema = [ ...kek.childNodes ].filter(xaqasuKek => xaqasuKek.nodeType === Node.ELEMENT_NODE && !xaqasuKek.classList.contains("cepufalxez") && xaqasuKek.tagName !== "BR");
-        for ( const xaqasuKek of [ ...kek.childNodes ] ) {
-            if ( xaqasuKek.nodeType === Node.TEXT_NODE || xaqasuKek.classList?.contains("cepufalxez") || xaqasuKek.tagName === "BR" ) {
-                xaqasuKek.remove();
-            }
-        }
-        const kefKek = document.createTextNode(sef4kef);
-        if ( k2h2Mal6xema.length ) {
-            kek.insertBefore(kefKek, kek.firstChild);
-        } else {
-            kek.textContent = "";
-            kek.appendChild(kefKek);
-        }
+        kek.replaceChildren(kefani(kek.dataset.oskakefani), ...[ ...kek.children ].filter(xaqasuKek => !xaqasuKek.matches(".cepufalxez, br")));
     });
     if ( typeof vacepu === "function" ) {
-        vacepu("cepufal");
-        vacepu("aih");
+        vacepu("cepufal", "aih");
     }
     document.querySelectorAll("a").forEach(cel2f => {
         const saxeCel2f = cel2f.getAttribute("href");
@@ -45,23 +29,15 @@ function k2regawe(gawe) {
         if ( cel2f.hasAttribute("download") ) return;
         const ruva = new URL(cel2f.href, window.location.href);
         if ( ruva.origin !== window.location.origin ) return;
-        if ( gawe === "aih" ) {
-            ruva.searchParams.delete("lang");
-        } else {
-            ruva.searchParams.set("lang", gawe);
-        }
+        if ( gawe === "aih" ) ruva.searchParams.delete("lang");
+        else ruva.searchParams.set("lang", gawe);
         cel2f.href = ruva.toString();
     });
 }
 function kocepufal(gawe) {
-    if ( !document.body ) return;
-    if ( gawe === "aih" ) {
-        document.body.classList.remove("tapufal")
-        document.body.classList.add("cepufal")
-    } else {
-        document.body.classList.remove("cepufal")
-        document.body.classList.add("tapufal")
-    }
+    if ( !document.body || document.body.hasAttribute("data-tapufal") ) return;
+    document.body.classList.toggle("cepufal", gawe === "aih");
+    document.body.classList.toggle("tapufal", gawe !== "aih");
 }
 
 const GAWEK2F_SAK2FE = {
@@ -79,8 +55,7 @@ function skakefK2fe(k61e) {
     if ( !k61e ) return "";
     let ts0ni = "";
     for ( let kp6 of k61e ) {
-        const sak2fe = GAWEK2F_SAK2FE[kp6]?.[kxesuGawe];
-        ts0ni += sak2fe !== undefined ? sak2fe : kp6;
+        ts0ni += GAWEK2F_SAK2FE[kp6]?.[kxesuGawe] ?? kp6;
     }
     return ts0ni;
 }

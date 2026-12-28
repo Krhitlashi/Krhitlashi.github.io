@@ -189,16 +189,16 @@ export function b6tem2ArgbWeh2(weh2: string): string {
 
 function b6tem2TanekWeh2(haxeGeles: string, haxeTapa: number, haxe1ije: boolean): string {
 	const geles = b6tem2Weh2(haxeGeles);
-	const alfa = (haxe1ije ? 0x08 : 0x10) + haxeTapa * 0x10;
+	const w2d2 = haxe1ije ? Math.max(0x08, haxeTapa * 0x10) : 0x10 + haxeTapa * 0x10;
 	const sak = [ geles.wela, geles.lha, geles.c2s2k ].map((hat) => b6tem2K61e8(b6tem2Sak8(hat))).join("");
-	return "#" + sak + b6tem2K61e8(alfa);
+	return "#" + sak + b6tem2K61e8(w2d2);
 }
 
 function b6tem2TanekneWeh2(haxeGeles: string, haxe1ije: boolean): string {
 	const geles = b6tem2Weh2(haxeGeles);
-	const alfa = haxe1ije ? 0x18 : 0x20;
+	const w2d2 = haxe1ije ? 0x18 : 0x20;
 	const sak = [ geles.wela, geles.lha, geles.c2s2k ].map((hat) => b6tem2K61e8(b6tem2Sak8(0o1 - hat))).join("");
-	return "#" + sak + b6tem2K61e8(alfa);
+	return "#" + sak + b6tem2K61e8(w2d2);
 }
 
 function b6tem2TanekCa1ara(): HaxeSkexa[] {

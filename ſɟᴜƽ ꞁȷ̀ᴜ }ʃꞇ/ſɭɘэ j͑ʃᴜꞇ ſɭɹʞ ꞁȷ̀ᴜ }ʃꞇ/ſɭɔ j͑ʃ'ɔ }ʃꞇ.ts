@@ -323,7 +323,7 @@ function kubaXez(xez: string): string[] {
 document.addEventListener("DOMContentLoaded", async () => {
 	const k61eXema = document.getElementById("saxesuOx2pewa") as HTMLTextAreaElement | null;
 	const sunta = document.getElementById("tlakakuOx2pewa") as HTMLPreElement | null;
-	const kemafiN2kXema = document.getElementById("maxlineInput") as HTMLInputElement | null;
+	const kemafiN2kXema = document.getElementById("kemafiN2kXema") as HTMLInputElement | null;
 
 	if ( !k61eXema || !sunta ) {
 		console.error("( ſ̀ȷɜᴜ̩ ſɭɹ }ʃꞇ ) ſɭɜc̗ ꞁȷ̀ɜ ſ͕ɭɹȝ ʌ j͑ʃ'ɜ ſןɹ ⟅");

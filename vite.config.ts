@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import { resolve, relative, dirname, join, isAbsolute, extname } from "path";
 import { readdirSync, copyFileSync, mkdirSync, existsSync, readFileSync } from "fs";
 import { fileURLToPath } from "url";
+import * as XLSX from "xlsx";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -109,6 +110,26 @@ const cutaHac0zani = {
   }
 };
 
+// ⟪ ſɟᴜ ı],ɹͷ̗ 📃 ⟫
+// j͑ʃ'ɔ ſȷᴜͷ̗ ʌ j͑ʃ'ɜ ſןɹ ⟅
+const CAX2L_CVPKEF = ".xlsx?sak";
+const cax2lSakCa1ara: Plugin = {
+  name: "xema-cax2l",
+  enforce: "pre",
+  load(k6h6) {
+    if ( !k6h6.endsWith(CAX2L_CVPKEF) ) return null;
+    const cax2lK6h6 = k6h6.slice(0o0, k6h6.indexOf("?"));
+    this.addWatchFile(cax2lK6h6);
+    const xlsxKuba = XLSX.read(readFileSync(cax2lK6h6), { type: "buffer" });
+    const sakCa1ara = XLSX.utils.sheet_to_json<string[]>(xlsxKuba.Sheets[xlsxKuba.SheetNames[0o0]], {
+      header: 0o1,
+      defval: "",
+      raw: false,
+    });
+    return "export default JSON.parse(" + JSON.stringify(JSON.stringify(sakCa1ara)) + ");";
+  },
+};
+
 // ⟨ j͑ʃƽᴜ ſɭɔʞ ʌ ſɭɔ j͑ʃ'ɔ }ʃꞇ ʌ ſɟᴜ j͑ʃᴜƣ̋ ʌ ſɟᴜ ı],ɹͷ̗ 📃 ⟩
 const S2TONA_SAXE_CA1ARA: Record<string, string> = {
   T: "j͑ʃƽᴜ ſɭɔʞ.js",
@@ -117,7 +138,7 @@ const S2TONA_SAXE_CA1ARA: Record<string, string> = {
   C: "ſɟᴜ ı],ɹͷ̗.js",
 };
 
-const HAXE_K6H6_CA1ARA = process.env.HAXE_SEF4 ? [ "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/֭ſɭᴜ ı],ɔ ſɭɹ ſןɹ.css", "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſןɹ.js" ] : [ "֭ſɭᴜ ı],ɔ.css" ];
+const HAXE_K6H6_CA1ARA = [ "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/֭ſɭᴜ ı],ɔ ſɭɹ ſןɹ.css", "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſןɹ.js" ];
 
 // ⟪ ſɭэ ֭ſɭэ 📃 ⟫
 function tboK6h6(eskek: string | null | undefined): string | null {
@@ -150,35 +171,36 @@ const kefS2Xema: Plugin = {
   name: "xema-kef",
   transformIndexHtml: {
     order: "pre",
-    handler(html, ctx) {
-      const k21eK6h6 = relative(__dirname, ctx.filename);
+    handler(ruvaK61e, kubaVop2) {
+      const k21eK6h6 = relative(__dirname, kubaVop2.filename);
       const kubaK6h6 = dirname(k21eK6h6);
       const l6daK2fe = kubaK6h6 === "." ? 0o0 : kubaK6h6.split(/[\\/]/).length;
       const sak2fe = l6daK2fe === 0o0 ? "./" : "../".repeat(l6daK2fe);
 
       const haxeK6h6 = k21eK6h6.replace(/\\/g, "/");
       const haxeSefak = haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ ʌ haxe.json" : "ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ.json";
-      html = html.replace(/([ \t]*)<!--֭ſɭᴜ ı\],ɔ-->/g, (_m, indent: string) => [
+      ruvaK61e = ruvaK61e.replace(/([ \t]*)<!--֭ſɭᴜ ı\],ɔ-->/g, (_sunta, qaqun2: string) => [
         ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [ `<meta name="theme-color" content="#000000">`, `<meta name="color-scheme" content="light dark">` ] : []),
         `<link rel="icon" type="image/x-icon" href="${sak2fe}j͑ʃɹ ɭʃᴜɔ˞ ɭl̀ɔ ɽ͑ʃ'ɔ j͑ʃᴜꞇ.ico">`,
         `<link rel="manifest" href="${sak2fe}${haxeSefak}">`,
         ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [] : HAXE_K6H6_CA1ARA.map(( k6h6 ) => k6h6.endsWith(".js") ? `<script src="${sak2fe}${k6h6}" defer></script>` : `<link rel="stylesheet" href="${sak2fe}${k6h6}">`)),
-      ].map(( kef ) => indent + kef).join("\n").slice(indent.length));
+      ].map(( kef ) => qaqun2 + kef).join("\n").slice(qaqun2.length));
 
-      html = html.replace(/([ \t]*)<!--ſɟᴜ ſɭɔ j͑ʃ'ɔ:([TMRC]+)-->/g, (_m, indent: string, letters: string) =>
-        [ ...letters ].map(( n2k ) => `${indent}<script src="${sak2fe}ſɟᴜ ſɭɔ j͑ʃ'ɔ/${S2TONA_SAXE_CA1ARA[n2k]}"></script>`).join("\n").slice(indent.length)
+      ruvaK61e = ruvaK61e.replace(/([ \t]*)<!--ſɟᴜ ſɭɔ j͑ʃ'ɔ:([TMRC]+)-->/g, (_sunta, qaqun2: string, xaqadiCa1ara: string) =>
+        [ ...xaqadiCa1ara ].map(( n2k ) => `${qaqun2}<script src="${sak2fe}ſɟᴜ ſɭɔ j͑ʃ'ɔ/${S2TONA_SAXE_CA1ARA[n2k]}"></script>`).join("\n").slice(qaqun2.length)
       );
 
-      return html;
+      return ruvaK61e;
     },
   },
 };
 
 export default defineConfig({
-  plugins: [ kefS2Xema, cutaHac0zani ],
+  plugins: [ kefS2Xema, cax2lSakCa1ara, cutaHac0zani ],
   build: {
+    cssTarget: [ "chrome123", "edge123", "firefox120", "safari17.5" ],
     rollupOptions: {
-      input: b6n2baCaqavop2Ca1ara(__dirname),
+      input: { ...b6n2baCaqavop2Ca1ara(__dirname), "֭ſɭᴜ ı__ɔ": resolve(__dirname, "֭ſɭᴜ ı],ɔ.css") },
       output: {
         assetFileNames: ( tcaq ) => {
           const ksaka = tcaq.names?.[ 0o0 ] ?? "";

@@ -14,6 +14,9 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.RectF
+import android.graphics.RenderEffect
+import android.graphics.RenderNode
+import android.graphics.Shader
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.Typeface
@@ -84,11 +87,27 @@ private class HaxeT2l2KubaKekK2fe(private val haxeT2l2S2banaKek: Bitmap?, privat
 	override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }
 
+private class HaxeCaxemaKuba(qaroxema: Context) : FrameLayout(qaroxema) {
+	val haxeTahaq: RenderNode? = if (android.os.Build.VERSION.SDK_INT >= 31) RenderNode("haxeCaxema") else null
+	override fun drawChild(canvas: Canvas, tsiizo: View, haxePse12: Long): Boolean {
+		val haxeTahaqKek = haxeTahaq
+		if (haxeTahaqKek == null || android.os.Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated || tsiizo !== getChildAt(0)) return super.drawChild(canvas, tsiizo, haxePse12)
+		haxeTahaqKek.setPosition(0, 0, width, height)
+		val haxeTahaqCakak2f = haxeTahaqKek.beginRecording()
+		background?.draw(haxeTahaqCakak2f)
+		val haxeThaweni = super.drawChild(haxeTahaqCakak2f, tsiizo, haxePse12)
+		haxeTahaqKek.endRecording()
+		canvas.drawRenderNode(haxeTahaqKek)
+		return haxeThaweni
+	}
+}
+
 private class HaxeT2l2AraqKekK2fe(
 	private val haxeKubaHat: View,
 	private val haxeNeksaba: Drawable,
 	private val haxeQoKa5ik: Float,
 	private val haxeWeh2Kek: Boolean,
+	private val haxeSozanu: Boolean = false,
 ) : Drawable() {
 	private val haxeK2feWeh2 = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 	private val haxeKantoKekKuba = Path()
@@ -111,9 +130,54 @@ private class HaxeT2l2AraqKekK2fe(
 		haxeKubaHat.getLocationOnScreen(haxeRaqaKek)
 		canvas.translate(-haxeRaqaKek[0].toFloat(), -haxeRaqaKek[1].toFloat())
 	}
+	private var haxeSozanuTahaq: RenderNode? = null
+	private fun haxeSozanuK2f(canvas: Canvas) {
+		val haxeMaxema = haxeKubaHat.parent as? View
+		val haxeCaxema = generateSequence(haxeKubaHat.parent) { it.parent }.firstOrNull { it is HaxeCaxemaKuba } as? HaxeCaxemaKuba
+		val haxeTahaqKek = haxeCaxema?.haxeTahaq
+		if (android.os.Build.VERSION.SDK_INT < 29 || haxeMaxema == null || haxeCaxema == null) {
+			canvas.drawColor(HaxeWeh2.kf2HaxeSkexaWeh2(false, "t2l2_geles"))
+			return
+		}
+		haxeTafkaqQun2.reset()
+		haxeCaxema.transformMatrixToGlobal(haxeTafkaqQun2)
+		haxeTafkaqQun2.invert(haxeTafkaqKek)
+		haxeTafkaqQun2.reset()
+		haxeMaxema.transformMatrixToGlobal(haxeTafkaqQun2)
+		haxeTafkaqKek.preConcat(haxeTafkaqQun2)
+		haxeTafkaqKek.preTranslate(haxeKubaHat.left.toFloat(), haxeKubaHat.top.toFloat())
+		if (!haxeTafkaqKek.invert(haxeTafkaqQun2)) return
+		val haxeT2l2Hat = HaxeWeh2.haxeT2l2Saxe == HaxeT2l2.tahaq && HaxeWeh2.haxeT2l2S2yot2baSaxe == HaxeT2l2S2yot2ba.t2l2
+		if (haxeT2l2Hat || android.os.Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated || haxeTahaqKek == null || !haxeTahaqKek.hasDisplayList()) {
+			canvas.save()
+			canvas.concat(haxeTafkaqQun2)
+			haxeCaxema.background?.draw(canvas)
+			canvas.restore()
+			return
+		}
+		haxeSefakKek.set(bounds)
+		haxeTafkaqKek.mapRect(haxeSefakKek)
+		val haxeRaqa = android.graphics.Rect()
+		haxeSefakKek.roundOut(haxeRaqa)
+		val haxeMaha = haxeSozanuTahaq ?: RenderNode("haxeSozanu").also {
+			val haxeMahaPal6 = (32f * haxeKubaHat.resources.displayMetrics.density - 0.5f) * kotlin.math.sqrt(3f)
+			it.setRenderEffect(RenderEffect.createBlurEffect(haxeMahaPal6, haxeMahaPal6, Shader.TileMode.CLAMP))
+			haxeSozanuTahaq = it
+		}
+		haxeMaha.setPosition(haxeRaqa)
+		val haxeMahaCakak2f = haxeMaha.beginRecording()
+		haxeMahaCakak2f.translate(-haxeRaqa.left.toFloat(), -haxeRaqa.top.toFloat())
+		haxeMahaCakak2f.drawRenderNode(haxeTahaqKek)
+		haxeMaha.endRecording()
+		canvas.save()
+		canvas.concat(haxeTafkaqQun2)
+		canvas.drawRenderNode(haxeMaha)
+		canvas.restore()
+		canvas.drawColor(HaxeWeh2.kf2HaxeSkexaWeh2(false, "t2l2_w2d2"))
+	}
 	override fun draw(canvas: Canvas) {
-		val haxeT2l2S2banaKek = HaxeWeh2.kf2HaxeT2l2MahaS2banaKek()
-		if (haxeT2l2S2banaKek != null) {
+		val haxeT2l2S2banaKek = if (haxeSozanu) null else HaxeWeh2.kf2HaxeT2l2MahaS2banaKek()
+		if (haxeSozanu || haxeT2l2S2banaKek != null) {
 			val haxeK2feS2bana = canvas.save()
 			haxeSefakKek.set(bounds)
 			haxeKantoKekKuba.rewind()
@@ -121,11 +185,14 @@ private class HaxeT2l2AraqKekK2fe(
 			if (haxeQoKa5ikCsara != null) haxeKantoKekKuba.addRoundRect(haxeSefakKek, haxeQoKa5ikCsara, Path.Direction.CW)
 			else haxeKantoKekKuba.addRoundRect(haxeSefakKek, haxeQoKa5ik, haxeQoKa5ik, Path.Direction.CW)
 			canvas.clipPath(haxeKantoKekKuba)
-			haxeTafkaqK2f(canvas)
-			val haxeQoSakHat = haxeKubaHat.rootView
-			kf2HaxeT2l2SefakK2f(haxeSefakKek, haxeT2l2S2banaKek, haxeQoSakHat.width.toFloat(), haxeQoSakHat.height.toFloat())
-			canvas.drawBitmap(haxeT2l2S2banaKek, null, haxeSefakKek, haxeK2feWeh2)
-			if (haxeWeh2Kek) canvas.drawColor(HaxeWeh2.kf2HaxeKs2buWeh2(false))
+			if (haxeT2l2S2banaKek == null) haxeSozanuK2f(canvas)
+			else {
+				haxeTafkaqK2f(canvas)
+				val haxeQoSakHat = haxeKubaHat.rootView
+				kf2HaxeT2l2SefakK2f(haxeSefakKek, haxeT2l2S2banaKek, haxeQoSakHat.width.toFloat(), haxeQoSakHat.height.toFloat())
+				canvas.drawBitmap(haxeT2l2S2banaKek, null, haxeSefakKek, haxeK2feWeh2)
+			}
+			if (haxeWeh2Kek && !haxeSozanu) canvas.drawColor(HaxeWeh2.kf2HaxeKs2buWeh2(false))
 			canvas.restoreToCount(haxeK2feS2bana)
 		}
 		haxeNeksaba.setBounds(bounds)
@@ -368,7 +435,7 @@ object HaxeWeh2 {
 	@Volatile var haxeRupaPsaz: Boolean = false
 	private val haxeKantoK2fHat = java.util.WeakHashMap<View, Boolean>()
 	const val HAXE_MAHA_S2YOT2BA: Float = 1.125f
-	const val HAXE_CAN2K_ALFA: Float = 0.4375f
+	const val HAXE_CAN2K_W2D2: Float = 0.4375f
 	const val HAXE_CAN2K_WAK: Float = 7f
 	const val HAXE_CAN2K_L6DA: Float = 2f
 	const val HAXE_CAN2K_PET: Float = 2f
@@ -395,8 +462,8 @@ object HaxeWeh2 {
 		"kef_geles" to 0xFF000000.toInt(),
 		"kef_sost2" to 0xFF484848.toInt(),
 		"tanek_c2c2he" to 0x08000000.toInt(),
-		"tanek_sost2" to 0x18000000.toInt(),
-		"tanek_3ohe" to 0x28000000.toInt(),
+		"tanek_sost2" to 0x10000000.toInt(),
+		"tanek_3ohe" to 0x20000000.toInt(),
 		"tanek_hunani" to 0x18FFFFFF.toInt(),
 	)
 
@@ -433,12 +500,12 @@ object HaxeWeh2 {
 		"sukf2quthala" to HaxeQo(ksakaLa3os = "sukf2quthala", weh2 = "tanek_3ohe", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "sukf2quthala", qaqun2SakSaxeni = "qaqun2_sost2", qaqun2SakTlakak = "qaqun2_sost2", qaqun2S2banaSaxeni = "qaqun2_sost2", qaqun2S2banaTlakak = "qaqun2_sost2", qaqun2 = "qaqun2_x2x2q", kanto = "column", sefak = "stretch", t2l2 = true),
 		"ca12na" to HaxeQo(ksakaLa3os = "ca12na", weh2 = "tanek_sost2", weh2Saxeni = "tanek_3ohe", weh2C2x = "tanek_3ohe", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "ka5ik", ka5ikC2x = "c2q", qaqun2SakSaxeni = "qaqun2_sost2", qaqun2SakTlakak = "qaqun2_sost2", qaqun2S2banaSaxeni = "qaqun2_sost2", qaqun2S2banaTlakak = "qaqun2_sost2", qaqun2 = "qaqun2_x2x2q", pal6M2m2S2bana = "56px", kanto = "row", sefak = "center", t2l2 = true),
 		"cat2ba" to HaxeQo(ksakaLa3os = "cat2ba", weh2 = "tanek_sost2", weh2Saxeni = "tanek_3ohe", weh2C2x = "tanek_3ohe", kefWeh2 = "kef_geles", kefSost2Weh2 = "kef_sost2", catu5ek = "catu5ek_1", ka5ik = "ka5ik", qaqun2SakSaxeni = "qaqun2_puf2", qaqun2SakTlakak = "qaqun2_puf2", qaqun2S2banaSaxeni = "qaqun2_puf2", qaqun2S2banaTlakak = "qaqun2_puf2", qaqun2 = "qaqun2_x2x2q", kanto = "row", sefak = "center", t2l2 = true),
-		"ksaka" to HaxeQo(ksakaLa3os = "ksaka", weh2 = "tanek_c2c2he", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "c2q", qaqun2SakSaxeni = "qaqun2_puf2", qaqun2SakTlakak = "qaqun2_puf2", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", maha = "maha", kanto = "row", sefak = "center", t2l2 = true),
+		"ksaka" to HaxeQo(ksakaLa3os = "ksaka", weh2 = "tanek_c2c2he", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "c2q", qaqun2SakSaxeni = "qaqun2_puf2", qaqun2SakTlakak = "qaqun2_puf2", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", kanto = "row", sefak = "center", t2l2 = true),
 		"ksakaKek" to HaxeQo(ksakaLa3os = "ksakaKek", weh2 = "tanek_sost2", weh2Saxeni = "tanek_3ohe", weh2C2x = "tanek_3ohe", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "ka5ik", ka5ikC2x = "c2q", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", pal6Sak = "32px", kanto = "row", sefak = "center", t2l2 = true),
-		"sak" to HaxeQo(ksakaLa3os = "sak", weh2 = "kef_sost2", catu5ek = "catu5ek_1", ka5ik = "c2q", qaqun2SakSaxeni = "qaqun2_m2m2", qaqun2SakTlakak = "qaqun2_m2m2", qaqun2S2banaSaxeni = "qaqun2_m2m2", qaqun2S2banaTlakak = "qaqun2_m2m2", pal6Sak = "32px", kanto = "row", sefak = "center"),
+		"sak" to HaxeQo(ksakaLa3os = "sak", weh2 = "kef_sost2", catu5ek = "catu5ek_1", ka5ik = "c2q", pal6Sak = "32px", pal6S2bana = "4px"),
 		"flak" to HaxeQo(ksakaLa3os = "flak", weh2 = "tanek_c2c2he", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "ka5ik", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", kanto = "column", sefak = "stretch", t2l2 = true),
 		"sozanu" to HaxeQo(ksakaLa3os = "sozanu", weh2 = "tanek_c2c2he", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "ka5ik", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", maha = "maha", kanto = "column", sefak = "stretch", t2l2 = true),
-		"cakaxa" to HaxeQo(ksakaLa3os = "cakaxa", weh2 = "tanek_c2c2he", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "ka5ik", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", maha = "maha", kanto = "row", sefak = "center", t2l2 = true),
+		"cakaxa" to HaxeQo(ksakaLa3os = "cakaxa", weh2 = "tanek_c2c2he", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "ka5ik", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", kanto = "row", sefak = "center", t2l2 = true),
 		"vem2" to HaxeQo(ksakaLa3os = "vem2", weh2 = "tanek_sost2", catu5ek = "catu5ek_1", ka5ik = "c2q", qaqun2SakSaxeni = "qaqun2_m2m2", qaqun2SakTlakak = "qaqun2_m2m2", qaqun2S2banaSaxeni = "qaqun2_m2m2", qaqun2S2banaTlakak = "qaqun2_m2m2", kanto = "row", sefak = "center", t2l2 = true),
 		"sukf2qani" to HaxeQo(ksakaLa3os = "sukf2qani", weh2 = "tanek_sost2", kefWeh2 = "kef_geles", catu5ek = "catu5ek_1", ka5ik = "ka5ik", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", kanto = "row", sefak = "center", t2l2 = true),
 		"weh2" to HaxeQo(ksakaLa3os = "weh2", weh2 = "tanek_sost2", catu5ek = "catu5ek_1", ka5ik = "ka5ik", qaqun2SakSaxeni = "qaqun2_m2m2", qaqun2SakTlakak = "qaqun2_m2m2", qaqun2S2banaSaxeni = "qaqun2_m2m2", qaqun2S2banaTlakak = "qaqun2_m2m2", kanto = "row", sefak = "center", t2l2 = true),
@@ -910,7 +977,7 @@ object HaxeWeh2 {
 	}
 
 	fun kf2HaxeRupaCaxema(qaroxema: Context, bana: View, haxeCaqaxak2p2: View, haxeNiitanuSoza: String, puf2: Int): FrameLayout {
-		val haxeCaxema = FrameLayout(qaroxema)
+		val haxeCaxema = HaxeCaxemaKuba(qaroxema)
 		haxeCaxema.fitsSystemWindows = true
 		haxeCaxema.layoutDirection = View.LAYOUT_DIRECTION_LTR
 		haxeCaxema.background = HaxeWeh2.kf2HaxeT2l2KubaKekK2fe()
@@ -1373,7 +1440,7 @@ object HaxeWeh2 {
 		return cepu(skexa["tanek_c2c2he"] ?: Color.TRANSPARENT, skexa["t2l2_w2d2"] ?: Color.TRANSPARENT)
 	}
 
-	private fun kf2HaxeSkexaWeh2(haxe1ijesai: Boolean, ksaka: String): Int = (if (haxe1ijesai) HAXE_1IJE else HAXE_HUNANI)[ksaka] ?: Color.TRANSPARENT
+	fun kf2HaxeSkexaWeh2(haxe1ijesai: Boolean, ksaka: String): Int = (if (haxe1ijesai) HAXE_1IJE else HAXE_HUNANI)[ksaka] ?: Color.TRANSPARENT
 
 	private fun kf2HaxeCatu5ekK2f(tahaq: GradientDrawable, ksaka: String, haxe1ijesai: Boolean, kubani: Float, haxeWeh2: String? = null) {
 		val catu5ek = HAXE_CATU5EK[ksaka] ?: return
@@ -1568,12 +1635,12 @@ object HaxeWeh2 {
 	fun kf2HaxeSozanu(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("sozanu"), haxe1ijesai, kubani)
 	fun kf2HaxeC2w2qkuba(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("c2w2qkuba"), haxe1ijesai, kubani)
 	fun kf2HaxeSak(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("sak"), haxe1ijesai, kubani)
-	fun kf2HaxeThalaN2tase(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("thalaN2tase"), haxe1ijesai, kubani)
+	fun kf2HaxeThalaN2tase(tazu: View, haxe1ijesai: Boolean, kubani: Float): Drawable = HaxeT2l2AraqKekK2fe(tazu, kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("thalaN2tase"), haxe1ijesai, kubani), 0f, true, true)
 	fun kf2HaxeVem2Qo(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("vem2"), haxe1ijesai, kubani)
 	fun kf2HaxeCa12naWeh2Kuba(tazu: View, haxe1ijesai: Boolean, kubani: Float): StateListDrawable = kf2HaxeQoWeh2Kuba(tazu, HAXE_QO.getValue("ca12na"), haxe1ijesai, kubani)
 	fun kf2HaxeRupaThala(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("thala"), haxe1ijesai, kubani, true)
 	fun kf2HaxeRupaKsaka(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("ksaka"), haxe1ijesai, kubani, true)
-	fun kf2HaxeRupaThalaN2tase(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("thalaN2tase"), haxe1ijesai, kubani, true)
+	fun kf2HaxeRupaThalaN2tase(tazu: View, haxe1ijesai: Boolean, kubani: Float): Drawable = HaxeT2l2AraqKekK2fe(tazu, kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("thalaN2tase"), haxe1ijesai, kubani, true), 0f, true, true)
 	fun kf2HaxeRupaCa12naWeh2Kuba(tazu: View, haxe1ijesai: Boolean, kubani: Float): StateListDrawable = kf2HaxeQoWeh2Kuba(tazu, HAXE_QO.getValue("ca12na"), haxe1ijesai, kubani, true)
 	fun kf2HaxeRupaKsakaKekWeh2Kuba(tazu: View, haxe1ijesai: Boolean, kubani: Float): StateListDrawable = kf2HaxeQoWeh2Kuba(tazu, HAXE_QO.getValue("ksakaKek"), haxe1ijesai, kubani, true)
 	fun kf2HaxeRupaThalaWeh2Kuba(tazu: View, haxe1ijesai: Boolean, kubani: Float): GradientDrawable = kf2HaxeQoK2fe(tazu, HAXE_QO.getValue("thala"), haxe1ijesai, kubani, true)

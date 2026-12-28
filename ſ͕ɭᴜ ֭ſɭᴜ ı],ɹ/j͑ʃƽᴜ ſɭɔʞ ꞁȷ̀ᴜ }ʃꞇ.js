@@ -1,4 +1,5 @@
 skakefani.en = {
+    "ꞁȷ̀ɹ ʃᴜ ſɭᴜ }ʃɜ": "Search",
     "ꞁȷ̀ɹ ſɭˬɔ ſɟɔ j͐ʃɹʞ": "Iikrhiaceliif",
 
     "ſ͔ɭɔ j͐ʃɔ j͑ʃᴜꞇ": "Main",

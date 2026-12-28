@@ -85,9 +85,9 @@ const ARAQ_XEMA = document.getElementById("araq-xema") as HTMLElement;
 const KEVE_KEK = document.getElementById("keve-kek") as HTMLButtonElement;
 const K61E_KEK = document.getElementById("k61e-kek") as HTMLParagraphElement;
 const hatSuntaKuba = document.getElementById("hat-sunta-kuba") as HTMLElement;
-const BOLE_SUNTA_KUBA = document.getElementById("audia-sunta-kuba") as HTMLAudioElement;
-const LAQAZ_SUNTA_KUBA = document.getElementById("vida-sunta-kuba") as HTMLVideoElement;
-const TAHAQ_SUNTA_KUBA = document.getElementById("bilda-sunta-kuba") as HTMLImageElement;
+const BOLE_SUNTA_KUBA = document.getElementById("bole-sunta-kuba") as HTMLAudioElement;
+const LAQAZ_SUNTA_KUBA = document.getElementById("laqaz-sunta-kuba") as HTMLVideoElement;
+const TAHAQ_SUNTA_KUBA = document.getElementById("tahaq-sunta-kuba") as HTMLImageElement;
 const LAGA_SUNTA_KUBA = document.getElementById("laga-sunta-kuba") as HTMLParagraphElement;
 const QUMK2 = document.getElementById("qumk2") as HTMLAnchorElement;
 const K2FE_KUBA = document.getElementById("k2fe-kuba") as HTMLElement;
@@ -395,11 +395,11 @@ async function puKf2Tahaq( xemaKsaka: string, suntaKsaka: string, araqHat: strin
     const k2fe = Math.floor(( m2 + pu ) / 0o2);
     suntaK61e(K61e.PU(kemafi + 0o1, kemafiK2fe));
 
-    const qv = Math.max( 0o1, Math.min( 0o37, Math.floor( 0o40 - ( k2fe / 0o2 ) ) ) );
+    const s2habaK2fe = Math.max( 0o1, Math.min( 0o37, Math.floor( 0o40 - ( k2fe / 0o2 ) ) ) );
 
     const k61eCa1ara = araqHat === "webp"
       ? [ "-y", "-i", xemaKsaka, "-quality", `${k2fe}`, suntaKsaka ]
-      : [ "-y", "-i", xemaKsaka, "-q:v", `${qv}`, suntaKsaka ];
+      : [ "-y", "-i", xemaKsaka, "-q:v", `${s2habaK2fe}`, suntaKsaka ];
 
     await catbo.exec(k61eCa1ara);
     const quqSab2 = await catbo.readFile(suntaKsaka);

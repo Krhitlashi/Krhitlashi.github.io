@@ -258,7 +258,7 @@ kf2Sweca12na.addEventListener("click", function (): void {
 
 
     // ⟨ ꞁȷ̀ɹ ʃᴜ ſɭᴜ }ʃɜ ʌ j͑ʃɹ ɭʃᴜɔ˞ 📃 ⟩
-    function iibaKanoiKmasahak(kp6: string, kp6Ca1ara: string[]): string | null {
+    function iibaKmasahak(kp6: string, kp6Ca1ara: string[]): string | null {
         for ( const kxesuKp6 of kp6Ca1ara ) {
             if ( kp6.startsWith(kxesuKp6) ) {
                 return kxesuKp6;
@@ -334,7 +334,7 @@ kf2Sweca12na.addEventListener("click", function (): void {
                 let saxesu_kp6 = "";
                 const tanekai_kp6: string[] = [];
 
-                const xaqadiKp6 = iibaKanoiKmasahak(fusai_fal, gawek2faiKp6);
+                const xaqadiKp6 = iibaKmasahak(fusai_fal, gawek2faiKp6);
                 if ( xaqadiKp6 ) {
                     saxesu_kp6 = xaqadiKp6;
                     fusai_fal = fusai_fal.substring(xaqadiKp6.length);
@@ -349,7 +349,7 @@ kf2Sweca12na.addEventListener("click", function (): void {
 
                 let fusaini = fusai_fal;
                 while ( fusaini.length > 0o0 ) {
-                    const k2h2Tanek = iibaKanoiKmasahak(fusaini, gawek2faiKp6);
+                    const k2h2Tanek = iibaKmasahak(fusaini, gawek2faiKp6);
                     if ( k2h2Tanek ) {
                         tanekai_kp6.push(k2h2Tanek);
                         fusaini = fusaini.substring(k2h2Tanek.length);
@@ -608,10 +608,10 @@ kf2Sweca12na.addEventListener("click", function (): void {
                         const saxediTanekK2fY = xezTanekAlPsazaiY - saxediTanekVop2.araqKubaL6da;
 
                         if ( saxediTanekVop2.huruq ) {
-                            const cx = xezK2f + saxediTanekVop2.sefini / 0o2;
-                            const cy = saxediTanekK2fY - saxediTanekVop2.saxeKubaL6da / 0o2;
+                            const sefiniSost2 = xezK2f + saxediTanekVop2.sefini / 0o2;
+                            const l6daSost2 = saxediTanekK2fY - saxediTanekVop2.saxeKubaL6da / 0o2;
                             tahaqKuba.save();
-                            tahaqKuba.translate(cx, cy);
+                            tahaqKuba.translate(sefiniSost2, l6daSost2);
                             tahaqKuba.rotate(-Math.PI / 0o2);
                             tahaqKuba.textAlign = "center";
                             tahaqKuba.textBaseline = "middle";

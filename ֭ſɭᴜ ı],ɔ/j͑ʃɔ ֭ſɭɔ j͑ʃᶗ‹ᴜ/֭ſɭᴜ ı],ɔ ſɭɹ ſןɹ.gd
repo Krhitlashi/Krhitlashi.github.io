@@ -143,7 +143,7 @@ const HAXE_T2L2_TAHAQ: int = 1
 const HAXE_T2L2_S2YOT2BA_T2L2: int = 0
 const HAXE_T2L2_S2YOT2BA_KEK: int = 1
 const HAXE_MAHA_S2YOT2BA: float = 1.125
-const HAXE_CAN2K_ALFA: float = 0.4375
+const HAXE_CAN2K_W2D2: float = 0.4375
 const HAXE_CAN2K_WAK: float = 7
 const HAXE_CAN2K_L6DA: float = 2
 const HAXE_CAN2K_PET: float = 2
@@ -169,8 +169,8 @@ const HAXE_1IJE: Dictionary = {
 	&"kef_geles": Color(0, 0, 0, 1),
 	&"kef_sost2": Color(0.282353, 0.282353, 0.282353, 1),
 	&"tanek_c2c2he": Color(0, 0, 0, 0.031373),
-	&"tanek_sost2": Color(0, 0, 0, 0.094118),
-	&"tanek_3ohe": Color(0, 0, 0, 0.156863),
+	&"tanek_sost2": Color(0, 0, 0, 0.062745),
+	&"tanek_3ohe": Color(0, 0, 0, 0.12549),
 	&"tanek_hunani": Color(1, 1, 1, 0.094118),
 }
 
@@ -389,7 +389,7 @@ const HAXE_QO: Dictionary = {
 		&"pal6S2bana": &"",
 		&"pal6M2m2Sak": &"",
 		&"pal6M2m2S2bana": &"",
-		&"maha": &"maha",
+		&"maha": &"",
 		&"ks2bu": &"",
 		&"kanto": &"row",
 		&"sefak": &"center",
@@ -430,19 +430,19 @@ const HAXE_QO: Dictionary = {
 		&"catu5ek": &"catu5ek_1",
 		&"ka5ik": &"c2q",
 		&"ka5ikC2x": &"",
-		&"qaqun2SakSaxeni": &"qaqun2_m2m2",
-		&"qaqun2SakTlakak": &"qaqun2_m2m2",
-		&"qaqun2S2banaSaxeni": &"qaqun2_m2m2",
-		&"qaqun2S2banaTlakak": &"qaqun2_m2m2",
+		&"qaqun2SakSaxeni": &"",
+		&"qaqun2SakTlakak": &"",
+		&"qaqun2S2banaSaxeni": &"",
+		&"qaqun2S2banaTlakak": &"",
 		&"qaqun2": &"",
 		&"pal6Sak": &"32px",
-		&"pal6S2bana": &"",
+		&"pal6S2bana": &"4px",
 		&"pal6M2m2Sak": &"",
 		&"pal6M2m2S2bana": &"",
 		&"maha": &"",
 		&"ks2bu": &"",
-		&"kanto": &"row",
-		&"sefak": &"center",
+		&"kanto": &"",
+		&"sefak": &"",
 		&"t2l2": false,
 	},
 	&"flak": {
@@ -514,7 +514,7 @@ const HAXE_QO: Dictionary = {
 		&"pal6S2bana": &"",
 		&"pal6M2m2Sak": &"",
 		&"pal6M2m2S2bana": &"",
-		&"maha": &"maha",
+		&"maha": &"",
 		&"ks2bu": &"",
 		&"kanto": &"row",
 		&"sefak": &"center",
@@ -1096,8 +1096,8 @@ static func kf2HaxeQoSozanuCafas(haxePete: Callable) -> Control:
 	var haxeCafas: Control = Control.new()
 	haxeCafas.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	haxeCafas.visible = false
-	haxeCafas.gui_input.connect(func(event: InputEvent) -> void:
-		if event is InputEventMouseButton and event.pressed:
+	haxeCafas.gui_input.connect(func(qucal: InputEvent) -> void:
+		if qucal is InputEventMouseButton and qucal.pressed:
 			haxePete.call()
 	)
 	return haxeCafas
@@ -1108,6 +1108,7 @@ static func kf2HaxeQoSozanuSaxe(kanto: StringName, haxeRupa: bool, haxeCa1ara: A
 	_kf2HaxeQaqun2K2f(haxeKuba, _kf2HaxeQoQaqun2(HAXE_QO[kf2HaxeQoSozanuQo(kanto)], kf2HaxeKantoQo(haxeC2w2qSaxe, haxeS2banaSaxe)))
 	haxeQoSozanu.add_theme_stylebox_override(&"panel", haxeKuba)
 	haxeQoSozanu.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	kf2HaxeSozanuMahaK2f(haxeQoSozanu)
 	haxeQoSozanu.visible = false
 	var haxeKanta: BoxContainer = kf2HaxeKanta(VBoxContainer.new(), haxeCa1ara)
 	haxeKanta.name = "haxeKanta"
@@ -1816,6 +1817,22 @@ static func kf2HaxeT2l2MahaQoCa1ara(haxeQoK2fKek: Control, hunanu: ColorRect, ha
 	haxeQoCa1ara.kf2HaxeVefal.call_deferred()
 	return haxeQoCa1ara
 
+static func kf2HaxeSozanuMahaK2f(tazu: Control) -> void:
+	for haxeQoKek in tazu.get_children():
+		if haxeQoKek is HaxeT2l2MahaQoCa1araSak:
+			tazu.draw.disconnect(haxeQoKek.kf2HaxeVefal)
+			tazu.remove_child(haxeQoKek)
+			haxeQoKek.queue_free()
+	tazu.set_meta(&"haxeSozanuMaha", true)
+	var haxeT2l2Hat: bool = haxeT2l2Saxe == HAXE_T2L2_TAHAQ and haxeT2l2S2yot2baSaxe == HAXE_T2L2_S2YOT2BA_T2L2
+	var haxeQoCa1ara: Node2D = kf2HaxeT2l2MahaQoCa1ara(tazu, kf2HaxeT2l2MahaWelaLha(Color(0, 0, 0, 0) if haxeT2l2Hat else HAXE_HUNANI[&"t2l2_w2d2"], true), false)
+	if haxeT2l2Hat:
+		return
+	var haxeXema: BackBufferCopy = BackBufferCopy.new()
+	haxeXema.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	haxeQoCa1ara.add_child(haxeXema)
+	haxeQoCa1ara.move_child(haxeXema, 0)
+
 static func kf2HaxeT2l2KubaK2f(haxeT2l2Kuba: Control, tahaq: int, thaweni: int, haxeT2l2T2l2SakKek: Texture2D = null) -> void:
 	for haxeQoKek in haxeT2l2Kuba.get_children():
 		haxeT2l2Kuba.remove_child(haxeQoKek)
@@ -1860,7 +1877,9 @@ static func kf2HaxeT2l2AraqFal1iqaiK2f(tsef: Node, cetle: bool, haxeKubaFal1iqai
 				haxeQoKek.queue_free()
 		if haxeQoK2fKek.get_meta(&"haxeT2l2KubaKek", false) != true:
 			var haxeT2l2Kuba: bool = kf2HaxeT2l2QoK2fKekTanek(haxeQoK2fKek)
-			if cetle and not haxeKubaFal1iqai and haxeT2l2Kuba:
+			if haxeQoK2fKek.has_meta(&"haxeSozanuMaha"):
+				kf2HaxeSozanuMahaK2f(haxeQoK2fKek)
+			elif cetle and not haxeKubaFal1iqai and haxeT2l2Kuba:
 				var haxeMahaWeh2: Color = kf2HaxeKs2buWeh2(false) if haxeT2l2S2yot2baSaxe == HAXE_T2L2_S2YOT2BA_KEK else Color(0, 0, 0, 0)
 				var haxeMahaAraqKek: ColorRect = kf2HaxeT2l2MahaWelaLha(haxeMahaWeh2, true)
 				haxeMahaAraqKek.name = &"haxeT2l2Maha"

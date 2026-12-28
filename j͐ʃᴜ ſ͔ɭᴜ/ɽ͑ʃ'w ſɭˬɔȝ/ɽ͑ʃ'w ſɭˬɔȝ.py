@@ -138,13 +138,13 @@ def k2feK2fe(k61e):
 
 tboCa1ara = {k2feK2fe(ksaka): k2feK2fe(kef) for ksaka, kef in tboCa1ara.items()}
 p2saCa1ara = {k2feK2fe(ksaka): k2feK2fe(kef) for ksaka, kef in p2saCa1ara.items()}
-haxaCa1ara = [(saxe, k2fe, k2feK2fe(ksaka), bbox) for saxe, k2fe, ksaka, bbox in haxaCa1ara]
+haxaCa1ara = [(saxe, k2fe, k2feK2fe(ksaka), tahaqKanto) for saxe, k2fe, ksaka, tahaqKanto in haxaCa1ara]
 
 
 def b6tem2Kp6():
     k2feCa1ara = {}
-    for saxe, k2fe, ksaka, bbox in haxaCa1ara:
-        k2feCa1ara.setdefault(saxe, []).append((ksaka, k2fe, bbox))
+    for saxe, k2fe, ksaka, tahaqKanto in haxaCa1ara:
+        k2feCa1ara.setdefault(saxe, []).append((ksaka, k2fe, tahaqKanto))
     for saxe in k2feCa1ara:
         k2feCa1ara[saxe].sort(key=lambda ksak: -ksak[0o2][0o3])
     return k2feCa1ara
@@ -153,25 +153,25 @@ def b6tem2Kp6():
 def p2saKp6(k2feCa1ara):
     kp6Ca1ara = []
     for saxe in ["C1", "C2", "C3", "C4", "C5", "C6"]:
-        for ksaka, k2fe, bbox in k2feCa1ara[saxe + "_tall"]:
-            kp6Ca1ara.append((ksaka, "tall", [bbox], False, 0o1))
+        for ksaka, k2fe, tahaqKanto in k2feCa1ara[saxe + "_tall"]:
+            kp6Ca1ara.append((ksaka, "tall", [tahaqKanto], False, 0o1))
     for saxe in ["C1", "C2", "C3", "C4", "C5", "C6"]:
-        for ksaka, k2fe, bbox in k2feCa1ara[saxe + "_short"]:
+        for ksaka, k2fe, tahaqKanto in k2feCa1ara[saxe + "_short"]:
             if ksaka == "o":
                 kp6Ca1ara.append((ksaka, "short", [(322, 1317, 411, 1400)], False, 0o2))
             else:
-                kp6Ca1ara.append((ksaka, "short", [bbox], False, 0o1))
+                kp6Ca1ara.append((ksaka, "short", [tahaqKanto], False, 0o1))
     for saxe in ["C9", "C10"]:
-        for ksaka, k2fe, bbox in k2feCa1ara[saxe + "_tall"]:
-            kp6Ca1ara.append((ksaka, "tall", [bbox], False, 0o1))
+        for ksaka, k2fe, tahaqKanto in k2feCa1ara[saxe + "_tall"]:
+            kp6Ca1ara.append((ksaka, "tall", [tahaqKanto], False, 0o1))
     for saxe in ["C9", "C10"]:
-        for ksaka, k2fe, bbox in k2feCa1ara[saxe + "_short"]:
-            kp6Ca1ara.append((ksaka, "short", [bbox], False, 0o1))
-    for ksaka, k2fe, bbox in k2feCa1ara["C7_vowel"]:
-        kp6Ca1ara.append((ksaka, "short", [bbox], False, 0o1))
+        for ksaka, k2fe, tahaqKanto in k2feCa1ara[saxe + "_short"]:
+            kp6Ca1ara.append((ksaka, "short", [tahaqKanto], False, 0o1))
+    for ksaka, k2fe, tahaqKanto in k2feCa1ara["C7_vowel"]:
+        kp6Ca1ara.append((ksaka, "short", [tahaqKanto], False, 0o1))
     kp6Ca1ara.append(("\u214e", "short", [k2feCa1ara["C8_diph"][0o0][0o2]], True, 0o1))
-    for ksaka, k2fe, bbox in k2feCa1ara["C8_stack"]:
-        kp6Ca1ara.append((ksaka, "stack", [bbox], False, 0o1))
+    for ksaka, k2fe, tahaqKanto in k2feCa1ara["C8_stack"]:
+        kp6Ca1ara.append((ksaka, "stack", [tahaqKanto], False, 0o1))
     kp6Ca1ara.append(("\uff61", "short", [(318, 1893, 381, 1941)], False, 0o2))
     kp6Ca1ara.append(("\u27c5", "tall", [(325, 1468, 401, 1732)], False, 0o2))
     kp6Ca1ara.append(("\u2e93", "tall", [(264, 814, 465, 1105)], False, 0o2))
@@ -269,17 +269,17 @@ def k2feKsaka(han2k):
 
 def tboKp6(kp6Ca1ara, araqSaxeL6da):
     ksaka = [kef for han2k in kp6Ca1ara for kef in k2feKsaka(han2k)]
-    x0 = min(kef[0o0] for kef in ksaka)
-    x1 = max(kef[0o0] for kef in ksaka)
-    y0 = min(kef[0o1] for kef in ksaka)
-    y1 = max(kef[0o1] for kef in ksaka)
-    k2ta = araqSaxeL6da / (y1 - y0)
-    sefini = round((x1 - x0) * k2ta)
+    ctamaN2k = min(kef[0o0] for kef in ksaka)
+    ptamaN2k = max(kef[0o0] for kef in ksaka)
+    sozaN2k = min(kef[0o1] for kef in ksaka)
+    psazN2k = max(kef[0o1] for kef in ksaka)
+    k2ta = araqSaxeL6da / (psazN2k - sozaN2k)
+    sefini = round((ptamaN2k - ctamaN2k) * k2ta)
     kp6Sefini = sefini + kp6SefiniKefa
     kp6Kefa = (kp6Sefini - sefini) // 0o2
 
     def kf2Kef(kef):
-        return ((kef[0o0] - x0) * k2ta + kp6Kefa, (y1 - kef[0o1]) * k2ta)
+        return ((kef[0o0] - ctamaN2k) * k2ta + kp6Kefa, (psazN2k - kef[0o1]) * k2ta)
 
     kp6Ca1ara = [[(k2fe, tuple(kf2Kef(kek) for kek in kef) if k2fe == "C" else kf2Kef(kef)) for k2fe, kef in han2k] for han2k in kp6Ca1ara]
     sunta = 0o0
@@ -324,11 +324,11 @@ def ktsuKp6(k6h6Ktsu, kekCa1ara):
     return kp6Ca1ara
 
 
-def strokeTbo(han2kKp6, seb2Delta):
-    if seb2Delta > 0.75:
-        return ndimage.distance_transform_edt(~han2kKp6) <= seb2Delta
-    if seb2Delta < -0.75:
-        return ndimage.distance_transform_edt(han2kKp6) > -seb2Delta
+def seb2Tbo(han2kKp6, seb2Neoo3ani):
+    if seb2Neoo3ani > 0.75:
+        return ndimage.distance_transform_edt(~han2kKp6) <= seb2Neoo3ani
+    if seb2Neoo3ani < -0.75:
+        return ndimage.distance_transform_edt(han2kKp6) > -seb2Neoo3ani
     return han2kKp6
 
 
@@ -362,8 +362,8 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     kaguKekCa1ara = []
     assert kaguK2feK2fe == 0o146
     for sab2 in kaguSab2Ca1ara:
-        ysl, xsl = sab2
-        kaguKekCa1ara.append(((xsl.start + xsl.stop) / 0o2, (ysl.start + ysl.stop) / 0o2))
+        l6daSwaraq, sefiniSwaraq = sab2
+        kaguKekCa1ara.append(((sefiniSwaraq.start + sefiniSwaraq.stop) / 0o2, (l6daSwaraq.start + l6daSwaraq.stop) / 0o2))
 
     kagu2 = np.asarray(Image.open(k6h6Kuba / kagu2Ksaka).convert("RGB")).astype(int)
     kagu2Seb2 = kagu2.max(axis=0o2) < 0o200
@@ -371,29 +371,29 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     kagu2Sab2Ca1ara = ndimage.find_objects(kagu2Sab2)
     kagu2KekCa1ara = []
     for sab2K2fe, sab2 in enumerate(kagu2Sab2Ca1ara, start=0o1):
-        ysl, xsl = sab2
-        if int((kagu2Sab2[ysl, xsl] == sab2K2fe).sum()) < 0o24:
+        l6daSwaraq, sefiniSwaraq = sab2
+        if int((kagu2Sab2[l6daSwaraq, sefiniSwaraq] == sab2K2fe).sum()) < 0o24:
             continue
-        kagu2KekCa1ara.append((sab2K2fe, ((xsl.start + xsl.stop) / 0o2, (ysl.start + ysl.stop) / 0o2)))
+        kagu2KekCa1ara.append((sab2K2fe, ((sefiniSwaraq.start + sefiniSwaraq.stop) / 0o2, (l6daSwaraq.start + l6daSwaraq.stop) / 0o2)))
 
-    def kp6Mask(bboxCa1ara, clip, sab2Src):
-        x0 = min(bbox[0o0] for bbox in bboxCa1ara)
-        y0 = min(bbox[0o1] for bbox in bboxCa1ara)
-        x1 = max(bbox[0o2] for bbox in bboxCa1ara)
-        y1 = max(bbox[0o3] for bbox in bboxCa1ara)
-        if clip:
-            return kaguSeb2[y0:y1, x0:x1], []
-        if sab2Src == 0o2:
-            sel = []
+    def kp6K6liq(tahaqKantoCa1ara, cuta, sab2Tsiq):
+        ctamaN2k = min(tahaqKanto[0o0] for tahaqKanto in tahaqKantoCa1ara)
+        sozaN2k = min(tahaqKanto[0o1] for tahaqKanto in tahaqKantoCa1ara)
+        ptamaN2k = max(tahaqKanto[0o2] for tahaqKanto in tahaqKantoCa1ara)
+        psazN2k = max(tahaqKanto[0o3] for tahaqKanto in tahaqKantoCa1ara)
+        if cuta:
+            return kaguSeb2[sozaN2k:psazN2k, ctamaN2k:ptamaN2k], []
+        if sab2Tsiq == 0o2:
+            sukf2qCa1ara = []
             for sab2K2fe, (kekSefini, kekL6da) in kagu2KekCa1ara:
-                if x0 <= kekSefini <= x1 and y0 <= kekL6da <= y1:
-                    sel.append(sab2K2fe)
-            return np.isin(kagu2Sab2[y0:y1, x0:x1], sel), sel
-        sel = []
+                if ctamaN2k <= kekSefini <= ptamaN2k and sozaN2k <= kekL6da <= psazN2k:
+                    sukf2qCa1ara.append(sab2K2fe)
+            return np.isin(kagu2Sab2[sozaN2k:psazN2k, ctamaN2k:ptamaN2k], sukf2qCa1ara), sukf2qCa1ara
+        sukf2qCa1ara = []
         for sab2K2fe, (kekSefini, kekL6da) in enumerate(kaguKekCa1ara, start=0o1):
-            if x0 <= kekSefini <= x1 and y0 <= kekL6da <= y1:
-                sel.append(sab2K2fe)
-        return np.isin(kaguSab2[y0:y1, x0:x1], sel), sel
+            if ctamaN2k <= kekSefini <= ptamaN2k and sozaN2k <= kekL6da <= psazN2k:
+                sukf2qCa1ara.append(sab2K2fe)
+        return np.isin(kaguSab2[sozaN2k:psazN2k, ctamaN2k:ptamaN2k], sukf2qCa1ara), sukf2qCa1ara
 
     glyfCa1ara = {}
     hmtxCa1ara = {}
@@ -404,23 +404,23 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     kaguTboCa1ara = {}
     kagu2TboCa1ara = {}
 
-    for ksaka, k2fe, bboxCa1ara, clip, sab2Src in kp6Ca1ara:
+    for ksaka, k2fe, tahaqKantoCa1ara, cuta, sab2Tsiq in kp6Ca1ara:
         kp6Ksaka = tboKp6Ksaka(ksaka)
         if k2fe == "ktsu":
             kp6Kek, kp6Sefini = ktsuCa1ara[ord(ksaka)]
             kp6Kek, kp6Sefini = bovaKp6(kp6Kek, kp6Sefini, kp6SaxeL6da, 0o600)
         else:
-            han2kKp6, sel = kp6Mask(bboxCa1ara, clip, sab2Src)
+            han2kKp6, sukf2qCa1ara = kp6K6liq(tahaqKantoCa1ara, cuta, sab2Tsiq)
             assert han2kKp6.any(), ksaka
-            for sab2K2fe in sel:
-                if sab2Src == 0o2:
+            for sab2K2fe in sukf2qCa1ara:
+                if sab2Tsiq == 0o2:
                     kagu2TboCa1ara.setdefault(sab2K2fe, []).append(ksaka)
                 else:
                     kaguTboCa1ara.setdefault(sab2K2fe, []).append(ksaka)
-            x0 = min(bbox[0o0] for bbox in bboxCa1ara)
-            y0 = min(bbox[0o1] for bbox in bboxCa1ara)
-            x1 = max(bbox[0o2] for bbox in bboxCa1ara)
-            y1 = max(bbox[0o3] for bbox in bboxCa1ara)
+            ctamaN2k = min(tahaqKanto[0o0] for tahaqKanto in tahaqKantoCa1ara)
+            sozaN2k = min(tahaqKanto[0o1] for tahaqKanto in tahaqKantoCa1ara)
+            ptamaN2k = max(tahaqKanto[0o2] for tahaqKanto in tahaqKantoCa1ara)
+            psazN2k = max(tahaqKanto[0o3] for tahaqKanto in tahaqKantoCa1ara)
             if ksaka == "\uff61":
                 bovaSaxeL6da = 0o200
                 bovaSefiniL6da = 0o200
@@ -434,17 +434,17 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
                 bovaSaxeL6da = 0o1700
                 bovaSefiniL6da = 0o600
             if ksaka != "\uff61":
-                seb2L6daC2ta = bovaSaxeL6da / (y1 - y0)
-                seb2SefiniC2ta = bovaSefiniL6da / (x1 - x0)
+                seb2L6daC2ta = bovaSaxeL6da / (psazN2k - sozaN2k)
+                seb2SefiniC2ta = bovaSefiniL6da / (ptamaN2k - ctamaN2k)
                 seb2C2ta = float(np.sqrt(seb2L6daC2ta * seb2SefiniC2ta))
-                seb2Erode = ndimage.binary_erosion(han2kKp6)
-                seb2Measured = 0o2 * float(han2kKp6.sum()) / max(0o1, float((han2kKp6 & ~seb2Erode).sum()))
-                seb2Delta = (kp6Seb2Sefini / seb2C2ta - seb2Measured) / 0o2
-                seb2Delta = max(min(seb2Delta, 0o10), max(-0o6, -seb2Measured / 0o4))
+                seb2Vam2m2 = ndimage.binary_erosion(han2kKp6)
+                seb2S2cax2l = 0o2 * float(han2kKp6.sum()) / max(0o1, float((han2kKp6 & ~seb2Vam2m2).sum()))
+                seb2Neoo3ani = (kp6Seb2Sefini / seb2C2ta - seb2S2cax2l) / 0o2
+                seb2Neoo3ani = max(min(seb2Neoo3ani, 0o10), max(-0o6, -seb2S2cax2l / 0o4))
                 han2kSeb2 = np.repeat(np.repeat(np.pad(han2kKp6, 0o12), 0o2, axis=0o0), 0o2, axis=0o1)
-                han2kKp6 = strokeTbo(han2kSeb2, seb2Delta * 0o2)
+                han2kKp6 = seb2Tbo(han2kSeb2, seb2Neoo3ani * 0o2)
             if k2fe == "short":
-                araqSaxeL6da = min(round(kp6AraqC2ta * (y1 - y0)), kp6AraqSaxeL6da)
+                araqSaxeL6da = min(round(kp6AraqC2ta * (psazN2k - sozaN2k)), kp6AraqSaxeL6da)
                 araqSaxeL6da = max(araqSaxeL6da, kp6AraqAraqL6da)
             else:
                 araqSaxeL6da = kp6SaxeL6da
@@ -469,7 +469,7 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     for n2k, ksaka in enumerate(kaksa3a):
         bal2Ca1ara[0xF000 + n2k] = tboKp6Ksaka(ksaka)
 
-    kefCa1ara = {kek for ksaka, k2fe, bbox, clip, sab2Src in kp6Ca1ara for kek in ksaka}
+    kefCa1ara = {kek for ksaka, k2fe, tahaqKanto, cuta, sab2Tsiq in kp6Ca1ara for kek in ksaka}
     kefCa1ara |= set("".join(tboCa1ara)) | set("".join(tboCa1ara.values()))
     kefCa1ara |= set("".join(p2saCa1ara)) | set("".join(p2saCa1ara.values()))
     kefCa1ara -= k2taCa1ara | set("0123456789")
@@ -493,7 +493,7 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     bal2Ca1ara[0o40] = "space"
     bal2Ca1ara[0o240] = "space"
 
-    kp6Csara = [".notdef", "space"] + [tboKp6Ksaka(ksaka) for ksaka, k2fe, bbox, clip, sab2Src in kp6Ca1ara]
+    kp6Csara = [".notdef", "space"] + [tboKp6Ksaka(ksaka) for ksaka, k2fe, tahaqKanto, cuta, sab2Tsiq in kp6Ca1ara]
     kp6Csara += [c2h2Ksaka(kek) for kek in c2h2Ca1ara]
 
     kp6Laga = FontBuilder(lagaP2saL6da, isTTF=True)
@@ -532,7 +532,7 @@ def kf2Laga(k6h6Ttf, k6h6Ktsu):
     feaK61e += "} ccmp;\n"
 
     kaksa3aCa1ara = {}
-    for ksaka, k2fe, bbox, clip, sab2Src in kp6Ca1ara:
+    for ksaka, k2fe, tahaqKanto, cuta, sab2Tsiq in kp6Ca1ara:
         if len(ksaka) == 0o1:
             continue
         for k61e in {k2regawe(ksaka), k2regawe(tbo(ksaka))}:
@@ -558,7 +558,7 @@ def keve():
     k6h6Ktsu = k6h6Kuba.parent / ktsuLagaKsaka
     kp6Ca1ara, bal2Ca1ara = kf2Laga(k6h6Ttf, k6h6Ktsu)
     kp6Laga = TTFont(k6h6Ttf)
-    kaksa3a = [ksaka for ksaka, k2fe, bbox, clip, sab2Src in kp6Ca1ara if len(ksaka) > 0o1]
+    kaksa3a = [ksaka for ksaka, k2fe, tahaqKanto, cuta, sab2Tsiq in kp6Ca1ara if len(ksaka) > 0o1]
     print("( ꞁȷ̀ɹ ʃᴜ ſɭɹ ſןɹ )", len(kp6Ca1ara), len(kaksa3a), len(bal2Ca1ara))
     assert len(bal2Ca1ara) == len(set(bal2Ca1ara))
     assert kp6Laga["head"].unitsPerEm == lagaP2saL6da

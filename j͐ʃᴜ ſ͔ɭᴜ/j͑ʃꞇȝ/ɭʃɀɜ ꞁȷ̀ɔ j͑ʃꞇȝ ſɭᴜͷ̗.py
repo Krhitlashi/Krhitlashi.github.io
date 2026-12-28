@@ -1,7 +1,7 @@
 from copy import deepcopy
 from pathlib import Path
 
-from fontTools import unicodedata as kp6Unicode
+from fontTools import unicodedata as kp6Ruva
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
@@ -37,7 +37,7 @@ def keve():
                 for htakaKek in htakaCa1ara:
                     kp6KekCa1ara = " ".join([p2saKsaka, *htakaKek.Component])
                     feaHan2k.append(f"sub {kp6KekCa1ara} by {htakaKek.LigGlyph};")
-    n2kLigCa1ara = [
+    n2kKox2qCa1ara = [
         "sub uni2C77 uni032E uni0300 by lig.2C77.0300.032E;",
         "sub uni1D0E uni0317 by lig.1D0E.0317;",
         "sub uni0077 uni032E by lig.0077.032E;",
@@ -47,12 +47,12 @@ def keve():
         "sub uni017F uni0345 uni026D by lig.017F.0345.026D;",
         "sub uni027F uni0355 by lig.027F.0355;",
     ]
-    for n2kLig in n2kLigCa1ara:
-        if n2kLig not in feaHan2k:
-            feaHan2k.append(n2kLig)
+    for n2kKox2q in n2kKox2qCa1ara:
+        if n2kKox2q not in feaHan2k:
+            feaHan2k.append(n2kKox2q)
     ksakaCa1ara = set()
     for bal2K2fe in laga.getBestCmap():
-        ksakaCa1ara.update(kp6Unicode.ot_tags_from_script(kp6Unicode.script(chr(bal2K2fe))))
+        ksakaCa1ara.update(kp6Ruva.ot_tags_from_script(kp6Ruva.script(chr(bal2K2fe))))
     feaK61e = "languagesystem DFLT dflt;\n"
     for ksaka in sorted(ksakaCa1ara - {"DFLT"}):
         feaK61e += f"languagesystem {ksaka} dflt;\n"

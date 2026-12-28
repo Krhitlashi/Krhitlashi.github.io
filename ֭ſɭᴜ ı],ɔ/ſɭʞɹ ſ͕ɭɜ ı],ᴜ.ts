@@ -61,7 +61,7 @@ export type HaxeQoSkekiilnaKek = ( typeof HAXE_QO_SKEKIILNA_CA1ARA )[number];
 export const HAXE_MAHA_S2YOT2BA = 1.125;
 
 export const HAXE_CAN2K = {
-	alfa: 0.4375,
+	w2d2: 0.4375,
 	wak: 7,
 	l6da: 2,
 	pet: 2,
@@ -250,7 +250,6 @@ export const HAXE_QO_CA1ARA: ReadonlyArray<HaxeQo> = [
 		ka5ik: "c2q",
 		...kf2HaxeQaqun2Qo("qaqun2_puf2", "qaqun2_x2x2q"),
 		qaqun2: "qaqun2_x2x2q",
-		maha: "maha",
 		kanto: "row",
 		sefak: "center",
 	},
@@ -265,11 +264,12 @@ export const HAXE_QO_CA1ARA: ReadonlyArray<HaxeQo> = [
 	},
 	{
 		ksakaLa3os: "sak",
-		...HAXE_M2M2_QO,
+		...kf2HaxeQaqun2Qo(""),
 		weh2: "kef_sost2",
 		catu5ek: "catu5ek_1",
 		ka5ik: "c2q",
 		pal6Sak: "32px",
+		pal6S2bana: "4px",
 	},
 	{
 		ksakaLa3os: "flak",
@@ -292,7 +292,6 @@ export const HAXE_QO_CA1ARA: ReadonlyArray<HaxeQo> = [
 		ksakaLa3os: "cakaxa",
 		...HAXE_THALA_KUBA_QO,
 		...HAXE_X2X2Q_QO,
-		maha: "maha",
 		s2bana: [ ".cakaxa" ],
 		kanto: "row",
 		sefak: "center",
@@ -438,6 +437,7 @@ function kf2HaxeQoCssSak(haxeKsaka: string, haxeHunani: string | undefined, haxe
 export function kf2HaxeQoCss(): string {
 	const ca1ara: string[] = [];
 	for ( const qo of HAXE_QO_CA1ARA ) {
+		if ( qo.ksakaLa3os === "thalaN2tase" ) continue;
 		const haxeS2bana = kf2HaxeQoS2bana(qo);
 		const s2bana = haxeS2bana.s2bana.join(", ");
 		const haxeSaxeniS2bana = haxeS2bana.saxeni.length > 0 ? haxeS2bana.saxeni.join(", ") : null;

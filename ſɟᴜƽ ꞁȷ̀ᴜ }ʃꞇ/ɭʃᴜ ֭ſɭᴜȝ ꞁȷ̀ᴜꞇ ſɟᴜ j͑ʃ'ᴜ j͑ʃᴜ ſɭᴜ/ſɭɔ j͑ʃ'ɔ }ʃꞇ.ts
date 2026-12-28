@@ -10,12 +10,12 @@ const A1A_VATANEK = document.getElementById("a1a-vatanek") as HTMLInputElement;
 const A1A_VAXAHA = document.getElementById("a1a-vaxaha") as HTMLInputElement;
 const A1A_PAXA_TAHAQ = document.getElementById("a1a-paxa-tahaq") as HTMLInputElement;
 const A1A_PU = document.getElementById("a1a-pu") as HTMLInputElement;
-const A1A_MARKO = document.getElementById("a1a-marko") as HTMLInputElement;
+const A1A_S2TAS = document.getElementById("a1a-s2tas") as HTMLInputElement;
 const A1A_SWEKA_KSAKA = document.getElementById("a1a-sweka-ksaka") as HTMLInputElement;
 const A1A_NE1A_KSAKA = document.getElementById("a1a-ne1a-ksaka") as HTMLInputElement;
 const BAKANANO_KF2 = document.getElementById("bakanano-ſɭʞɹ") as HTMLInputElement;
 const BAKANANO_HAT = document.getElementById("bakanano-hat") as HTMLInputElement;
-const BAKANANO_MAKF2 = document.getElementById("bakanano-MAKF2") as HTMLInputElement;
+const BAKANANO_MAKF2 = document.getElementById("bakanano-makf2") as HTMLInputElement;
 const BAKANANO_VAQACUK = document.getElementById("bakanano-j͑ʃɽ͑ʃꞇ") as HTMLInputElement;
 const BAKANANO_SCFALI = document.getElementById("bakanano-scfali") as HTMLInputElement;
 const BAKANANO = document.getElementById("bakanano") as HTMLElement;
@@ -67,10 +67,10 @@ function heXema(): Promise<void> {
 
 const M2KP6HTAKA = 0o2707;
 const PU = 0o4253;
-const MARKO_CAKAVOP2 = "s2tas.png";
-const MARKO_KEMAFI = 0o400;
-const MARKO_SAXE_K2FE = 0o63762300;
-const MARKO_ZOMO = 0o100000;
+const S2TAS_CAKAVOP2 = "s2tas.png";
+const S2TAS_KEMAFI = 0o400;
+const S2TAS_SAXE_K2FE = 0o63762300;
+const S2TAS_PAL6 = 0o100000;
 
 // ⟪ j͑ʃп́ɔ ɭʃᴜ ֭ſɭᴜȝ 📃 ⟫
 
@@ -80,7 +80,7 @@ const MARKO_ZOMO = 0o100000;
 
 async function tboHEIC(cakavop2EHeic: File): Promise<Blob> {
   const heic2anySaxe = await import("heic2any");
-  const heic2any = heic2anySaxe.default as unknown as ( options: { blob: Blob; toType: string } ) => Promise<Blob | Blob[]>;
+  const heic2any = heic2anySaxe.default as unknown as ( k2feWes: { blob: Blob; toType: string } ) => Promise<Blob | Blob[]>;
   const tlakakani = await heic2any({
     blob: cakavop2EHeic,
     toType: "image/png"
@@ -331,15 +331,15 @@ async function pngAraKobaSab2(cakavop2Sab2: Uint8Array, kxesu16: boolean, ne1aSa
   const kxesuSab2K2fe = saxeK2fe * kxesuSab2;
   const k2fe = sefini * kxesuSab2K2fe;
   let kxesuSuntaSab2 = new Uint8Array(l6da * k2fe);
-  let ruvaPeceto = 0o0;
+  let kekRuva = 0o0;
   for ( let cepu = 0o0; cepu < l6da; cepu++ ) {
-    const kxesuHat = suntaSab2[ruvaPeceto++];
+    const kxesuHat = suntaSab2[kekRuva++];
     const araq = cepu * k2fe;
     for ( let tapu = 0o0; tapu < k2fe; tapu++ ) {
       const saxeTapu = tapu >= kxesuSab2K2fe ? kxesuSuntaSab2[araq + tapu - kxesuSab2K2fe] : 0o0;
       const saxeCepu = cepu > 0o0 ? kxesuSuntaSab2[araq - k2fe + tapu] : 0o0;
       const saxeTapuCepu = cepu > 0o0 && tapu >= kxesuSab2K2fe ? kxesuSuntaSab2[araq - k2fe + tapu - kxesuSab2K2fe] : 0o0;
-      const j6fini = suntaSab2[ruvaPeceto + tapu];
+      const j6fini = suntaSab2[kekRuva + tapu];
       let kxesuJ6fini = j6fini;
       if ( kxesuHat === 0o1 ) {
         kxesuJ6fini = ( j6fini + saxeTapu ) & 0o377;
@@ -356,7 +356,7 @@ async function pngAraKobaSab2(cakavop2Sab2: Uint8Array, kxesu16: boolean, ne1aSa
       }
       kxesuSuntaSab2[araq + tapu] = kxesuJ6fini;
     }
-    ruvaPeceto += k2fe;
+    kekRuva += k2fe;
   }
   suntaSab2 = null;
 
@@ -822,9 +822,9 @@ function kf2Pu(sefini: number, l6da: number): { sefini: number; l6da: number } {
 
 // ⟪ j͑ʃɹ ɭʃᴜɔ˞ 📃 ⟫
 
-let MARKO_SAXE: Uint8Array | null = null;
-let MARKO_SEFINI = 0o0;
-let MARKO_L6DA = 0o0;
+let S2TAS_SAXE: Uint8Array | null = null;
+let S2TAS_SEFINI = 0o0;
+let S2TAS_L6DA = 0o0;
 
 // ⟨ ſɟᴜ ɭʃᴜ ʌ ſןᴜ j͐ʃэ ( PNG ) 📃 ⟩
 
@@ -861,24 +861,24 @@ async function pngAraWelaLhaC2s2k(cakavop2: Blob): Promise<{ sefini: number; l6d
   return { sefini, l6da, welaLhaC2s2k };
 }
 
-function kf2Marko(): Promise<void> {
+function kf2S2tas(): Promise<void> {
   return new Promise(( xema ) => {
-    if ( MARKO_SAXE ) {
+    if ( S2TAS_SAXE ) {
       xema();
       return;
     }
-    fetch(MARKO_CAKAVOP2).then(( xema ) => xema.blob()).then(( sab2 ) => pngAraWelaLhaC2s2k(sab2)).then(( marko ) => {
-      MARKO_SEFINI = marko.sefini;
-      MARKO_L6DA = marko.l6da;
+    fetch(S2TAS_CAKAVOP2).then(( xema ) => xema.blob()).then(( sab2 ) => pngAraWelaLhaC2s2k(sab2)).then(( s2tas ) => {
+      S2TAS_SEFINI = s2tas.sefini;
+      S2TAS_L6DA = s2tas.l6da;
       /*
       * ⟨ ɭʃɀɜ ʌ ᶅſɔ ֭ſɭɹ ( PIL RGB L ) 📃 ⟩
       * ⟨ j͑ʃɹ ɭʃᴜɔ˞ ʌ ᶅſɔ ֭ſɭɹ 📃 ⟩
       */
-      const saxeS2Ca1ara = new Uint8Array(MARKO_SEFINI * MARKO_L6DA);
+      const saxeS2Ca1ara = new Uint8Array(S2TAS_SEFINI * S2TAS_L6DA);
       for ( let tahaqRuva = 0o0; tahaqRuva < saxeS2Ca1ara.length; tahaqRuva++ ) {
-        saxeS2Ca1ara[tahaqRuva] = ( marko.welaLhaC2s2k[tahaqRuva * 0o3] * 0o46213 + marko.welaLhaC2s2k[tahaqRuva * 0o3 + 0o1] * 0o113106 + marko.welaLhaC2s2k[tahaqRuva * 0o3 + 0o2] * 0o16457 + MARKO_ZOMO ) >>> 0o20;
+        saxeS2Ca1ara[tahaqRuva] = ( s2tas.welaLhaC2s2k[tahaqRuva * 0o3] * 0o46213 + s2tas.welaLhaC2s2k[tahaqRuva * 0o3 + 0o1] * 0o113106 + s2tas.welaLhaC2s2k[tahaqRuva * 0o3 + 0o2] * 0o16457 + S2TAS_PAL6 ) >>> 0o20;
       }
-      MARKO_SAXE = saxeS2Ca1ara;
+      S2TAS_SAXE = saxeS2Ca1ara;
       xema();
     }).catch(() => {
       xema();
@@ -917,33 +917,33 @@ function kf2KubaCa1ara(sefini: number, l6da: number, saxeSefini: number, saxeL6d
 
 // ⟨ Mersenne-Twister 19937 📃 ⟩
 
-const MT_N = 0o1160;
-const MT_M = 0o615;
-const MT_MATRICO = 0x9908b0df;
-const MT_SUPRA = 0x80000000;
-const MT_SUBA = 0x7fffffff;
+const SAKXO_HAT = 0o1160;
+const SAKXO_SOST2 = 0o615;
+const SAKXO_SAK = 0x9908b0df;
+const SAKXO_SOZA = 0x80000000;
+const SAKXO_PSAZ = 0x7fffffff;
 
 function saxeK2feBavek2feni(saxeK2fe: number, sefini: number, l6da: number): Uint8Array {
-  const bavek2feniCa1ara = new Uint32Array(MT_N);
+  const bavek2feniCa1ara = new Uint32Array(SAKXO_HAT);
   bavek2feniCa1ara[0o0] = saxeK2fe >>> 0o0;
-  for ( let s2Ruva = 0o1; s2Ruva < MT_N; s2Ruva++ ) {
+  for ( let s2Ruva = 0o1; s2Ruva < SAKXO_HAT; s2Ruva++ ) {
     bavek2feniCa1ara[s2Ruva] = ( Math.imul(0x6c078965, ( bavek2feniCa1ara[s2Ruva - 0o1] ^ ( bavek2feniCa1ara[s2Ruva - 0o1] >>> 0o36 ) ) ) + s2Ruva ) >>> 0o0;
   }
-  let k2fe = MT_N;
+  let k2fe = SAKXO_HAT;
 
   const ksaka = new Uint8Array(sefini * l6da);
   for ( let ksakaRuva = 0o0; ksakaRuva < ksaka.length; ksakaRuva++ ) {
-    if ( k2fe >= MT_N ) {
-      for ( let s2Ruva = 0o0; s2Ruva < MT_N - MT_M; s2Ruva++ ) {
-        const kxesuBavek2feni = ( bavek2feniCa1ara[s2Ruva] & MT_SUPRA ) | ( bavek2feniCa1ara[s2Ruva + 0o1] & MT_SUBA );
-        bavek2feniCa1ara[s2Ruva] = ( bavek2feniCa1ara[s2Ruva + MT_M] ^ ( kxesuBavek2feni >>> 0o1 ) ^ ( ( kxesuBavek2feni & 0o1 ) !== 0o0 ? MT_MATRICO : 0o0 ) ) >>> 0o0;
+    if ( k2fe >= SAKXO_HAT ) {
+      for ( let s2Ruva = 0o0; s2Ruva < SAKXO_HAT - SAKXO_SOST2; s2Ruva++ ) {
+        const kxesuBavek2feni = ( bavek2feniCa1ara[s2Ruva] & SAKXO_SOZA ) | ( bavek2feniCa1ara[s2Ruva + 0o1] & SAKXO_PSAZ );
+        bavek2feniCa1ara[s2Ruva] = ( bavek2feniCa1ara[s2Ruva + SAKXO_SOST2] ^ ( kxesuBavek2feni >>> 0o1 ) ^ ( ( kxesuBavek2feni & 0o1 ) !== 0o0 ? SAKXO_SAK : 0o0 ) ) >>> 0o0;
       }
-      for ( let s2Ruva = MT_N - MT_M; s2Ruva < MT_N - 0o1; s2Ruva++ ) {
-        const kxesuBavek2feni = ( bavek2feniCa1ara[s2Ruva] & MT_SUPRA ) | ( bavek2feniCa1ara[s2Ruva + 0o1] & MT_SUBA );
-        bavek2feniCa1ara[s2Ruva] = ( bavek2feniCa1ara[s2Ruva + ( MT_M - MT_N )] ^ ( kxesuBavek2feni >>> 0o1 ) ^ ( ( kxesuBavek2feni & 0o1 ) !== 0o0 ? MT_MATRICO : 0o0 ) ) >>> 0o0;
+      for ( let s2Ruva = SAKXO_HAT - SAKXO_SOST2; s2Ruva < SAKXO_HAT - 0o1; s2Ruva++ ) {
+        const kxesuBavek2feni = ( bavek2feniCa1ara[s2Ruva] & SAKXO_SOZA ) | ( bavek2feniCa1ara[s2Ruva + 0o1] & SAKXO_PSAZ );
+        bavek2feniCa1ara[s2Ruva] = ( bavek2feniCa1ara[s2Ruva + ( SAKXO_SOST2 - SAKXO_HAT )] ^ ( kxesuBavek2feni >>> 0o1 ) ^ ( ( kxesuBavek2feni & 0o1 ) !== 0o0 ? SAKXO_SAK : 0o0 ) ) >>> 0o0;
       }
-      const araqBavek2feni = ( bavek2feniCa1ara[MT_N - 0o1] & MT_SUPRA ) | ( bavek2feniCa1ara[0o0] & MT_SUBA );
-      bavek2feniCa1ara[MT_N - 0o1] = ( bavek2feniCa1ara[MT_M - 0o1] ^ ( araqBavek2feni >>> 0o1 ) ^ ( ( araqBavek2feni & 0o1 ) !== 0o0 ? MT_MATRICO : 0o0 ) ) >>> 0o0;
+      const araqBavek2feni = ( bavek2feniCa1ara[SAKXO_HAT - 0o1] & SAKXO_SOZA ) | ( bavek2feniCa1ara[0o0] & SAKXO_PSAZ );
+      bavek2feniCa1ara[SAKXO_HAT - 0o1] = ( bavek2feniCa1ara[SAKXO_SOST2 - 0o1] ^ ( araqBavek2feni >>> 0o1 ) ^ ( ( araqBavek2feni & 0o1 ) !== 0o0 ? SAKXO_SAK : 0o0 ) ) >>> 0o0;
       k2fe = 0o0;
     }
     let kxesuBavek2feni = bavek2feniCa1ara[k2fe];
@@ -972,7 +972,7 @@ function quqHabaK2fe(tapu: number): number {
 }
 
 // ⟨ ſɭɹ ſȷɔ ʌ }ʃɹƽ ( Pillow Resample PRECISION_BITS 32-8-2 ) 📃 ⟩
-const K2FE_BITOJ = 0o26;
+const K2FE_CAP2SA = 0o26;
 
 function kf2HabaK2feCa1ara(saxePal6: number, araqPal6: number): Array<[ number, Int32Array, number ]> {
   const k2fe = saxePal6 / araqPal6;
@@ -1006,7 +1006,7 @@ function kf2HabaK2feCa1ara(saxePal6: number, araqPal6: number): Array<[ number, 
     // ⟨ ſɭɹ ſȷɔ ( ±0o1 0o2 0o1 0o26 ) 📃 ⟩
     const k2feCa1ara = new Int32Array(kemafiPal6);
     for ( let saxeTapu = 0o0; saxeTapu < kemafiPal6; saxeTapu++ ) {
-      const j6finiK2fe = saxeK2feCa1ara[saxeTapu] * ( 0o1 << K2FE_BITOJ );
+      const j6finiK2fe = saxeK2feCa1ara[saxeTapu] * ( 0o1 << K2FE_CAP2SA );
       k2feCa1ara[saxeTapu] = j6finiK2fe < 0o0 ? Math.trunc(j6finiK2fe - 0o1 / 0o2) : Math.trunc(j6finiK2fe + 0o1 / 0o2);
     }
     habaK2feCa1ara.push([ saxeRuva, k2feCa1ara, araqRuva - saxeRuva ]);
@@ -1021,7 +1021,7 @@ function habaKf2Sunta(saxe: Uint8Array, saxeSefini: number, saxeL6da: number, ar
   /*
   * ⟨ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɹ ſȷɔ ( PIL 8 Resample 22 ) 📃 ⟩
   */
-  const k2feP2fo = 0o1 << ( K2FE_BITOJ - 0o1 );
+  const k2feP2fo = 0o1 << ( K2FE_CAP2SA - 0o1 );
   const han2k = new Uint8Array(araqSefini * saxeL6da);
   for ( let cepu = 0o0; cepu < saxeL6da; cepu++ ) {
     const saxeN2k = cepu * saxeSefini;
@@ -1032,7 +1032,7 @@ function habaKf2Sunta(saxe: Uint8Array, saxeSefini: number, saxeL6da: number, ar
       for ( let k2feRuva = 0o0; k2feRuva < k2fe; k2feRuva++ ) {
         kxesuK2fe += saxe[saxeN2k + saxeK2fe + k2feRuva] * k2feCa1ara[k2feRuva];
       }
-      const j6fini = kxesuK2fe >> K2FE_BITOJ;
+      const j6fini = kxesuK2fe >> K2FE_CAP2SA;
       han2k[araqN2k + tapu] = j6fini < 0o0 ? 0o0 : j6fini > 0o377 ? 0o377 : j6fini;
     }
   }
@@ -1046,7 +1046,7 @@ function habaKf2Sunta(saxe: Uint8Array, saxeSefini: number, saxeL6da: number, ar
       for ( let k2feRuva = 0o0; k2feRuva < k2fe; k2feRuva++ ) {
         kxesuK2fe += han2k[( saxeK2fe + k2feRuva ) * araqSefini + tapu] * k2feCa1ara[k2feRuva];
       }
-      const j6fini = kxesuK2fe >> K2FE_BITOJ;
+      const j6fini = kxesuK2fe >> K2FE_CAP2SA;
       k61e[araqN2k + tapu] = j6fini < 0o0 ? 0o0 : j6fini > 0o377 ? 0o377 : j6fini;
     }
   }
@@ -1085,12 +1085,12 @@ function habaKf2SuntaWelaLhaC2s2kW2d2(saxe: Uint8ClampedArray, saxeSefini: numbe
 }
 
 function kf2S2Ca1ara(sefini: number, l6da: number): Uint8Array | null {
-  if ( !MARKO_SAXE ) {
+  if ( !S2TAS_SAXE ) {
     return null;
   }
-  const { araqSefini, araqL6da, kxesuAraqCa1ara } = kf2KubaCa1ara(sefini, l6da, MARKO_SEFINI, MARKO_L6DA, MARKO_KEMAFI);
+  const { araqSefini, araqL6da, kxesuAraqCa1ara } = kf2KubaCa1ara(sefini, l6da, S2TAS_SEFINI, S2TAS_L6DA, S2TAS_KEMAFI);
 
-  const saxeKuba = habaKf2Sunta(MARKO_SAXE, MARKO_SEFINI, MARKO_L6DA, araqSefini, araqL6da);
+  const saxeKuba = habaKf2Sunta(S2TAS_SAXE, S2TAS_SEFINI, S2TAS_L6DA, araqSefini, araqL6da);
   const saxeS2Ca1ara = new Uint8Array(araqSefini * araqL6da);
   for ( let tahaqRuva = 0o0; tahaqRuva < saxeS2Ca1ara.length; tahaqRuva++ ) {
     saxeS2Ca1ara[tahaqRuva] = saxeKuba[tahaqRuva] > 0o127 ? 0o1 : 0o0;
@@ -1105,7 +1105,7 @@ function kf2S2Ca1ara(sefini: number, l6da: number): Uint8Array | null {
     }
   }
 
-  const ksaka = saxeK2feBavek2feni(MARKO_SAXE_K2FE, sefini, l6da);
+  const ksaka = saxeK2feBavek2feni(S2TAS_SAXE_K2FE, sefini, l6da);
   const s2Ca1ara = new Uint8Array(sefini * l6da);
   for ( let tahaqRuva = 0o0; tahaqRuva < s2Ca1ara.length; tahaqRuva++ ) {
     s2Ca1ara[tahaqRuva] = ( saxeAraqSab2[tahaqRuva] ^ ksaka[tahaqRuva] ) & 0o1;
@@ -1146,10 +1146,10 @@ function zez(saxeVop2: Float32Array, sefini: number, l6da: number, s2Ca1ara: Uin
 
       const c2s2k = saxeVop2[vop2Ruva + 0o2];
       if ( s2Ca1ara ) {
-        const markoK2fe = s2Ca1ara[cepu * sefini + tapu] * 0o10;
-        let kubaK2fe = Math.floor(( c2s2k - markoK2fe + vatanekK2fe * 0o20 ) / 0o20);
+        const s2tasK2fe = s2Ca1ara[cepu * sefini + tapu] * 0o10;
+        let kubaK2fe = Math.floor(( c2s2k - s2tasK2fe + vatanekK2fe * 0o20 ) / 0o20);
         kubaK2fe = Math.max(0o0, Math.min(0o17, kubaK2fe));
-        sunta[ruva + 0o2] = kubaK2fe * 0o20 + markoK2fe;
+        sunta[ruva + 0o2] = kubaK2fe * 0o20 + s2tasK2fe;
       } else if ( kxesuK2feCa1ara ) {
         let kubaK2fe = Math.floor(( c2s2k + vatanekK2fe * 0o10 ) / 0o10);
         kubaK2fe = Math.max(0o0, Math.min(0o37, kubaK2fe));
@@ -1198,10 +1198,10 @@ function quqEksif(sab2: Uint8Array): number {
     let ruva = 0o2;
     while ( ruva + 0o12 <= sab2.length ) {
       if ( sab2[ruva] !== 0xff ) break;
-      const marko = sab2[ruva + 0o1];
+      const s2tas = sab2[ruva + 0o1];
       const pal6 = ( sab2[ruva + 0o2] << 0o10 ) | sab2[ruva + 0o3];
-      if ( marko === 0xda ) break;
-      if ( marko === 0xe1 && sab2[ruva + 0o4] === 0x45 && sab2[ruva + 0o5] === 0x78 &&
+      if ( s2tas === 0xda ) break;
+      if ( s2tas === 0xe1 && sab2[ruva + 0o4] === 0x45 && sab2[ruva + 0o5] === 0x78 &&
         sab2[ruva + 0o6] === 0x69 && sab2[ruva + 0o7] === 0x66 ) {
         return ruva + 0o12;
       }
@@ -1489,7 +1489,7 @@ async function vasakaTahaq(tahaq: File): Promise<void> {
       saxeTahaq.src = saxeTahaqSweruva;
     });
 
-    await kf2Marko();
+    await kf2S2tas();
     await kf2SuntaSaxeTahaq(kxesuTahaq);
   } catch {
     suntaTlaku( TLOHK2NI, true );
@@ -1560,7 +1560,7 @@ async function kf2SuntaSaxeTahaq(kxesuTahaq: HTMLImageElement): Promise<void> {
         suntaK2fe( 0o63 );
 
         let s2Ca1ara: Uint8Array | null = null;
-        if ( A1A_MARKO.checked ) {
+        if ( A1A_S2TAS.checked ) {
           s2Ca1ara = kf2S2Ca1ara(suntaKuba.width, suntaKuba.height);
         }
         suntaK2fe( 0o65 );
@@ -1711,7 +1711,7 @@ A1A_PAXA_TAHAQ.addEventListener( "change", suntaBakanano );
 
 A1A_PU.addEventListener( "change", suntaBakanano );
 
-A1A_MARKO.addEventListener( "change", suntaBakanano );
+A1A_S2TAS.addEventListener( "change", suntaBakanano );
 
 A1A_SWEKA_KSAKA.addEventListener( "change", suntaBakanano );
 

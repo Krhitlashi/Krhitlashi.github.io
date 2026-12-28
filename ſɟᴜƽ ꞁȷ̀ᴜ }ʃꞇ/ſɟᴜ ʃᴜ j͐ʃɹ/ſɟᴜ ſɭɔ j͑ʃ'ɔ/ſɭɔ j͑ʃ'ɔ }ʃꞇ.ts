@@ -358,8 +358,8 @@ bal2xa = L.map("bal2xa", {
 
     const cepuAraqKp6KekCa1ara = document.querySelectorAll(`input[name="cepuAraq"]`);
     const tapuAraqKp6KekCa1ara = document.querySelectorAll(`input[name="tapuAraq"]`);
-    cepuAraqKp6KekCa1ara.forEach(radio => radio.addEventListener("change", keveSeQeHaXema));
-    tapuAraqKp6KekCa1ara.forEach(radio => radio.addEventListener("change", keveSeQeHaXema));
+    cepuAraqKp6KekCa1ara.forEach(araqKp6Kek => araqKp6Kek.addEventListener("change", keveSeQeHaXema));
+    tapuAraqKp6KekCa1ara.forEach(araqKp6Kek => araqKp6Kek.addEventListener("change", keveSeQeHaXema));
 
     hatKnak2fe.addEventListener("click", () => v3ak2Keve("decimal"));
     hatSeQeHa.addEventListener("click", () => v3ak2Keve("dms"));
@@ -374,14 +374,14 @@ bal2xa = L.map("bal2xa", {
         v3ak2Sunta();
     });
 
-    const qox2NurKek = document.getElementById("qox2NurKek") as HTMLButtonElement;
-    let qox2NurKeve = false;
-    qox2NurKek.addEventListener("click", () => {
-        qox2NurKeve = !qox2NurKeve;
-        qox2NurKek.setAttribute("aria-pressed", qox2NurKeve.toString());
+    const qox2KefoKek = document.getElementById("qox2KefoKek") as HTMLButtonElement;
+    let qox2KefoKeve = false;
+    qox2KefoKek.addEventListener("click", () => {
+        qox2KefoKeve = !qox2KefoKeve;
+        qox2KefoKek.setAttribute("aria-pressed", qox2KefoKeve.toString());
         document.querySelectorAll("#bal2xa .leaflet-tile-pane, #bal2xa .leaflet-layer")
             .forEach(kuba => {
-                ( kuba as HTMLElement ).style.opacity = qox2NurKeve ? "0" : "1";
+                ( kuba as HTMLElement ).style.opacity = qox2KefoKeve ? "0" : "1";
             });
         k2fKuba();
     } );
@@ -391,7 +391,7 @@ bal2xa = L.map("bal2xa", {
     });
 
     const bam2HatKp6KekCa1ara = document.querySelectorAll(`input[name="bam2Hat"]`);
-    bam2HatKp6KekCa1ara.forEach(radio => radio.addEventListener("change", () => {
+    bam2HatKp6KekCa1ara.forEach(araqKp6Kek => araqKp6Kek.addEventListener("change", () => {
         // ⟨ j͑ʃ'ɔ ſ̀ȷᴜȝ ʌ ſɭɹ ſȷɔ 📃 ⟩
     }));
 
@@ -407,12 +407,12 @@ bal2xa = L.map("bal2xa", {
     quqXema.addEventListener( "paste", keveXemaK61e );
 
     let k6h6V3ak2Sak: ReturnType<typeof setTimeout> | null = null;
-    function v3ak2K6h6Malfrue(): void {
+    function v3ak2K6h6Ksoz(): void {
         if ( k6h6V3ak2Sak ) clearTimeout( k6h6V3ak2Sak );
         k6h6V3ak2Sak = setTimeout( v3ak2K6h6, 0o400 );
     }
-    bal2xa.on( "moveend", v3ak2K6h6Malfrue );
-    bal2xa.on( "zoomend", v3ak2K6h6Malfrue );
+    bal2xa.on( "moveend", v3ak2K6h6Ksoz );
+    bal2xa.on( "zoomend", v3ak2K6h6Ksoz );
 
     v3ak2SaxeAraqXema();
     v3ak2Sunta();
@@ -1063,11 +1063,11 @@ function cepuTapuAlKuba( cepu: number, tapu: number, bam2: number ): { kubaTapu:
 
 function quqKubaCa1ara( saxeAraqCa1ara: any, bam2: number ): string[] {
     const kubaCa1ara: string[] = [];
-    const nw = saxeAraqCa1ara.getNorthWest();
-    const se = saxeAraqCa1ara.getSouthEast();
+    const ctamaSoza = saxeAraqCa1ara.getNorthWest();
+    const ptamaPsaz = saxeAraqCa1ara.getSouthEast();
 
-    const m2Kuba = cepuTapuAlKuba(nw.lat, nw.lng, bam2);
-    const kemafiKuba = cepuTapuAlKuba(se.lat, se.lng, bam2);
+    const m2Kuba = cepuTapuAlKuba(ctamaSoza.lat, ctamaSoza.lng, bam2);
+    const kemafiKuba = cepuTapuAlKuba(ptamaPsaz.lat, ptamaPsaz.lng, bam2);
 
     for ( let kubaTapu = m2Kuba.kubaTapu; kubaTapu <= kemafiKuba.kubaTapu; kubaTapu++ ) {
         for ( let kubaCepu = m2Kuba.kubaCepu; kubaCepu <= kemafiKuba.kubaCepu; kubaCepu++ ) {
@@ -1132,12 +1132,12 @@ function xemaK61eSw( k61e: SwK61e ): Promise<any> {
         }, 0o10000 + kubaK2fe * 0o2000 );
 
         k61eXema.port1.onmessage = ( cal ) => {
-            const data = cal.data ?? {};
+            const vop2 = cal.data ?? {};
             tlaku( () => {
-                if ( data.tlohk2ni ) {
-                    ne1aK61e( new Error( data.tlohk2ni ) );
+                if ( vop2.tlohk2ni ) {
+                    ne1aK61e( new Error( vop2.tlohk2ni ) );
                 } else {
-                    xemaSunta( data );
+                    xemaSunta( vop2 );
                 }
             } );
         };

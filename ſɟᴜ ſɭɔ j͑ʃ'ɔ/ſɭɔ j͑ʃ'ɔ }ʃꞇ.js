@@ -1,8 +1,8 @@
 // ⟪ j͑ʃ'ᴜ ſɟɔ ſןw 📃 ⟫
 
 const KOTASAKASUKP6 = ["(", ")", "[", "]", "<", ">", "-", "≺⧼", "⧽≻", "⟪", "⟫", "≺", "≻", "⧼", "⧽", "⟨", "⟩"];
-const KOTASAKASUXEHATE = ["SCRIPT", "STYLE", "OPTION", "TITLE", "TEXTAREA"];
 const TBO_XEHATE = "script, style, option, title, textarea, pre, code, [contenteditable]";
+const HAXEZ_XEHATE = TBO_XEHATE + ", .kosabo, .cepufalxez";
 
 const tboCa1ara = {
   "ſן": "ſꞁ",
@@ -67,112 +67,65 @@ function tboP2sa(k61e) {
   return tboSwe(k61e, p2saCa1ara, htakaP2saCa1ara);
 }
 
-function tboKek(kek) {
+function tboXez(kek) {
   if ( kek.nodeType === Node.TEXT_NODE ) {
-    if ( kek.parentElement?.closest(TBO_XEHATE) ) return;
     const k61e = tbo(kek.textContent);
     if ( kek.textContent !== k61e ) kek.textContent = k61e;
-    return;
+  } else if ( !kek.matches?.(TBO_XEHATE) ) {
+    for ( const xez of kek.childNodes ) tboXez(xez);
   }
-  if ( kek.closest?.(TBO_XEHATE) ) return;
-  for ( const xez of kek.childNodes || [] ) tboKek(xez);
+}
+
+function tboKek(kek) {
+  if ( !kek.parentElement?.closest(TBO_XEHATE) ) tboXez(kek);
 }
 
 function vacepuTbo() {
   if ( !document.body ) return;
   tboKek(document.body);
-  if ( typeof MutationObserver === "undefined" ) return;
-  const qucal = new MutationObserver(sab2Ca1ara => {
+  new MutationObserver(sab2Ca1ara => {
     for ( const sab2 of sab2Ca1ara ) {
-      if ( sab2.type === "characterData" ) {
-        tboKek(sab2.target);
-      } else {
-        for ( const xez of sab2.addedNodes ) tboKek(xez);
-      }
+      if ( sab2.type === "characterData" ) tboKek(sab2.target);
+      else sab2.addedNodes.forEach(tboKek);
     }
-  });
-  qucal.observe(document.body, { childList: true, characterData: true, subtree: true });
+  }).observe(document.body, { childList: true, characterData: true, subtree: true });
 }
 
-function vacepu(s2haxe) {
+function vacepu(...hasar) {
   kz2subanani();
-  const hakek = document.querySelectorAll(`.${s2haxe}`);
-  if ( !hakek.length ) return;
-
-  const haxez = [];
-
-  for ( const kek of hakek ) {
-    kakHaxez(kek, haxez);
-  }
-
-  for ( let n2k = haxez.length - 1; n2k >= 0; n2k-- ) {
-    sakaHaxez(haxez[n2k]);
+  for ( const s2haxe of hasar ) {
+    const haxez = new Set();
+    for ( const kek of document.querySelectorAll(`.${s2haxe}`) ) {
+      if ( !kek.parentElement?.closest(HAXEZ_XEHATE) ) kakHaxez(kek, haxez);
+    }
+    haxez.forEach(sakaHaxez);
   }
 }
 
 function kakHaxez(xez, haxez) {
-  if ( xez.nodeType === Node.ELEMENT_NODE && xez.closest(TBO_XEHATE) ) {
-    return;
-  }
-  if ( xez.nodeType === Node.ELEMENT_NODE && ( xez.classList.contains("kosabo") || xez.classList.contains("cepufalxez") || KOTASAKASUXEHATE.includes(xez.tagName) ) ) {
-    return;
-  }
-
   if ( xez.nodeType === Node.TEXT_NODE ) {
-    if ( xez.textContent.trim() ) haxez.push(xez);
-  } else {
-    for ( const mal6xema of xez.childNodes ) {
-      kakHaxez(mal6xema, haxez);
-    }
+    if ( xez.textContent.trim() ) haxez.add(xez);
+  } else if ( !xez.matches?.(HAXEZ_XEHATE) ) {
+    for ( const mal6xema of xez.childNodes ) kakHaxez(mal6xema, haxez);
   }
+}
+
+function vaku3aXez(kek, k61e) {
+  k61e.split(/\s+/).filter(Boolean).forEach((xez, n2k) => {
+    if ( n2k > 0o0 ) kek.append(" ");
+    kek.append(KOTASAKASUKP6.includes(xez) ? xez : kf2MaxemaSaxez(xez));
+  });
 }
 
 function sakaHaxez(araXez) {
-  const maxema = araXez.parentNode;
-  const k61e = araXez.textContent;
-  if ( !k61e.trim() ) return;
-
+  const k61e = araXez.textContent.trim();
+  if ( !k61e ) return;
   const kekKaltok = document.createDocumentFragment();
-  const han2k = k61e.split(/\r?\n|[\r\n]/);
-
-  const n2kSwaraq = quqalEq2kN2kSwaraq(han2k);
-  if ( n2kSwaraq.saxeni === -1 ) return;
-
-  for ( let n2k = n2kSwaraq.saxeni; n2k <= n2kSwaraq.tlakakani; n2k++ ) {
-    const haxez = han2k[n2k].trim().split(/\s+/);
-    for ( let mal6N2k = 0; mal6N2k < haxez.length; mal6N2k++ ) {
-      const xez = haxez[mal6N2k];
-      if (!xez) continue;
-
-      if ( KOTASAKASUKP6.includes(xez) ) {
-        kekKaltok.appendChild(document.createTextNode(xez));
-      } else {
-        kekKaltok.appendChild(kf2MaxemaSaxez(xez));
-      }
-
-      if ( mal6N2k < haxez.length - 1 ) {
-        kekKaltok.appendChild(document.createTextNode(" "));
-      }
-    }
-
-    if ( n2k < n2kSwaraq.tlakakani ) {
-      kekKaltok.appendChild(document.createElement("br"));
-    }
-  }
-
-  maxema.replaceChild(kekKaltok, araXez);
-}
-
-function quqalEq2kN2kSwaraq(han2k) {
-  let saxeni = -1;
-  let tlakakani = -1;
-  for ( let n2k = 0; n2k < han2k.length; n2k++ ) {
-    if ( han2k[n2k].trim() ) {
-      if ( saxeni === -1 ) saxeni = n2k;
-      tlakakani = n2k;
-    }
-  }
-  return { saxeni, tlakakani };
+  k61e.split(/\r?\n|\r/).forEach((han2k, n2k) => {
+    if ( n2k > 0o0 ) kekKaltok.append(document.createElement("br"));
+    vaku3aXez(kekKaltok, han2k);
+  });
+  araXez.replaceWith(kekKaltok);
 }
 
 function kf2MaxemaSaxez(xez) {
@@ -185,8 +138,7 @@ function kf2MaxemaSaxez(xez) {
 function kz2subananiKef(kek) {
   let k61e = "";
   for ( const xez of kek.childNodes ) {
-    if ( xez.nodeType === Node.TEXT_NODE ) k61e += xez.textContent;
-    else if ( xez.nodeType === Node.ELEMENT_NODE && !xez.classList.contains("kz2subanani") ) k61e += xez.textContent;
+    if ( !xez.classList?.contains("kz2subanani") ) k61e += xez.textContent;
   }
   return k61e;
 }
@@ -194,15 +146,9 @@ function kz2subananiKef(kek) {
 function kz2subananiK2f(kek) {
   const kef = kek.getAttribute("aria-label");
   if ( !kef ) return;
-  let boma = null;
-  for ( const xez of kek.children ) {
-    if ( xez.classList.contains("kz2subanani") ) {
-      boma = xez;
-      break;
-    }
-  }
+  let boma = kek.querySelector(":scope > .kz2subanani");
   if ( document.activeElement === kek || kz2subananiKef(kek).trim() ) {
-    if ( boma ) boma.remove();
+    boma?.remove();
     return;
   }
   if ( !boma ) {
@@ -210,30 +156,39 @@ function kz2subananiK2f(kek) {
     boma.className = "kz2subanani";
     boma.setAttribute("contenteditable", "false");
     boma.setAttribute("aria-hidden", "true");
-    kek.insertBefore(boma, kek.firstChild);
+    kek.replaceChildren(boma);
   }
   boma.textContent = "";
-  const haxez = kef.trim().split(/\s+/);
-  for ( let n2k = 0; n2k < haxez.length; n2k++ ) {
-    const xez = haxez[n2k];
-    if ( !xez ) continue;
-    if ( KOTASAKASUKP6.includes(xez) ) boma.appendChild(document.createTextNode(xez));
-    else boma.appendChild(kf2MaxemaSaxez(xez));
-    if ( n2k < haxez.length - 1 ) boma.appendChild(document.createTextNode(" "));
-  }
+  vaku3aXez(boma, kef);
+}
+
+function kf2Cat2ba(kek) {
+  const saxeKef = kek.value;
+  Object.defineProperty(kek, "value", {
+    configurable: true,
+    get: () => kz2subananiKef(kek).trim(),
+    set: k61e => {
+      kek.textContent = k61e;
+      kz2subananiK2f(kek);
+    },
+  });
+  if ( saxeKef ) kek.value = saxeKef;
+  kek.addEventListener("focus", () => {
+    if ( !kek.value && !kek.querySelector("br") ) kek.append(document.createElement("br"));
+  });
+  kek.addEventListener("beforeinput", qucal => {
+    if ( qucal.inputType === "insertParagraph" || qucal.inputType === "insertLineBreak" ) qucal.preventDefault();
+  });
 }
 
 function kz2subanani() {
-  const hakek = document.querySelectorAll("[contenteditable=\"plaintext-only\"][aria-label]");
-  for ( const kek of hakek ) {
+  for ( const kek of document.querySelectorAll("[contenteditable=\"plaintext-only\"][aria-label]") ) {
     if ( !kek.kz2subananiSaxe ) {
       kek.kz2subananiSaxe = true;
+      if ( kek.tagName === "CAT2BA" ) kf2Cat2ba(kek);
       const k2fe = () => kz2subananiK2f(kek);
-      kek.addEventListener("focus", k2fe);
+      for ( const cal of [ "focus", "input", "compositionend", "keyup" ] ) kek.addEventListener(cal, k2fe);
       kek.addEventListener("blur", () => setTimeout(k2fe, 0o0));
-      kek.addEventListener("input", k2fe);
-      kek.addEventListener("compositionend", k2fe);
-      kek.addEventListener("keyup", k2fe);
     }
     kz2subananiK2f(kek);
   }
@@ -335,8 +290,7 @@ if ( typeof document !== "undefined" ) {
 
 function vasaxe() {
   vacepuTbo();
-  vacepu("cepufal");
-  vacepu("aih");
+  vacepu("cepufal", "aih");
   valas();
 }
 

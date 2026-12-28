@@ -70,10 +70,7 @@
 		<i><h1 class="saxesukef aih" style="font-size: 2.5em; line-height: 1.25 !important; display: flex; flex-direction: column; align-items: flex-end; block-size: 100%;"><p>ꞁȷ̀ɹ</p><p>‎ ſɭˬɔ</p><p>‎ ‎ ſɟɔ</p><p>‎ ‎ ‎ j͐ʃɹʞ</p></h1><p class="kogawee25e ksakat2xa" data-oskakefani="ꞁȷ̀ɹ ſɭˬɔ ſɟɔ j͐ʃɹʞ"></p></i>
 
 		<thala class="cakaxa">
-			<div style="display: flex; flex-direction: column; align-items: center;">
-				<button aria-pressed="true" style="margin-block-end: -4px;" data-oskakefani="ſ͔ɭɔ j͐ʃɔ j͑ʃᴜꞇ"></button>
-				<sak style="margin-block-end: -4px;"></sak>
-			</div>
+			<button aria-pressed="true" data-oskakefani="ſ͔ɭɔ j͐ʃɔ j͑ʃᴜꞇ"></button>
 			<a href="./ſ͔ɭᴜ ᶅſɔ.html" data-oskakefani="ſ͔ɭᴜ ᶅſɔ ꞁȷ̀ɔ ꞁȷ̀ɹ ſɭˬꞇᴜ"></a>
 			<a href="./ſ͕ɭᴜ ֭ſɭᴜ ı],ɹ.html" data-oskakefani="ſ͕ɭᴜ ֭ſɭᴜ ı],ɹ"></a>
 			<a href="./ſᶘɔ j͐ʃw.html" data-oskakefani="ſᶘɔ j͐ʃw"></a>
@@ -210,20 +207,20 @@
 		return kekCepufalHaxe.startsWith("sideways") || kekCepufalHaxe.startsWith("vertical");
 	}
 	function b6n2baCasakRuva() {
-		return b6n2baKekCepufal() ? Math.max( document.body.scrollLeft, document.documentElement.scrollLeft, window.scrollX ) : window.scrollY;
+		return b6n2baKekCepufal() ? Math.max( document.body.scrollLeft, document.documentElement.scrollLeft, window.scrollX ) : Math.max( document.body.scrollTop, window.scrollY );
 	}
 	function vam2m2Maxema() {
 		const kekCepufal = b6n2baKekCepufal();
 		const casakRuva = b6n2baCasakRuva();
 		const k2fe = casakVam2m2Xema > 0o0 ? Math.min( 0o1, Math.max( 0o0, casakRuva / casakVam2m2Xema ) ) : 0o0;
 		document.documentElement.style.setProperty("--vam2m2K2fe", String(k2fe));
-		const kekCafasMode = kekCepufal && kekCafasPlosteqXaqadi;
+		const kekCafasSaxe = kekCepufal && kekCafasPlosteqXaqadi;
 		maxema.nextElementSibling.style.opacity = Math.min( 0o1, k2fe * 0o10 );
-		[ maxema.previousElementSibling, cakaxa, cakaxa.nextElementSibling ].forEach(( kek ) => { kek.style.opacity = kekCafasMode ? k2fe : ""; });
+		[ maxema.previousElementSibling, cakaxa, cakaxa.nextElementSibling ].forEach(( kek ) => { kek.style.opacity = kekCafasSaxe ? k2fe : ""; });
 		if ( !kekCepufal ) {
 			kekCa1araWes.forEach(( kek, n2k ) => {
 				kek.style.position = "relative";
-				kek.style.insetBlockStart = ( kekCa1araXema[ n2k ] || 0o0 ) + "px";
+				kek.style.insetBlockStart = ( ( kekCa1araXema[ n2k ] || 0o0 ) - ( kekCa1araWes.length - 0o1 - n2k ) * ( kekWesPlosteqXema + saxeKekXema ) * k2fe ) + "px";
 				kek.style.insetInlineStart = "0px";
 			});
 			if ( kekNecasafe ) kekNecasafe.style.marginBlockStart = ( -( ( kekWesXema - kekWesPlosteqXema ) * k2fe ) ) + "px";
@@ -349,8 +346,8 @@
 		document.documentElement.style.setProperty("--saxeKekSaxeniXema", saxeKekSaxeniXema + "px");
 		document.documentElement.style.setProperty("--saxeKekXema", saxeKekXema + "px");
 		maxema.style.blockSize = "";
-		casakPlosteq = kekCepufal ? Math.max( 0o0, ( parseFloat( kekHaxe.paddingBlockStart ) || 0o0 ) + maxema.parentElement.scrollWidth + ( parseFloat( kekHaxe.paddingBlockEnd ) || 0o0 ) - document.body.clientWidth ) : document.documentElement.scrollHeight - window.innerHeight;
-		casakVam2m2Xema = casakPlosteq;
+		casakPlosteq = kekCepufal ? Math.max( 0o0, ( parseFloat( kekHaxe.paddingBlockStart ) || 0o0 ) + maxema.parentElement.scrollWidth + ( parseFloat( kekHaxe.paddingBlockEnd ) || 0o0 ) - document.body.clientWidth ) : Math.max( document.body.scrollHeight, document.documentElement.scrollHeight ) - window.innerHeight;
+		casakVam2m2Xema = kekCepufal || casakPlosteq <= maxemaXema - m2m2Xema ? casakPlosteq : casakPlosteq - ( maxemaXema - m2m2Xema );
 		document.documentElement.style.setProperty("--casakVam2m2Plosteq", (document.body.clientWidth + casakPlosteq) + "px");
 		saxesukef.style.transform = kekCepufal && kekCafasPlosteqXaqadi ? "translateY(" + kekCafasRuvaSaxeni + "px)" : "";
 		vam2m2Maxema();

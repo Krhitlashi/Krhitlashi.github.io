@@ -378,6 +378,40 @@ class HaxeS2banaKek extends MaterialScrollBehavior {
 	Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) => child;
 }
 
+class _HaxeT2l2Sefak extends SingleChildRenderObjectWidget {
+	const _HaxeT2l2Sefak({ required super.child });
+	@override
+	RenderObject createRenderObject(BuildContext context) => _HaxeT2l2SefakKuba(_haxeSefakPal6(context));
+	@override
+	void updateRenderObject(BuildContext context, covariant _HaxeT2l2SefakKuba renderObject) => renderObject.haxePal6 = _haxeSefakPal6(context);
+	Size _haxeSefakPal6(BuildContext context) {
+		MediaQuery.sizeOf(context);
+		return View.of(context).physicalSize / View.of(context).devicePixelRatio;
+	}
+}
+
+class _HaxeT2l2SefakKuba extends RenderProxyBox {
+	_HaxeT2l2SefakKuba(this._haxePal6);
+	Size _haxePal6;
+	set haxePal6(Size haxeSaxe) {
+		if (_haxePal6 == haxeSaxe) return;
+		_haxePal6 = haxeSaxe;
+		markNeedsLayout();
+	}
+	@override
+	void performLayout() {
+		size = constraints.biggest;
+		child?.layout(BoxConstraints.tight(_haxePal6));
+	}
+	@override
+	bool hitTest(BoxHitTestResult result, { required Offset position }) => false;
+	@override
+	void paint(PaintingContext context, Offset offset) {
+		final Matrix4? haxeTafkaq = Matrix4.tryInvert(getTransformTo(null));
+		if (haxeTafkaq != null) context.pushTransform(needsCompositing, offset, haxeTafkaq, super.paint);
+	}
+}
+
 class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 	const _HaxeT2l2T2l2Kuba({ required this.qo, required this.haxeQoKa5ik, required this.child });
 	final String qo;
@@ -385,15 +419,29 @@ class _HaxeT2l2T2l2Kuba extends StatelessWidget {
 	final Widget child;
 	@override
 	Widget build(BuildContext qaroxema) {
-		if (HaxeWeh2.haxeT2l2Saxe != HaxeT2l2.tahaq) return child;
 		if (HaxeT2l2KubaS2bana.of(qaroxema)) return child;
 		final bool haxeSozanu = HaxeWeh2.haxeQoSozanuCsara.contains(qo);
-		final bool haxeKek = HaxeWeh2.haxeT2l2S2yot2baSaxe == HaxeT2l2S2yot2ba.kek;
+		final bool haxeKek = HaxeWeh2.haxeT2l2Saxe == HaxeT2l2.tahaq && HaxeWeh2.haxeT2l2S2yot2baSaxe == HaxeT2l2S2yot2ba.kek;
 		if (!haxeKek && !haxeSozanu) return child;
 		final BorderRadius haxeKakzik = haxeQoKa5ik?.resolve(Directionality.of(qaroxema)) ?? BorderRadius.zero;
+		if (haxeSozanu && HaxeWeh2.haxeT2l2Saxe == HaxeT2l2.tahaq && !haxeKek) {
+			return HaxeT2l2KubaS2bana(
+				haxeKubaKek: true,
+				child: _HaxeSiraqT2l2(
+					haxeKa5ik: haxeKakzik,
+					child: Stack(
+						fit: StackFit.passthrough,
+						children: <Widget>[
+							Positioned.fill(child: _HaxeT2l2Sefak(child: HaxeWeh2.kf2HaxeT2l2Weh2Kuba(haxeT2l2T2l2Sak: HaxeWeh2.haxeT2l2T2l2SakSaxe))),
+							child,
+						],
+					),
+				),
+			);
+		}
 		final bool haxeVem2QoKek = qo == 'vem2';
 		final Widget haxeQoHunani = haxeVem2QoKek ? const SizedBox.expand() : child;
-		final Widget haxeWeh2Kuba = _HaxeSiraqT2l2(child: haxeKek ? ColoredBox(color: HaxeWeh2.kf2HaxeKs2buWeh2(false), child: haxeQoHunani) : haxeQoHunani);
+		final Widget haxeWeh2Kuba = _HaxeSiraqT2l2(child: ColoredBox(color: haxeSozanu ? HaxeWeh2.kf2HaxeSkexa(false)['t2l2_w2d2']! : HaxeWeh2.kf2HaxeKs2buWeh2(false), child: haxeQoHunani));
 		final Widget haxeT2l2Kuba = _HaxeSiraqT2l2(
 			haxeKa5ik: haxeKakzik,
 			child: haxeSozanu
@@ -422,10 +470,11 @@ class HaxeWeh2 {
 	static HaxeC2w2qS2bana haxeS2banaSaxe = HaxeC2w2qS2bana.ltr;
 	static HaxeT2l2 haxeT2l2Saxe = HaxeT2l2.qun2;
 	static HaxeT2l2S2yot2ba haxeT2l2S2yot2baSaxe = HaxeT2l2S2yot2ba.t2l2;
+	static ImageProvider? haxeT2l2T2l2SakSaxe;
 	static bool haxeRupaQoK61eCepu = false;
 	static bool haxeRupaQoK61eRtl = false;
 	static bool haxeRupaQoK61ePsaz = false;
-	static const Set<String> haxeQoSozanuCsara = <String>{ 'cakaxa', 'ksaka', 'sozanu', 'thalaN2tase' };
+	static const Set<String> haxeQoSozanuCsara = <String>{ 'sozanu', 'thalaN2tase' };
 	static final ImageFilter haxeMahaK2f = ImageFilter.blur(sigmaX: haxeMahaPal6, sigmaY: haxeMahaPal6);
 	static final List<_HaxeQoKa5ikSak> haxeQoKa5ikQoCsara = <_HaxeQoKa5ikSak>[];
 	static _HaxeQoKa5ikSak? haxeQoKa5ikKakzik;
@@ -452,8 +501,8 @@ class HaxeWeh2 {
 		'kef_geles': Color(0xFF000000),
 		'kef_sost2': Color(0xFF484848),
 		'tanek_c2c2he': Color(0x08000000),
-		'tanek_sost2': Color(0x18000000),
-		'tanek_3ohe': Color(0x28000000),
+		'tanek_sost2': Color(0x10000000),
+		'tanek_3ohe': Color(0x20000000),
 		'tanek_hunani': Color(0x18FFFFFF),
 	};
 
@@ -485,7 +534,7 @@ class HaxeWeh2 {
 	static const Map<String, bool> haxeQoT2l2 = <String, bool>{ 'thala': true, 'sukf2quthala': true, 'ca12na': true, 'cat2ba': true, 'ksaka': true, 'ksakaKek': true, 'sak': false, 'flak': true, 'sozanu': true, 'cakaxa': true, 'vem2': true, 'sukf2qani': true, 'weh2': true, 'cab6tem2': true, 'cab6tem2Kek': false, 'c2w2qkuba': true, 'thalaN2tase': true };
 	static const double haxeMahaPal6 = 32;
 	static const double haxeMahaS2yot2ba = 1.125;
-	static const double haxeCan2kAlfa = 0.4375;
+	static const double haxeCan2kW2d2 = 0.4375;
 	static const double haxeCan2kSefini = 7;
 	static const double haxeCan2kL6da = 2;
 	static const double haxeCan2kPet = 2;
@@ -1453,6 +1502,7 @@ class HaxeWeh2 {
 	static ScrollBehavior kf2HaxeS2banaKek() => const HaxeS2banaKek();
 
 	static Widget kf2HaxeT2l2Weh2Kuba({ ImageProvider? haxeT2l2T2l2Sak }) {
+		HaxeWeh2.haxeT2l2T2l2SakSaxe = haxeT2l2T2l2Sak;
 		final Color haxeGeles = HaxeWeh2.kf2HaxeSkexa(false)['t2l2_geles']!;
 		if (HaxeWeh2.haxeT2l2Saxe != HaxeT2l2.tahaq) return ColoredBox(color: haxeGeles);
 		final Widget haxeT2l2Kek = ColoredBox(color: haxeGeles);

@@ -15,7 +15,7 @@ function k2fGodotWeh2Ca1ara(haxe1ijesai: boolean): string[] {
 	return b6tem2SkexaCa1ara("weh2", (skexa) => "\t&" + JSON.stringify(skexa.ksakaLa3os) + ": " + k2fGodotWeh2(b6tem2SkexaHunani(skexa, haxe1ijesai)) + ",");
 }
 
-function k2fGodotQoDict(qo: HaxeQo): string[] {
+function k2fGodotQoCa1ara(qo: HaxeQo): string[] {
 	const k2f = (ksaka: string, val6: string | undefined): string =>
 		"\t\t&" + JSON.stringify(ksaka) + ": &" + JSON.stringify(val6 ?? "") + ",";
 	return [
@@ -64,7 +64,7 @@ export function k2fHaxeGodotGd(): string {
 		"\t&" + JSON.stringify(soza) + ": &" + JSON.stringify(k2fe) + ",",
 	);
 	const ca12naPal6M2m2 = Number.parseFloat(kf2HaxeQoPal6(kf2HaxeQo("ca12na"), "pal6M2m2S2bana"));
-	const qoCa1ara = HAXE_QO_CA1ARA.flatMap((qo) => k2fGodotQoDict(qo));
+	const qoCa1ara = HAXE_QO_CA1ARA.flatMap((qo) => k2fGodotQoCa1ara(qo));
 	return [
 		"# ſɭɹ ſᶘɔ ʌ ſɟᴜ ſɭɹ ſןɹ ⟅",
 		"class_name HaxeWeh2",
@@ -211,7 +211,7 @@ export function k2fHaxeGodotGd(): string {
 		"const HAXE_T2L2_S2YOT2BA_T2L2: int = 0",
 		"const HAXE_T2L2_S2YOT2BA_KEK: int = 1",
 		"const HAXE_MAHA_S2YOT2BA: float = " + HAXE_MAHA_S2YOT2BA,
-		"const HAXE_CAN2K_ALFA: float = " + HAXE_CAN2K.alfa,
+		"const HAXE_CAN2K_W2D2: float = " + HAXE_CAN2K.w2d2,
 		"const HAXE_CAN2K_WAK: float = " + HAXE_CAN2K.wak,
 		"const HAXE_CAN2K_L6DA: float = " + HAXE_CAN2K.l6da,
 		"const HAXE_CAN2K_PET: float = " + HAXE_CAN2K.pet,
@@ -655,8 +655,8 @@ export function k2fHaxeGodotGd(): string {
 		"\tvar haxeCafas: Control = Control.new()",
 		"\thaxeCafas.layout_direction = Control.LAYOUT_DIRECTION_LTR",
 		"\thaxeCafas.visible = false",
-		"\thaxeCafas.gui_input.connect(func(event: InputEvent) -> void:",
-		"\t\tif event is InputEventMouseButton and event.pressed:",
+		"\thaxeCafas.gui_input.connect(func(qucal: InputEvent) -> void:",
+		"\t\tif qucal is InputEventMouseButton and qucal.pressed:",
 		"\t\t\thaxePete.call()",
 		"\t)",
 		"\treturn haxeCafas",
@@ -667,6 +667,7 @@ export function k2fHaxeGodotGd(): string {
 		"\t_kf2HaxeQaqun2K2f(haxeKuba, _kf2HaxeQoQaqun2(HAXE_QO[kf2HaxeQoSozanuQo(kanto)], kf2HaxeKantoQo(haxeC2w2qSaxe, haxeS2banaSaxe)))",
 		"\thaxeQoSozanu.add_theme_stylebox_override(&\"panel\", haxeKuba)",
 		"\thaxeQoSozanu.layout_direction = Control.LAYOUT_DIRECTION_LTR",
+		"\tkf2HaxeSozanuMahaK2f(haxeQoSozanu)",
 		"\thaxeQoSozanu.visible = false",
 		"\tvar haxeKanta: BoxContainer = kf2HaxeKanta(VBoxContainer.new(), haxeCa1ara)",
 		"\thaxeKanta.name = \"haxeKanta\"",
@@ -1329,6 +1330,22 @@ export function k2fHaxeGodotGd(): string {
 		"\thaxeQoCa1ara.kf2HaxeVefal.call_deferred()",
 		"\treturn haxeQoCa1ara",
 		"",
+		"static func kf2HaxeSozanuMahaK2f(tazu: Control) -> void:",
+		"\tfor haxeQoKek in tazu.get_children():",
+		"\t\tif haxeQoKek is HaxeT2l2MahaQoCa1araSak:",
+		"\t\t\ttazu.draw.disconnect(haxeQoKek.kf2HaxeVefal)",
+		"\t\t\ttazu.remove_child(haxeQoKek)",
+		"\t\t\thaxeQoKek.queue_free()",
+		"\ttazu.set_meta(&\"haxeSozanuMaha\", true)",
+		"\tvar haxeT2l2Hat: bool = haxeT2l2Saxe == HAXE_T2L2_TAHAQ and haxeT2l2S2yot2baSaxe == HAXE_T2L2_S2YOT2BA_T2L2",
+		"\tvar haxeQoCa1ara: Node2D = kf2HaxeT2l2MahaQoCa1ara(tazu, kf2HaxeT2l2MahaWelaLha(Color(0, 0, 0, 0) if haxeT2l2Hat else HAXE_HUNANI[&\"t2l2_w2d2\"], true), false)",
+		"\tif haxeT2l2Hat:",
+		"\t\treturn",
+		"\tvar haxeXema: BackBufferCopy = BackBufferCopy.new()",
+		"\thaxeXema.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT",
+		"\thaxeQoCa1ara.add_child(haxeXema)",
+		"\thaxeQoCa1ara.move_child(haxeXema, 0)",
+		"",
 		"static func kf2HaxeT2l2KubaK2f(haxeT2l2Kuba: Control, tahaq: int, thaweni: int, haxeT2l2T2l2SakKek: Texture2D = null) -> void:",
 		"\tfor haxeQoKek in haxeT2l2Kuba.get_children():",
 		"\t\thaxeT2l2Kuba.remove_child(haxeQoKek)",
@@ -1373,7 +1390,9 @@ export function k2fHaxeGodotGd(): string {
 		"\t\t\t\thaxeQoKek.queue_free()",
 		"\t\tif haxeQoK2fKek.get_meta(&\"haxeT2l2KubaKek\", false) != true:",
 		"\t\t\tvar haxeT2l2Kuba: bool = kf2HaxeT2l2QoK2fKekTanek(haxeQoK2fKek)",
-		"\t\t\tif cetle and not haxeKubaFal1iqai and haxeT2l2Kuba:",
+		"\t\t\tif haxeQoK2fKek.has_meta(&\"haxeSozanuMaha\"):",
+		"\t\t\t\tkf2HaxeSozanuMahaK2f(haxeQoK2fKek)",
+		"\t\t\telif cetle and not haxeKubaFal1iqai and haxeT2l2Kuba:",
 		"\t\t\t\tvar haxeMahaWeh2: Color = kf2HaxeKs2buWeh2(false) if haxeT2l2S2yot2baSaxe == HAXE_T2L2_S2YOT2BA_KEK else Color(0, 0, 0, 0)",
 		"\t\t\t\tvar haxeMahaAraqKek: ColorRect = kf2HaxeT2l2MahaWelaLha(haxeMahaWeh2, true)",
 		"\t\t\t\thaxeMahaAraqKek.name = &\"haxeT2l2Maha\"",

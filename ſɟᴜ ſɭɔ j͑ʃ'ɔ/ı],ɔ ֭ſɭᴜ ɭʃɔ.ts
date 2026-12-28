@@ -1,5 +1,3 @@
-import * as XLSX from "xlsx";
-
 // ⟪ ֭ſɭᴜ ı],ɔ 📃 ⟫
 // ⟨ ſɟᴜƽ ꞁȷ̀ᴜ j͑ʃ'ɜ ſןɹ ʌ ſɭᴜc̗ ɭʃᴜ ⟅
 
@@ -69,7 +67,7 @@ export function kubaK61eSwes(eskek: unknown, k2fNfc: boolean): string {
 
 // ⟨ ſɟᴜƽ ꞁȷ̀ᴜ j͑ʃ'ɜ ſןɹ 📃 ⟩
 export async function b6tem2SakCa1ara(k6h6: string): Promise<unknown[][]> {
-    const xema = await fetch(k6h6);
+    const [ XLSX, xema ] = await Promise.all([ import("xlsx"), fetch(k6h6) ]);
     if ( !xema.ok ) {
         throw new Error("HTTP " + xema.status + " loading " + k6h6);
     }

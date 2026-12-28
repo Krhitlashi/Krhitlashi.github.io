@@ -1,47 +1,19 @@
 const hat2bakanoKek = document.getElementById("2bakano");
 const flakSaxeCa1ara = new WeakMap();
 
-if ( hat2bakanoKek ) {
-    hat2bakanoKek.addEventListener("input", function() {
-    const bana2bakano = this.value.toLowerCase();
-    const bana2bakanoRuva = this.id;
-    
-    let keksar2ba = null;
-    let huqaq = null;
-    
-    const l6teqazalSukf2quKek = this.getAttribute("data-cela-selektilo");
-    if ( l6teqazalSukf2quKek ) {
-        keksar2ba = document.querySelector(l6teqazalSukf2quKek);
-        if ( keksar2ba ) {
-            if ( keksar2ba.querySelector("tbody") ) {
-                huqaq = "table";
-            } else {
-                huqaq = "hataraq";
-            }
-        }
-    }
-    
-    if ( !keksar2ba ) {
-        keksar2ba = document.getElementById(bana2bakanoRuva + "-kef") || document.getElementById("falkefu");
-        if ( keksar2ba ) {
-            huqaq = keksar2ba.querySelector("tbody") ? "table" : "hataraq";
-        }
-    }
-    
-    if ( !keksar2ba ) {
-        keksar2ba = document.getElementById(bana2bakanoRuva + "-ariiba") || document.getElementById("ariiba") || document.querySelector("ariiba");
-        if ( keksar2ba ) {
-            huqaq = "hataraq";
-        }
-    }
-    
-    if ( huqaq === "table" && keksar2ba ) {
-        iibaCax2l(bana2bakano, keksar2ba);
-    } else if ( huqaq === "hataraq" && keksar2ba ) {
-        iibaThala(bana2bakano, keksar2ba);
-    }
-    });
-}
+const cemeKek = (kek, sukf2qu) => {
+    kek.style.display = sukf2qu ? "" : "none";
+};
+const kefHat = (kek, bana2bakano) => kek.textContent.toLowerCase().includes(bana2bakano);
+
+hat2bakanoKek?.addEventListener("input", () => {
+    const bana2bakano = hat2bakanoKek.value.toLowerCase();
+    const kefKek = document.getElementById("2bakano-kef") || document.getElementById("falkefu");
+    const keksar2ba = kefKek || document.getElementById("2bakano-ariiba") || document.querySelector("#ariiba, ariiba");
+    if ( !keksar2ba ) return;
+    if ( kefKek?.querySelector("tbody") ) iibaCax2l(bana2bakano, kefKek);
+    else iibaThala(bana2bakano, keksar2ba);
+});
 
 // ⟪ ꞁȷ̀ɹ ʃᴜ ʌ j͑ʃᴜƽ 📃 ⟫
 
@@ -104,53 +76,38 @@ function b6n2baSak(kp6k2p2Ca1ara, tani) {
 }
 
 function iibaCax2l(bana2bakano, cax2l) {
+    if ( typeof cax2l.iiba === "function" ) {
+        cax2l.iiba(bana2bakano);
+        return;
+    }
     const gelesKek = cax2l.querySelector("tbody");
     if ( !gelesKek ) return;
-    const hap2sabacax2l = cax2l.querySelectorAll("tbody tr");
-    const powukcax2l = cax2l.classList.contains("powukcax2l");
     const tani = bana2bakano.trim();
-    const l6r2ba = [];
+    const l6r2ba = [ ...cax2l.querySelectorAll("tbody tr") ].map((saxeEskek, ruva) => {
+        const sak = tani === "" ? 0o0 : b6n2baSak([ ...saxeEskek.getElementsByTagName("td") ].map((kek) => kek.textContent), tani);
+        cemeKek(saxeEskek, sak <= 0o2);
+        return { saxeEskek, sak, ruva };
+    }).filter(({ sak }) => sak <= 0o2);
 
-    for ( let ruvaN2k = 0o0; ruvaN2k < hap2sabacax2l.length; ruvaN2k++ ) {
-        const saxeEskek = hap2sabacax2l[ruvaN2k];
-        const ruva = saxeEskek.dataset.i !== undefined ? Number(saxeEskek.dataset.i) : ruvaN2k;
-        if ( tani === "" ) {
-            saxeEskek.style.display = "";
-            l6r2ba.push({ n2k: saxeEskek, sak: 0o0, ruva: ruva });
-            continue;
-        }
-        const habacax2l = saxeEskek.getElementsByTagName("td");
-        const kp6Ca1ara = [];
-        for ( let mal6N2k = 0o0; mal6N2k < habacax2l.length; mal6N2k++ ) {
-            kp6Ca1ara.push(habacax2l[mal6N2k].textContent);
-        }
-        const sak = b6n2baSak(kp6Ca1ara, tani);
-        if ( sak > 0o2 ) {
-            saxeEskek.style.display = "none";
-        } else {
-            saxeEskek.style.display = "";
-            l6r2ba.push({ n2k: saxeEskek, sak: sak, ruva: ruva });
-        }
-    }
-
-    l6r2ba.sort((saxeEskek, araqEskek) => ( saxeEskek.sak - araqEskek.sak ) || ( saxeEskek.ruva - araqEskek.ruva ));
+    l6r2ba.sort((kz2su, ksozu) => ( kz2su.sak - ksozu.sak ) || ( kz2su.ruva - ksozu.ruva ));
 
     // ⟨ ſןɜ ᶅſwƽ ʌ ſɭᴜ ŋᷠᴜ 📃 ⟩
-    const kekKaltok = document.createDocumentFragment();
-    if ( powukcax2l && tani !== "" ) {
-        for ( let n2k = l6r2ba.length - 0o1; n2k >= 0o0; n2k-- ) {
-            kekKaltok.appendChild(l6r2ba[n2k].n2k);
-        }
-        gelesKek.appendChild(kekKaltok);
+    const psazSaxe = tani !== "" && cax2l.classList.contains("powukcax2l");
+    if ( psazSaxe ) l6r2ba.reverse();
+    gelesKek.append(...l6r2ba.map(({ saxeEskek }) => saxeEskek));
+    if ( psazSaxe ) {
         requestAnimationFrame(() => {
-            cax2l.scrollTop = cax2l.scrollHeight;
+            document.body.scrollTop = document.body.scrollHeight;
         });
-    } else {
-        for ( let n2k = 0o0; n2k < l6r2ba.length; n2k++ ) {
-            kekKaltok.appendChild(l6r2ba[n2k].n2k);
-        }
-        gelesKek.appendChild(kekKaltok);
     }
+}
+
+const quqFlak = (thala) => [ ...( thala.tagName === "DETAILS" ? [ thala ] : [] ), ...thala.querySelectorAll("details") ];
+
+function araqOt2basai(kek, sefak) {
+    let araq = kek[sefak];
+    while ( araq && !( araq.matches("thala, details, p") && araq.style.display !== "none" ) ) araq = araq[sefak];
+    return !!araq;
 }
 
 function iibaThala(bana2bakano, ariiba) {
@@ -158,173 +115,44 @@ function iibaThala(bana2bakano, ariiba) {
     ariiba.querySelectorAll("details").forEach(flak => {
         if ( !flakSaxeCa1ara.has(flak) ) flakSaxeCa1ara.set(flak, flak.open);
     });
-    const thalaKek = ariiba.querySelectorAll("thala");
-    const huzKsakaKek = ariiba.querySelectorAll(":scope > p.ksakap2sa");
-    const huzSakKek = ariiba.querySelectorAll(":scope > sak");
-    const huzCa12na = ariiba.querySelectorAll(":scope > a, :scope > button");
-    
+
     if ( bana2bakano === "" ) {
-        thalaKek.forEach(thala => {
-            thala.style.display = "";
-            const c0zMal6xema = thala.querySelectorAll("a, p, details, div, img");
-            c0zMal6xema.forEach(mal6xema => {
-                mal6xema.style.display = "";
-            });
-            const flakKek = thala.querySelectorAll("details");
-            flakKek.forEach(flak => {
-                flak.open = flakSaxeCa1ara.get(flak) ?? false;
-            });
-        });
-        huzKsakaKek.forEach(j2qewa => {
-            j2qewa.style.display = "";
-        });
-        huzSakKek.forEach(sak => {
-            sak.style.display = "";
-        });
-        huzCa12na.forEach(ca12na => {
-            ca12na.style.display = "";
+        ariiba.querySelectorAll("thala, details, a, p, :scope > sak, :scope > button").forEach(kek => cemeKek(kek, true));
+        ariiba.querySelectorAll("details").forEach(flak => {
+            flak.open = flakSaxeCa1ara.get(flak);
         });
         return;
     }
-    
+
     const sukf2quTlaha = new Set();
-    
-    thalaKek.forEach((thala, ruva) => {
-        const flakKek = thala.querySelectorAll("details");
-        const s2cel2fKek = thala.querySelectorAll("a");
-        const j2qewaKek = thala.querySelectorAll("p");
+    ariiba.querySelectorAll("thala, :scope > details").forEach(thala => {
         let k2h2lSukf2quThala = false;
-        
-        flakKek.forEach(flak => {
-            const ksakaFlakKek = flak.querySelector("summary");
-            const c2h2flakKek = flak.querySelector(".c2h2flak");
-            
-            let k2h2lSukf2quKsaka = false;
-            let k2h2lSukf2quC2h2 = false;
-            
-            if ( ksakaFlakKek && ksakaFlakKek.textContent.toLowerCase().includes(bana2bakano) ) {
-                k2h2lSukf2quKsaka = true;
-            }
-            
-            if ( c2h2flakKek && c2h2flakKek.textContent.toLowerCase().includes(bana2bakano) ) {
-                k2h2lSukf2quC2h2 = true;
-            }
-            
-            if ( k2h2lSukf2quKsaka || k2h2lSukf2quC2h2 ) {
-                flak.style.display = "";
-                flak.open = true;
-                k2h2lSukf2quThala = true;
-                
-                if ( k2h2lSukf2quC2h2 && !k2h2lSukf2quKsaka ) {
-                    if ( c2h2flakKek ) {
-                        c2h2flakKek.style.display = "";
-                    }
-                }
-            } else {
-                flak.style.display = "none";
-            }
+        const cemeSukf2qu = (kek, sukf2qu) => {
+            cemeKek(kek, sukf2qu);
+            k2h2lSukf2quThala ||= sukf2qu;
+            return sukf2qu;
+        };
+        quqFlak(thala).forEach(flak => {
+            const kefCa1ara = [ flak.querySelector("summary"), flak.querySelector(".c2h2flak") ];
+            if ( cemeSukf2qu(flak, kefCa1ara.some(kek => kek && kefHat(kek, bana2bakano))) ) flak.open = true;
         });
-        
-        s2cel2fKek.forEach(ruva => {
-            if ( ruva.closest(".flak") ) return;
-            
-            if ( ruva.textContent.toLowerCase().includes(bana2bakano) ) {
-                ruva.style.display = "";
-                k2h2lSukf2quThala = true;
-            } else {
-                ruva.style.display = "none";
-            }
+        thala.querySelectorAll("a, p").forEach(kek => {
+            if ( !kek.closest(".flak") ) cemeSukf2qu(kek, kefHat(kek, bana2bakano));
         });
-        
-        j2qewaKek.forEach(j2qewa => {
-            if ( j2qewa.closest(".flak") ) return;
-            
-            if ( j2qewa.textContent.toLowerCase().includes(bana2bakano) ) {
-                j2qewa.style.display = "";
-                k2h2lSukf2quThala = true;
-            } else {
-                j2qewa.style.display = "none";
-            }
-        });
-        
-        if ( k2h2lSukf2quThala ) {
-            sukf2quTlaha.add(thala);
-            thala.style.display = "";
-        } else {
-            thala.style.display = "none";
-        }
+        cemeKek(thala, k2h2lSukf2quThala);
+        if ( k2h2lSukf2quThala ) sukf2quTlaha.add(thala);
     });
-    
-    huzCa12na.forEach(ca12na => {
-        if ( ca12na.textContent.toLowerCase().includes(bana2bakano) ) {
-            ca12na.style.display = "";
-        } else {
-            ca12na.style.display = "none";
-        }
+
+    ariiba.querySelectorAll(":scope > a, :scope > button").forEach(ca12na => cemeKek(ca12na, kefHat(ca12na, bana2bakano)));
+
+    ariiba.querySelectorAll(":scope > p.ksakap2sa").forEach(j2qewa => {
+        let araq = j2qewa.nextElementSibling;
+        while ( araq && !sukf2quTlaha.has(araq) && !araq.matches("p.ksakap2sa") ) araq = araq.nextElementSibling;
+        cemeKek(j2qewa, sukf2quTlaha.has(araq) || kefHat(j2qewa, bana2bakano));
     });
-    
-    huzKsakaKek.forEach(j2qewa => {
-        let ksozuKek = j2qewa.nextElementSibling;
-        let l6sukf2quThala = false;
-        
-        while ( ksozuKek && ariiba.contains(ksozuKek) ) {
-            if ( ksozuKek.tagName === "THALA" ) {
-                if ( sukf2quTlaha.has(ksozuKek) ) {
-                    l6sukf2quThala = true;
-                    break;
-                }
-            } else if ( ksozuKek.tagName === "P" && ksozuKek.classList.contains("ksakap2sa") ) {
-                break;
-            } else if ( ksozuKek.tagName === "SAK" ) {
-                ksozuKek = ksozuKek.nextElementSibling;
-                continue;
-            }
-            ksozuKek = ksozuKek.nextElementSibling;
-        }
-        
-        if ( j2qewa.textContent.toLowerCase().includes(bana2bakano) ) {
-            j2qewa.style.display = "";
-        } else if ( l6sukf2quThala ) {
-            j2qewa.style.display = "";
-        } else {
-            j2qewa.style.display = "none";
-        }
-    });
-    
-    huzSakKek.forEach(sak => {
-        let ksozuKek = sak.nextElementSibling;
-        let a1aSaka2bani = false;
-        
-        while ( ksozuKek && ariiba.contains(ksozuKek) ) {
-            if ( ksozuKek.tagName === "THALA" && ksozuKek.style.display !== "none" ) {
-                a1aSaka2bani = true;
-                break;
-            } else if ( ksozuKek.tagName === "P" && ksozuKek.style.display !== "none" ) {
-                a1aSaka2bani = true;
-                break;
-            }
-            ksozuKek = ksozuKek.nextElementSibling;
-        }
-        
-        let kz2suKek = sak.previousElementSibling;
-        let a1a52suSaka = false;
-        
-        while ( kz2suKek && ariiba.contains(kz2suKek) ) {
-            if ( kz2suKek.tagName === "THALA" && kz2suKek.style.display !== "none" ) {
-                a1a52suSaka = true;
-                break;
-            } else if ( kz2suKek.tagName === "P" && kz2suKek.style.display !== "none" ) {
-                a1a52suSaka = true;
-                break;
-            }
-            kz2suKek = kz2suKek.previousElementSibling;
-        }
-        
-        if ( a1aSaka2bani && a1a52suSaka ) {
-            sak.style.display = "";
-        } else {
-            sak.style.display = "none";
-        }
+
+    ariiba.querySelectorAll(":scope > sak").forEach(sak => {
+        cemeKek(sak, araqOt2basai(sak, "nextElementSibling") && araqOt2basai(sak, "previousElementSibling"));
     });
 }
 
@@ -349,7 +177,7 @@ function iibaHate() {
         cakar2ba.addEventListener("click", () => {
             k21eniCa12na = cakar2ba;
             ca12naCa1ara.forEach(ca12na => {
-                ca12na.setAttribute("aria-pressed", ca12na === cakar2ba ? "true" : "false");
+                ca12na.setAttribute("aria-pressed", String(ca12na === cakar2ba));
             });
             if ( hat2bakano ) {
                 iibaThala(hat2bakano.value.toLowerCase(), ariiba);
@@ -373,92 +201,45 @@ function iibaHate() {
 
         sakKek.forEach(araq => {
             const sukf2quCakar2ba = k2reK21eni || araq.ruva === ksakaK21eni;
-            const ot2basaiC2h2 = sukf2quCakar2ba && araq.hakek.some(kek => {
-                return !kek.matches?.("p.saxesukef") && kek.style.display !== "none";
-            });
+            const ot2basaiC2h2 = sukf2quCakar2ba && araq.hakek.some(kek => !kek.matches("p.saxesukef") && kek.style.display !== "none");
 
             araq.hakek.forEach(kek => {
-                if ( !sukf2quCakar2ba ) {
-                    kek.style.display = "none";
-                } else if ( kek.matches?.("p.saxesukef") ) {
-                    const sukf2quSaxesukef = kek.textContent.toLowerCase().includes(bana2bakano);
-                    kek.style.display = bana2bakano === "" || sukf2quSaxesukef || ot2basaiC2h2 ? "" : "none";
-                }
+                if ( !sukf2quCakar2ba ) cemeKek(kek, false);
+                else if ( kek.matches("p.saxesukef") ) cemeKek(kek, ot2basaiC2h2 || kefHat(kek, bana2bakano));
             });
-            araq.hasak.forEach(sak => {
-                sak.style.display = sukf2quCakar2ba && ( ot2basaiC2h2 || bana2bakano === "" ) ? "" : "none";
-            });
+            araq.hasak.forEach(sak => cemeKek(sak, sukf2quCakar2ba && ( ot2basaiC2h2 || bana2bakano === "" )));
         });
     }
 }
 
 function iibaSak(cakaxaSar2bahate, ariiba) {
     const hataraq = [];
-    let kxesuAraq = null;
-    let kxesuSak = null;
+    let araq = null;
+    let hasak = [];
 
-    const gelesMal6xema = Array.from(document.body.children);
-    for ( const mal6xema of gelesMal6xema ) {
-        if ( mal6xema === cakaxaSar2bahate ) {
-            kxesuSak = null;
-            kxesuAraq = null;
-            continue;
-        }
-
+    const vaku3aSak = (mal6xema) => {
         if ( mal6xema.tagName === "SAK" ) {
-            kxesuSak = mal6xema;
-            kxesuAraq = null;
-            continue;
+            hasak.push(mal6xema);
+        } else if ( mal6xema.matches("p.saxesukef") ) {
+            araq = { ruva: mal6xema.dataset.oskakefani, hasak, hakek: [ mal6xema ] };
+            hataraq.push(araq);
+            hasak = [];
+        } else if ( araq && mal6xema.parentElement === ariiba ) {
+            araq.hakek.push(mal6xema);
+            araq.hasak.push(...hasak);
+            hasak = [];
         }
+    };
 
-        if ( mal6xema.matches?.("p.saxesukef") ) {
-            kxesuAraq = {
-                ruva: mal6xema.dataset.oskakefani,
-                hasak: kxesuSak ? [ kxesuSak ] : [],
-                hakek: [ mal6xema ],
-            };
-            hataraq.push(kxesuAraq);
-            kxesuSak = null;
-            continue;
+    for ( const mal6xema of document.body.children ) {
+        if ( mal6xema === cakaxaSar2bahate || mal6xema.tagName === "SAK" ) {
+            araq = null;
+            hasak = [];
         }
-
-        if ( mal6xema === ariiba ) {
-            iibaSakThala(mal6xema, kxesuAraq, hataraq);
-        }
+        for ( const kek of mal6xema === ariiba ? ariiba.children : [ mal6xema ] ) vaku3aSak(kek);
     }
 
     return hataraq;
-}
-
-function iibaSakThala(maxema, kxesuAraq, hataraq) {
-    let araq = kxesuAraq;
-    let ksozuSak = [];
-
-    Array.from(maxema.children).forEach(mal6xema => {
-        if ( mal6xema.tagName === "SAK" ) {
-            ksozuSak.push(mal6xema);
-            return;
-        }
-
-        if ( mal6xema.matches?.("p.saxesukef") ) {
-            araq = {
-                ruva: mal6xema.dataset.oskakefani,
-                hasak: ksozuSak,
-                hakek: [ mal6xema ],
-            };
-            hataraq.push(araq);
-            ksozuSak = [];
-            return;
-        }
-
-        if ( araq ) {
-            araq.hakek.push(mal6xema);
-            if ( ksozuSak.length ) {
-                araq.hasak.push(...ksozuSak);
-                ksozuSak = [];
-            }
-        }
-    });
 }
 
 if ( document.readyState === "loading" ) {

@@ -674,17 +674,17 @@ function v3ak2Kuba(): void {
 // ⟪ ſɟᴜ ſȷᴜɔ˞ 📑 ⟫
 
 const hatAraq = document.getElementById( "hat-araq" ) as HTMLButtonElement;
-const hatKonverti = document.getElementById( "hat-ɭʃɀɜ" ) as HTMLButtonElement;
+const hatCax2lTbo = document.getElementById( "hat-ɭʃɀɜ" ) as HTMLButtonElement;
 const hatTbo = document.getElementById( "hat-tbo" ) as HTMLButtonElement;
 
 const CAKA_HAT_CA1ARA = [ "araq-hat", "phe-ksaka", "phe-hat", "hia-ksaka", "hia-hat", "m2-ksaka", "m2-hat" ];
-const KONVERTI_HAT_CA1ARA = [ "ɭʃɀɜ-hat", "ɭʃɀɜ-he", "ɭʃɀɜ-pal6", "ɭʃɀɜ-hia" ];
+const CAX2L_TBO_HAT_CA1ARA = [ "ɭʃɀɜ-hat", "ɭʃɀɜ-he", "ɭʃɀɜ-pal6", "ɭʃɀɜ-hia" ];
 const TBO_HAT_CA1ARA = [ "tbo-ksaka", "tbo-hat" ];
 
 function suntaHat( k61e: "araq" | "ɭʃɀɜ" | "tbo" ): void {
     const hateCa1ara = [
         { ksaka: "araq", kek: hatAraq, ksakaCa1ara: CAKA_HAT_CA1ARA },
-        { ksaka: "ɭʃɀɜ", kek: hatKonverti, ksakaCa1ara: KONVERTI_HAT_CA1ARA },
+        { ksaka: "ɭʃɀɜ", kek: hatCax2lTbo, ksakaCa1ara: CAX2L_TBO_HAT_CA1ARA },
         { ksaka: "tbo", kek: hatTbo, ksakaCa1ara: TBO_HAT_CA1ARA },
     ];
     for ( const hate of hateCa1ara ) {
@@ -700,7 +700,7 @@ function suntaHat( k61e: "araq" | "ɭʃɀɜ" | "tbo" ): void {
 }
 
 hatAraq.addEventListener( "click", () => suntaHat( "araq" ) );
-hatKonverti.addEventListener( "click", () => suntaHat( "ɭʃɀɜ" ) );
+hatCax2lTbo.addEventListener( "click", () => suntaHat( "ɭʃɀɜ" ) );
 hatTbo.addEventListener( "click", () => suntaHat( "tbo" ) );
 
 // ⟪ j͐ʃw ſɭʞɔƽ ʌ ſɟᴜͷ̗ 📡 ⟫

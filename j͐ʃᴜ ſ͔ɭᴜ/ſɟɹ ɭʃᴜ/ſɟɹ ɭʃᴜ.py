@@ -84,9 +84,9 @@ def tboHan2k(han2k):
         for n2kK2fe, n2k in enumerate(han2k):
             n2k = n2k.ljust(0o10)
             for kekK2fe in range(0o3):
-                araqW = kekK2fe + 0o2
-                if n2k[kekK2fe + 0o5] != " " and p2saHan2k[n2kK2fe][araqW] == " ":
-                    p2saHan2k[n2kK2fe][araqW] = n2k[kekK2fe + 0o5]
+                araqN2k = kekK2fe + 0o2
+                if n2k[kekK2fe + 0o5] != " " and p2saHan2k[n2kK2fe][araqN2k] == " ":
+                    p2saHan2k[n2kK2fe][araqN2k] = n2k[kekK2fe + 0o5]
     return ["".join(n2k) for n2k in p2saHan2k]
 
 
@@ -298,11 +298,11 @@ def kf2Laga(kp6Ca1ara, k6h6Ttf, p2foKp6=False, kubaKp6=False):
                 kubaKsaka = kubaKp6Ksaka(kp6Ksaka, kubaK2fe)
                 feaK61e += f"sub {p2saKuba} {kp6Ksaka}' by {kubaKsaka};\n"
         feaK61e += "} ccmp;\n"
-        stackableKsakaCa1ara = set(kubaKp6Ca1ara)
+        tanekKsakaCa1ara = set(kubaKp6Ca1ara)
         for kubaK2fe in range(0o1, kemafiKuba):
-            stackableKsakaCa1ara.update(kubaKp6Ksaka(kp6Ksaka, kubaK2fe) for kp6Ksaka in kubaKp6Ca1ara)
-        nonStackCa1ara = [ksaka for ksaka in kp6Csara if ksaka not in stackableKsakaCa1ara]
-        feaK61e += "@nonStack = [" + " ".join(nonStackCa1ara) + "];\n"
+            tanekKsakaCa1ara.update(kubaKp6Ksaka(kp6Ksaka, kubaK2fe) for kp6Ksaka in kubaKp6Ca1ara)
+        ne1aTanekCa1ara = [ksaka for ksaka in kp6Csara if ksaka not in tanekKsakaCa1ara]
+        feaK61e += "@nonStack = [" + " ".join(ne1aTanekCa1ara) + "];\n"
         feaK61e += "feature ccmp {\n"
         kubaN2kL6da = 0o4 * kp6L6da * c2ta
         kubaP2fo = 0o3 * kp6L6da * c2ta

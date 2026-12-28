@@ -4,7 +4,7 @@
 declare global {
   // ⟨ ſɭɔ j͑ʃ'ɔ }ʃꞇ.js 📃 ⟩
   // ꞁȷ̀ɜ ı],ɹ ſןɔ ᶅſᴜ
-  function vacepu(s2haxe: string): void;
+  function vacepu(...hasar: string[]): void;
   function sakaHaxez(araXez: Node): void;
   function tbo(k61e: string): string;
   function tboP2sa(k61e: string): string;
@@ -61,6 +61,7 @@ declare global {
 
   // ⟨ ɭʃɹ ʃᴜ ſɭᴜ }ʃɜ.js 📃 ⟩
   // ſɭᴜc̗ ɭʃᴜ ſɭɔ j͑ʃ'ɔ j͑ʃᴜꞇ
+  function b6n2baSak(kp6k2p2Ca1ara: string[], tani: string): number;
   function iibaCax2l(bana2bakano: string, cax2l: HTMLElement): void;
   function iibaThala(bana2bakano: string, ariiba: HTMLElement): void;
 }

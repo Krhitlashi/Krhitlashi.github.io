@@ -43,10 +43,10 @@ let xemaK61e = "";
 
 // ⟪ ſɭɔƽ 🔧 ⟫
 
-const saxeSuntaKek = document.getElementById( "esprimo" );
+const saxeSuntaKek = document.getElementById( "saxe-sunta" );
 const kxesuSuntaKek = document.getElementById( "k61e" );
-const s2XemaKek = document.getElementById( "tastaro" );
-const k61eCa1araKuba = document.getElementById( "historio-ujo" );
+const s2XemaKek = document.getElementById( "s2-xema-kek" );
+const k61eCa1araKuba = document.getElementById( "k61e-ca1ara-kuba" );
 
 // ⟪ j͑ʃɔƣ̋ ſɭᴜc̗ ɭʃᴜ ſɭᴜc̗ ɭʃᴜ ſɭɔ j͑ʃ'ɔ j͑ʃᴜꞇ 🛠️ ⟫
 

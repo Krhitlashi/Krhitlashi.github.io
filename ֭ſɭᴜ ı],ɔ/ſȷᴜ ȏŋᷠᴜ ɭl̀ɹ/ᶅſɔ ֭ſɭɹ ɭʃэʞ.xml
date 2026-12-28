@@ -18,8 +18,8 @@
 	<string name="haxe_1el2sai_ctamasai">env(safe-area-inset-left, 0px)</string>
 	<string name="haxe_1el2sai_ptamasai">env(safe-area-inset-right, 0px)</string>
 	<color name="haxe_tanek_c2c2he">#08000000</color>
-	<color name="haxe_tanek_sost2">#18000000</color>
-	<color name="haxe_tanek_3ohe">#28000000</color>
+	<color name="haxe_tanek_sost2">#10000000</color>
+	<color name="haxe_tanek_3ohe">#20000000</color>
 	<color name="haxe_tanek_hunani">#18FFFFFF</color>
 	<dimen name="haxe_catu5ek_1_pal6">1dp</dimen>
 	<string name="haxe_catu5ek_1_weh2">tanek_sost2</string>

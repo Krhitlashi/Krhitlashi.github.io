@@ -1765,16 +1765,16 @@ if ( typeof module !== "undefined" && module.exports ) {
             ipa: document.getElementById("tlakakuRat0") as HTMLElement | null,
             khmer: document.getElementById("tlakakuKhmer") as HTMLElement | null,
             caja: document.getElementById("tlakakuK2fe") as HTMLElement | null,
-            s2kanta: document.getElementById("tlakakuKodigo") as HTMLElement | null,
-            cajaP2sa: document.getElementById("tlakakuK2feDuuma") as HTMLElement | null,
-            s2kantaP2sa: document.getElementById("tlakakuKodigoDuuma") as HTMLElement | null
+            s2kanta: document.getElementById("tlakakuS2kanta") as HTMLElement | null,
+            cajaP2sa: document.getElementById("tlakakuK2feP2sa") as HTMLElement | null,
+            s2kantaP2sa: document.getElementById("tlakakuS2kantaP2sa") as HTMLElement | null
         };
         const nejeqanaSukf2q = { ara3akakGk: document.getElementById("a1a3kkG2") as HTMLInputElement | null,
             ara3akakLa3os: document.getElementById("a1a3kkLa3os") as HTMLInputElement | null,
             ara3akakIpa: document.getElementById("a1a3kkRat0") as HTMLInputElement | null,
             ara3akakKhmer: document.getElementById("a1a3kkKhmer") as HTMLInputElement | null,
             ara3akakCaja: document.getElementById("a1a3kkK2fe") as HTMLInputElement | null,
-            ara3akakS2kanta: document.getElementById("a1a3kkKodigo") as HTMLInputElement | null,
+            ara3akakS2kanta: document.getElementById("a1a3kkS2kanta") as HTMLInputElement | null,
             k2K2feKek: document.getElementById("a1aK2reK2fe") as HTMLInputElement | null,
             kaj2xa: document.getElementById("a1aKaj2xa") as HTMLInputElement | null
         };
@@ -1849,11 +1849,10 @@ if ( typeof module !== "undefined" && module.exports ) {
 
             const nejeqanaCa3aq = [ "gk", "la3os", "ipa", "khmer", "caja", "s2kanta" ];
             const nejeqanaAra3akak: Record<string, string> = { gk: "Gk", la3os: "La3os", ipa: "Ipa", khmer: "Khmer", caja: "Caja", s2kanta: "S2kanta" };
-            const nejeqanaHtml: Record<string, string> = { caja: "number", s2kanta: "encoding" };
             for ( const ca3aq of nejeqanaCa3aq ) {
                 const sukf2qKef = nejeqanaSukf2q[`ara3akak${nejeqanaAra3akak[ca3aq]}` as keyof typeof nejeqanaSukf2q];
                 const nejeqanaKal = xcanaCa1ara[ca3aq as keyof typeof xcanaCa1ara];
-                const hate = document.querySelector(`.ksakap2sa[data-output="${nejeqanaHtml[ca3aq] ?? ca3aq}"]`) as HTMLElement | null;
+                const hate = document.querySelector(`.ksakap2sa[data-sunta="${ca3aq}"]`) as HTMLElement | null;
                 const mana = nejeqanaKal?.parentElement;
                 if ( sukf2qKef && nejeqanaKal && mana ) {
                     nejeqanaKal.textContent = nejeqanaCa1ara[ca3aq] || "";
