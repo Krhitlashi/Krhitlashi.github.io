@@ -411,7 +411,7 @@ function kf2HaxeCssKek(): string {
 		"\tmin-inline-size: 0;",
 		"\tbox-sizing: border-box;",
 		"\toverflow: auto;",
-		"\toverscroll-behavior: contain;",
+		"\toverscroll-behavior-inline: contain;",
 		"}",
 		".cakaxa > * {",
 		"\tflex-shrink: 0;",
@@ -481,6 +481,13 @@ function kf2HaxeCssKek(): string {
 		"\tborder: " + sakpo + ";",
 		"\tborder-radius: var(--siraqKa5ik);",
 		"\tpointer-events: none;",
+		"}",
+		"table[data-siraq-kanto] {",
+		"\tborder-width: 0;",
+		"\tpadding: calc(" + qaqun2M2m2 + " / 4);",
+		"}",
+		"table[data-siraq-kanto]::after {",
+		"\tmargin: calc(" + qaqun2M2m2 + " / 4);",
 		"}",
 		".sozanu > button {",
 		"\tpadding-inline-start: " + qaqun2 + ";",
@@ -574,7 +581,6 @@ function kf2HaxeCssKek(): string {
 		"}",
 		".kp6teThala.sukf2quthala > ciihii {",
 		"\tbackground-color: " + tanek2 + ";",
-		"\tborder-radius: " + sukf2quthala + ";",
 		"}",
 		".kp6teQatahaq > .kp6teThala > ciihii > span {",
 		"\tblock-size: calc(" + qaqun2Puf2 + " * 4);",
@@ -584,6 +590,9 @@ function kf2HaxeCssKek(): string {
 		"\tfont-size: " + HAXE_KEF_PAL6.kp6te + "px;",
 		"\tline-height: 1;",
 		"\tdisplay: grid;",
+		"}",
+		".sukf2quthala :is(" + HAXE_SUKF2QUTHALA_KEK_S2BANA.join(", ") + ") {",
+		"\tborder-radius: " + sukf2quthala + ";",
 		"}",
 		"maxema {",
 		"\tinline-size: 100%;",
@@ -1062,6 +1071,7 @@ function kf2HaxeCssKek(): string {
 	return ca1ara.join("\n");
 }
 
+const HAXE_SUKF2QUTHALA_KEK_S2BANA: readonly string[] = [ "thala", "ciihii", ".cakaxa", ".c2w2qkuba", "table", "canvas", "img", "video", "iframe", "embed" ];
 const HAXE_SOZANU_S2BANA = ".sozanu, .n2tase, .thalaLaqazi, .falkefucak2ba";
 
 function kf2HaxeT2l2Css(): string {

@@ -367,6 +367,7 @@
 	const haxeKa5ikWes = {
 		ka5ik: haxeKa5ikCa1ara(getComputedStyle(haxeKuba).getPropertyValue("--ka5ik")),
 		c2q: haxeKa5ikCa1ara(getComputedStyle(haxeKuba).getPropertyValue("--c2q")),
+		sukf2quthala: haxeKa5ikCa1ara(getComputedStyle(haxeKuba).getPropertyValue("--sukf2quthala")),
 	};
 	const haxePse12Kek = document.createElement("style");
 	haxePse12Kek.textContent = "*, *::before, *::after { transition: none !important; }";
@@ -585,9 +586,9 @@
 			}
 			const haxeK2fKa5ik = ka5ikWes.map(( haxeHat, haxeN2k ) => haxeQun2Ka5ik[haxeN2k] < 0o0 ? haxeHat : Math.min(haxeHat, haxeQun2Ka5ik[haxeN2k]));
 			if ( haxeK2fKa5ik.every(( haxeHat, haxeN2k ) => haxeHat === ka5ikWes[haxeN2k]) ) continue;
-			const haxeKsaka = Object.keys(kekKa5ik).find(( ksaka ) => ka5ikWes.every(( haxeHat, haxeN2k ) => Math.abs(haxeHat - kekKa5ik[ksaka][haxeN2k]) < 0o3 / 0o4));
+			const haxeKsakaCa1ara = Object.keys(kekKa5ik).filter(( ksaka ) => ka5ikWes.every(( haxeHat, haxeN2k ) => Math.abs(haxeHat - kekKa5ik[ksaka][haxeN2k]) < 0o3 / 0o4));
 			haxeXezWes.ka5ikWes = haxeK2fKa5ik;
-			if ( haxeKsaka ) haxeSaxeCa1ara.push([ kek, haxeKsaka, haxeKa5ikPxK2f(haxeK2fKa5ik) ]);
+			for ( const haxeKsaka of haxeKsakaCa1ara ) haxeSaxeCa1ara.push([ kek, haxeKsaka, haxeKa5ikPxK2f(haxeK2fKa5ik) ]);
 		}
 		for ( const haxeSaxe of haxeSaxeCa1ara ) haxeKa5ikSaxeKek(...haxeSaxe);
 		haxeSiraqSaxe();
@@ -620,6 +621,10 @@
 		const haxeXezVecax2lKek = new MutationObserver(( haxeXezSaxeCa1ara ) => {
 			let haxeSaxeKa5ik = false;
 			for ( const haxeXezSaxe of haxeXezSaxeCa1ara ) {
+				if ( haxeXezSaxe.type === "attributes" ) {
+					const haxeSukfiiq = ( haxeXezSaxe.oldValue || "" ).split(/\s+/).includes("sukf2quthala");
+					if ( haxeSukfiiq !== haxeXezSaxe.target.classList.contains("sukf2quthala") ) haxeSaxeKa5ik = true;
+				}
 				for ( const haxeXez of haxeXezSaxe.addedNodes ) {
 					if ( haxeXez.nodeType !== 0o1 || !haxeXez.matches(haxeKa5ikS2bana) ) continue;
 					haxeSaxeKa5ik = true;
@@ -629,7 +634,7 @@
 			}
 			if ( haxeSaxeKa5ik ) haxeKa5ikSaxe();
 		});
-		haxeXezVecax2lKek.observe(haxeKuba, { childList: true, subtree: true });
+		haxeXezVecax2lKek.observe(haxeKuba, { attributeFilter: [ "class" ], attributeOldValue: true, childList: true, subtree: true });
 	}
 
 	const haxeGaweSaxe = ( gawe ) => {

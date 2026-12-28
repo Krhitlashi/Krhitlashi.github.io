@@ -7,6 +7,16 @@
 
 	<title data-oskakefani="ꞁȷ̀ɹ ſɭˬɔ ſɟɔ j͐ʃɹʞ">ꞁȷ̀ɹ ſɭˬɔ ſɟɔ j͐ʃɹʞ</title>
 	<style>
+	body.cepufal > div.vam2m2Tanek > thala:first-child {
+		padding-block-end: 0;
+	}
+	body.cepufal > div.vam2m2Tanek > div > i > h1 {
+		box-sizing: border-box;
+		padding-block-end: var(--qaqun2_puf2);
+	}
+	body > div.vam2m2Tanek > div > .cakaxa {
+		flex-shrink: 0;
+	}
 	body > div.vam2m2Tanek > div.vam2m2Css {
 		block-size: calc(var(--maxemaXema) - (var(--maxemaXema) - var(--m2m2Xema)) * var(--vam2m2K2fe, 0));
 	}
@@ -41,6 +51,7 @@
 		gap: var(--អារេងចិ) !important;
 		inline-size: 100%;
 		block-size: 100%;
+		margin-block-end: var(--casakAraqXema, 0px);
 	}
 	body.cepufal > div.vam2m2Tanek > * {
 		flex-shrink: 0;
@@ -193,6 +204,7 @@
 	let saxesukefXema = 0o0;
 	let saxeKekXema = 0o0;
 	let casakVam2m2Xema = 0o0;
+	let casakAraqXema = 0o0;
 	let kekWesXema = 0o0;
 	let kekWesPlosteqXema = 0o0;
 	let kekCafasPlosteqXaqadi = 0o0;
@@ -322,6 +334,7 @@
 			saxesukefSaxeni = saxesukefSaxeni - kekSaxeniRuva;
 		}
 		maxemaXema = Math.max( 0o0, kekCafasXema - cax2lXema - kek - ( parseFloat( kekHaxe.paddingBlockEnd ) || 0o0 ) - ( kekCepufal ? 0o2 : 0o0 ) );
+		if ( !kekCepufal ) maxemaXema = Math.max( maxemaXema, m2m2Xema + kekXemaVam2m2 );
 		vam2m2Xema = Math.max( 0o0, maxemaXema - m2m2Xema );
 		if ( vam2m2Xema > 0o0 ) {
 			cakaxaSaxeni = Math.max( 0o0, maxemaXema - saxesukefSaxeni - saxesukefXema - xema - cakaxaXema - xema - kekXema );
@@ -346,8 +359,20 @@
 		document.documentElement.style.setProperty("--saxeKekSaxeniXema", saxeKekSaxeniXema + "px");
 		document.documentElement.style.setProperty("--saxeKekXema", saxeKekXema + "px");
 		maxema.style.blockSize = "";
-		casakPlosteq = kekCepufal ? Math.max( 0o0, ( parseFloat( kekHaxe.paddingBlockStart ) || 0o0 ) + maxema.parentElement.scrollWidth + ( parseFloat( kekHaxe.paddingBlockEnd ) || 0o0 ) - document.body.clientWidth ) : Math.max( document.body.scrollHeight, document.documentElement.scrollHeight ) - window.innerHeight;
-		casakVam2m2Xema = kekCepufal || casakPlosteq <= maxemaXema - m2m2Xema ? casakPlosteq : casakPlosteq - ( maxemaXema - m2m2Xema );
+		if ( kekCepufal ) {
+			const casakTanekXema = () => Math.max( 0o0, ( parseFloat( kekHaxe.paddingBlockStart ) || 0o0 ) + maxema.parentElement.scrollWidth + ( parseFloat( kekHaxe.paddingBlockEnd ) || 0o0 ) - document.body.clientWidth );
+			casakPlosteq = casakTanekXema();
+			document.documentElement.style.setProperty("--vam2m2K2fe", "1");
+			casakAraqXema = casakTanekXema();
+			document.documentElement.style.setProperty("--vam2m2K2fe", "0");
+			casakVam2m2Xema = casakAraqXema > 0o0 ? Math.max( saxesukefXema, casakPlosteq - casakAraqXema ) : casakPlosteq;
+			casakPlosteq = casakVam2m2Xema + casakAraqXema;
+		} else {
+			casakPlosteq = Math.max( document.body.scrollHeight, document.documentElement.scrollHeight ) - window.innerHeight;
+			casakAraqXema = 0o0;
+			casakVam2m2Xema = casakPlosteq <= maxemaXema - m2m2Xema ? casakPlosteq : casakPlosteq - ( maxemaXema - m2m2Xema );
+		}
+		document.documentElement.style.setProperty("--casakAraqXema", casakAraqXema + "px");
 		document.documentElement.style.setProperty("--casakVam2m2Plosteq", (document.body.clientWidth + casakPlosteq) + "px");
 		saxesukef.style.transform = kekCepufal && kekCafasPlosteqXaqadi ? "translateY(" + kekCafasRuvaSaxeni + "px)" : "";
 		vam2m2Maxema();
