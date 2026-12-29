@@ -16,7 +16,6 @@ import {
 import {
 	CH2NI_S2YOT2BA,
 	HAC0ZANI_CSARA,
-	CAN2K,
 	K61E_SIIHABA,
 	CA12NA_KANTO_PAL6,
 	SOZANU_WELA_KEK,
@@ -34,6 +33,8 @@ import {
 	kf2Hac0zaniS2bana,
 	kf2Hac0zaniT2l2,
 } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
+import { kf2CssQaxem2, kf2RaqaQaqun2Css, kf2SozanuQaqun2 } from "./ſɭʞɹ ɭ(ᴜͷ̗ ſɭɹ.ts";
+import { kf2CssVulapaqai } from "./ſɭʞɹ j͑ʃ'w j͐ʃᴜ ſןᴜȝ ꞁȷ̀ᴜꞇ.ts";
 
 const ca12naS2bana = kf2Hac0zaniS2bana(kf2Hac0zani("ca12na"));
 const ca12na = ca12naS2bana.s2bana.join(", ");
@@ -113,7 +114,7 @@ export function k2fCss(): string {
 function kf2CssHaga(): string {
 	const hagaKuba = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "j͐ʃᴜ ſ͔ɭᴜ");
 	const hagaK6h6Csara = readdirSync(hagaKuba).filter((hagaKsaka) => hagaKsaka.endsWith(".ttf")).sort();
-	const puf2Csara = new Set<string>([ "ɽ͑ʃ'w ſɭˬɔȝ", "ɽ͑ʃ'w ſɭˬɔȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ", "ɭʃᴜ ŋᷠᴜ", "ɭʃᴜ ŋᷠᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ", "ꞁȷ̀ɹ ſɭˬꞇᴜ ſ͔ɭɹ", "ɭʃⲝ ɭʃᴜ oͮſɭᴜ" ]);
+	const puf2Csara = new Set<string>([ "ɽ͑ʃ'w ſɭˬɔȝ", "ɽ͑ʃ'w ſɭˬɔȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ", "ɭʃᴜ ŋᷠᴜ", "ɭʃᴜ ŋᷠᴜ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ", "ꞁȷ̀ɹ ſɭˬꞇᴜ ſ͔ɭɹ", "ɭʃⲝ ɭʃᴜ oͮſɭᴜ", "ʃɜ j͐ʃɔ", "ʃɜ j͐ʃɔ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ" ]);
 	const csara: string[] = [];
 	for ( const hagaK6h6 of hagaK6h6Csara ) {
 		const haga1a = hagaK6h6 === "ꞁȷ̀ɹ ſɭˬꞇᴜ ſ͔ɭɹ ʃɹ.ttf" ? "ꞁȷ̀ɹ ſɭˬꞇᴜ ſ͔ɭɹ" : hagaK6h6.slice(0o0, -0o4);
@@ -164,10 +165,6 @@ function kf2FlakaiCss(kanto: string, saxeni: string, tlakak: string, s2bana: str
 		"\t}",
 		"}",
 	];
-}
-
-function kf2SozanuQaqun2(): string[] {
-	return [ "soza", "ptamasai", "psaz", "ctamasai" ].map((kanto) => "\t--sozanu_" + kanto.replace("sai", "") + ": calc(" + qaqun2Puf2 + " + var(--tsel2sai_" + kanto + ", 0px));");
 }
 
 function kf2SozanuKanto(s2bana: string, soza: string, ptama: string, psaz: string, ctama: string): string[] {
@@ -282,10 +279,10 @@ function kf2CssKef(): string[] {
 		"\tdirection: ltr;",
 		"\ttransform: scaleX(-1);",
 		"}",
-		"html:not([lang=\"aih\"]) :is(.sax2zN2tanuKef, #sax2zX2pa) {",
+		"html:not([lang=\"aih\"]) :is(.thalaLaqazi > p, .x2pa) {",
 		"\tunicode-bidi: plaintext;",
 		"}",
-		"html:not([lang=\"aih\"]) :is(.kz2subanani, #sax2zX2pa) .cepufalxez {",
+		"html:not([lang=\"aih\"]) :is(.kz2subanani, .x2pa) .cepufalxez {",
 		"\tdisplay: inline;",
 		"\twriting-mode: inherit;",
 		"\tdirection: inherit;",
@@ -301,6 +298,9 @@ function kf2CssKef(): string[] {
 		"\talign-items: stretch;",
 		"\tpadding: " + qaqun2Puf2 + ";",
 		"\twriting-mode: horizontal-tb;",
+		"}",
+		"html[lang=\"ja\"] .tapufal {",
+		"\twriting-mode: vertical-rl;",
 		"}",
 		".tapufal *:not(.powukcax2l *):not(.falkefucak2ba):not(.aih *):not([vop2-haga] *):not([lang=\"aih\"], [lang=\"aih\"] *) {",
 		"\tfont-family: " + KEF_HAGA_TAPU + ";",
@@ -371,6 +371,11 @@ function kf2CssCa12na(): string[] {
 		"ca12na:has(> p)::before, ca12na:has(> p)::after {",
 		"\tcontent: none;",
 		"}",
+		"ca12na > canvas {",
+		"\tflex: none;",
+		"\tinline-size: auto;",
+		"\tblock-size: calc(" + qaqun2Puf2 + " * 2);",
+		"}",
 		"ca12na > button {",
 		"\tflex: 0 0 auto;",
 		"\torder: 1;",
@@ -415,6 +420,7 @@ function kf2CssSozanu(): string[] {
 		".cakaxa > * {",
 		"\tflex-shrink: 0;",
 		"}",
+		...kf2RaqaQaqun2Css(),
 		".sozanu {",
 		"\tflex-wrap: nowrap;",
 		"\tscale: 0;",
@@ -422,7 +428,6 @@ function kf2CssSozanu(): string[] {
 		"\tvisibility: hidden;",
 		"\tpointer-events: none;",
 		"\tbox-sizing: border-box;",
-		...kf2SozanuQaqun2(),
 		"\tmax-width: calc(100% - var(--sozanu_ctama) - var(--sozanu_ptama));",
 		"\tmax-height: calc(100% - var(--sozanu_soza) - var(--sozanu_psaz));",
 		"\toverflow: auto;",
@@ -436,16 +441,6 @@ function kf2CssSozanu(): string[] {
 		"\tinset-inline-start: " + qaqun2Puf2 + ";",
 		"\tinset-block: " + qaqun2Puf2 + ";",
 		"\toverflow: auto;",
-		"}",
-		"@media (orientation: portrait) {",
-		"\t.sozanu {",
-		"\t\t--sozanu_psaz: calc(" + qaqun2Puf2 + " * 2 + var(--tsel2sai_psaz, 0px) + var(--caqaxak2p2Lha, 0px));",
-		"\t}",
-		"}",
-		"@media (orientation: landscape) {",
-		"\t.sozanu {",
-		"\t\t--sozanu_ctama: calc(" + qaqun2Puf2 + " * 2 + var(--tsel2sai_ctamasai, 0px) + var(--caqaxak2p2Wela, 0px));",
-		"\t}",
 		"}",
 		...kf2SozanuKanto(".soza, .rsoza", "soza", "ptama", "", "ctama"),
 		...kf2SozanuKanto(".psaz, .rpsaz", "", "ptama", "psaz", "ctama"),
@@ -472,14 +467,24 @@ function kf2CssSozanu(): string[] {
 		".er2ha > ksaka button {",
 		"\tmin-inline-size: 56px;",
 		"}",
-		".er2ha > :not(ksaka) {",
+		".er2ha > :not(ksaka, .cakaxa) {",
 		"\tflex: 1 1 0;",
 		"\tmin-block-size: 0;",
 		"\tinline-size: auto;",
 		"\tbox-sizing: border-box;",
 		"\toverflow: auto;",
 		"}",
-		"html[data-c2w2q=\"horizontal-bt\"] :is(thala:not(.sax2zN2tanu), .flak, .c2h2flak) {",
+		":is(.er2ha, maxema) > .cakaxa {",
+		"\tflex: none;",
+		"}",
+		".er2ha > ariiba {",
+		"\tgrid-auto-rows: minmax(0, 1fr);",
+		"}",
+		".er2ha > ariiba > * {",
+		"\tmin-block-size: 0;",
+		"\toverflow: auto;",
+		"}",
+		"html[data-c2w2q=\"horizontal-bt\"] :is(thala:not(.thalaLaqazi), .flak, .c2h2flak) {",
 		"\tflex-direction: column-reverse;",
 		"}",
 		"[data-siraq] {",
@@ -584,6 +589,20 @@ function kf2CssKp6te(): string[] {
 		"}",
 		".kp6teThala.sukf2qu_thala {",
 		"\tborder-color: " + tanek + ";",
+		"}",
+		".kp6teThala.nece3e {",
+		"\tcursor: default;",
+		"}",
+		".kp6teThala > canvas {",
+		"\tinline-size: 100%;",
+		"\tblock-size: auto;",
+		"\tbackground-color: " + tanekC2c2he + ";",
+		"}",
+		".kp6teThala .lac2 {",
+		"\tdisplay: -webkit-box;",
+		"\t-webkit-box-orient: vertical;",
+		"\t-webkit-line-clamp: 4;",
+		"\toverflow: hidden;",
 		"}",
 		".kp6teThala > .vn:empty, .kp6teThala > ciihii:empty {",
 		"\tdisplay: none;",
@@ -761,29 +780,21 @@ function kf2CssCat2ba(): string[] {
 		"\tcolor: " + kefSost2 + ";",
 		"\tpointer-events: none;",
 		"}",
+		"[data-weh2] {",
+		"\tbackground: attr(data-weh2 type(<color>));",
+		"}",
+		".kek:empty {",
+		"\tbox-sizing: border-box;",
+		"\tinline-size: calc(" + qaqun2Sost2 + " * 2);",
+		"\tblock-size: calc(" + qaqun2Sost2 + " * 2);",
+		"\tpadding: 0;",
+		"\tborder: " + sakpo + ";",
+		"\talign-self: center;",
+		"}",
 		".kek {",
 		"\tdisplay: inline-block;",
 		"\tpadding: " + qaqun2 + ";",
 		"\tborder-radius: " + iitbe + ";",
-		"}",
-		"thala.thalaLaqazi {",
-		"\tposition: fixed;",
-		"\tz-index: 3;",
-		"\tinset-inline-start: calc(" + qaqun2Puf2 + " + var(--tsel2sai_ctamasai));",
-		"\tinset-block-end: calc(" + qaqun2Puf2 + " + var(--tsel2sai_psaz));",
-		"\tinline-size: min(304px, calc(100% - 92px));",
-		"\tmax-block-size: 44%;",
-		"\toverflow-y: auto;",
-		"\tpadding: " + qaqun2Puf2 + ";",
-		"\ttransform: translateY(24px);",
-		"\topacity: 0;",
-		"\tpointer-events: none;",
-		"\ttransition: transform " + pse12Puf2 + " ease, opacity " + pse12Puf2 + " ease;",
-		"}",
-		"thala.thalaLaqazi.laqazi {",
-		"\ttransform: none;",
-		"\topacity: 1;",
-		"\tpointer-events: auto;",
 		"}",
 		"input, select, textarea {",
 		"\tfont-size: inherit;",
@@ -881,6 +892,7 @@ function kf2CssCat2ba(): string[] {
 		...kf2Vem2Css("to bottom", [ "vertical-rl", "vertical-lr", "sideways-rl" ].map((c2w2q) => "html:not([dir=\"rtl\"])[data-c2w2q=\"" + c2w2q + "\"]").concat("html[dir=\"rtl\"][data-c2w2q=\"sideways-lr\"]")),
 		...kf2Vem2Css("to top", [ "vertical-rl", "vertical-lr", "sideways-rl" ].map((c2w2q) => "html[dir=\"rtl\"][data-c2w2q=\"" + c2w2q + "\"]").concat("html:not([dir=\"rtl\"])[data-c2w2q=\"sideways-lr\"]", "html:not([data-c2w2q]) .cepufal")),
 		...kf2Vem2Css("to right", [ "html:not([dir=\"rtl\"]) .tapufal" ]),
+		...kf2Vem2Css("to bottom", [ "html[lang=\"ja\"] body.tapufal" ]),
 		"input[type=\"range\"]::-webkit-slider-runnable-track {",
 		"\tblock-size: " + qaqun2Puf2 + ";",
 		"\tborder-radius: " + c2q + ";",
@@ -1088,7 +1100,7 @@ function kf2CssNiitanu(): string[] {
 		"\t\tright: calc(" + qaqun2Puf2 + " + var(--tsel2sai_ptamasai));",
 		"\t\tflex-direction: row;",
 		"\t}",
-		"\thtml:not([data-c2w2q^=\"horizontal\"], :has(#sax2zKuba)) #caqaxak2p2 > :has(.cepufalxez) {",
+		"\thtml:not([data-c2w2q^=\"horizontal\"], :has(:is(#sax2zKuba, cak2p2kuba))) #caqaxak2p2 > :has(.cepufalxez) {",
 		"\t\tmax-inline-size: calc(" + KEF_PAL6.niitanu + "px * " + K61E_SIIHABA.kutsuqS2yot2ba + " * 2 + " + qaqun2Sost2 + " * 2);",
 		"\t\tpadding-block: calc(" + kf2Hac0zaniK2fe("qaqun2_x2x2q") + " / 2);",
 		"\t}",
@@ -1220,7 +1232,7 @@ function kf2T2l2Css(): string {
 	for ( const hac0zani of ch2niHac0zani ) {
 		if ( !hac0zani.saxeHac0zani ) kf2Ch2niS2bana(kf2Hac0zaniS2bana(hac0zani).s2bana, "hunani", hac0zani.weh2);
 	}
-	kf2Ch2niS2bana([ "#sax2zQam2", "#sax2zCac2w2q" ], "hunani", "tanek_sost2");
+	kf2Ch2niS2bana([ "#sax2zQam2", "cac2w2q" ], "hunani", "tanek_sost2");
 	for ( const hac0zani of ch2niHac0zani ) {
 		if ( hac0zani.weh2Saxeni && !hac0zani.saxeHac0zani ) kf2Ch2niS2bana(kf2Hac0zaniS2bana(hac0zani).saxeni, "saxeni", hac0zani.weh2Saxeni);
 	}
@@ -1286,269 +1298,8 @@ function kf2CssK2f(): string {
 		"\tflex: 1 1 0;",
 		"\tmin-inline-size: 0;",
 		"}",
-		`#sax2zKuba {
-	position: fixed;
-	inset: var(--tsel2sai_soza, 0px) var(--tsel2sai_ptamasai, 0px) var(--tsel2sai_psaz, 0px) var(--tsel2sai_ctamasai, 0px);
-	overflow: hidden;
-	background-color: var(--t2l2_geles);
-	writing-mode: horizontal-tb;
-	user-select: none;
-}
-@media (orientation: portrait) {
-	#sax2zKuba {
-		inset-block-end: calc(var(--qaqun2_puf2) * 2 + var(--caqaxak2p2Lha, 0px) + var(--tsel2sai_psaz, 0px));
-	}
-}
-@media (orientation: landscape) {
-	#sax2zKuba {
-		inset-inline-start: calc(var(--qaqun2_puf2) * 2 + var(--caqaxak2p2Wela, 0px) + var(--tsel2sai_ctamasai, 0px));
-	}
-}
-#sax2zQaxem2 {
-	position: absolute;
-	inset: 0;
-	overflow: hidden;
-}
-#sax2zQahuna {
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	box-shadow: inset 0 0 calc(var(--qaqun2_puf2) * 16) var(--netanek);
-}
-#sax2zKek {
-	position: absolute;
-	inline-size: calc(var(--qaqun2_sost2) * 2);
-	block-size: calc(var(--qaqun2_sost2) * 2);
-	background-color: var(--kp6te_sweweh2);
-	border: var(--catu5ek_xaqa);
-	border-radius: var(--qaqun2_m2m2);
-	transform: rotate(45deg);
-	pointer-events: none;
-}
-#sax2zQam2 {
-	position: absolute;
-	inline-size: calc(var(--qaqun2_puf2) * 4);
-	block-size: calc(var(--qaqun2_puf2) * 4);
-	background-color: var(--tanek_sost2);
-	border: var(--catu5ek_p2sa);
-	border-radius: var(--iitbe);
-	pointer-events: none;
-}
-#sax2zQam2.xcanata {
-	background-color: var(--tanek_3ohe);
-	border-color: var(--kp6te_sweweh2);
-}
-#sax2zCan2k {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	opacity: ${CAN2K.w2d2};
-	pointer-events: none;
-}
-#sax2zCan2k::before, #sax2zCan2k::after {
-	content: "";
-	position: absolute;
-	background: var(--kp6te_sweweh2);
-	border-radius: ${CAN2K.iitbe}px;
-}
-#sax2zCan2k::before {
-	width: ${CAN2K.wak}px;
-	height: ${CAN2K.l6da}px;
-	top: -${CAN2K.iitbe}px;
-	left: calc((var(--qaqun2_sost2) + ${CAN2K.wak}px) / -2);
-	box-shadow: var(--qaqun2_sost2) 0 0 var(--kp6te_sweweh2);
-}
-#sax2zCan2k::after {
-	width: ${CAN2K.l6da}px;
-	height: ${CAN2K.wak}px;
-	top: calc((var(--qaqun2_sost2) + ${CAN2K.wak}px) / -2);
-	left: -${CAN2K.iitbe}px;
-	box-shadow: 0 var(--qaqun2_sost2) 0 var(--kp6te_sweweh2);
-}
-#sax2zCac2w2q {
-	position: absolute;
-	z-index: 3;
-	inline-size: calc(var(--qaqun2_puf2) * ${CA12NA_KANTO_PAL6} + var(--qaqun2_x2x2q));
-	block-size: calc(var(--qaqun2_puf2) * ${CA12NA_KANTO_PAL6} + var(--qaqun2_x2x2q));
-	display: grid;
-	place-items: center;
-	overflow: hidden;
-	background-color: var(--tanek_sost2);
-	border: var(--catu5ek_xaqa);
-	border-radius: var(--iitbe);
-	cursor: pointer;
-	touch-action: manipulation;
-}
-#sax2zCac2w2q span {
-	color: var(--kp6te_sweweh2);
-	-webkit-text-stroke: 2px var(--t2l2_geles);
-	paint-order: stroke fill;
-	text-shadow: 0 0 2px var(--t2l2_geles);
-}
-.sax2zKamaPe, #sax2zCa12naHate button, #sax2zN2tanuHate button {
-	min-block-size: 0;
-}
-.sax2zKamaPe {
-	position: absolute;
-	z-index: 5;
-	inline-size: calc(var(--qaqun2_puf2) * ${CA12NA_KANTO_PAL6} + var(--qaqun2_m2m2));
-	block-size: calc(var(--qaqun2_puf2) * ${CA12NA_KANTO_PAL6} + var(--qaqun2_m2m2));
-	display: flex;
-	flex-wrap: wrap;
-	place-content: center;
-	gap: 0 calc(var(--qaqun2_m2m2) / 2);
-	overflow: hidden;
-	box-sizing: border-box;
-	padding: 2px;
-	background-color: var(--tanek_sost2);
-	border: var(--catu5ek_xaqa);
-	border-radius: var(--iitbe);
-	color: var(--kp6te_sweweh2);
-	font-size: calc(var(--qaqun2_m2m2) * 2);
-	line-height: 1.2;
-	text-align: center;
-	white-space: normal;
-	overflow-wrap: anywhere;
-	cursor: pointer;
-}
-kamakuba {
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	display: block;
-}
-#sax2zRaqa {
-	position: absolute;
-	display: grid;
-	place-items: end center;
-	pointer-events: auto;
-	touch-action: none;
-}
-#sax2zRaqa thala {
-	position: relative;
-	inline-size: calc(var(--qaqun2_puf2) * 8);
-	block-size: calc(var(--qaqun2_puf2) * 8);
-	border: var(--catu5ek_xaqa);
-	padding: 0;
-}
-#sax2zTik {
-	position: absolute;
-	inset: 0;
-	margin: auto;
-	inline-size: calc(var(--qaqun2_puf2) * 2 + var(--qaqun2_sost2));
-	block-size: calc(var(--qaqun2_puf2) * 2 + var(--qaqun2_sost2));
-	border-radius: var(--iitbe);
-	background-color: var(--tanek_sost2);
-	border: var(--catu5ek_xaqa);
-	pointer-events: none;
-}
-#sax2zRaqa thala.sahax #sax2zTik {
-	background-color: var(--tanek_3ohe);
-}
-#sax2zCa12naHate {
-	position: absolute;
-	display: flex;
-	flex-direction: column;
-	gap: var(--qaqun2_x2x2q);
-	pointer-events: none;
-}
-#sax2zCa12naHate button {
-	inline-size: calc(var(--qaqun2_puf2) * ${CA12NA_KANTO_PAL6} + var(--qaqun2_m2m2));
-	block-size: calc(var(--qaqun2_puf2) * ${CA12NA_KANTO_PAL6} + var(--qaqun2_m2m2));
-	pointer-events: auto;
-}
-#sax2zCa12naKama {
-	opacity: 0;
-	pointer-events: none;
-	transition: opacity var(--pse12_sost2) ease;
-}
-#sax2zCa12naKama.laqazi {
-	opacity: 1;
-	pointer-events: auto;
-}
-#sax2zX2pa {
-	position: absolute;
-	z-index: 3;
-	display: block;
-	box-sizing: border-box;
-	border: var(--catu5ek_xaqa);
-	translate: -50% 0;
-	scale: 0;
-	padding: var(--qaqun2_x2x2q) var(--qaqun2_puf2);
-	border-radius: var(--iitbe);
-	opacity: 0;
-	pointer-events: none;
-	transition: scale var(--pse12_sost2) ease, opacity var(--pse12_sost2) ease;
-	cursor: pointer;
-	white-space: normal;
-	overflow-wrap: anywhere;
-	inline-size: max-content;
-	max-inline-size: calc(100% - var(--qaqun2_puf2) * 4);
-	text-align: center;
-}
-#sax2zX2pa.laqazi {
-	scale: 1;
-	opacity: 1;
-	pointer-events: auto;
-}
-html[data-c2w2q="vertical-rl"] #sax2zX2pa {
-	writing-mode: vertical-rl;
-}
-html[data-c2w2q="vertical-lr"] #sax2zX2pa {
-	writing-mode: vertical-lr;
-}
-html[data-c2w2q="sideways-rl"] #sax2zX2pa {
-	writing-mode: sideways-rl;
-}
-html[data-c2w2q="sideways-lr"] #sax2zX2pa {
-	writing-mode: sideways-lr;
-}
-html[data-c2w2q="vertical-rl"] #sax2zX2pa,
-html[data-c2w2q="vertical-lr"] #sax2zX2pa,
-html[data-c2w2q="sideways-rl"] #sax2zX2pa,
-html[data-c2w2q="sideways-lr"] #sax2zX2pa {
-	max-inline-size: calc(var(--qaqun2_puf2) * 8);
-	max-block-size: calc(100% - var(--qaqun2_puf2) * 4);
-}
-.sax2zN2tanu {
-	position: absolute;
-	z-index: 9;
-	inline-size: min(304px, 44%);
-	scale: 0;
-	opacity: 0;
-	pointer-events: none;
-	transition: scale var(--pse12_sost2) ease, opacity var(--pse12_sost2) ease;
-}
-.sax2zN2tanu.laqazi {
-	scale: 1;
-	opacity: 1;
-	pointer-events: auto;
-}
-.sax2zN2tanu > ksaka {
-	background: none;
-	border: none;
-	padding: 0;
-	-webkit-backdrop-filter: none;
-	backdrop-filter: none;
-}
-#sax2zN2tanuSoza {
-	translate: -50% 0;
-}
-#sax2zN2tanuSaxe, #sax2zN2tanu3akak {
-	translate: 0 -50%;
-}
-#sax2zN2tanuHate {
-	position: absolute;
-	z-index: 8;
-	display: flex;
-	flex-direction: column;
-	gap: var(--qaqun2_x2x2q);
-}
-#sax2zN2tanuHate button {
-	inline-size: calc(var(--qaqun2_puf2) * 2);
-	block-size: calc(var(--qaqun2_puf2) * 2);
-	padding: 0;
-}`,
+		...kf2CssQaxem2(),
+		...kf2CssVulapaqai(),
 	];
 	return hac0zaniCsara.join("\n");
 }
