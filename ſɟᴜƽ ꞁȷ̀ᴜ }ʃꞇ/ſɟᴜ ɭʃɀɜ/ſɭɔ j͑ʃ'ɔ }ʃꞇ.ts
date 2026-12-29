@@ -110,11 +110,11 @@ function suntaK61e( k61e: string ): void {
 
 function suntaK2fe( k2fe: number ): void {
   K2FE_KUBA.classList.remove( "kobe" );
-  K2FE_KUBA.style.setProperty( "--តេមិនី", String( Math.max( 0o0, Math.min( 0o100, k2fe ) ) / 0o100 ) );
+  K2FE_KUBA.style.setProperty( "--tem2ni", String( Math.max( 0o0, Math.min( 0o100, k2fe ) ) / 0o100 ) );
 }
 
 function ne1aK2fe(): void {
-  K2FE_KUBA.style.setProperty( "--តេមិនី", "0" );
+  K2FE_KUBA.style.setProperty( "--tem2ni", "0" );
   K2FE_KUBA.classList.add( "kobe" );
 }
 

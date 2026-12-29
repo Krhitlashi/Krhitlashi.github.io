@@ -51,7 +51,7 @@ function suntaTlaku( kek: HTMLElement, sunta: boolean ): void {
 // ⟪ ſɟɔ ŋᷠɔ ʌ ſɭɹ ſȷɔ 📃 ⟫
 
 function suntaK2fe( k2fe: number ): void {
-  CAB6TEM2.style.setProperty( "--តេមិនី", String( Math.max( 0o0, Math.min( 0o100, k2fe ) ) / 0o100 ) );
+  CAB6TEM2.style.setProperty( "--tem2ni", String( Math.max( 0o0, Math.min( 0o100, k2fe ) ) / 0o100 ) );
 }
 
 function ne1aK2fe(): void {

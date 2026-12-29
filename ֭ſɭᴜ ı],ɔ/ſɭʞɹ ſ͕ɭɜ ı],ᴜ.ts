@@ -2,16 +2,19 @@
 
 import { b6tem2Qaqun2Pal6, b6tem2Skexa } from "./ſɭʞɹ j͑ʃƽɔ ı],ᴜ.ts";
 
-export interface HaxeQo {
+export interface Hac0zani {
 	readonly ksakaLa3os: string;
+	readonly saxeHac0zani?: string;
 	readonly weh2: string;
 	readonly weh2Saxeni?: string;
 	readonly weh2C2x?: string;
 	readonly kefWeh2?: string;
+	readonly kefWeh2C2x?: string;
 	readonly kefSost2Weh2?: string;
 	readonly catu5ek: string;
-	readonly ka5ik: string;
-	readonly ka5ikC2x?: string;
+	readonly catu5ekC2x?: string;
+	readonly iitbe: string;
+	readonly iitbeC2x?: string;
 	readonly qaqun2SakSaxeni: string;
 	readonly qaqun2SakTlakak: string;
 	readonly qaqun2S2banaSaxeni: string;
@@ -21,8 +24,8 @@ export interface HaxeQo {
 	readonly pal6S2bana?: string;
 	readonly pal6M2m2Sak?: string;
 	readonly pal6M2m2S2bana?: string;
-	readonly maha?: string;
-	readonly ks2bu?: string;
+	readonly ch2ni?: string;
+	readonly ch2niWeh2?: string;
 	readonly s2bana?: readonly string[];
 	readonly saxeni?: readonly string[];
 	readonly c2x?: readonly string[];
@@ -31,16 +34,18 @@ export interface HaxeQo {
 	readonly css?: readonly string[];
 }
 
-export const HAXE_QO_SKEKIILNA_CA1ARA = [
+export const HAC0ZANI_SKEKIILNA_CSARA = [
 	"ksakaLa3os",
 	"weh2",
 	"weh2Saxeni",
 	"weh2C2x",
 	"kefWeh2",
+	"kefWeh2C2x",
 	"kefSost2Weh2",
 	"catu5ek",
-	"ka5ik",
-	"ka5ikC2x",
+	"catu5ekC2x",
+	"iitbe",
+	"iitbeC2x",
 	"qaqun2SakSaxeni",
 	"qaqun2SakTlakak",
 	"qaqun2S2banaSaxeni",
@@ -50,25 +55,25 @@ export const HAXE_QO_SKEKIILNA_CA1ARA = [
 	"pal6S2bana",
 	"pal6M2m2Sak",
 	"pal6M2m2S2bana",
-	"maha",
-	"ks2bu",
+	"ch2ni",
+	"ch2niWeh2",
 	"kanto",
 	"sefak",
-] as const satisfies ReadonlyArray<keyof HaxeQo>;
+] as const satisfies ReadonlyArray<keyof Hac0zani>;
 
-export type HaxeQoSkekiilnaKek = ( typeof HAXE_QO_SKEKIILNA_CA1ARA )[number];
+export type Hac0zaniSkekiilna = ( typeof HAC0ZANI_SKEKIILNA_CSARA )[number];
 
-export const HAXE_MAHA_S2YOT2BA = 1.125;
+export const CH2NI_S2YOT2BA = 1.125;
 
-export const HAXE_CAN2K = {
+export const CAN2K = {
 	w2d2: 0.4375,
 	wak: 7,
 	l6da: 2,
 	pet: 2,
-	ka5ik: 1,
+	iitbe: 1,
 } as const;
 
-export const HAXE_KEF_PAL6 = {
+export const KEF_PAL6 = {
 	ksaka: 0o60,
 	kp6te: 0o50,
 	ksakap2sa: 0o36,
@@ -77,23 +82,24 @@ export const HAXE_KEF_PAL6 = {
 	niitanu: 0o14,
 } as const;
 
-export const HAXE_K2F_S2YOT2BA = {
+export const K2F_S2YOT2BA = {
 	ca12na: 0.96875,
 	flak: 0.9375,
 	saxe: 0.875,
 	vem2: 1.25,
 } as const;
 
-export const HAXE_K2F_KA5IK = [ 0.25, 0.1, 0.25, 1 ] as const;
+export const K2F_FKABE = [ 0.25, 0.1, 0.25, 1 ] as const;
 
-export const HAXE_K61E_QO = {
+export const K61E_SIIHABA = {
 	pal6S2yot2ba: 1.55,
 	pal6Qaqun2S2yot2ba: 0.25,
 	pal6Rawa: 3,
 	laqazSefini: 0o320,
 	laqazL6da: 320,
 	laqazQaqun2: 12,
-	ka5ikKanaq: 0.01,
+	pse12Qun2: 0.01,
+	catu5ekPal6: 0o3 / 0o2,
 	kutsuqS2yot2ba: 1.75,
 	kutsuqXez: 1.25,
 	kutsuqRawa: 2,
@@ -104,38 +110,39 @@ export const HAXE_K61E_QO = {
 	hagaKekT2xa: 0.5625,
 } as const;
 
-export const HAXE_QO_SOZANU_KANTO_WAK = 3;
-export const HAXE_QO_SOZANU_WELA_KEK = 32;
+export const CA12NA_KANTO_PAL6 = 3;
+export const SOZANU_WELA_KEK = 32;
+export const ARIIBA_M2M2 = 0o460;
 
-export const HAXE_SIRAQ_KANTO = {
+export const SIRAQ_KANTO = {
 	m2m2: 0o2,
 	puf2: 0o4,
 	kef: 0o14,
 	qaqun2: 0o4,
 } as const;
 
-export const HAXE_KEF_HAGA_CA1ARA: ReadonlyArray<string> = [
+export const KEF_HAGA_CSARA: ReadonlyArray<string> = [
 	"j͑ʃꞇȝ ɭʃᴜ }ʃɔƽ ꞁȷ̀ᴜꞇ",
 	"j͑ʃꞇȝ",
 	"ı],ᴜ }ʃᴜ",
 	"ʃɹ ı],ɔ ꞁȷ̀ɔ ꞁȷ̀ɹ ſɭˬꞇᴜ",
 ];
 
-export const HAXE_KEF_HAGA_TAPU =
+export const KEF_HAGA_TAPU =
 	"system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif, \"j͑ʃꞇȝ\", \"ı],ᴜ }ʃᴜ\"";
 
-export const HAXE_CA12NA_S2BANA = [ "button", "a", "ca12na" ] as const;
+export const CA12NA_S2BANA = [ "button", "a", "ca12na" ] as const;
 
-export const HAXE_CAT2BA_S2BANA = [
+export const CAT2BA_S2BANA = [
 	"cat2ba[contenteditable=\"plaintext-only\"]",
 	"input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"file\"]):not([type=\"range\"]):not([type=\"color\"])",
 	"textarea",
 	"p[contenteditable=\"plaintext-only\"]",
 ] as const;
 
-export type HaxeQoPal6Kek = "pal6Sak" | "pal6S2bana" | "pal6M2m2Sak" | "pal6M2m2S2bana";
+export type Hac0zaniPal6Kek = "pal6Sak" | "pal6S2bana" | "pal6M2m2Sak" | "pal6M2m2S2bana";
 
-function kf2HaxeQaqun2Qo(qaqun2Sak: string, qaqun2S2bana: string = qaqun2Sak): Pick<HaxeQo, "qaqun2SakSaxeni" | "qaqun2SakTlakak" | "qaqun2S2banaSaxeni" | "qaqun2S2banaTlakak"> {
+function kf2Qaqun2Siihaba(qaqun2Sak: string, qaqun2S2bana: string = qaqun2Sak): Pick<Hac0zani, "qaqun2SakSaxeni" | "qaqun2SakTlakak" | "qaqun2S2banaSaxeni" | "qaqun2S2banaTlakak"> {
 	return {
 		qaqun2SakSaxeni: qaqun2Sak,
 		qaqun2SakTlakak: qaqun2Sak,
@@ -144,101 +151,120 @@ function kf2HaxeQaqun2Qo(qaqun2Sak: string, qaqun2S2bana: string = qaqun2Sak): P
 	};
 }
 
-const HAXE_THALA_KUBA_QO = {
+const THALA_KUBA_HAC0ZANI = {
 	weh2: "tanek_c2c2he",
-	kefWeh2: "kef_geles",
-	catu5ek: "catu5ek_1",
-	ka5ik: "ka5ik",
+	kefWeh2: "kp6te_sweweh2",
+	catu5ek: "catu5ek_xaqa",
+	iitbe: "iitbe",
 } as const;
 
-const HAXE_X2X2Q_SAK_QO = kf2HaxeQaqun2Qo("qaqun2_x2x2q");
+const X2X2Q_SAK_HAC0ZANI = kf2Qaqun2Siihaba("qaqun2_x2x2q");
 
-const HAXE_X2X2Q_QO = {
-	...HAXE_X2X2Q_SAK_QO,
+const X2X2Q_HAC0ZANI = {
+	...X2X2Q_SAK_HAC0ZANI,
 	qaqun2: "qaqun2_x2x2q",
 } as const;
 
-const HAXE_M2M2_QO = {
-	...kf2HaxeQaqun2Qo("qaqun2_m2m2"),
+const M2M2_HAC0ZANI = {
+	...kf2Qaqun2Siihaba("qaqun2_m2m2"),
 	kanto: "row",
 	sefak: "center",
 } as const;
 
-const HAXE_THALA_WEH2_QO = {
-	...HAXE_THALA_KUBA_QO,
-	...kf2HaxeQaqun2Qo("qaqun2_sost2"),
+const THALA_WEH2_HAC0ZANI = {
+	...THALA_KUBA_HAC0ZANI,
+	...kf2Qaqun2Siihaba("qaqun2_sost2"),
 	qaqun2: "qaqun2_x2x2q",
 	kanto: "column",
 	sefak: "stretch",
 } as const;
 
-const HAXE_CA12NA_WEH2_QO = {
+const CA12NA_WEH2_HAC0ZANI = {
 	weh2: "tanek_sost2",
 	weh2Saxeni: "tanek_3ohe",
 	weh2C2x: "tanek_3ohe",
-	kefWeh2: "kef_geles",
-	catu5ek: "catu5ek_1",
-	ka5ik: "ka5ik",
-	ka5ikC2x: "c2q",
-	...kf2HaxeQaqun2Qo("qaqun2_sost2"),
+	kefWeh2: "kp6te_sweweh2",
+	catu5ek: "catu5ek_xaqa",
+	iitbe: "iitbe",
+	iitbeC2x: "iitbe_c2q",
+	...kf2Qaqun2Siihaba("qaqun2_sost2"),
 	qaqun2: "qaqun2_x2x2q",
 	kanto: "row",
 	sefak: "center",
 } as const;
 
-function kf2HaxeCa12naS2bana(s2bana: string, thaweni: string): string {
-	return s2bana + thaweni + ( s2bana === "ca12na" ? ":not(:has(> button" + thaweni + "))" : "" );
+function kf2Ca12naS2bana(s2bana: string, thaweni: string): string {
+	return s2bana + thaweni + ( s2bana.startsWith("ca12na") ? ":not(:has(> button" + thaweni + "))" : "" );
 }
 
-export function kf2HaxeFlakKefKekWeh2(haxeSaxeni: boolean): string {
-	return haxeSaxeni ? "tanek_3ohe" : "tanek_sost2";
+export function kf2Ca12naC2xKek(kek: string = ""): string[] {
+	return CA12NA_S2BANA.map((s2bana) => kf2Ca12naS2bana(s2bana + kek, ":active"));
 }
 
-export function kf2HaxeFlakKefKekPal6(): number {
+function kf2Ca12naC2x(kek: string): string[] {
+	return [ ...kf2Ca12naC2xKek(kek), ...CA12NA_S2BANA.map((s2bana) => s2bana + kek + "[aria-pressed=\"true\"]") ];
+}
+
+export function kf2FlakKefKekWeh2(saxeni: boolean): string {
+	return saxeni ? "tanek_3ohe" : "tanek_sost2";
+}
+
+export function kf2FlakKefKekPal6(): number {
 	return b6tem2Qaqun2Pal6("qaqun2_m2m2") / 0o2;
 }
 
-export function kf2HaxeFlakQaqun2(): number {
+export function kf2FlakQaqun2(): number {
 	return b6tem2Qaqun2Pal6("qaqun2_x2x2q");
 }
 
-export function kf2HaxeFlakKefKekQaqun2(): number {
+export function kf2FlakKefKekQaqun2(): number {
 	return b6tem2Qaqun2Pal6("qaqun2_sost2");
 }
 
-export const HAXE_QO_CA1ARA: ReadonlyArray<HaxeQo> = [
+export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 	{
 		ksakaLa3os: "thala",
-		...HAXE_THALA_WEH2_QO,
+		...THALA_WEH2_HAC0ZANI,
 	},
 	{
-		ksakaLa3os: "sukf2quthala",
-		...HAXE_THALA_WEH2_QO,
+		ksakaLa3os: "sukf2qu_thala",
+		...THALA_WEH2_HAC0ZANI,
 		weh2: "tanek_3ohe",
-		ka5ik: "sukf2quthala",
-		s2bana: [ ".sukf2quthala" ],
+		iitbe: "sukf2qu_thala",
+		s2bana: [ ".sukf2qu_thala" ],
 	},
 	{
 		ksakaLa3os: "ca12na",
-		...HAXE_CA12NA_WEH2_QO,
-		s2bana: HAXE_CA12NA_S2BANA,
-		saxeni: HAXE_CA12NA_S2BANA.map((s2bana) => kf2HaxeCa12naS2bana(s2bana, ":hover")),
-		c2x: HAXE_CA12NA_S2BANA.map((s2bana) => kf2HaxeCa12naS2bana(s2bana, ":active")),
+		...CA12NA_WEH2_HAC0ZANI,
+		s2bana: CA12NA_S2BANA,
+		saxeni: CA12NA_S2BANA.map((s2bana) => kf2Ca12naS2bana(s2bana, ":hover")),
+		c2x: [ ...kf2Ca12naC2x(""), "button[aria-selected=\"true\"]" ],
 		pal6M2m2S2bana: "56px",
 		css: [ "box-sizing: border-box;" ],
+	},
+	{
+		ksakaLa3os: "ca12naNetanek",
+		saxeHac0zani: "ca12na",
+		...CA12NA_WEH2_HAC0ZANI,
+		weh2C2x: "kp6te_sweweh2",
+		kefWeh2C2x: "t2l2_geles",
+		catu5ekC2x: "catu5ek_netanek",
+		s2bana: CA12NA_S2BANA.map((s2bana) => s2bana + ".netanek"),
+		c2x: kf2Ca12naC2x(".netanek"),
+		pal6M2m2S2bana: "56px",
 	},
 	{
 		ksakaLa3os: "cat2ba",
 		weh2: "tanek_sost2",
 		weh2Saxeni: "tanek_3ohe",
 		weh2C2x: "tanek_3ohe",
-		kefWeh2: "kef_geles",
-		kefSost2Weh2: "kef_sost2",
-		catu5ek: "catu5ek_1",
-		ka5ik: "ka5ik",
-		...kf2HaxeQaqun2Qo("qaqun2_puf2"),
+		kefWeh2: "kp6te_sweweh2",
+		kefSost2Weh2: "kp6te_sost2",
+		catu5ek: "catu5ek_xaqa",
+		iitbe: "iitbe",
+		...kf2Qaqun2Siihaba("qaqun2_puf2"),
 		qaqun2: "qaqun2_x2x2q",
-		s2bana: HAXE_CAT2BA_S2BANA,
+		s2bana: CAT2BA_S2BANA,
 		c2x: [],
 		kanto: "row",
 		sefak: "center",
@@ -246,17 +272,17 @@ export const HAXE_QO_CA1ARA: ReadonlyArray<HaxeQo> = [
 	},
 	{
 		ksakaLa3os: "ksaka",
-		...HAXE_THALA_KUBA_QO,
-		ka5ik: "c2q",
-		...kf2HaxeQaqun2Qo("qaqun2_puf2", "qaqun2_x2x2q"),
+		...THALA_KUBA_HAC0ZANI,
+		iitbe: "iitbe_c2q",
+		...kf2Qaqun2Siihaba("qaqun2_puf2", "qaqun2_x2x2q"),
 		qaqun2: "qaqun2_x2x2q",
 		kanto: "row",
 		sefak: "center",
 	},
 	{
 		ksakaLa3os: "ksakaKek",
-		...HAXE_CA12NA_WEH2_QO,
-		...HAXE_X2X2Q_QO,
+		...CA12NA_WEH2_HAC0ZANI,
+		...X2X2Q_HAC0ZANI,
 		s2bana: [ "ksaka button" ],
 		saxeni: [],
 		c2x: [],
@@ -264,50 +290,50 @@ export const HAXE_QO_CA1ARA: ReadonlyArray<HaxeQo> = [
 	},
 	{
 		ksakaLa3os: "sak",
-		...kf2HaxeQaqun2Qo(""),
-		weh2: "kef_sost2",
-		catu5ek: "catu5ek_1",
-		ka5ik: "c2q",
+		...kf2Qaqun2Siihaba(""),
+		weh2: "kp6te_sost2",
+		catu5ek: "catu5ek_w2d2",
+		iitbe: "iitbe_c2q",
 		pal6Sak: "32px",
 		pal6S2bana: "4px",
 	},
 	{
 		ksakaLa3os: "flak",
-		...HAXE_THALA_KUBA_QO,
-		...HAXE_X2X2Q_QO,
+		...THALA_KUBA_HAC0ZANI,
+		...X2X2Q_HAC0ZANI,
 		s2bana: [ ".flak" ],
 		kanto: "column",
 		sefak: "stretch",
 	},
 	{
 		ksakaLa3os: "sozanu",
-		...HAXE_THALA_KUBA_QO,
-		...HAXE_X2X2Q_QO,
-		maha: "maha",
+		...THALA_KUBA_HAC0ZANI,
+		...X2X2Q_HAC0ZANI,
+		ch2ni: "ch2ni",
 		s2bana: [ ".sozanu" ],
 		kanto: "column",
 		sefak: "stretch",
 	},
 	{
 		ksakaLa3os: "cakaxa",
-		...HAXE_THALA_KUBA_QO,
-		...HAXE_X2X2Q_QO,
+		...THALA_KUBA_HAC0ZANI,
+		...X2X2Q_HAC0ZANI,
 		s2bana: [ ".cakaxa" ],
 		kanto: "row",
 		sefak: "center",
 	},
 	{
 		ksakaLa3os: "vem2",
-		...HAXE_M2M2_QO,
+		...M2M2_HAC0ZANI,
 		weh2: "tanek_sost2",
-		catu5ek: "catu5ek_1",
-		ka5ik: "c2q",
+		catu5ek: "catu5ek_xaqa",
+		iitbe: "iitbe_c2q",
 		s2bana: [ "input[type=\"range\"]" ],
 	},
 	{
 		ksakaLa3os: "sukf2qani",
-		...HAXE_THALA_KUBA_QO,
-		...HAXE_X2X2Q_SAK_QO,
+		...THALA_KUBA_HAC0ZANI,
+		...X2X2Q_SAK_HAC0ZANI,
 		weh2: "tanek_sost2",
 		s2bana: [ "select" ],
 		kanto: "row",
@@ -315,34 +341,34 @@ export const HAXE_QO_CA1ARA: ReadonlyArray<HaxeQo> = [
 	},
 	{
 		ksakaLa3os: "weh2",
-		...HAXE_M2M2_QO,
+		...M2M2_HAC0ZANI,
 		weh2: "tanek_sost2",
-		catu5ek: "catu5ek_1",
-		ka5ik: "ka5ik",
+		catu5ek: "catu5ek_xaqa",
+		iitbe: "iitbe",
 		s2bana: [ "input[type=\"color\"]" ],
 	},
 	{
 		ksakaLa3os: "cab6tem2",
-		...HAXE_M2M2_QO,
+		...M2M2_HAC0ZANI,
 		weh2: "tanek_sost2",
-		catu5ek: "catu5ek_1",
-		ka5ik: "c2q",
+		catu5ek: "catu5ek_xaqa",
+		iitbe: "iitbe_c2q",
 	},
 	{
 		ksakaLa3os: "cab6tem2Kek",
-		...HAXE_M2M2_QO,
-		weh2: "kef_geles",
-		catu5ek: "catu5ek_hunani",
-		ka5ik: "c2q",
+		...M2M2_HAC0ZANI,
+		weh2: "kp6te_sweweh2",
+		catu5ek: "catu5ek_w2d2",
+		iitbe: "iitbe_c2q",
 		s2bana: [ "cab6tem2::before" ],
 		pal6S2bana: "12px",
 	},
 	{
 		ksakaLa3os: "c2w2qkuba",
-		...kf2HaxeQaqun2Qo("qaqun2_sost2"),
+		...kf2Qaqun2Siihaba("qaqun2_sost2"),
 		weh2: "tanek_c2c2he",
-		catu5ek: "catu5ek_1",
-		ka5ik: "ka5ik",
+		catu5ek: "catu5ek_xaqa",
+		iitbe: "iitbe",
 		qaqun2: "qaqun2_x2x2q",
 		s2bana: [ ".c2w2qkuba" ],
 		kanto: "row",
@@ -350,20 +376,21 @@ export const HAXE_QO_CA1ARA: ReadonlyArray<HaxeQo> = [
 	},
 	{
 		ksakaLa3os: "thalaN2tase",
-		...HAXE_THALA_WEH2_QO,
+		...THALA_WEH2_HAC0ZANI,
 		s2bana: [ "thala.n2tase" ],
-		maha: "maha",
+		ch2ni: "ch2ni",
 	},
 ];
 
-export const HAXE_QO_KUBA_CA1ARA: ReadonlyArray<readonly [ string, string ]> = [
+export const HAC0ZANI_KUBA_CSARA: ReadonlyArray<readonly [ string, string ]> = [
 	[ "Thala", "thala" ],
-	[ "Sukf2quthala", "sukf2quthala" ],
+	[ "Sukf2quThala", "sukf2qu_thala" ],
 	[ "Ca12na", "ca12na" ],
+	[ "Ca12naNetanek", "ca12naNetanek" ],
 	[ "Cat2ba", "cat2ba" ],
 	[ "Ksaka", "ksaka" ],
 	[ "Flak", "flak" ],
-	[ "QoS2bana", "sukf2qani" ],
+	[ "Sukf2qani", "sukf2qani" ],
 	[ "Weh2", "weh2" ],
 	[ "Cab6tem2", "cab6tem2" ],
 	[ "Cab6tem2Kek", "cab6tem2Kek" ],
@@ -374,116 +401,119 @@ export const HAXE_QO_KUBA_CA1ARA: ReadonlyArray<readonly [ string, string ]> = [
 	[ "ThalaN2tase", "thalaN2tase" ],
 ];
 
-export const HAXE_QO_HAT: ReadonlyMap<string, HaxeQo> = new Map(
-	HAXE_QO_CA1ARA.map((qo) => [ qo.ksakaLa3os, qo ]),
+export const HAC0ZANI_HAT: ReadonlyMap<string, Hac0zani> = new Map(
+	HAC0ZANI_CSARA.map((hac0zani) => [ hac0zani.ksakaLa3os, hac0zani ]),
 );
 
-export function kf2HaxeQo(ksakaLa3os: string): HaxeQo {
-	const qo = HAXE_QO_HAT.get(ksakaLa3os);
-	if ( !qo ) {
-		throw new Error("Qo " + ksakaLa3os);
+export function kf2Hac0zani(ksakaLa3os: string): Hac0zani {
+	const hac0zani = HAC0ZANI_HAT.get(ksakaLa3os);
+	if ( !hac0zani ) {
+		throw new Error("Hac0zani " + ksakaLa3os);
 	}
-	return qo;
+	return hac0zani;
 }
 
-export function kf2HaxeQoPal6(qo: HaxeQo, k61e: HaxeQoPal6Kek): string {
-	const pal6 = qo[k61e];
+export function kf2Hac0zaniPal6(hac0zani: Hac0zani, k61e: Hac0zaniPal6Kek): string {
+	const pal6 = hac0zani[k61e];
 	if ( pal6 == null ) {
-		throw new Error("Qo Pal6 " + qo.ksakaLa3os + " " + k61e);
+		throw new Error("Hac0zani Pal6 " + hac0zani.ksakaLa3os + " " + k61e);
 	}
 	return pal6;
 }
 
-export function kf2HaxeQoQaqun2Ca1ara(qo: HaxeQo): ReadonlyArray<number> {
+export function kf2Hac0zaniQaqun2Csara(hac0zani: Hac0zani): ReadonlyArray<number> {
 	return [
-		b6tem2Qaqun2Pal6(qo.qaqun2SakSaxeni),
-		b6tem2Qaqun2Pal6(qo.qaqun2SakTlakak),
-		b6tem2Qaqun2Pal6(qo.qaqun2S2banaSaxeni),
-		b6tem2Qaqun2Pal6(qo.qaqun2S2banaTlakak),
+		b6tem2Qaqun2Pal6(hac0zani.qaqun2SakSaxeni),
+		b6tem2Qaqun2Pal6(hac0zani.qaqun2SakTlakak),
+		b6tem2Qaqun2Pal6(hac0zani.qaqun2S2banaSaxeni),
+		b6tem2Qaqun2Pal6(hac0zani.qaqun2S2banaTlakak),
 	];
 }
 
-export function kf2HaxeSkexaK2fe(ksakaLa3os: string): string {
+export function kf2SkexaK2fe(ksakaLa3os: string): string {
 	return "--" + b6tem2Skexa(ksakaLa3os).ksakaLa3os;
 }
 
-export function kf2HaxeQoK2fe(ksakaLa3os: string): string {
-	return "var(" + kf2HaxeSkexaK2fe(ksakaLa3os) + ")";
+export function kf2Hac0zaniK2fe(ksakaLa3os: string): string {
+	return "var(" + kf2SkexaK2fe(ksakaLa3os) + ")";
 }
 
-export function kf2HaxeQoT2l2(qo: HaxeQo): boolean {
-	return qo.ks2bu != null || qo.weh2.startsWith("tanek_");
+export function kf2Hac0zaniT2l2(hac0zani: Hac0zani): boolean {
+	return hac0zani.ch2niWeh2 != null || hac0zani.weh2.startsWith("tanek_");
 }
 
-export interface HaxeQoS2bana {
+export interface Hac0zaniS2bana {
 	readonly s2bana: string[];
 	readonly saxeni: string[];
 	readonly c2x: string[];
 }
 
-export function kf2HaxeQoS2bana(qo: HaxeQo): HaxeQoS2bana {
-	const s2bana = [ ...(qo.s2bana ?? [ qo.ksakaLa3os ]) ];
+export function kf2Hac0zaniS2bana(hac0zani: Hac0zani): Hac0zaniS2bana {
+	const s2bana = [ ...(hac0zani.s2bana ?? [ hac0zani.ksakaLa3os ]) ];
 	return {
 		s2bana,
-		saxeni: [ ...(qo.saxeni ?? s2bana.map((haxeS2bana) => haxeS2bana + ":hover")) ],
-		c2x: [ ...(qo.c2x ?? s2bana.map((haxeS2bana) => haxeS2bana + ":active")) ],
+		saxeni: [ ...(hac0zani.saxeni ?? s2bana.map((s2banaKek) => s2banaKek + ":hover")) ],
+		c2x: [ ...(hac0zani.c2x ?? s2bana.map((s2banaKek) => s2banaKek + ":active")) ],
 	};
 }
 
-function kf2HaxeQoCssSak(haxeKsaka: string, haxeHunani: string | undefined, haxeSkexa: boolean = true): string[] {
-	return haxeHunani ? [ haxeKsaka + ": " + ( haxeSkexa ? kf2HaxeQoK2fe(haxeHunani) : haxeHunani ) + ";" ] : [];
+function kf2Hac0zaniCssSak(ksaka: string, hunani: string | undefined, skexa: boolean = true): string[] {
+	return hunani ? [ ksaka + ": " + ( skexa ? kf2Hac0zaniK2fe(hunani) : hunani ) + ";" ] : [];
 }
 
-export function kf2HaxeQoCss(): string {
-	const ca1ara: string[] = [];
-	for ( const qo of HAXE_QO_CA1ARA ) {
-		if ( qo.ksakaLa3os === "thalaN2tase" ) continue;
-		const haxeS2bana = kf2HaxeQoS2bana(qo);
-		const s2bana = haxeS2bana.s2bana.join(", ");
-		const haxeSaxeniS2bana = haxeS2bana.saxeni.length > 0 ? haxeS2bana.saxeni.join(", ") : null;
-		const haxeC2xS2bana = haxeS2bana.c2x.length > 0 ? haxeS2bana.c2x.join(", ") : null;
-		const hunani = [
-			...kf2HaxeQoCssSak("background-color", qo.weh2),
-			...kf2HaxeQoCssSak("border", qo.catu5ek),
-			...kf2HaxeQoCssSak("border-radius", qo.ka5ik),
-			...kf2HaxeQoCssSak("padding-inline-start", qo.qaqun2SakSaxeni),
-			...kf2HaxeQoCssSak("padding-inline-end", qo.qaqun2SakTlakak),
-			...kf2HaxeQoCssSak("padding-block-start", qo.qaqun2S2banaSaxeni),
-			...kf2HaxeQoCssSak("padding-block-end", qo.qaqun2S2banaTlakak),
-			...kf2HaxeQoCssSak("color", qo.kefWeh2),
-			...kf2HaxeQoCssSak("gap", qo.qaqun2),
-			...kf2HaxeQoCssSak("inline-size", qo.pal6Sak, false),
-			...kf2HaxeQoCssSak("block-size", qo.pal6S2bana, false),
-			...kf2HaxeQoCssSak("min-inline-size", qo.pal6M2m2Sak, false),
-			...kf2HaxeQoCssSak("min-block-size", qo.pal6M2m2S2bana, false),
-			...kf2HaxeQoCssSak("-webkit-backdrop-filter", qo.maha),
-			...kf2HaxeQoCssSak("backdrop-filter", qo.maha),
-			...kf2HaxeQoCssSak("background-image", qo.ks2bu),
-			...kf2HaxeQoCssSak("display", qo.kanto && "flex", false),
-			...kf2HaxeQoCssSak("flex-direction", qo.kanto, false),
-			...kf2HaxeQoCssSak("align-items", qo.sefak, false),
-			...(qo.css ?? []),
+export function kf2Hac0zaniCss(): string {
+	const csara: string[] = [];
+	for ( const hac0zani of HAC0ZANI_CSARA ) {
+		if ( hac0zani.ksakaLa3os === "thalaN2tase" ) continue;
+		const s2banaKek = kf2Hac0zaniS2bana(hac0zani);
+		const s2bana = s2banaKek.s2bana.join(", ");
+		const saxeniS2bana = s2banaKek.saxeni.length > 0 ? s2banaKek.saxeni.join(", ") : null;
+		const c2xS2bana = s2banaKek.c2x.length > 0 ? s2banaKek.c2x.join(", ") : null;
+		const saxeHac0zani = hac0zani.saxeHac0zani == null ? null : kf2Hac0zani(hac0zani.saxeHac0zani);
+		const hunani = saxeHac0zani ? [] : [
+			...kf2Hac0zaniCssSak("background-color", hac0zani.weh2),
+			...kf2Hac0zaniCssSak("border", hac0zani.catu5ek),
+			...kf2Hac0zaniCssSak("border-radius", hac0zani.iitbe),
+			...kf2Hac0zaniCssSak("padding-inline-start", hac0zani.qaqun2SakSaxeni),
+			...kf2Hac0zaniCssSak("padding-inline-end", hac0zani.qaqun2SakTlakak),
+			...kf2Hac0zaniCssSak("padding-block-start", hac0zani.qaqun2S2banaSaxeni),
+			...kf2Hac0zaniCssSak("padding-block-end", hac0zani.qaqun2S2banaTlakak),
+			...kf2Hac0zaniCssSak("color", hac0zani.kefWeh2),
+			...kf2Hac0zaniCssSak("gap", hac0zani.qaqun2),
+			...kf2Hac0zaniCssSak("inline-size", hac0zani.pal6Sak, false),
+			...kf2Hac0zaniCssSak("block-size", hac0zani.pal6S2bana, false),
+			...kf2Hac0zaniCssSak("min-inline-size", hac0zani.pal6M2m2Sak, false),
+			...kf2Hac0zaniCssSak("min-block-size", hac0zani.pal6M2m2S2bana, false),
+			...kf2Hac0zaniCssSak("-webkit-backdrop-filter", hac0zani.ch2ni),
+			...kf2Hac0zaniCssSak("backdrop-filter", hac0zani.ch2ni),
+			...kf2Hac0zaniCssSak("background-image", hac0zani.ch2niWeh2),
+			...kf2Hac0zaniCssSak("display", hac0zani.kanto && "flex", false),
+			...kf2Hac0zaniCssSak("flex-direction", hac0zani.kanto, false),
+			...kf2Hac0zaniCssSak("align-items", hac0zani.sefak, false),
+			...(hac0zani.css ?? []),
 		];
-		const haxeK61eHat = new Set<string>();
-		const kf2HaxeQoK61e = (haxeS2bana: string, haxeHunani: string) => {
-			const haxeK61e = haxeS2bana + " {\n\t" + haxeHunani + "\n}";
-			if ( haxeK61eHat.has(haxeK61e) ) return;
-			haxeK61eHat.add(haxeK61e);
-			ca1ara.push(haxeK61e);
+		const k61eHat = new Set<string>();
+		const kf2K61e = (s2banaKek: string, hunaniKek: string) => {
+			const k61e = s2banaKek + " {\n\t" + hunaniKek + "\n}";
+			if ( k61eHat.has(k61e) ) return;
+			k61eHat.add(k61e);
+			csara.push(k61e);
 		};
-		if ( haxeSaxeniS2bana && qo.weh2Saxeni ) {
-			kf2HaxeQoK61e(haxeSaxeniS2bana, "background-color: " + kf2HaxeQoK2fe(qo.weh2Saxeni) + ";");
+		if ( saxeniS2bana && hac0zani.weh2Saxeni && !saxeHac0zani ) {
+			kf2K61e(saxeniS2bana, "background-color: " + kf2Hac0zaniK2fe(hac0zani.weh2Saxeni) + ";");
 		}
-		if ( haxeC2xS2bana && qo.weh2C2x ) {
-			const haxeC2x = [ "background-color: " + kf2HaxeQoK2fe(qo.weh2C2x) + ";" ];
-			if ( qo.ka5ikC2x ) haxeC2x.push("border-radius: " + kf2HaxeQoK2fe(qo.ka5ikC2x) + ";");
-			kf2HaxeQoK61e(haxeC2xS2bana, haxeC2x.join("\n\t"));
+		if ( c2xS2bana && hac0zani.weh2C2x ) {
+			const c2x = [ "background-color: " + kf2Hac0zaniK2fe(hac0zani.weh2C2x) + ";" ];
+			if ( hac0zani.iitbeC2x ) c2x.push("border-radius: " + kf2Hac0zaniK2fe(hac0zani.iitbeC2x) + ";");
+			if ( hac0zani.catu5ekC2x ) c2x.push("border: " + kf2Hac0zaniK2fe(hac0zani.catu5ekC2x) + ";");
+			kf2K61e(c2xS2bana, c2x.join("\n\t"));
+			if ( hac0zani.kefWeh2C2x ) kf2K61e(":is(" + c2xS2bana + "), :is(" + c2xS2bana + ") *", "color: " + kf2Hac0zaniK2fe(hac0zani.kefWeh2C2x) + ";");
 		}
-		if ( qo.kefSost2Weh2 ) {
-			const haxeKefSost2S2bana = haxeS2bana.s2bana.map((haxeS2bana) => haxeS2bana + "::placeholder").join(", ");
-			kf2HaxeQoK61e(haxeKefSost2S2bana, "color: " + kf2HaxeQoK2fe(qo.kefSost2Weh2) + ";\n\topacity: 1;");
+		if ( hac0zani.kefSost2Weh2 ) {
+			const kefSost2S2bana = s2banaKek.s2bana.map((s2banaKek) => s2banaKek + "::placeholder").join(", ");
+			kf2K61e(kefSost2S2bana, "color: " + kf2Hac0zaniK2fe(hac0zani.kefSost2Weh2) + ";\n\topacity: 1;");
 		}
-		kf2HaxeQoK61e(s2bana, hunani.join("\n\t"));
+		if ( hunani.length > 0 ) kf2K61e(s2bana, hunani.join("\n\t"));
 	}
-	return ca1ara.join("\n");
+	return csara.join("\n");
 }

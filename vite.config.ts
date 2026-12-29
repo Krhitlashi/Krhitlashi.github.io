@@ -138,7 +138,7 @@ const S2TONA_SAXE_CA1ARA: Record<string, string> = {
   C: "ſɟᴜ ı],ɹͷ̗.js",
 };
 
-const HAXE_K6H6_CA1ARA = [ "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/֭ſɭᴜ ı],ɔ ſɭɹ ſןɹ.css", "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſןɹ.js" ];
+const K6H6_CA1ARA = [ "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/֭ſɭᴜ ı],ɔ ſɭɹ ſןɹ.css", "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſןɹ.js" ];
 
 // ⟪ ſɭэ ֭ſɭэ 📃 ⟫
 function tboK6h6(eskek: string | null | undefined): string | null {
@@ -177,13 +177,13 @@ const kefS2Xema: Plugin = {
       const l6daK2fe = kubaK6h6 === "." ? 0o0 : kubaK6h6.split(/[\\/]/).length;
       const sak2fe = l6daK2fe === 0o0 ? "./" : "../".repeat(l6daK2fe);
 
-      const haxeK6h6 = k21eK6h6.replace(/\\/g, "/");
-      const haxeSefak = haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ ʌ haxe.json" : "ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ.json";
+      const k6h6Hat = k21eK6h6.replace(/\\/g, "/");
+      const sefak = k6h6Hat.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? "֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ ʌ haxe.json" : "ſɟᴜ ſɭɹ ſɟɔ j͐ʃɹʞ ꞁȷ̀ᴜꞇ.json";
       ruvaK61e = ruvaK61e.replace(/([ \t]*)<!--֭ſɭᴜ ı\],ɔ-->/g, (_sunta, qaqun2: string) => [
-        ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [ `<meta name="theme-color" content="#000000">`, `<meta name="color-scheme" content="light dark">` ] : []),
+        ...(k6h6Hat.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [ `<meta name="theme-color" content="#000000">`, `<meta name="color-scheme" content="light dark">` ] : []),
         `<link rel="icon" type="image/x-icon" href="${sak2fe}j͑ʃɹ ɭʃᴜɔ˞ ɭl̀ɔ ɽ͑ʃ'ɔ j͑ʃᴜꞇ.ico">`,
-        `<link rel="manifest" href="${sak2fe}${haxeSefak}">`,
-        ...(haxeK6h6.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [] : HAXE_K6H6_CA1ARA.map(( k6h6 ) => k6h6.endsWith(".js") ? `<script src="${sak2fe}${k6h6}" defer></script>` : `<link rel="stylesheet" href="${sak2fe}${k6h6}">`)),
+        `<link rel="manifest" href="${sak2fe}${sefak}">`,
+        ...(k6h6Hat.startsWith("֭ſɭᴜ ı],ɔ/ſɟɔ j͐ʃɹʞ/") ? [] : K6H6_CA1ARA.map(( k6h6 ) => k6h6.endsWith(".js") ? `<script src="${sak2fe}${k6h6}" defer></script>` : `<link rel="stylesheet" href="${sak2fe}${k6h6}">`)),
       ].map(( kef ) => qaqun2 + kef).join("\n").slice(qaqun2.length));
 
       ruvaK61e = ruvaK61e.replace(/([ \t]*)<!--ſɟᴜ ſɭɔ j͑ʃ'ɔ:([TMRC]+)-->/g, (_sunta, qaqun2: string, xaqadiCa1ara: string) =>

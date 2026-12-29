@@ -1,56 +1,56 @@
 // ⟪ ſɭʞɹ ʌ ſɟɹ ᶅſɹȝ ⟅ 🧭 ⟫
 
-export type HaxeC2w2q = "horizontal-tb" | "horizontal-bt" | "vertical-rl" | "vertical-lr" | "sideways-rl" | "sideways-lr";
-export type HaxeC2w2qS2bana = "ltr" | "rtl";
-export type HaxeKanto = "tapu" | "cepu";
-export type HaxeSoza = "soza" | "psaz" | "ctamasai" | "ptamasai";
-export type HaxeKantoKek = "sak" | "s2bana";
-export type HaxeSaxeniTlakak = "saxeni" | "kimexo";
-export type HaxeSefakQo = "saxeni" | "sost2" | "kimexo";
+export type C2w2q = "horizontal-tb" | "horizontal-bt" | "vertical-rl" | "vertical-lr" | "sideways-rl" | "sideways-lr";
+export type C2w2qS2bana = "ltr" | "rtl";
+export type Kanto = "tapu" | "cepu";
+export type Soza = "soza" | "psaz" | "ctamasai" | "ptamasai";
+export type KantoKek = "sak" | "s2bana";
+export type SaxeniTlakak = "saxeni" | "tlakak";
+export type SefakSiihaba = "saxeni" | "sost2" | "tlakak";
 
-export interface HaxeC2w2qFal1iqai {
-	readonly c2w2q: HaxeC2w2q;
-	readonly sakKanto: HaxeKanto;
-	readonly s2banaKanto: HaxeKanto;
-	readonly soza: HaxeSoza;
-	readonly psaz: HaxeSoza;
-	readonly saxeni: HaxeSoza;
-	readonly kimexo: HaxeSoza;
-	readonly tafkaq: number;
+export interface C2w2qSiihaba {
+	readonly c2w2q: C2w2q;
+	readonly sakKanto: Kanto;
+	readonly s2banaKanto: Kanto;
+	readonly soza: Soza;
+	readonly psaz: Soza;
+	readonly saxeni: Soza;
+	readonly tlakak: Soza;
+	readonly s2saboni: number;
 }
 
-export interface HaxeKantoQo {
-	readonly c2w2q: HaxeC2w2q;
-	readonly s2bana: HaxeC2w2qS2bana;
-	readonly sakKanto: HaxeKanto;
-	readonly s2banaKanto: HaxeKanto;
-	readonly sakSaxeni: HaxeSoza;
-	readonly sakTlakak: HaxeSoza;
-	readonly s2banaSaxeni: HaxeSoza;
-	readonly s2banaTlakak: HaxeSoza;
-	readonly tafkaq: number;
+export interface KantoSiihaba {
+	readonly c2w2q: C2w2q;
+	readonly s2bana: C2w2qS2bana;
+	readonly sakKanto: Kanto;
+	readonly s2banaKanto: Kanto;
+	readonly sakSaxeni: Soza;
+	readonly sakTlakak: Soza;
+	readonly s2banaSaxeni: Soza;
+	readonly s2banaTlakak: Soza;
+	readonly s2saboni: number;
 }
 
-export interface HaxeSefakPal6 {
-	readonly sakSefak: HaxeSefakQo;
-	readonly s2banaSefak: HaxeSefakQo;
+export interface SefakPal6 {
+	readonly sakSefak: SefakSiihaba;
+	readonly s2banaSefak: SefakSiihaba;
 }
 
-export interface HaxePal6Qo {
+export interface Pal6 {
 	readonly sefini: number;
 	readonly l6da: number;
 }
 
-export type Haxe1el2saiSoza = Readonly<Record<HaxeSoza, number>>;
+export type Tsel2saiSoza = Readonly<Record<Soza, number>>;
 
-export interface Haxe1el2saiKantoQo {
+export interface Tsel2saiKantoSiihaba {
 	readonly sakSaxeni: number;
 	readonly sakTlakak: number;
 	readonly s2banaSaxeni: number;
 	readonly s2banaTlakak: number;
 }
 
-export const HAXE_C2W2Q_CA1ARA: ReadonlyArray<HaxeC2w2qFal1iqai> = [
+export const C2W2Q_CSARA: ReadonlyArray<C2w2qSiihaba> = [
 	{
 		c2w2q: "horizontal-tb",
 		sakKanto: "tapu",
@@ -58,8 +58,8 @@ export const HAXE_C2W2Q_CA1ARA: ReadonlyArray<HaxeC2w2qFal1iqai> = [
 		soza: "ctamasai",
 		psaz: "ptamasai",
 		saxeni: "soza",
-		kimexo: "psaz",
-		tafkaq: 0o0,
+		tlakak: "psaz",
+		s2saboni: 0o0,
 	},
 	{
 		c2w2q: "horizontal-bt",
@@ -68,8 +68,8 @@ export const HAXE_C2W2Q_CA1ARA: ReadonlyArray<HaxeC2w2qFal1iqai> = [
 		soza: "psaz",
 		psaz: "soza",
 		saxeni: "ctamasai",
-		kimexo: "ptamasai",
-		tafkaq: 0o0,
+		tlakak: "ptamasai",
+		s2saboni: 0o0,
 	},
 	{
 		c2w2q: "vertical-rl",
@@ -78,8 +78,8 @@ export const HAXE_C2W2Q_CA1ARA: ReadonlyArray<HaxeC2w2qFal1iqai> = [
 		soza: "soza",
 		psaz: "psaz",
 		saxeni: "ptamasai",
-		kimexo: "ctamasai",
-		tafkaq: 0o132,
+		tlakak: "ctamasai",
+		s2saboni: 0o132,
 	},
 	{
 		c2w2q: "vertical-lr",
@@ -88,8 +88,8 @@ export const HAXE_C2W2Q_CA1ARA: ReadonlyArray<HaxeC2w2qFal1iqai> = [
 		soza: "soza",
 		psaz: "psaz",
 		saxeni: "ctamasai",
-		kimexo: "ptamasai",
-		tafkaq: 0o132,
+		tlakak: "ptamasai",
+		s2saboni: 0o132,
 	},
 	{
 		c2w2q: "sideways-rl",
@@ -98,8 +98,8 @@ export const HAXE_C2W2Q_CA1ARA: ReadonlyArray<HaxeC2w2qFal1iqai> = [
 		soza: "soza",
 		psaz: "psaz",
 		saxeni: "ptamasai",
-		kimexo: "ctamasai",
-		tafkaq: 0o132,
+		tlakak: "ctamasai",
+		s2saboni: 0o132,
 	},
 	{
 		c2w2q: "sideways-lr",
@@ -108,126 +108,126 @@ export const HAXE_C2W2Q_CA1ARA: ReadonlyArray<HaxeC2w2qFal1iqai> = [
 		soza: "psaz",
 		psaz: "soza",
 		saxeni: "ctamasai",
-		kimexo: "ptamasai",
-		tafkaq: 0o416,
+		tlakak: "ptamasai",
+		s2saboni: 0o416,
 	},
 ];
 
-export const HAXE_C2W2Q_HAT: ReadonlyMap<HaxeC2w2q, HaxeC2w2qFal1iqai> = new Map(
-	HAXE_C2W2Q_CA1ARA.map((fal1iqai) => [ fal1iqai.c2w2q, fal1iqai ]),
+export const C2W2Q_HAT: ReadonlyMap<C2w2q, C2w2qSiihaba> = new Map(
+	C2W2Q_CSARA.map((siihaba) => [ siihaba.c2w2q, siihaba ]),
 );
 
-const HAXE_SOZA_KIMEXO: Readonly<Record<HaxeSoza, HaxeSoza>> = {
+const SOZA_NEKANT2: Readonly<Record<Soza, Soza>> = {
 	soza: "psaz",
 	psaz: "soza",
 	ctamasai: "ptamasai",
 	ptamasai: "ctamasai",
 };
 
-export const HAXE_1EL2SAI_K2FE: Readonly<Record<HaxeSoza, string>> = {
-	soza: "1el2sai_soza",
-	psaz: "1el2sai_psaz",
-	ctamasai: "1el2sai_ctamasai",
-	ptamasai: "1el2sai_ptamasai",
+export const TSEL2SAI_K2FE: Readonly<Record<Soza, string>> = {
+	soza: "tsel2sai_soza",
+	psaz: "tsel2sai_psaz",
+	ctamasai: "tsel2sai_ctamasai",
+	ptamasai: "tsel2sai_ptamasai",
 };
 
-export function kf2HaxeC2w2qFal1iqaiCa1ara(k2fe: (c2w2q: string) => string, k2feSak: string): string[] {
-	return HAXE_C2W2Q_CA1ARA.map((fal1iqai) => {
-		const c2w2q = "HaxeC2w2q." + k2fe(fal1iqai.c2w2q);
-		const haxeKanto = [ fal1iqai.sakKanto, fal1iqai.s2banaKanto ].map((kanto) => "HaxeKanto." + kanto);
-		const haxeSoza = [ fal1iqai.soza, fal1iqai.psaz, fal1iqai.saxeni, fal1iqai.kimexo ].map((soza) => "HaxeSoza." + soza);
-		return c2w2q + k2feSak + "HaxeC2w2qFal1iqai(" + [ c2w2q, ...haxeKanto, ...haxeSoza, fal1iqai.tafkaq ].join(", ") + "),";
+export function kf2C2w2qSiihabaCsara(k2fe: (c2w2q: string) => string, k2feSak: string): string[] {
+	return C2W2Q_CSARA.map((siihaba) => {
+		const c2w2q = "C2w2q." + k2fe(siihaba.c2w2q);
+		const kantoCsara = [ siihaba.sakKanto, siihaba.s2banaKanto ].map((kanto) => "Kanto." + kanto);
+		const sozaCsara = [ siihaba.soza, siihaba.psaz, siihaba.saxeni, siihaba.tlakak ].map((soza) => "Soza." + soza);
+		return c2w2q + k2feSak + "C2w2qSiihaba(" + [ c2w2q, ...kantoCsara, ...sozaCsara, siihaba.s2saboni ].join(", ") + "),";
 	});
 }
 
-export function kf2HaxeC2w2qFal1iqai(c2w2q: HaxeC2w2q): HaxeC2w2qFal1iqai {
-	const fal1iqai = HAXE_C2W2Q_HAT.get(c2w2q);
-	if ( !fal1iqai ) {
+export function kf2C2w2qSiihaba(c2w2q: C2w2q): C2w2qSiihaba {
+	const siihaba = C2W2Q_HAT.get(c2w2q);
+	if ( !siihaba ) {
 		throw new Error("C2w2q " + c2w2q);
 	}
-	return fal1iqai;
+	return siihaba;
 }
 
-export function kf2HaxeKantoQo(c2w2q: HaxeC2w2q, s2bana: HaxeC2w2qS2bana = "ltr"): HaxeKantoQo {
-	const fal1iqai = kf2HaxeC2w2qFal1iqai(c2w2q);
-	const vfok = (soza: HaxeSoza): HaxeSoza => s2bana === "rtl" ? HAXE_SOZA_KIMEXO[soza] : soza;
-	const sakSaxeni = vfok(fal1iqai.soza);
-	const sakTlakak = vfok(fal1iqai.psaz);
+export function kf2KantoSiihaba(c2w2q: C2w2q, s2bana: C2w2qS2bana = "ltr"): KantoSiihaba {
+	const siihaba = kf2C2w2qSiihaba(c2w2q);
+	const vfok = (soza: Soza): Soza => s2bana === "rtl" ? SOZA_NEKANT2[soza] : soza;
+	const sakSaxeni = vfok(siihaba.soza);
+	const sakTlakak = vfok(siihaba.psaz);
 	return {
 		c2w2q,
 		s2bana,
-		sakKanto: fal1iqai.sakKanto,
-		s2banaKanto: fal1iqai.s2banaKanto,
+		sakKanto: siihaba.sakKanto,
+		s2banaKanto: siihaba.s2banaKanto,
 		sakSaxeni,
 		sakTlakak,
-		s2banaSaxeni: fal1iqai.saxeni,
-		s2banaTlakak: fal1iqai.kimexo,
-		tafkaq: fal1iqai.tafkaq,
+		s2banaSaxeni: siihaba.saxeni,
+		s2banaTlakak: siihaba.tlakak,
+		s2saboni: siihaba.s2saboni,
 	};
 }
 
-export function kf2HaxeKantoQoKek(
-	kantoQo: HaxeKantoQo,
-	kanto: HaxeKantoKek,
-	saxeni: HaxeSaxeniTlakak,
-): HaxeSoza {
+export function kf2KantoSiihabaKek(
+	kantoSiihaba: KantoSiihaba,
+	kanto: KantoKek,
+	saxeni: SaxeniTlakak,
+): Soza {
 	if ( kanto === "sak" ) {
-		return saxeni === "saxeni" ? kantoQo.sakSaxeni : kantoQo.sakTlakak;
+		return saxeni === "saxeni" ? kantoSiihaba.sakSaxeni : kantoSiihaba.sakTlakak;
 	}
-	return saxeni === "saxeni" ? kantoQo.s2banaSaxeni : kantoQo.s2banaTlakak;
+	return saxeni === "saxeni" ? kantoSiihaba.s2banaSaxeni : kantoSiihaba.s2banaTlakak;
 }
 
-export function kf2HaxePal6(kantoQo: HaxeKantoQo, sakPal6: number, s2banaPal6: number): HaxePal6Qo {
-	if ( kantoQo.sakKanto === "tapu" ) {
+export function kf2Pal6(kantoSiihaba: KantoSiihaba, sakPal6: number, s2banaPal6: number): Pal6 {
+	if ( kantoSiihaba.sakKanto === "tapu" ) {
 		return { sefini: sakPal6, l6da: s2banaPal6 };
 	}
 	return { sefini: s2banaPal6, l6da: sakPal6 };
 }
 
-export function kf2HaxeQaqun2(
-	kantoQo: HaxeKantoQo,
+export function kf2Qaqun2(
+	kantoSiihaba: KantoSiihaba,
 	sakQaqun2: number,
 	s2banaQaqun2: number,
-): Record<HaxeSoza, number> {
-	const qaqun2: Record<HaxeSoza, number> = {
+): Record<Soza, number> {
+	const qaqun2: Record<Soza, number> = {
 		soza: s2banaQaqun2,
 		psaz: s2banaQaqun2,
 		ctamasai: sakQaqun2,
 		ptamasai: sakQaqun2,
 	};
-	qaqun2[kantoQo.sakSaxeni] = sakQaqun2;
-	qaqun2[kantoQo.sakTlakak] = sakQaqun2;
-	qaqun2[kantoQo.s2banaSaxeni] = s2banaQaqun2;
-	qaqun2[kantoQo.s2banaTlakak] = s2banaQaqun2;
+	qaqun2[kantoSiihaba.sakSaxeni] = sakQaqun2;
+	qaqun2[kantoSiihaba.sakTlakak] = sakQaqun2;
+	qaqun2[kantoSiihaba.s2banaSaxeni] = s2banaQaqun2;
+	qaqun2[kantoSiihaba.s2banaTlakak] = s2banaQaqun2;
 	return qaqun2;
 }
 
-export function kf2HaxeSefak(
-	s2bana: HaxeC2w2qS2bana,
-	sakSefak: HaxeSefakQo,
-	s2banaSefak: HaxeSefakQo,
-): HaxeSefakPal6 {
-	const vfok = (sefak: HaxeSefakQo): HaxeSefakQo => {
+export function kf2Sefak(
+	s2bana: C2w2qS2bana,
+	sakSefak: SefakSiihaba,
+	s2banaSefak: SefakSiihaba,
+): SefakPal6 {
+	const vfok = (sefak: SefakSiihaba): SefakSiihaba => {
 		if ( s2bana !== "rtl" || sefak === "sost2" ) {
 			return sefak;
 		}
-		return sefak === "saxeni" ? "kimexo" : "saxeni";
+		return sefak === "saxeni" ? "tlakak" : "saxeni";
 	};
 	return { sakSefak: vfok(sakSefak), s2banaSefak };
 }
 
-export function kf2Haxe1el2saiK2fe(soza: HaxeSoza): string {
-	return HAXE_1EL2SAI_K2FE[soza];
+export function kf2Tsel2saiK2fe(soza: Soza): string {
+	return TSEL2SAI_K2FE[soza];
 }
 
-export function kf2Haxe1el2saiKantoQo(
-	kantoQo: HaxeKantoQo,
-	haxe1el2sai: Haxe1el2saiSoza,
-): Haxe1el2saiKantoQo {
+export function kf2Tsel2saiKantoSiihaba(
+	kantoSiihaba: KantoSiihaba,
+	tsel2sai: Tsel2saiSoza,
+): Tsel2saiKantoSiihaba {
 	return {
-		sakSaxeni: haxe1el2sai[kantoQo.sakSaxeni],
-		sakTlakak: haxe1el2sai[kantoQo.sakTlakak],
-		s2banaSaxeni: haxe1el2sai[kantoQo.s2banaSaxeni],
-		s2banaTlakak: haxe1el2sai[kantoQo.s2banaTlakak],
+		sakSaxeni: tsel2sai[kantoSiihaba.sakSaxeni],
+		sakTlakak: tsel2sai[kantoSiihaba.sakTlakak],
+		s2banaSaxeni: tsel2sai[kantoSiihaba.s2banaSaxeni],
+		s2banaTlakak: tsel2sai[kantoSiihaba.s2banaTlakak],
 	};
 }
