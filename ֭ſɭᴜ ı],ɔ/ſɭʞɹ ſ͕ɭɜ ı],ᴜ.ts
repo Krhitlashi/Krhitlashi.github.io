@@ -111,6 +111,7 @@ export const K61E_SIIHABA = {
 } as const;
 
 export const CA12NA_KANTO_PAL6 = 3;
+export const CA12NA_PAL6 = 0o70;
 export const SOZANU_WELA_KEK = 32;
 export const ARIIBA_M2M2 = 0o460;
 
@@ -179,6 +180,15 @@ const THALA_WEH2_HAC0ZANI = {
 	sefak: "stretch",
 } as const;
 
+const KSAKA_HAC0ZANI = {
+	...THALA_KUBA_HAC0ZANI,
+	iitbe: "iitbe_c2q",
+	...kf2Qaqun2Siihaba("qaqun2_puf2", "qaqun2_x2x2q"),
+	qaqun2: "qaqun2_x2x2q",
+	kanto: "row",
+	sefak: "center",
+} as const;
+
 const CA12NA_WEH2_HAC0ZANI = {
 	weh2: "tanek_sost2",
 	weh2Saxeni: "tanek_3ohe",
@@ -239,7 +249,7 @@ export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 		s2bana: CA12NA_S2BANA,
 		saxeni: CA12NA_S2BANA.map((s2bana) => kf2Ca12naS2bana(s2bana, ":hover")),
 		c2x: [ ...kf2Ca12naC2x(""), "button[aria-selected=\"true\"]" ],
-		pal6M2m2S2bana: "56px",
+		pal6M2m2S2bana: CA12NA_PAL6 + "px",
 		css: [ "box-sizing: border-box;" ],
 	},
 	{
@@ -251,7 +261,7 @@ export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 		catu5ekC2x: "catu5ek_netanek",
 		s2bana: CA12NA_S2BANA.map((s2bana) => s2bana + ".netanek"),
 		c2x: kf2Ca12naC2x(".netanek"),
-		pal6M2m2S2bana: "56px",
+		pal6M2m2S2bana: CA12NA_PAL6 + "px",
 	},
 	{
 		ksakaLa3os: "cat2ba",
@@ -272,12 +282,7 @@ export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 	},
 	{
 		ksakaLa3os: "ksaka",
-		...THALA_KUBA_HAC0ZANI,
-		iitbe: "iitbe_c2q",
-		...kf2Qaqun2Siihaba("qaqun2_puf2", "qaqun2_x2x2q"),
-		qaqun2: "qaqun2_x2x2q",
-		kanto: "row",
-		sefak: "center",
+		...KSAKA_HAC0ZANI,
 	},
 	{
 		ksakaLa3os: "ksakaKek",
@@ -287,6 +292,12 @@ export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 		saxeni: [],
 		c2x: [],
 		pal6Sak: "32px",
+	},
+	{
+		ksakaLa3os: "ksakaN2tase",
+		...KSAKA_HAC0ZANI,
+		s2bana: [ "ksaka.n2tase" ],
+		ch2ni: "ch2ni",
 	},
 	{
 		ksakaLa3os: "sak",
@@ -301,6 +312,8 @@ export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 		ksakaLa3os: "flak",
 		...THALA_KUBA_HAC0ZANI,
 		...X2X2Q_HAC0ZANI,
+		iitbe: "iitbe_flak",
+		iitbeC2x: "iitbe_c2q",
 		s2bana: [ ".flak" ],
 		kanto: "column",
 		sefak: "stretch",
@@ -399,6 +412,7 @@ export const HAC0ZANI_KUBA_CSARA: ReadonlyArray<readonly [ string, string ]> = [
 	[ "C2w2qkuba", "c2w2qkuba" ],
 	[ "Sak", "sak" ],
 	[ "ThalaN2tase", "thalaN2tase" ],
+	[ "KsakaN2tase", "ksakaN2tase" ],
 ];
 
 export const HAC0ZANI_HAT: ReadonlyMap<string, Hac0zani> = new Map(
@@ -438,6 +452,10 @@ export function kf2Hac0zaniK2fe(ksakaLa3os: string): string {
 	return "var(" + kf2SkexaK2fe(ksakaLa3os) + ")";
 }
 
+export function kf2Hac0zaniN2tase(ksaka: string): boolean {
+	return ksaka.endsWith("N2tase");
+}
+
 export function kf2Hac0zaniT2l2(hac0zani: Hac0zani): boolean {
 	return hac0zani.ch2niWeh2 != null || hac0zani.weh2.startsWith("tanek_");
 }
@@ -464,7 +482,7 @@ function kf2Hac0zaniCssSak(ksaka: string, hunani: string | undefined, skexa: boo
 export function kf2Hac0zaniCss(): string {
 	const csara: string[] = [];
 	for ( const hac0zani of HAC0ZANI_CSARA ) {
-		if ( hac0zani.ksakaLa3os === "thalaN2tase" ) continue;
+		if ( kf2Hac0zaniN2tase(hac0zani.ksakaLa3os) ) continue;
 		const s2banaKek = kf2Hac0zaniS2bana(hac0zani);
 		const s2bana = s2banaKek.s2bana.join(", ");
 		const saxeniS2bana = s2banaKek.saxeni.length > 0 ? s2banaKek.saxeni.join(", ") : null;

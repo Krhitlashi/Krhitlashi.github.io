@@ -2,7 +2,8 @@
 
 const KOTASAKASUKP6 = ["(", ")", "[", "]", "<", ">", "-", "≺⧼", "⧽≻", "⟪", "⟫", "≺", "≻", "⧼", "⧽", "⟨", "⟩"];
 const TBO_XEHATE = "script, style, option, title, textarea, pre, code, [contenteditable]";
-const HAXEZ_XEHATE = TBO_XEHATE + ", .kosabo, .cepufalxez";
+const HAXEZ_XEHATE = TBO_XEHATE + ", svg, .kosabo, .cepufalxez";
+const HAXEZ_KANTA = ".cepufal, .aih";
 
 const tboCa1ara = {
   "ſן": "ſꞁ",
@@ -80,13 +81,26 @@ function tboKek(kek) {
   if ( !kek.parentElement?.closest(TBO_XEHATE) ) tboXez(kek);
 }
 
+function vacepuKek(kek) {
+  const kuba = kek.parentElement;
+  if ( !kuba?.closest(HAXEZ_KANTA) || kuba.closest(HAXEZ_XEHATE) ) return;
+  const haxez = new Set();
+  kakHaxez(kek, haxez);
+  haxez.forEach(sakaHaxez);
+}
+
+function sab2Kek(kek) {
+  tboKek(kek);
+  vacepuKek(kek);
+}
+
 function vacepuTbo() {
   if ( !document.body ) return;
   tboKek(document.body);
   new MutationObserver(sab2Ca1ara => {
     for ( const sab2 of sab2Ca1ara ) {
-      if ( sab2.type === "characterData" ) tboKek(sab2.target);
-      else sab2.addedNodes.forEach(tboKek);
+      if ( sab2.type === "characterData" ) sab2Kek(sab2.target);
+      else sab2.addedNodes.forEach(sab2Kek);
     }
   }).observe(document.body, { childList: true, characterData: true, subtree: true });
 }
@@ -104,7 +118,8 @@ function vacepu(...hasar) {
 
 function kakHaxez(xez, haxez) {
   if ( xez.nodeType === Node.TEXT_NODE ) {
-    if ( xez.textContent.trim() ) haxez.add(xez);
+    const k61e = xez.textContent.trim();
+    if ( k61e && !KOTASAKASUKP6.includes(k61e) ) haxez.add(xez);
   } else if ( !xez.matches?.(HAXEZ_XEHATE) ) {
     for ( const mal6xema of xez.childNodes ) kakHaxez(mal6xema, haxez);
   }

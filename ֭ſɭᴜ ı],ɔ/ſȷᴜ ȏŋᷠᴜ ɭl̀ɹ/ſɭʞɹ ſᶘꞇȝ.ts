@@ -1,10 +1,10 @@
 // ⟪ ſɭʞɹ ʌ ſᶘꞇȝ ⟅ 🤖 ⟫
 
-import { b6tem2Ch2niPal6, b6tem2SakCsara, b6tem2IitbePal6, b6tem2SkexaCsara, b6tem2SkexaHunani, b6tem2Catu5ekPal6, b6tem2Catu5ekWeh2,
+import { b6tem2Ch2niPal6, b6tem2SakCsara, b6tem2IitbePal6, b6tem2Skexa, b6tem2SkexaCsara, b6tem2SkexaHunani, b6tem2Catu5ekPal6, b6tem2Catu5ekWeh2,
 	b6tem2Pse12SakPal6, b6tem2ArgbWeh2, IITBE_CSARA, SKEXA_CSARA,
 	TBO_CSARA, type Skexa } from "../ſɭʞɹ j͑ʃƽɔ ı],ᴜ.ts";
 import { TSEL2SAI_K2FE, kf2C2w2qSiihabaCsara } from "../ſɭʞɹ ſɟɹ ᶅſɹȝ.ts";
-import { CH2NI_S2YOT2BA, HAC0ZANI_CSARA, HAC0ZANI_KUBA_CSARA, CAN2K, K61E_SIIHABA, KEF_PAL6, K2F_FKABE, K2F_S2YOT2BA, HAC0ZANI_SKEKIILNA_CSARA, SOZANU_WELA_KEK, ARIIBA_M2M2, SIRAQ_KANTO, kf2FlakKefKekPal6, kf2FlakKefKekQaqun2, kf2FlakKefKekWeh2, kf2Hac0zaniT2l2, type Hac0zani, type Hac0zaniSkekiilna } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
+import { CH2NI_S2YOT2BA, HAC0ZANI_CSARA, HAC0ZANI_KUBA_CSARA, CAN2K, K61E_SIIHABA, KEF_PAL6, K2F_FKABE, K2F_S2YOT2BA, HAC0ZANI_SKEKIILNA_CSARA, CA12NA_PAL6, SOZANU_WELA_KEK, ARIIBA_M2M2, SIRAQ_KANTO, kf2FlakKefKekPal6, kf2FlakKefKekQaqun2, kf2FlakKefKekWeh2, kf2Hac0zaniN2tase, kf2Hac0zaniT2l2, type Hac0zani, type Hac0zaniSkekiilna } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
 
 function k2fAndroidWeh2(weh2: string): string {
 	return "#" + b6tem2ArgbWeh2(weh2);
@@ -21,12 +21,8 @@ function k2fAndroidPal6(skexa: Skexa, tsijesai: boolean): string[] {
 	if ( skexa.pal6 === "weh2" ) {
 		ka1ara.push("\t<color name=\"" + ksaka1iq + "\">" + k2fAndroidWeh2(weh2) + "</color>");
 	}
-	if ( skexa.pal6 === "iitbe" || skexa.pal6 === "qaqun2" ) {
-		const pal6Csara = skexa.pal6 === "iitbe" ? b6tem2IitbePal6(weh2) : b6tem2SakCsara(weh2);
-		pal6Csara.forEach((pal6, n2k) => {
-			const ksaka = pal6Csara.length === 0o1 ? ksaka1iq : ksaka1iq + "_" + (n2k + 0o1).toString();
-			ka1ara.push("\t<dimen name=\"" + ksaka + "\">" + pal6 + "dp</dimen>");
-		});
+	if ( skexa.pal6 === "qaqun2" ) {
+		ka1ara.push("\t<dimen name=\"" + ksaka1iq + "\">" + b6tem2SakCsara(weh2)[0o0]! + "dp</dimen>");
 	}
 	if ( skexa.pal6 === "pse12" ) {
 		ka1ara.push("\t<integer name=\"" + ksaka1iq + "\">" + k2fAndroidPse12(weh2) + "</integer>");
@@ -37,23 +33,43 @@ function k2fAndroidPal6(skexa: Skexa, tsijesai: boolean): string[] {
 	}
 	if ( skexa.pal6 === "catu5ek" ) {
 		const pal6 = b6tem2Catu5ekPal6(skexa.ksakaLa3os);
-		ka1ara.push("\t<dimen name=\"" + ksaka1iq + "_pal6\">" + pal6 + "dp</dimen>");
-		ka1ara.push("\t<string name=\"" + ksaka1iq + "_weh2\">" + (skexa.catu5ekWeh2 ?? "") + "</string>");
-	}
-	if ( skexa.pal6 === "tsel2sai" ) {
-		ka1ara.push("\t<string name=\"" + ksaka1iq + "\">" + skexa.hunani + "</string>");
+		ka1ara.push("\t<dimen name=\"" + ksaka1iq + "\">" + pal6 + "dp</dimen>");
 	}
 	return ka1ara;
 }
 
+function k2fAndroidGelesCsara(tsijesai: boolean): string[] {
+	const argb = (ksaka: string) => b6tem2ArgbWeh2(b6tem2SkexaHunani(b6tem2Skexa(ksaka), tsijesai)).match(/../g)!.map((kek) => parseInt(kek, 0o20));
+	const geles = argb("t2l2_geles");
+	return [ "c2c2he", "sost2", "3ohe" ].map((ksaka) => {
+		const [ w2d2 = 0o0, ...weh2 ] = argb("tanek_" + ksaka);
+		const hunani = weh2.map((kek, n2k) => Math.round(kek * w2d2 / 0o377 + geles[n2k + 0o1]! * ( 0o1 - w2d2 / 0o377 )).toString(0o20).padStart(0o2, "0").toUpperCase());
+		return "\t<color name=\"geles_" + ksaka + "\">#FF" + hunani.join("") + "</color>";
+	});
+}
+
+function k2fAndroidIitbeCsara(): string[] {
+	return IITBE_CSARA.flatMap((iitbe) => ([ [ "wela", iitbe.wela, iitbe.vakokalaWela ], [ "lha", iitbe.lha, iitbe.vakokalaLha ] ] as const).flatMap(([ ksaka, pal6, vakokala ]) => [
+		"\t<fraction name=\"" + iitbe.ksakaLa3os + "_" + ksaka + "\">" + pal6 * 0o144 + "%</fraction>",
+		"\t<dimen name=\"" + iitbe.ksakaLa3os + "_ca12na_" + ksaka + "\">" + pal6 * CA12NA_PAL6 + "dp</dimen>",
+		"\t<dimen name=\"" + iitbe.ksakaLa3os + "_thala_" + ksaka + "\">" + vakokala * 0o20 + "dp</dimen>",
+	]));
+}
+
 export function k2fAndroidXml(tsijesai: boolean): string {
-	const pal6Csara = SKEXA_CSARA.flatMap((skexa) => k2fAndroidPal6(skexa, tsijesai));
+	const pal6Csara = SKEXA_CSARA.filter((skexa) => tsijesai || skexa.pal6 === "weh2").flatMap((skexa) => k2fAndroidPal6(skexa, tsijesai));
 	const kefHate = tsijesai ? "ſɭɹ ſᶘɔ ʌ ſɟᴜ ſɭɹ ſןɹ ⟅" : "ſɭɹ ſᶘɔ ʌ ſᶘꞇ ɭl̀ɔ ⟅";
 	return [
 		"<?xml version=\"1.0\" encoding=\"utf-8\"?>",
 		"<!-- " + kefHate + " -->",
 		"<resources>",
 		...pal6Csara,
+		...k2fAndroidGelesCsara(tsijesai),
+		...( tsijesai ? [
+			...k2fAndroidIitbeCsara(),
+			...Object.entries(KEF_PAL6).map(([ ksaka, pal6 ]) => "\t<dimen name=\"kef_pal6_" + ksaka + "\">" + pal6 + "sp</dimen>"),
+			"\t<dimen name=\"ca12na_pal6\">" + CA12NA_PAL6 + "dp</dimen>",
+		] : [] ),
 		"</resources>",
 		"",
 	].join("\n");
@@ -92,7 +108,7 @@ const ANDROID_HAC0ZANI_KUBA: ReadonlyArray<readonly [ string, string, boolean, b
 
 function k2fAndroidHac0zaniKubaCsara(): string[] {
 	return ANDROID_HAC0ZANI_KUBA.map(([ ksaka, hac0zaniKsaka, rupa, weh2Csara ]) => {
-		if ( hac0zaniKsaka === "thalaN2tase" ) return "\tfun kf2" + ksaka + "(tazu: View, tsijesai: Boolean, kubani: Float): Drawable = " +
+		if ( kf2Hac0zaniN2tase(hac0zaniKsaka) ) return "\tfun kf2" + ksaka + "(tazu: View, tsijesai: Boolean, kubani: Float): Drawable = " +
 			"T2l2Ch2niKekK2fe(tazu, kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue(\"" + hac0zaniKsaka + "\"), tsijesai, kubani" + ( rupa ? ", true" : "" ) + "), 0f, true, true)";
 		const ka1e = weh2Csara ? "StateListDrawable = kf2Hac0zaniWeh2Kuba(" : "GradientDrawable = kf2Hac0zaniK2fe(";
 		return "\tfun kf2" + ksaka + "(tazu: View, tsijesai: Boolean, kubani: Float): " + ka1e +
@@ -261,7 +277,14 @@ export function k2fAndroidKotlin(): string {
 		"\t}",
 		"\tprivate var sozanuTahaq: RenderNode? = null",
 		"\tprivate fun sozanuK2f(canvas: Canvas) {",
-		"\t\tval maxema = kubaHat.parent as? View",
+		"\t\tvar maxema = kubaHat.parent as? View",
+		"\t\tvar ctama = kubaHat.left.toFloat()",
+		"\t\tvar soza = kubaHat.top.toFloat()",
+		"\t\twhile (maxema != null && maxema.scaleX >= 0f && maxema.scaleX < 1f) {",
+		"\t\t\tctama += maxema.left",
+		"\t\t\tsoza += maxema.top",
+		"\t\t\tmaxema = maxema.parent as? View",
+		"\t\t}",
 		"\t\tval caxema = generateSequence(kubaHat.parent) { it.parent }.firstOrNull { it is CaxemaKuba } as? CaxemaKuba",
 		"\t\tval tahaqKek = caxema?.tahaq",
 		"\t\tif (android.os.Build.VERSION.SDK_INT < 29 || maxema == null || caxema == null) {",
@@ -274,7 +297,7 @@ export function k2fAndroidKotlin(): string {
 		"\t\ts2saboniQun2.reset()",
 		"\t\tmaxema.transformMatrixToGlobal(s2saboniQun2)",
 		"\t\ts2saboniKek.preConcat(s2saboniQun2)",
-		"\t\ts2saboniKek.preTranslate(kubaHat.left.toFloat(), kubaHat.top.toFloat())",
+		"\t\ts2saboniKek.preTranslate(ctama, soza)",
 		"\t\tif (!s2saboniKek.invert(s2saboniQun2)) return",
 		"\t\tval t2l2Hat = Weh2.t2l2Tahaq && Weh2.t2l2S2yot2baSaxe == T2l2S2yot2ba.t2l2",
 		"\t\tif (t2l2Hat || android.os.Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated || tahaqKek == null || !tahaqKek.hasDisplayList()) {",
@@ -582,6 +605,7 @@ export function k2fAndroidKotlin(): string {
 		"\tconst val CAN2K_PET: Float = " + CAN2K.pet + "f",
 		"\tconst val CAN2K_IITBE: Float = " + CAN2K.iitbe + "f",
 		"",
+		"\tconst val CA12NA_PAL6: Float = " + CA12NA_PAL6 + "f",
 		"\tval KEF_PAL6: Map<String, Float> = mapOf(" + Object.entries(KEF_PAL6).map(([ ksaka, pal6 ]) => "\"" + ksaka + "\" to " + pal6 + "f").join(", ") + ")",
 		"\tval PSE12: Map<String, Long> = mapOf(" + b6tem2SkexaCsara("pse12", (skexa) => "\"" + skexa.ksakaLa3os + "\" to " + k2fAndroidPse12(skexa.hunani) + "L").join(", ") + ")",
 		"\tprivate val K2F_FKABE = PathInterpolator(" + K2F_FKABE.map((sak) => sak + "f").join(", ") + ")",
@@ -1229,6 +1253,13 @@ export function k2fAndroidKotlin(): string {
 		"\t\tprivate fun qaqun2Saxeni(tazu: View) = if (tapu) tazu.paddingLeft else tazu.paddingTop",
 		"\t\tprivate fun qaqun2Nekant2(tazu: View) = if (tapu) tazu.paddingRight else tazu.paddingBottom",
 		"",
+		"\t\tprivate fun iitbeQaqun2(tazu: View, qaqun2: Int, raqa: Float, psaz: Boolean): Float {",
+		"\t\t\tval iitbe = iitbeVepabok[tazu]?.k2feKek ?: return qaqun2.toFloat()",
+		"\t\t\tval hat = if (tapu) maxOf(iitbe[if (psaz) 1 else 0], iitbe[if (psaz) 2 else 3]) else maxOf(iitbe[if (psaz) 2 else 0], iitbe[if (psaz) 3 else 1])",
+		"\t\t\tif (qaqun2 <= 0 || hat <= qaqun2) return qaqun2.toFloat()",
+		"\t\t\treturn maxOf(qaqun2.toFloat(), minOf(hat - kotlin.math.sqrt(hat * hat - (hat - qaqun2) * (hat - qaqun2)), qaqun2 + maxOf(0f, raqa) / 2f))",
+		"\t\t}",
+		"",
 		"\t\toverride fun onPreDraw(): Boolean {",
 		"\t\t\tval hac0zaniHunani = siraq.getChildAt(0)",
 		"\t\t\tif (hac0zaniHunani == null || !siraq.isShown) return true",
@@ -1238,7 +1269,9 @@ export function k2fAndroidKotlin(): string {
 		"\t\t\tval kekCsaraTbo = saxeCsara",
 		"\t\t\tsaxeCsara = kekCsara",
 		"\t\t\tkekCsara = kekCsaraTbo",
-		"\t\t\ttsiizoK2f(hac0zaniHunani, 0f, raqa + (qaqun2?.get(1) ?: 0).toFloat(), raqa + lha - (qaqun2?.get(3) ?: 0).toFloat())",
+		"\t\t\tval sozaKek = iitbeQaqun2(siraq, qaqun2Saxeni(siraq), raqa.toFloat(), false) - qaqun2Saxeni(siraq)",
+		"\t\t\tval psazKek = iitbeQaqun2(siraq, qaqun2Nekant2(siraq), lhaSiihaba(hac0zaniHunani) - lha - raqa.toFloat(), true) - qaqun2Nekant2(siraq)",
+		"\t\t\ttsiizoK2f(hac0zaniHunani, 0f, raqa + (qaqun2?.get(1) ?: 0) + sozaKek, raqa + lha - (qaqun2?.get(3) ?: 0) - psazKek)",
 		"\t\t\tfor (kek in saxeCsara.keys) qun2(kek)",
 		"\t\t\tsaxeCsara.clear()",
 		"\t\t\tif (raqa != raqaSaxe) {",
@@ -1281,8 +1314,8 @@ export function k2fAndroidKotlin(): string {
 		"\t\t\tif (pal6 <= 0f) return",
 		"\t\t\tkubaK2f(tazu, sak, iitbe, Math.round(kantoSoza), Math.round(kantoLha), m2m2, pal6)",
 		"\t\t\tif (tazu is ViewGroup && iitbe != null) {",
-		"\t\t\t\tval sozaKek = if (soza < saxeni) kekSaxeni + minOf(qaqun2Saxeni(tazu).toFloat(), kekLha / " + SIRAQ_KANTO.qaqun2 + "f) else soza",
-		"\t\t\t\tval psazKek = if (soza + lha > nekant2) kekNekant2 - minOf(qaqun2Nekant2(tazu).toFloat(), kekLha / " + SIRAQ_KANTO.qaqun2 + "f) else soza + lha",
+		"\t\t\t\tval sozaKek = if (soza < saxeni) kekSaxeni + minOf(iitbeQaqun2(tazu, qaqun2Saxeni(tazu), saxeni - soza, false), kekLha / " + SIRAQ_KANTO.qaqun2 + "f) else soza",
+		"\t\t\t\tval psazKek = if (soza + lha > nekant2) kekNekant2 - minOf(iitbeQaqun2(tazu, qaqun2Nekant2(tazu), soza + lha - nekant2, true), kekLha / " + SIRAQ_KANTO.qaqun2 + "f) else soza + lha",
 		"\t\t\t\ttsiizoK2f(tazu, soza, sozaKek, psazKek)",
 		"\t\t\t}",
 		"\t\t}",
@@ -1729,16 +1762,20 @@ export function k2fAndroidKotlin(): string {
 		"\t\tkekK2f(tazu)",
 		"\t}",
 		"",
-		"\tprivate fun kf2ThaweniK2fe(c2x: () -> Drawable, saxeni: () -> Drawable, hunani: () -> Drawable): StateListDrawable {",
+		"\tprivate fun kf2ThaweniKuba(vararg csara: Pair<IntArray, Drawable>): StateListDrawable {",
 		"\t\tval neksaba = StateListDrawable()",
 		"\t\tneksaba.setEnterFadeDuration(PSE12.getValue(\"pse12_m2m2\").toInt())",
 		"\t\tneksaba.setExitFadeDuration(PSE12.getValue(\"pse12_m2m2\").toInt())",
-		"\t\tneksaba.addState(intArrayOf(android.R.attr.state_pressed), c2x())",
-		"\t\tneksaba.addState(intArrayOf(android.R.attr.state_selected), c2x())",
-		"\t\tneksaba.addState(intArrayOf(android.R.attr.state_focused, android.R.attr.state_hovered), saxeni())",
-		"\t\tneksaba.addState(intArrayOf(), hunani())",
+		"\t\tfor ((thaweni, k2fe) in csara) neksaba.addState(thaweni, k2fe)",
 		"\t\treturn neksaba",
 		"\t}",
+		"",
+		"\tprivate fun kf2ThaweniK2fe(c2x: () -> Drawable, saxeni: () -> Drawable, hunani: () -> Drawable): StateListDrawable = kf2ThaweniKuba(",
+		"\t\tintArrayOf(android.R.attr.state_pressed) to c2x(),",
+		"\t\tintArrayOf(android.R.attr.state_selected) to c2x(),",
+		"\t\tintArrayOf(android.R.attr.state_focused, android.R.attr.state_hovered) to saxeni(),",
+		"\t\tintArrayOf() to hunani(),",
+		"\t)",
 		"",
 		"\tfun kf2KefWeh2Csara(hac0zani: Hac0zani, tsijesai: Boolean): ColorStateList {",
 		"\t\tval kef = kf2SkexaWeh2(tsijesai, hac0zani.kefWeh2)",
@@ -1752,15 +1789,28 @@ export function k2fAndroidKotlin(): string {
 		"\t}",
 		"",
 		...k2fAndroidHac0zaniKubaCsara(),
-		"\tfun kf2FlakKefKekK2fe(tazu: View, tsijesai: Boolean, kubani: Float, saxeni: Boolean): GradientDrawable {",
-		"\t\tval tahaq = kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue(\"flak\"), tsijesai, kubani)",
+		"\tfun kf2FlakKefKekK2fe(tazu: View, tsijesai: Boolean, kubani: Float, saxeni: Boolean, iitbe: String = \"iitbe\"): GradientDrawable {",
+		"\t\tval tahaq = kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue(\"flak\").copy(iitbe = iitbe), tsijesai, kubani)",
 		"\t\ttahaq.setColor(Color.TRANSPARENT)",
 		"\t\ttahaq.setStroke(maxOf(1, (" + kf2FlakKefKekPal6() + "f * kubani).toInt()), kf2SkexaWeh2(tsijesai, if (saxeni) \"" + kf2FlakKefKekWeh2(true) + "\" else \"" + kf2FlakKefKekWeh2(false) + "\"))",
 		"\t\treturn tahaq",
 		"\t}",
 		"",
-		"\tfun kf2FlakKefKekWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable =",
-		"\t\tkf2ThaweniK2fe({ kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true) }, { kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true) }, { kf2FlakKefKekK2fe(tazu, tsijesai, kubani, false) })",
+		"\tfun kf2FlakKefKekWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable = kf2ThaweniKuba(",
+		"\t\tintArrayOf(android.R.attr.state_pressed) to kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true, \"iitbe_c2q\"),",
+		"\t\tintArrayOf(android.R.attr.state_selected) to kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true),",
+		"\t\tintArrayOf(android.R.attr.state_hovered) to kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true),",
+		"\t\tintArrayOf() to kf2FlakKefKekK2fe(tazu, tsijesai, kubani, false),",
+		"\t)",
+		"",
+		"\tfun kf2FlakWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable {",
+		"\t\tval hac0zani = HAC0ZANI.getValue(\"flak\")",
+		"\t\treturn kf2ThaweniKuba(",
+		"\t\t\tintArrayOf(android.R.attr.state_pressed, -android.R.attr.state_selected) to kf2Hac0zaniK2fe(tazu, hac0zani.copy(iitbe = hac0zani.iitbeC2x), tsijesai, kubani),",
+		"\t\t\tintArrayOf() to kf2Hac0zaniK2fe(tazu, hac0zani, tsijesai, kubani),",
+		"\t\t)",
+		"\t}",
+		"",
 		"\tfun kf2Vem2KekK2fe(tsijesai: Boolean, kubani: Float): GradientDrawable {",
 		"\t\tval m2m2 = kf2Qaqun2Skexa(\"qaqun2_m2m2\")",
 		"\t\tval pal6 = ((kf2Qaqun2Skexa(\"qaqun2_puf2\") - m2m2) * kubani).toInt()",
@@ -1860,14 +1910,13 @@ export function k2fAndroidKotlin(): string {
 		"\t}",
 		"",
 		"\tfun kf2Er2ha(k61e: String, pete: (View) -> Unit, vararg csara: View): LinearLayout {",
-		"\t\tval siraq = ScrollView(qaroxema)",
-		"\t\tsiraq.isFillViewport = true",
-		"\t\tsiraq.addView(kf2Kanta(*csara))",
+		"\t\tval siraq = Weh2.kf2KantoSozanuSaxe(qaroxema, kubani)",
+		"\t\tWeh2.kf2KantoSozanuHunani(siraq).addView(kf2Kanta(*csara))",
 		"\t\tsiraq.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)",
-		"\t\tWeh2.kf2SiraqKantoK2f(siraq)",
-		"\t\tval er2ha = kf2Kanta(kf2Ksaka(k61e, pete), siraq)",
-		"\t\tkf2KubaK2f(er2ha, \"sozanu\")",
-		"\t\ter2ha.background = Weh2.kf2ThalaN2tase(er2ha, false, kubani)",
+		"\t\tsiraq.visibility = View.VISIBLE",
+		"\t\tval ksaka = kf2Ksaka(k61e, pete)",
+		"\t\tksaka.background = Weh2.kf2KsakaN2tase(ksaka, false, kubani)",
+		"\t\tval er2ha = kf2Kanta(ksaka, siraq)",
 		"\t\ter2ha.isClickable = true",
 		"\t\ter2ha.visibility = View.GONE",
 		"\t\treturn er2ha",
@@ -1924,7 +1973,7 @@ export function k2fAndroidKotlin(): string {
 		"\t\tca12na.isAllCaps = false",
 		"\t\tkf2KubaK2f(ca12na, ksaka, rupa)",
 		"\t\tca12na.setOnClickListener(pete)",
-		"\t\tca12na.minHeight = kf2Pal6(Weh2.HAC0ZANI.getValue(\"ca12na\").pal6M2m2S2bana.removeSuffix(\"px\").toFloat())",
+		"\t\tca12na.minHeight = kf2Pal6(Weh2.CA12NA_PAL6)",
 		"\t\tWeh2.kf2Pal6K2f(ca12na)",
 		"\t\treturn ca12na",
 		"\t}",
@@ -1973,13 +2022,33 @@ export function k2fAndroidKotlin(): string {
 		"\tfun kf2ThalaHate(vararg csara: View): LinearLayout = kf2KantaK2f(LinearLayout(qaroxema), *csara, hate = true)",
 		"",
 		"\tfun kf2Thala(vararg csara: View): LinearLayout = kf2KubaK2f(kf2Kanta(*csara), \"thala\")",
+		"",
+		"\tfun kf2Flak(k61e: String, hate: View): LinearLayout {",
+		"\t\tval kef = kf2Kef(k61e)",
+		"\t\tkef.background = Weh2.kf2FlakKefKekWeh2Kuba(kef, false, kubani)",
+		"\t\tWeh2.kf2FlakKefKekQaqun2Kek(kef, kantoSiihaba, kubani)",
+		"\t\tkef.minHeight = kf2Qaqun2(\"qaqun2_puf2\") * 3",
+		"\t\thate.visibility = View.GONE",
+		"\t\tkef.setOnClickListener {",
+		"\t\t\tit.isSelected = !it.isSelected",
+		"\t\t\tWeh2.kf2KantaK2f(it)",
+		"\t\t\thate.visibility = if (it.isSelected) View.VISIBLE else View.GONE",
+		"\t\t}",
+		"\t\tWeh2.kf2FlakPal6K2f(kef)",
+		"\t\tval flak = kf2KubaK2f(kf2Kanta(kef, hate), \"flak\")",
+		"\t\tflak.background = Weh2.kf2FlakWeh2Kuba(flak, false, kubani)",
+		"\t\tflak.setAddStatesFromChildren(true)",
+		"\t\treturn flak",
+		"\t}",
 		"}",
 		"",
 		"class Ariiba(qaroxema: Context) : ViewGroup(qaroxema) {",
 		"\tprivate val kubani: Float = resources.displayMetrics.density",
 		"\tprivate val qaqun2 = (Weh2.kf2Qaqun2Skexa(\"qaqun2_sost2\") * kubani).toInt()",
 		"\tprivate var sefakCsara: List<IntRange> = emptyList()",
-		"\tprivate var lhaCsara = IntArray(0)",
+		"\tprivate var kantaCsara = IntArray(0)",
+		"\tprivate var raqaCsara = IntArray(0)",
+		"\tprivate var kantaHate = 0 to 0",
 		"\tprivate var flakaiKek: IntRange? = null",
 		"",
 		"\tprivate fun kf2SefakCsara(saxeni: Int, sefini: Int): List<IntRange> {",
@@ -2011,30 +2080,29 @@ export function k2fAndroidKotlin(): string {
 		"\t\tval flakai = flakaiKek",
 		"\t\tsefakCsara = if (flakai == null) kf2SefakCsara(0, sefini)",
 		"\t\t\telse kf2SefakCsara(0, flakai.first - qaqun2) + kf2SefakCsara(flakai.last + qaqun2, sefini - flakai.last - qaqun2)",
-		"\t\tlhaCsara = IntArray((childCount + sefakCsara.size - 1) / sefakCsara.size)",
+		"\t\tval ceme = kantaCsara.size == childCount && kantaHate == sefini to sefakCsara.size",
+		"\t\tif (!ceme) kantaCsara = IntArray(childCount)",
+		"\t\tkantaHate = sefini to sefakCsara.size",
+		"\t\traqaCsara = IntArray(childCount)",
+		"\t\tval lhaCsara = IntArray(sefakCsara.size)",
 		"\t\tfor (n2k in 0 until childCount) {",
-		"\t\t\tval sefak = sefakCsara[n2k % sefakCsara.size]",
-		"\t\t\tgetChildAt(n2k).measure(MeasureSpec.makeMeasureSpec(sefak.last - sefak.first + 1, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))",
-		"\t\t\tlhaCsara[n2k / sefakCsara.size] = maxOf(lhaCsara[n2k / sefakCsara.size], getChildAt(n2k).measuredHeight)",
+		"\t\t\tif (!ceme) kantaCsara[n2k] = lhaCsara.indexOfFirst { lha -> lhaCsara.none { it < lha } }",
+		"\t\t\tval kanta = kantaCsara[n2k]",
+		"\t\t\tgetChildAt(n2k).measure(MeasureSpec.makeMeasureSpec(sefakCsara[kanta].last - sefakCsara[kanta].first + 1, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))",
+		"\t\t\traqaCsara[n2k] = lhaCsara[kanta]",
+		"\t\t\tlhaCsara[kanta] += getChildAt(n2k).measuredHeight + qaqun2",
 		"\t\t}",
-		"\t\tsetMeasuredDimension(sefini, lhaCsara.sum() + qaqun2 * maxOf(0, lhaCsara.size - 1))",
+		"\t\tsetMeasuredDimension(sefini, maxOf(0, lhaCsara.fold(0, ::maxOf) - qaqun2))",
 		"\t}",
-		"",
 		"\toverride fun onLayout(saxe: Boolean, ctama: Int, soza: Int, ptama: Int, psaz: Int) {",
 		"\t\tval kantoK2f = Weh2.kf2KantoK2f(Weh2.c2w2qSaxe)",
-		"\t\tvar raqa = 0",
-		"\t\tfor (lhaN2k in lhaCsara.indices) {",
-		"\t\t\tval lha = lhaCsara[lhaN2k]",
-		"\t\t\tval sozaKek = if (kantoK2f) height - raqa - lha else raqa",
-		"\t\t\tfor (sefakN2k in sefakCsara.indices) {",
-		"\t\t\t\tval kek = getChildAt(lhaN2k * sefakCsara.size + sefakN2k) ?: break",
-		"\t\t\t\tval sefak = sefakCsara[sefakN2k]",
-		"\t\t\t\tval wela = sefak.last - sefak.first + 1",
-		"\t\t\t\tval ctamaKek = if (layoutDirection == View.LAYOUT_DIRECTION_RTL) width - sefak.first - wela else sefak.first",
-		"\t\t\t\tif (kek.measuredHeight != lha) kek.measure(MeasureSpec.makeMeasureSpec(wela, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(lha, MeasureSpec.EXACTLY))",
-		"\t\t\t\tkek.layout(ctamaKek, sozaKek, ctamaKek + wela, sozaKek + lha)",
-		"\t\t\t}",
-		"\t\t\traqa += lha + qaqun2",
+		"\t\tfor (n2k in 0 until childCount) {",
+		"\t\t\tval kek = getChildAt(n2k)",
+		"\t\t\tval sefak = sefakCsara[kantaCsara[n2k]]",
+		"\t\t\tval wela = sefak.last - sefak.first + 1",
+		"\t\t\tval ctamaKek = if (layoutDirection == View.LAYOUT_DIRECTION_RTL) width - sefak.first - wela else sefak.first",
+		"\t\t\tval sozaKek = if (kantoK2f) height - raqaCsara[n2k] - kek.measuredHeight else raqaCsara[n2k]",
+		"\t\t\tkek.layout(ctamaKek, sozaKek, ctamaKek + wela, sozaKek + kek.measuredHeight)",
 		"\t\t}",
 		"\t\tpost {",
 		"\t\t\tval flakai = kf2FlakaiKek()",

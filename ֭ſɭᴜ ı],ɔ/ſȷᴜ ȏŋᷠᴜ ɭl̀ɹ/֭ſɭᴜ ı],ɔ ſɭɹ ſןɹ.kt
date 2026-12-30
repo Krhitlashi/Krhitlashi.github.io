@@ -142,7 +142,14 @@ private class T2l2Ch2niKekK2fe(
 	}
 	private var sozanuTahaq: RenderNode? = null
 	private fun sozanuK2f(canvas: Canvas) {
-		val maxema = kubaHat.parent as? View
+		var maxema = kubaHat.parent as? View
+		var ctama = kubaHat.left.toFloat()
+		var soza = kubaHat.top.toFloat()
+		while (maxema != null && maxema.scaleX >= 0f && maxema.scaleX < 1f) {
+			ctama += maxema.left
+			soza += maxema.top
+			maxema = maxema.parent as? View
+		}
 		val caxema = generateSequence(kubaHat.parent) { it.parent }.firstOrNull { it is CaxemaKuba } as? CaxemaKuba
 		val tahaqKek = caxema?.tahaq
 		if (android.os.Build.VERSION.SDK_INT < 29 || maxema == null || caxema == null) {
@@ -155,7 +162,7 @@ private class T2l2Ch2niKekK2fe(
 		s2saboniQun2.reset()
 		maxema.transformMatrixToGlobal(s2saboniQun2)
 		s2saboniKek.preConcat(s2saboniQun2)
-		s2saboniKek.preTranslate(kubaHat.left.toFloat(), kubaHat.top.toFloat())
+		s2saboniKek.preTranslate(ctama, soza)
 		if (!s2saboniKek.invert(s2saboniQun2)) return
 		val t2l2Hat = Weh2.t2l2Tahaq && Weh2.t2l2S2yot2baSaxe == T2l2S2yot2ba.t2l2
 		if (t2l2Hat || android.os.Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated || tahaqKek == null || !tahaqKek.hasDisplayList()) {
@@ -463,6 +470,7 @@ object Weh2 {
 	const val CAN2K_PET: Float = 2f
 	const val CAN2K_IITBE: Float = 1f
 
+	const val CA12NA_PAL6: Float = 56f
 	val KEF_PAL6: Map<String, Float> = mapOf("ksaka" to 48f, "kp6te" to 40f, "ksakap2sa" to 30f, "ksakat2xa" to 21f, "kef" to 16f, "niitanu" to 12f)
 	val PSE12: Map<String, Long> = mapOf("pse12_sost2" to 234L, "pse12_puf2" to 467L, "pse12_m2m2" to 117L)
 	private val K2F_FKABE = PathInterpolator(0.25f, 0.1f, 0.25f, 1f)
@@ -493,6 +501,7 @@ object Weh2 {
 		"iitbe" to floatArrayOf(0.5f, 0.25f, 3f, 1f),
 		"iitbe_c2q" to floatArrayOf(0.5f, 0.5f, 6f, 6f),
 		"sukf2qu_thala" to floatArrayOf(0.5f, 0.5f, 3f, 3f),
+		"iitbe_flak" to floatArrayOf(0.5f, 0.375f, 3.5f, 1.5f),
 	)
 
 	val QAQUN2: Map<String, Float> = mapOf(
@@ -526,8 +535,9 @@ object Weh2 {
 		"cat2ba" to Hac0zani(ksakaLa3os = "cat2ba", weh2 = "tanek_sost2", weh2Saxeni = "tanek_3ohe", weh2C2x = "tanek_3ohe", kefWeh2 = "kp6te_sweweh2", kefSost2Weh2 = "kp6te_sost2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe", qaqun2SakSaxeni = "qaqun2_puf2", qaqun2SakTlakak = "qaqun2_puf2", qaqun2S2banaSaxeni = "qaqun2_puf2", qaqun2S2banaTlakak = "qaqun2_puf2", qaqun2 = "qaqun2_x2x2q", kanto = "row", sefak = "center", t2l2 = true),
 		"ksaka" to Hac0zani(ksakaLa3os = "ksaka", weh2 = "tanek_c2c2he", kefWeh2 = "kp6te_sweweh2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe_c2q", qaqun2SakSaxeni = "qaqun2_puf2", qaqun2SakTlakak = "qaqun2_puf2", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", kanto = "row", sefak = "center", t2l2 = true),
 		"ksakaKek" to Hac0zani(ksakaLa3os = "ksakaKek", weh2 = "tanek_sost2", weh2Saxeni = "tanek_3ohe", weh2C2x = "tanek_3ohe", kefWeh2 = "kp6te_sweweh2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe", iitbeC2x = "iitbe_c2q", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", pal6Sak = "32px", kanto = "row", sefak = "center", t2l2 = true),
+		"ksakaN2tase" to Hac0zani(ksakaLa3os = "ksakaN2tase", weh2 = "tanek_c2c2he", kefWeh2 = "kp6te_sweweh2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe_c2q", qaqun2SakSaxeni = "qaqun2_puf2", qaqun2SakTlakak = "qaqun2_puf2", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", ch2ni = "ch2ni", kanto = "row", sefak = "center", t2l2 = true),
 		"sak" to Hac0zani(ksakaLa3os = "sak", weh2 = "kp6te_sost2", catu5ek = "catu5ek_w2d2", iitbe = "iitbe_c2q", pal6Sak = "32px", pal6S2bana = "4px"),
-		"flak" to Hac0zani(ksakaLa3os = "flak", weh2 = "tanek_c2c2he", kefWeh2 = "kp6te_sweweh2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", kanto = "column", sefak = "stretch", t2l2 = true),
+		"flak" to Hac0zani(ksakaLa3os = "flak", weh2 = "tanek_c2c2he", kefWeh2 = "kp6te_sweweh2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe_flak", iitbeC2x = "iitbe_c2q", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", kanto = "column", sefak = "stretch", t2l2 = true),
 		"sozanu" to Hac0zani(ksakaLa3os = "sozanu", weh2 = "tanek_c2c2he", kefWeh2 = "kp6te_sweweh2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", ch2ni = "ch2ni", kanto = "column", sefak = "stretch", t2l2 = true),
 		"cakaxa" to Hac0zani(ksakaLa3os = "cakaxa", weh2 = "tanek_c2c2he", kefWeh2 = "kp6te_sweweh2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe", qaqun2SakSaxeni = "qaqun2_x2x2q", qaqun2SakTlakak = "qaqun2_x2x2q", qaqun2S2banaSaxeni = "qaqun2_x2x2q", qaqun2S2banaTlakak = "qaqun2_x2x2q", qaqun2 = "qaqun2_x2x2q", kanto = "row", sefak = "center", t2l2 = true),
 		"vem2" to Hac0zani(ksakaLa3os = "vem2", weh2 = "tanek_sost2", catu5ek = "catu5ek_xaqa", iitbe = "iitbe_c2q", qaqun2SakSaxeni = "qaqun2_m2m2", qaqun2SakTlakak = "qaqun2_m2m2", qaqun2S2banaSaxeni = "qaqun2_m2m2", qaqun2S2banaTlakak = "qaqun2_m2m2", kanto = "row", sefak = "center", t2l2 = true),
@@ -1157,6 +1167,13 @@ object Weh2 {
 		private fun qaqun2Saxeni(tazu: View) = if (tapu) tazu.paddingLeft else tazu.paddingTop
 		private fun qaqun2Nekant2(tazu: View) = if (tapu) tazu.paddingRight else tazu.paddingBottom
 
+		private fun iitbeQaqun2(tazu: View, qaqun2: Int, raqa: Float, psaz: Boolean): Float {
+			val iitbe = iitbeVepabok[tazu]?.k2feKek ?: return qaqun2.toFloat()
+			val hat = if (tapu) maxOf(iitbe[if (psaz) 1 else 0], iitbe[if (psaz) 2 else 3]) else maxOf(iitbe[if (psaz) 2 else 0], iitbe[if (psaz) 3 else 1])
+			if (qaqun2 <= 0 || hat <= qaqun2) return qaqun2.toFloat()
+			return maxOf(qaqun2.toFloat(), minOf(hat - kotlin.math.sqrt(hat * hat - (hat - qaqun2) * (hat - qaqun2)), qaqun2 + maxOf(0f, raqa) / 2f))
+		}
+
 		override fun onPreDraw(): Boolean {
 			val hac0zaniHunani = siraq.getChildAt(0)
 			if (hac0zaniHunani == null || !siraq.isShown) return true
@@ -1166,7 +1183,9 @@ object Weh2 {
 			val kekCsaraTbo = saxeCsara
 			saxeCsara = kekCsara
 			kekCsara = kekCsaraTbo
-			tsiizoK2f(hac0zaniHunani, 0f, raqa + (qaqun2?.get(1) ?: 0).toFloat(), raqa + lha - (qaqun2?.get(3) ?: 0).toFloat())
+			val sozaKek = iitbeQaqun2(siraq, qaqun2Saxeni(siraq), raqa.toFloat(), false) - qaqun2Saxeni(siraq)
+			val psazKek = iitbeQaqun2(siraq, qaqun2Nekant2(siraq), lhaSiihaba(hac0zaniHunani) - lha - raqa.toFloat(), true) - qaqun2Nekant2(siraq)
+			tsiizoK2f(hac0zaniHunani, 0f, raqa + (qaqun2?.get(1) ?: 0) + sozaKek, raqa + lha - (qaqun2?.get(3) ?: 0) - psazKek)
 			for (kek in saxeCsara.keys) qun2(kek)
 			saxeCsara.clear()
 			if (raqa != raqaSaxe) {
@@ -1209,8 +1228,8 @@ object Weh2 {
 			if (pal6 <= 0f) return
 			kubaK2f(tazu, sak, iitbe, Math.round(kantoSoza), Math.round(kantoLha), m2m2, pal6)
 			if (tazu is ViewGroup && iitbe != null) {
-				val sozaKek = if (soza < saxeni) kekSaxeni + minOf(qaqun2Saxeni(tazu).toFloat(), kekLha / 4f) else soza
-				val psazKek = if (soza + lha > nekant2) kekNekant2 - minOf(qaqun2Nekant2(tazu).toFloat(), kekLha / 4f) else soza + lha
+				val sozaKek = if (soza < saxeni) kekSaxeni + minOf(iitbeQaqun2(tazu, qaqun2Saxeni(tazu), saxeni - soza, false), kekLha / 4f) else soza
+				val psazKek = if (soza + lha > nekant2) kekNekant2 - minOf(iitbeQaqun2(tazu, qaqun2Nekant2(tazu), soza + lha - nekant2, true), kekLha / 4f) else soza + lha
 				tsiizoK2f(tazu, soza, sozaKek, psazKek)
 			}
 		}
@@ -1666,16 +1685,20 @@ object Weh2 {
 		kekK2f(tazu)
 	}
 
-	private fun kf2ThaweniK2fe(c2x: () -> Drawable, saxeni: () -> Drawable, hunani: () -> Drawable): StateListDrawable {
+	private fun kf2ThaweniKuba(vararg csara: Pair<IntArray, Drawable>): StateListDrawable {
 		val neksaba = StateListDrawable()
 		neksaba.setEnterFadeDuration(PSE12.getValue("pse12_m2m2").toInt())
 		neksaba.setExitFadeDuration(PSE12.getValue("pse12_m2m2").toInt())
-		neksaba.addState(intArrayOf(android.R.attr.state_pressed), c2x())
-		neksaba.addState(intArrayOf(android.R.attr.state_selected), c2x())
-		neksaba.addState(intArrayOf(android.R.attr.state_focused, android.R.attr.state_hovered), saxeni())
-		neksaba.addState(intArrayOf(), hunani())
+		for ((thaweni, k2fe) in csara) neksaba.addState(thaweni, k2fe)
 		return neksaba
 	}
+
+	private fun kf2ThaweniK2fe(c2x: () -> Drawable, saxeni: () -> Drawable, hunani: () -> Drawable): StateListDrawable = kf2ThaweniKuba(
+		intArrayOf(android.R.attr.state_pressed) to c2x(),
+		intArrayOf(android.R.attr.state_selected) to c2x(),
+		intArrayOf(android.R.attr.state_focused, android.R.attr.state_hovered) to saxeni(),
+		intArrayOf() to hunani(),
+	)
 
 	fun kf2KefWeh2Csara(hac0zani: Hac0zani, tsijesai: Boolean): ColorStateList {
 		val kef = kf2SkexaWeh2(tsijesai, hac0zani.kefWeh2)
@@ -1704,6 +1727,7 @@ object Weh2 {
 	fun kf2C2w2qkuba(tazu: View, tsijesai: Boolean, kubani: Float): GradientDrawable = kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue("c2w2qkuba"), tsijesai, kubani)
 	fun kf2Sak(tazu: View, tsijesai: Boolean, kubani: Float): GradientDrawable = kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue("sak"), tsijesai, kubani)
 	fun kf2ThalaN2tase(tazu: View, tsijesai: Boolean, kubani: Float): Drawable = T2l2Ch2niKekK2fe(tazu, kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue("thalaN2tase"), tsijesai, kubani), 0f, true, true)
+	fun kf2KsakaN2tase(tazu: View, tsijesai: Boolean, kubani: Float): Drawable = T2l2Ch2niKekK2fe(tazu, kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue("ksakaN2tase"), tsijesai, kubani), 0f, true, true)
 	fun kf2Vem2(tazu: View, tsijesai: Boolean, kubani: Float): GradientDrawable = kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue("vem2"), tsijesai, kubani)
 	fun kf2Ca12naWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable = kf2Hac0zaniWeh2Kuba(tazu, HAC0ZANI.getValue("ca12na"), tsijesai, kubani)
 	fun kf2Ca12naNetanekWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable = kf2Hac0zaniWeh2Kuba(tazu, HAC0ZANI.getValue("ca12naNetanek"), tsijesai, kubani)
@@ -1716,15 +1740,28 @@ object Weh2 {
 	fun kf2KsakaKekWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable = kf2Hac0zaniWeh2Kuba(tazu, HAC0ZANI.getValue("ksakaKek"), tsijesai, kubani)
 	fun kf2Sukf2qaniWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable = kf2Hac0zaniWeh2Kuba(tazu, HAC0ZANI.getValue("sukf2qani"), tsijesai, kubani)
 	fun kf2Cat2baWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable = kf2Hac0zaniWeh2Kuba(tazu, HAC0ZANI.getValue("cat2ba"), tsijesai, kubani)
-	fun kf2FlakKefKekK2fe(tazu: View, tsijesai: Boolean, kubani: Float, saxeni: Boolean): GradientDrawable {
-		val tahaq = kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue("flak"), tsijesai, kubani)
+	fun kf2FlakKefKekK2fe(tazu: View, tsijesai: Boolean, kubani: Float, saxeni: Boolean, iitbe: String = "iitbe"): GradientDrawable {
+		val tahaq = kf2Hac0zaniK2fe(tazu, HAC0ZANI.getValue("flak").copy(iitbe = iitbe), tsijesai, kubani)
 		tahaq.setColor(Color.TRANSPARENT)
 		tahaq.setStroke(maxOf(1, (2f * kubani).toInt()), kf2SkexaWeh2(tsijesai, if (saxeni) "tanek_3ohe" else "tanek_sost2"))
 		return tahaq
 	}
 
-	fun kf2FlakKefKekWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable =
-		kf2ThaweniK2fe({ kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true) }, { kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true) }, { kf2FlakKefKekK2fe(tazu, tsijesai, kubani, false) })
+	fun kf2FlakKefKekWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable = kf2ThaweniKuba(
+		intArrayOf(android.R.attr.state_pressed) to kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true, "iitbe_c2q"),
+		intArrayOf(android.R.attr.state_selected) to kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true),
+		intArrayOf(android.R.attr.state_hovered) to kf2FlakKefKekK2fe(tazu, tsijesai, kubani, true),
+		intArrayOf() to kf2FlakKefKekK2fe(tazu, tsijesai, kubani, false),
+	)
+
+	fun kf2FlakWeh2Kuba(tazu: View, tsijesai: Boolean, kubani: Float): StateListDrawable {
+		val hac0zani = HAC0ZANI.getValue("flak")
+		return kf2ThaweniKuba(
+			intArrayOf(android.R.attr.state_pressed, -android.R.attr.state_selected) to kf2Hac0zaniK2fe(tazu, hac0zani.copy(iitbe = hac0zani.iitbeC2x), tsijesai, kubani),
+			intArrayOf() to kf2Hac0zaniK2fe(tazu, hac0zani, tsijesai, kubani),
+		)
+	}
+
 	fun kf2Vem2KekK2fe(tsijesai: Boolean, kubani: Float): GradientDrawable {
 		val m2m2 = kf2Qaqun2Skexa("qaqun2_m2m2")
 		val pal6 = ((kf2Qaqun2Skexa("qaqun2_puf2") - m2m2) * kubani).toInt()
@@ -1824,14 +1861,13 @@ class Kek(private val qaroxema: Context) {
 	}
 
 	fun kf2Er2ha(k61e: String, pete: (View) -> Unit, vararg csara: View): LinearLayout {
-		val siraq = ScrollView(qaroxema)
-		siraq.isFillViewport = true
-		siraq.addView(kf2Kanta(*csara))
+		val siraq = Weh2.kf2KantoSozanuSaxe(qaroxema, kubani)
+		Weh2.kf2KantoSozanuHunani(siraq).addView(kf2Kanta(*csara))
 		siraq.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
-		Weh2.kf2SiraqKantoK2f(siraq)
-		val er2ha = kf2Kanta(kf2Ksaka(k61e, pete), siraq)
-		kf2KubaK2f(er2ha, "sozanu")
-		er2ha.background = Weh2.kf2ThalaN2tase(er2ha, false, kubani)
+		siraq.visibility = View.VISIBLE
+		val ksaka = kf2Ksaka(k61e, pete)
+		ksaka.background = Weh2.kf2KsakaN2tase(ksaka, false, kubani)
+		val er2ha = kf2Kanta(ksaka, siraq)
 		er2ha.isClickable = true
 		er2ha.visibility = View.GONE
 		return er2ha
@@ -1888,7 +1924,7 @@ class Kek(private val qaroxema: Context) {
 		ca12na.isAllCaps = false
 		kf2KubaK2f(ca12na, ksaka, rupa)
 		ca12na.setOnClickListener(pete)
-		ca12na.minHeight = kf2Pal6(Weh2.HAC0ZANI.getValue("ca12na").pal6M2m2S2bana.removeSuffix("px").toFloat())
+		ca12na.minHeight = kf2Pal6(Weh2.CA12NA_PAL6)
 		Weh2.kf2Pal6K2f(ca12na)
 		return ca12na
 	}
@@ -1937,13 +1973,33 @@ class Kek(private val qaroxema: Context) {
 	fun kf2ThalaHate(vararg csara: View): LinearLayout = kf2KantaK2f(LinearLayout(qaroxema), *csara, hate = true)
 
 	fun kf2Thala(vararg csara: View): LinearLayout = kf2KubaK2f(kf2Kanta(*csara), "thala")
+
+	fun kf2Flak(k61e: String, hate: View): LinearLayout {
+		val kef = kf2Kef(k61e)
+		kef.background = Weh2.kf2FlakKefKekWeh2Kuba(kef, false, kubani)
+		Weh2.kf2FlakKefKekQaqun2Kek(kef, kantoSiihaba, kubani)
+		kef.minHeight = kf2Qaqun2("qaqun2_puf2") * 3
+		hate.visibility = View.GONE
+		kef.setOnClickListener {
+			it.isSelected = !it.isSelected
+			Weh2.kf2KantaK2f(it)
+			hate.visibility = if (it.isSelected) View.VISIBLE else View.GONE
+		}
+		Weh2.kf2FlakPal6K2f(kef)
+		val flak = kf2KubaK2f(kf2Kanta(kef, hate), "flak")
+		flak.background = Weh2.kf2FlakWeh2Kuba(flak, false, kubani)
+		flak.setAddStatesFromChildren(true)
+		return flak
+	}
 }
 
 class Ariiba(qaroxema: Context) : ViewGroup(qaroxema) {
 	private val kubani: Float = resources.displayMetrics.density
 	private val qaqun2 = (Weh2.kf2Qaqun2Skexa("qaqun2_sost2") * kubani).toInt()
 	private var sefakCsara: List<IntRange> = emptyList()
-	private var lhaCsara = IntArray(0)
+	private var kantaCsara = IntArray(0)
+	private var raqaCsara = IntArray(0)
+	private var kantaHate = 0 to 0
 	private var flakaiKek: IntRange? = null
 
 	private fun kf2SefakCsara(saxeni: Int, sefini: Int): List<IntRange> {
@@ -1975,30 +2031,29 @@ class Ariiba(qaroxema: Context) : ViewGroup(qaroxema) {
 		val flakai = flakaiKek
 		sefakCsara = if (flakai == null) kf2SefakCsara(0, sefini)
 			else kf2SefakCsara(0, flakai.first - qaqun2) + kf2SefakCsara(flakai.last + qaqun2, sefini - flakai.last - qaqun2)
-		lhaCsara = IntArray((childCount + sefakCsara.size - 1) / sefakCsara.size)
+		val ceme = kantaCsara.size == childCount && kantaHate == sefini to sefakCsara.size
+		if (!ceme) kantaCsara = IntArray(childCount)
+		kantaHate = sefini to sefakCsara.size
+		raqaCsara = IntArray(childCount)
+		val lhaCsara = IntArray(sefakCsara.size)
 		for (n2k in 0 until childCount) {
-			val sefak = sefakCsara[n2k % sefakCsara.size]
-			getChildAt(n2k).measure(MeasureSpec.makeMeasureSpec(sefak.last - sefak.first + 1, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
-			lhaCsara[n2k / sefakCsara.size] = maxOf(lhaCsara[n2k / sefakCsara.size], getChildAt(n2k).measuredHeight)
+			if (!ceme) kantaCsara[n2k] = lhaCsara.indexOfFirst { lha -> lhaCsara.none { it < lha } }
+			val kanta = kantaCsara[n2k]
+			getChildAt(n2k).measure(MeasureSpec.makeMeasureSpec(sefakCsara[kanta].last - sefakCsara[kanta].first + 1, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+			raqaCsara[n2k] = lhaCsara[kanta]
+			lhaCsara[kanta] += getChildAt(n2k).measuredHeight + qaqun2
 		}
-		setMeasuredDimension(sefini, lhaCsara.sum() + qaqun2 * maxOf(0, lhaCsara.size - 1))
+		setMeasuredDimension(sefini, maxOf(0, lhaCsara.fold(0, ::maxOf) - qaqun2))
 	}
-
 	override fun onLayout(saxe: Boolean, ctama: Int, soza: Int, ptama: Int, psaz: Int) {
 		val kantoK2f = Weh2.kf2KantoK2f(Weh2.c2w2qSaxe)
-		var raqa = 0
-		for (lhaN2k in lhaCsara.indices) {
-			val lha = lhaCsara[lhaN2k]
-			val sozaKek = if (kantoK2f) height - raqa - lha else raqa
-			for (sefakN2k in sefakCsara.indices) {
-				val kek = getChildAt(lhaN2k * sefakCsara.size + sefakN2k) ?: break
-				val sefak = sefakCsara[sefakN2k]
-				val wela = sefak.last - sefak.first + 1
-				val ctamaKek = if (layoutDirection == View.LAYOUT_DIRECTION_RTL) width - sefak.first - wela else sefak.first
-				if (kek.measuredHeight != lha) kek.measure(MeasureSpec.makeMeasureSpec(wela, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(lha, MeasureSpec.EXACTLY))
-				kek.layout(ctamaKek, sozaKek, ctamaKek + wela, sozaKek + lha)
-			}
-			raqa += lha + qaqun2
+		for (n2k in 0 until childCount) {
+			val kek = getChildAt(n2k)
+			val sefak = sefakCsara[kantaCsara[n2k]]
+			val wela = sefak.last - sefak.first + 1
+			val ctamaKek = if (layoutDirection == View.LAYOUT_DIRECTION_RTL) width - sefak.first - wela else sefak.first
+			val sozaKek = if (kantoK2f) height - raqaCsara[n2k] - kek.measuredHeight else raqaCsara[n2k]
+			kek.layout(ctamaKek, sozaKek, ctamaKek + wela, sozaKek + kek.measuredHeight)
 		}
 		post {
 			val flakai = kf2FlakaiKek()

@@ -33,7 +33,7 @@ import {
 	kf2Hac0zaniS2bana,
 	kf2Hac0zaniT2l2,
 } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
-import { kf2CssQaxem2, kf2RaqaQaqun2Css, kf2SozanuQaqun2 } from "./ſɭʞɹ ɭ(ᴜͷ̗ ſɭɹ.ts";
+import { KAMAKUBA_KANTA, kf2CssQaxem2, kf2RaqaQaqun2Css, kf2SozanuQaqun2 } from "./ſɭʞɹ ɭ(ᴜͷ̗ ſɭɹ.ts";
 import { kf2CssVulapaqai } from "./ſɭʞɹ j͑ʃ'w j͐ʃᴜ ſןᴜȝ ꞁȷ̀ᴜꞇ.ts";
 
 const ca12naS2bana = kf2Hac0zaniS2bana(kf2Hac0zani("ca12na"));
@@ -252,6 +252,10 @@ function kf2CssKef(): string[] {
 		"\toverflow: hidden;",
 		"\ttext-overflow: ellipsis;",
 		"}",
+		".qaksaka:has(> .cepufalxez) {",
+		"\tdisplay: block;",
+		"\ttext-align: center;",
+		"}",
 		".cepufal {",
 		"\tmin-block-size: 100%;",
 		"\tblock-size: auto;",
@@ -388,6 +392,9 @@ function kf2CssCa12na(): string[] {
 		"\t-webkit-backdrop-filter: " + ch2ni + ";",
 		"\tbackdrop-filter: " + ch2ni + ";",
 		"}",
+		"ca12na:has(> :is(button, a)) {",
+		"\tflex-wrap: wrap;",
+		"}",
 		":is(button, ca12na).n2tase:is(:hover, [aria-pressed=\"true\"]):not(:has(> button:hover)) {",
 		"\t--n2taseWeh2: " + tanek + ";",
 		"\tbackground: linear-gradient(" + tanek + ", " + tanek + "), " + kf2Hac0zaniK2fe("ch2ni_weh2") + ";",
@@ -458,13 +465,31 @@ function kf2CssSozanu(): string[] {
 		"\tinset: var(--sozanu_soza) var(--sozanu_ptama) var(--sozanu_psaz) var(--sozanu_ctama);",
 		"\toverflow: hidden;",
 		"}",
-		".er2ha > ksaka {",
+		SOZANU_KSAKA_S2BANA + " {",
+		"\topacity: 1;",
+		"\tpadding: 0;",
+		"\tborder: none;",
+		"\tborder-radius: 0;",
+		"\tbackground: none;",
+		"\t-webkit-backdrop-filter: none;",
+		"\tbackdrop-filter: none;",
+		"}",
+		SOZANU_KSAKA_S2BANA + " > thala {",
+		"\tmin-block-size: 0;",
+		"\toverflow: auto;",
+		"}",
+		".sozanu.er2ha > :not(ksaka, .cakaxa) {",
+		"\tpadding: " + qaqun2 + ";",
+		"\tborder: " + sakpo + ";",
+		"\tborder-radius: " + iitbe + ";",
+		"}",
+		":is(.er2ha, .thalaLaqazi) > ksaka {",
 		"\tflex: none;",
 		"}",
-		".er2ha > ksaka p {",
+		":is(.er2ha, .thalaLaqazi) > ksaka p {",
 		"\tflex: 1 1 0;",
 		"}",
-		".er2ha > ksaka button {",
+		":is(.er2ha, .thalaLaqazi) > ksaka button {",
 		"\tmin-inline-size: 56px;",
 		"}",
 		".er2ha > :not(ksaka, .cakaxa) {",
@@ -480,7 +505,8 @@ function kf2CssSozanu(): string[] {
 		".er2ha > ariiba {",
 		"\tgrid-auto-rows: minmax(0, 1fr);",
 		"}",
-		".er2ha > ariiba > * {",
+		".er2ha > ariiba > *:is(*, .flak) {",
+		"\talign-self: stretch;",
 		"\tmin-block-size: 0;",
 		"\toverflow: auto;",
 		"}",
@@ -679,6 +705,9 @@ function kf2CssThala(): string[] {
 		"\tpadding: " + qaqun2Sost2 + ";",
 		"\tmin-block-size: calc(" + qaqun2Puf2 + " * 3);",
 		"}",
+		".flak:not([open]):has(> summary:active), .flak > summary:active {",
+		"\tborder-radius: " + c2q + ";",
+		"}",
 		".flak:hover > summary, .flak[open] > summary {",
 		"\tborder-color: " + kf2Hac0zaniK2fe(kf2FlakKefKekWeh2(true)) + ";",
 		"}",
@@ -711,7 +740,7 @@ function kf2CssThala(): string[] {
 		"\talign-items: center;",
 		"\tjustify-content: center;",
 		"\tcursor: pointer;",
-		"\ttransition: transform " + pse12 + " ease;",
+		"\ttransition: transform " + pse12 + " ease, border-radius " + pse12 + " ease, border-color " + pse12 + " ease;",
 		"}",
 		"summary:active {",
 		"\ttransform: scale(" + K2F_S2YOT2BA.flak + ");",
@@ -755,6 +784,9 @@ function kf2CssThala(): string[] {
 		"ariiba > * {",
 		"\tmin-inline-size: 0;",
 		"\tbox-sizing: border-box;",
+		"}",
+		"ariiba > :is(thala, ciihii, .flak, " + ARIIBA_KSAKA + ") {",
+		"\talign-self: start;",
 		"}",
 		"ariiba > :is(" + ARIIBA_KSAKA + "), ariiba > :not(" + ARIIBA_KSAKA + "):is(:first-child, :is(" + ARIIBA_KSAKA + ") + *):is(:last-child, :has(+ :is(" + ARIIBA_KSAKA + "))) {",
 		"\tgrid-column: 1 / -1;",
@@ -1136,7 +1168,9 @@ const CSS_HATE_CSARA: ReadonlyArray<() => string[]> = [
 ];
 
 const SUKF2QU_THALA_KEK_S2BANA: readonly string[] = [ "thala", "ciihii", ".cakaxa", ".c2w2qkuba", "table", "canvas", "img", "video", "iframe", "embed" ];
-const SOZANU_S2BANA = ".sozanu, .n2tase, .thalaLaqazi, .falkefucak2ba";
+const SOZANU_KSAKA_S2BANA = ":is(.sozanu.er2ha, .thalaLaqazi:has(> ksaka + thala))";
+const SABOSUC2W2Q_RAQA = ":root sabosuc2w2q[data-raqa] > ";
+const SOZANU_S2BANA = ":is(.sozanu, .n2tase, .thalaLaqazi, .falkefucak2ba):not(" + SOZANU_KSAKA_S2BANA + "), " + SOZANU_KSAKA_S2BANA + " > *";
 
 function kf2T2l2Css(): string {
 	const t2l2 = kf2Hac0zaniK2fe("t2l2_geles");
@@ -1153,7 +1187,7 @@ function kf2T2l2Css(): string {
 		"html[data-t2l2=\"tahaq\"] #sax2zQaxem2 {",
 		"\tbackground-color: transparent;",
 		"}",
-		"html[data-t2l2=\"tahaq\"] body {",
+		"html[data-t2l2=\"tahaq\"] :is(body, " + KAMAKUBA_KANTA + ") {",
 		"\t-webkit-text-stroke: " + K61E_SIIHABA.catu5ekPal6 * 0o2 + "px " + kf2Hac0zaniK2fe("t2l2_w2d2") + ";",
 		"\tpaint-order: stroke fill;",
 		"}",
@@ -1195,6 +1229,12 @@ function kf2T2l2Css(): string {
 		"html[data-t2l2=\"tahaq\"][data-t2l2-s2yot2ba=\"t2l2\"] .sozanu {",
 		"\ttransition-property: clip-path, opacity, visibility;",
 		"}",
+		"html[data-t2l2=\"tahaq\"][data-t2l2-s2yot2ba=\"t2l2\"] " + SOZANU_KSAKA_S2BANA + " {",
+		"\tscale: none;",
+		"}",
+		"html[data-t2l2=\"tahaq\"][data-t2l2-s2yot2ba=\"t2l2\"] " + SOZANU_KSAKA_S2BANA + ":not(.a3e, .laqazi) {",
+		"\topacity: 0;",
+		"}",
 		"html[data-t2l2=\"tahaq\"][data-t2l2-s2yot2ba=\"t2l2\"] .sozanu:not(.a3e) {",
 		"\tclip-path: inset(50% round var(--iitbe));",
 		"}",
@@ -1217,7 +1257,7 @@ function kf2T2l2Css(): string {
 		}
 	}
 	hac0zani.push("html[data-t2l2=\"tahaq\"] :is(" + SOZANU_S2BANA + ", " + Array.from(s2banaHat).filter((s2bana) => !s2bana.includes("::")).join(", ") + ") {", "\t-webkit-text-stroke-width: 0;", "}");
-	const ch2niKekS2bana = ":where(:not(" + SOZANU_S2BANA + ", :is(" + Array.from(s2banaHat).join(", ") + ") *))";
+	const ch2niKekS2bana = ":where(:not(" + SOZANU_S2BANA + ", " + SOZANU_KSAKA_S2BANA + ", :is(" + Array.from(s2banaHat).join(", ") + ") *))";
 	const s2banaKek = "html[data-t2l2=\"tahaq\"][data-t2l2-s2yot2ba=\"kek\"] ";
 	const ch2niHate = new Map<string, string[]>();
 	const kf2Ch2niS2bana = (s2banaCsara: readonly string[], ksaka: string, weh2: string, iitbe?: string) => {
@@ -1240,19 +1280,20 @@ function kf2T2l2Css(): string {
 	for ( const hac0zani of ch2niHac0zani ) {
 		if ( hac0zani.weh2C2x ) kf2Ch2niS2bana(kf2Hac0zaniS2bana(hac0zani).c2x, "c2x", hac0zani.weh2C2x, hac0zani.iitbeC2x);
 	}
+	const kf2SabosuS2bana = (s2banaCsara: readonly string[]) => s2banaCsara.filter((sak) => /^button(?![^ ]* )/.test(sak)).map((sak) => SABOSUC2W2Q_RAQA + ":where(" + sak + ")");
 	const ch2niCsara = [ ...ch2niHate ].filter(([ , s2banaCsara ]) => s2banaCsara.length > 0);
 	hac0zani.push(
 		s2banaKek + "input[type=\"range\"]" + ch2niKekS2bana + " {",
 		"\t-webkit-backdrop-filter: " + ch2ni + " brightness(0.375);",
 		"\tbackdrop-filter: " + ch2ni + " brightness(0.375);",
 		"}",
-		s2banaKek + ":where(" + ch2niCsara.filter(([ hate ]) => hate.startsWith("hunani")).flatMap(([ , s2banaCsara ]) => s2banaCsara).join(", ") + ")" + ch2niKekS2bana + " {",
+		[ s2banaKek + ":where(" + ch2niCsara.filter(([ hate ]) => hate.startsWith("hunani")).flatMap(([ , s2banaCsara ]) => s2banaCsara).join(", ") + ")" + ch2niKekS2bana, SABOSUC2W2Q_RAQA + "button" ].join(", ") + " {",
 		"\t-webkit-backdrop-filter: " + ch2ni + ";",
 		"\tbackdrop-filter: " + ch2ni + ";",
 		"\tbackground-color: transparent;",
 		"}",
 		...ch2niCsara.flatMap(([ hate, s2banaCsara ]) => [
-			s2banaKek + ":where(" + s2banaCsara.join(", ") + ")" + ch2niKekS2bana + " {",
+			[ s2banaKek + ":where(" + s2banaCsara.join(", ") + ")" + ch2niKekS2bana, ...kf2SabosuS2bana(s2banaCsara) ].join(", ") + " {",
 			hate.slice(hate.indexOf("\n") + 0o1),
 			"}",
 		]),

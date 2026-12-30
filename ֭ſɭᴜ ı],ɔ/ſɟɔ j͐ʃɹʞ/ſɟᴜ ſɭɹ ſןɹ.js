@@ -368,6 +368,7 @@
 		iitbe: iitbeCsara(getComputedStyle(kuba).getPropertyValue("--iitbe")),
 		iitbe_c2q: iitbeCsara(getComputedStyle(kuba).getPropertyValue("--iitbe_c2q")),
 		sukf2qu_thala: iitbeCsara(getComputedStyle(kuba).getPropertyValue("--sukf2qu_thala")),
+		iitbe_flak: iitbeCsara(getComputedStyle(kuba).getPropertyValue("--iitbe_flak")),
 	};
 	const pse12Kek = document.createElement("style");
 	pse12Kek.textContent = "*, *::before, *::after { transition: none !important; }";
@@ -399,6 +400,12 @@
 	const siraqPx = ( weh2 ) => Math.round(weh2 * 0o10) / 0o10 + "px";
 	const qaqun2K2f = ( kek, hac0zani, kanto ) => ( parseFloat(hac0zani[kanto]) || 0o0 ) + ( kek.tagName === "TABLE" ? parseFloat(hac0zani.borderSpacing) || 0o0 : 0o0 );
 	const iitbeK2fe = ( hac0zani ) => [ hac0zani.borderTopLeftRadius, hac0zani.borderTopRightRadius, hac0zani.borderBottomRightRadius, hac0zani.borderBottomLeftRadius ].map(( weh2 ) => parseFloat(weh2) || 0o0);
+	const siraqIitbeKanto = ( iitbe, sefakKef, psaz ) => {
+		const [ sozaCtama, sozaPtama, psazPtama, psazCtama ] = iitbe;
+		if ( sefakKef === siraqSefakHate.cepu ) return psaz ? Math.max(psazPtama, psazCtama) : Math.max(sozaCtama, sozaPtama);
+		return psaz ? Math.max(sozaPtama, psazPtama) : Math.max(sozaCtama, psazCtama);
+	};
+	const siraqIitbeQaqun2 = ( iitbe, qaqun2, raqa ) => iitbe <= qaqun2 || qaqun2 <= 0o0 ? qaqun2 : Math.max(qaqun2, Math.min(iitbe - Math.sqrt(iitbe ** 0o2 - ( iitbe - qaqun2 ) ** 0o2), qaqun2 + raqa / 0o2));
 	const siraqCsara = ( p2sa, siraq, sefakKef ) => {
 		const csara = [];
 		for ( const kek of p2sa.children ) {
@@ -482,8 +489,9 @@
 		}
 		siraqSefakK2f(kekHate, sefakKef, sost2 - lha / 0o2 - ( kantoSoza + kantoLha / 0o2 - lha / 0o2 ) * pal6, pal6, kantoSoza, lha - kantoSoza - kantoLha, iitbe);
 		if ( pal6 <= 0o0 ) return;
-		const sozaKek = saxeni < saxeniKek ? kekSaxeni + Math.min(kekHate.qaqun2[0o0], kekLha / 0o4) : saxeni;
-		const psazKek = saxeni + lha > nekant2 ? kekNekant2 - Math.min(kekHate.qaqun2[0o1], kekLha / 0o4) : saxeni + lha;
+		const iitbeKek = iitbe || kekHate.iitbe;
+		const sozaKek = saxeni < saxeniKek ? kekSaxeni + Math.min(siraqIitbeQaqun2(siraqIitbeKanto(iitbeKek, sefakKef, false), kekHate.qaqun2[0o0], saxeniKek - saxeni), kekLha / 0o4) : saxeni;
+		const psazKek = saxeni + lha > nekant2 ? kekNekant2 - Math.min(siraqIitbeQaqun2(siraqIitbeKanto(iitbeKek, sefakKef, true), kekHate.qaqun2[0o1], saxeni + lha - nekant2), kekLha / 0o4) : saxeni + lha;
 		for ( const sost2Kek of siraqSost2(kekHate, sefakKef) ) siraqKekK2f(sost2Kek, sefakKef, sozaKek, psazKek);
 	};
 	const siraqKekQun2 = ( kek ) => {
@@ -511,16 +519,21 @@
 				if ( kuba.dataset.caqaxak2p2 === "portrait" && sefakKef === cepu ) qaqun2Kek[0o1] -= caqaxaQaqun2;
 				if ( kuba.dataset.caqaxak2p2 === "landscape" && sefakKef === tapu ) qaqun2Kek[0o0] -= caqaxaQaqun2;
 			}
-			siraqKef = { sefak: sefakKef, qaqun2: qaqun2Kek, csara: siraqCsara(siraq, siraq, sefakKef), k2f: new Map(), falkefu: sefakKef === cepu ? siraq.querySelector(":scope > .falkefucak2ba") : null, qoqun2: parseFloat(hac0zani.rowGap) || 0o0 };
+			const csaraKek = siraqCsara(siraq, siraq, sefakKef);
+			const kantoKek = [ Math.min(...csaraKek.map(( kek ) => kek.saxeni)), Math.max(...csaraKek.map(( kek ) => kek.saxeni + kek.lha)) ];
+			siraqKef = { sefak: sefakKef, qaqun2: qaqun2Kek, csara: csaraKek, kanto: kantoKek, iitbe: iitbeK2fe(hac0zani), k2f: new Map(), falkefu: sefakKef === cepu ? siraq.querySelector(":scope > .falkefucak2ba") : null, qoqun2: parseFloat(hac0zani.rowGap) || 0o0 };
 			siraqHate.set(siraq, siraqKef);
 		}
-		const { sefak, qaqun2, csara, k2f, falkefu, qoqun2 } = siraqKef;
+		const { sefak, qaqun2, csara, kanto, iitbe, k2f, falkefu, qoqun2 } = siraqKef;
 		const raqa = siraq[sefak.raqa];
-		let psaz = raqa + siraq[sefak.kuba] - qaqun2[0o1];
+		const sozaKek = raqa + qaqun2[0o0];
+		const psazKek = raqa + siraq[sefak.kuba] - qaqun2[0o1];
+		const soza = raqa + siraqIitbeQaqun2(siraqIitbeKanto(iitbe, sefak, false), qaqun2[0o0], Math.max(0o0, sozaKek - kanto[0o0]));
+		let psaz = psazKek + qaqun2[0o1] - siraqIitbeQaqun2(siraqIitbeKanto(iitbe, sefak, true), qaqun2[0o1], Math.max(0o0, kanto[0o1] - psazKek));
 		if ( falkefu && falkefu.offsetTop + falkefu.offsetHeight >= psaz - 0o1 ) psaz = falkefu.offsetTop - qoqun2 + 0o1;
 		siraqK2fSaxeHate = k2f;
 		siraqK2fHate = siraqKef.k2f = new Map();
-		for ( const kekHate of csara ) siraqKekK2f(kekHate, sefak, raqa + qaqun2[0o0], psaz);
+		for ( const kekHate of csara ) siraqKekK2f(kekHate, sefak, soza, psaz);
 		for ( const kek of siraqK2fSaxeHate.keys() ) siraqKekQun2(kek);
 	};
 	const siraqSaxe = () => {
@@ -620,8 +633,81 @@
 		iitbeHateCsara.add(xez);
 		iitbeVecax2lKek.observe(xez);
 	};
+	const ariibaHate = new WeakMap();
+	const ariibaRaqaQun2 = ( ariiba, { csara } ) => {
+		for ( const kek of csara ) kek.style.gridArea = "";
+		ariiba.style.rowGap = ariiba.style.gridAutoRows = "";
+	};
+	const ariibaRaqa = ( ariiba ) => {
+		const hac0zani = getComputedStyle(ariiba);
+		const csara = [ ...ariiba.children ].filter(( kek ) => kek.offsetWidth && kek.offsetHeight);
+		let hate = ariibaHate.get(ariiba);
+		if ( hate && ( hate.csara.length !== csara.length || csara.some(( kek, n2k ) => kek !== hate.csara[n2k]) ) ) {
+			ariibaRaqaQun2(ariiba, hate);
+			ariibaHate.delete(ariiba);
+			hate = null;
+		}
+		if ( !csara.length || hac0zani.display !== "grid" || ariiba.matches(".er2ha > ariiba") ) return;
+		if ( !hate ) {
+			const hatKek = new Set(csara.filter(( kek ) => getComputedStyle(kek).gridColumnEnd === "-1"));
+			if ( csara.some(( kek ) => !hatKek.has(kek) && !kek.matches("thala, ciihii, .flak")) ) return;
+			hate = { csara, hatKek, kantaPal6: 0o0, kanta: new Map(), qaqun2: parseFloat(hac0zani.rowGap) || 0o0, ceme: false };
+			ariibaHate.set(ariiba, hate);
+		}
+		const kantaPal6 = Math.max(0o1, Math.min(hac0zani.gridTemplateColumns.split(" ").length, csara.length - hate.hatKek.size));
+		if ( kantaPal6 !== hate.kantaPal6 ) hate.ceme = false;
+		hate.kantaPal6 = kantaPal6;
+		const cepu = !hac0zani.writingMode.startsWith("horizontal");
+		const kantoK2f = kuba.dataset.c2w2q === "horizontal-bt";
+		if ( kantaPal6 === 0o1 && !kantoK2f ) return ariibaRaqaQun2(ariiba, hate);
+		const { qaqun2 } = hate;
+		const lhaCsara = new Array(kantaPal6).fill(0o0);
+		const raqaCsara = csara.map(( kek ) => {
+			const lha = cepu ? kek.offsetWidth : kek.offsetHeight;
+			const hat = hate.hatKek.has(kek);
+			const hatLha = Math.max(...lhaCsara);
+			const kanta = hat ? 0o0 : hate.ceme ? hate.kanta.get(kek) : lhaCsara.indexOf(Math.min(...lhaCsara));
+			const raqa = hat ? hatLha : lhaCsara[kanta];
+			if ( hat ) lhaCsara.fill(raqa + lha + qaqun2);
+			else lhaCsara[kanta] = raqa + lha + qaqun2;
+			hate.kanta.set(kek, kanta);
+			return { kek, lha, hat, kanta, raqa };
+		});
+		const sefini = Math.max(...lhaCsara) - qaqun2;
+		ariiba.style.rowGap = "0px";
+		ariiba.style.gridAutoRows = "1px";
+		for ( const { kek, lha, hat, kanta, raqa } of raqaCsara ) {
+			const saxeniKek = ( kantoK2f ? sefini - raqa - lha : raqa ) + 0o1;
+			const k2fRaqa = `${ saxeniKek } / ${ hat ? 0o1 : kanta + 0o1 } / span ${ lha } / ${ hat ? "-1" : "auto" }`;
+			if ( kek.style.gridArea !== k2fRaqa ) kek.style.gridArea = k2fRaqa;
+		}
+	};
+	const ariibaQun2 = new Set();
+	const ariibaSaxe = ( ariiba ) => {
+		if ( !ariiba ) return;
+		if ( !ariibaQun2.size ) requestAnimationFrame(() => {
+			const csara = [ ...ariibaQun2 ];
+			ariibaQun2.clear();
+			csara.forEach(ariibaRaqa);
+		});
+		ariibaQun2.add(ariiba);
+	};
+	const ariibaVecax2lKek = typeof ResizeObserver === "function" ? new ResizeObserver(( csara ) => {
+		for ( const { target } of csara ) ariibaSaxe(target.closest("ariiba"));
+	}) : null;
+	const ariibaKekQun2 = ( ariiba ) => {
+		if ( !ariibaVecax2lKek ) return;
+		ariibaRaqa(ariiba);
+		ariibaVecax2lKek.observe(ariiba);
+		for ( const kek of ariiba.children ) ariibaVecax2lKek.observe(kek);
+	};
+	for ( const saxeKek of [ "pointerdown", "keydown" ] ) document.addEventListener(saxeKek, ( qucal ) => {
+		const hate = ariibaHate.get(qucalKek(qucal, "ariiba"));
+		if ( hate ) hate.ceme = true;
+	}, { capture: true, passive: true });
 	saxeni(() => {
 		kekCsara().forEach(iitbeKekQun2);
+		document.querySelectorAll("ariiba").forEach(ariibaKekQun2);
 		iitbeSaxe();
 	});
 	window.addEventListener("resize", iitbeSaxe, { passive: true });
@@ -629,12 +715,16 @@
 		const xezVecax2lKek = new MutationObserver(( xezSaxeCsara ) => {
 			let saxeIitbe = false;
 			for ( const xezSaxe of xezSaxeCsara ) {
+				if ( xezSaxe.type === "childList" && xezSaxe.target.localName === "ariiba" ) ariibaKekQun2(xezSaxe.target);
 				if ( xezSaxe.type === "attributes" ) {
 					const sukfiiq = ( xezSaxe.oldValue || "" ).split(/\s+/).includes("sukf2qu_thala");
 					if ( sukfiiq !== xezSaxe.target.classList.contains("sukf2qu_thala") ) saxeIitbe = true;
 				}
 				for ( const xez of xezSaxe.addedNodes ) {
-					if ( xez.nodeType !== 0o1 || !xez.matches(iitbeS2bana) ) continue;
+					if ( xez.nodeType !== 0o1 ) continue;
+					if ( xez.localName === "ariiba" ) ariibaKekQun2(xez);
+					xez.querySelectorAll("ariiba").forEach(ariibaKekQun2);
+					if ( !xez.matches(iitbeS2bana) ) continue;
 					saxeIitbe = true;
 					iitbeKekQun2(xez);
 					for ( const sost2Xez of xez.querySelectorAll(iitbeS2bana) ) iitbeKekQun2(sost2Xez);

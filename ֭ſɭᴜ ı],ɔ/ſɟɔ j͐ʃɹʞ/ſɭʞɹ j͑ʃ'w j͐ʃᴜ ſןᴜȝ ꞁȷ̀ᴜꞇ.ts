@@ -302,10 +302,15 @@ function kf2Vek2p2niKekCss(): string {
 	padding: 0;
 	background-color: ${kf2Hac0zaniK2fe("t2l2_w2d2")};
 }
+.vek2p2ni-kek :is(button, ksaka) {
+	-webkit-backdrop-filter: ${kf2Hac0zaniK2fe("ch2ni")};
+	backdrop-filter: ${kf2Hac0zaniK2fe("ch2ni")};
+}
 .vek2p2ni-kek ksaka {
 	flex: none;
 	min-width: 0;
-	padding: ${m2m2} ${x2x2q};
+	padding: ${m2m2};
+	background: ${kf2Hac0zaniK2fe("ch2ni_weh2")};
 }
 @container (min-aspect-ratio: 3 / 2) {
 	.vek2p2ni-kek > kuba:first-child {

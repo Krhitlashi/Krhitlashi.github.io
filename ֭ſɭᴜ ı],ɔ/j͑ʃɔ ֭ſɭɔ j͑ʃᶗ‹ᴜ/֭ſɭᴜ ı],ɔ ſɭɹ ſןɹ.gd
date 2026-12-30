@@ -8,6 +8,54 @@ class T2l2Ch2niCsaraSak extends Node2D:
 		if vefal.is_valid():
 			vefal.call()
 
+class Ariiba extends Container:
+	const M2M2: float = 304.0
+	var qaqun2: float = 0.0
+	var kantoK2f: bool = false:
+		set(saxe):
+			kantoK2f = saxe
+			queue_sort()
+	var _lhaHat: float = 0.0
+	var _kantaCsara: Array[int] = []
+	var _kantaHate: Vector2 = Vector2.ZERO
+
+	func _get_minimum_size() -> Vector2:
+		var sefini: float = 0.0
+		for kek in get_children():
+			if kek is Control and kek.visible:
+				sefini = maxf(sefini, kek.get_combined_minimum_size().x)
+		return Vector2(sefini, _lhaHat)
+
+	func _notification(saxe: int) -> void:
+		if saxe != NOTIFICATION_SORT_CHILDREN:
+			return
+		var csara: Array = get_children().filter(func(kek: Node) -> bool: return kek is Control and kek.visible)
+		var kantaPal6: int = clampi(int((size.x + qaqun2) / (M2M2 + qaqun2)), 1, maxi(1, csara.size()))
+		var wela: float = (size.x - qaqun2 * (kantaPal6 - 1)) / kantaPal6
+		var ceme: bool = _kantaCsara.size() == csara.size() and _kantaHate == Vector2(size.x, kantaPal6)
+		var lhaCsara: Array[float] = []
+		lhaCsara.resize(kantaPal6)
+		lhaCsara.fill(0.0)
+		if not ceme:
+			_kantaCsara.clear()
+		_kantaHate = Vector2(size.x, kantaPal6)
+		var raqaCsara: Array[float] = []
+		for kek in csara:
+			if not ceme:
+				_kantaCsara.append(lhaCsara.find(lhaCsara.min()))
+			var kanta: int = _kantaCsara[raqaCsara.size()]
+			kek.size.x = wela
+			raqaCsara.append(lhaCsara[kanta])
+			lhaCsara[kanta] += kek.get_combined_minimum_size().y + qaqun2
+		var hat: float = maxf(0.0, lhaCsara.max() - qaqun2)
+		for n2k in csara.size():
+			var lha: float = csara[n2k].get_combined_minimum_size().y
+			var sefak: float = _kantaCsara[n2k] * (wela + qaqun2)
+			fit_child_in_rect(csara[n2k], Rect2(size.x - sefak - wela if is_layout_rtl() else sefak, hat - raqaCsara[n2k] - lha if kantoK2f else raqaCsara[n2k], wela, lha))
+		if not is_equal_approx(hat, _lhaHat):
+			_lhaHat = hat
+			update_minimum_size()
+
 class SiraqKanto extends RefCounted:
 	static var csara: Array[WeakRef] = []
 	var kanto: int = Vector2.AXIS_Y
@@ -59,8 +107,26 @@ class SiraqKanto extends RefCounted:
 		var tlakakCsara: Dictionary = {}
 		var kanta: Control = siraq.get_child(0) as Control
 		if kanta.size[kanto] > siraq.size[kanto] + 0.5:
-			_kf2KekHat(kanta, kanta.position[kanto], qaqun2.x, siraq.size[kanto] - qaqun2.y, tlakakCsara)
+			var kantaRaqa: float = kanta.position[kanto]
+			_kf2KekHat(kanta, kantaRaqa, qaqun2.x + _kf2SozanuQaqun2(-kantaRaqa, false), siraq.size[kanto] - qaqun2.y - _kf2SozanuQaqun2(kantaRaqa + kanta.size[kanto] - siraq.size[kanto], true), tlakakCsara)
 		kf2S2tosaxKek(tlakakCsara)
+
+	func _kf2SozanuQaqun2(raqa: float, psaz: bool) -> float:
+		var sozanu: PanelContainer = siraq.get_parent() as PanelContainer
+		if sozanu == null or raqa <= 0.0:
+			return 0.0
+		var soza: Side = (SIDE_BOTTOM if psaz else SIDE_TOP) if kanto == Vector2.AXIS_Y else (SIDE_RIGHT if psaz else SIDE_LEFT)
+		var qaqun2Kek: float = sozanu.get_theme_stylebox(&"panel").get_margin(soza)
+		return _kf2IitbeQaqun2(sozanu, qaqun2Kek, raqa, psaz) - qaqun2Kek
+
+	func _kf2IitbeQaqun2(tazu: Control, qaqun2Kek: float, raqa: float, psaz: bool) -> float:
+		var iitbe: Vector4 = Vector4.ZERO
+		for xiila in Weh2.iitbeVepabok.get(tazu.get_instance_id(), { &"kxawaCsara": [] })[&"kxawaCsara"]:
+			iitbe = xiila.get(&"iitbe", iitbe)
+		var hat: float = (maxf(iitbe.z, iitbe.w) if psaz else maxf(iitbe.x, iitbe.y)) if kanto == Vector2.AXIS_Y else (maxf(iitbe.y, iitbe.z) if psaz else maxf(iitbe.x, iitbe.w))
+		if qaqun2Kek <= 0.0 or hat <= qaqun2Kek:
+			return qaqun2Kek
+		return clampf(hat - sqrt(hat * hat - (hat - qaqun2Kek) * (hat - qaqun2Kek)), qaqun2Kek, qaqun2Kek + maxf(0.0, raqa) * 0.5)
 
 	func _kf2KekHat(tazu: Control, raqa: float, saxeni: float, nekant2: float, tlakakCsara: Dictionary) -> void:
 		for kek in tazu.get_children():
@@ -106,8 +172,11 @@ class SiraqKanto extends RefCounted:
 		var iitbePal6: float = clampf((puf2Kek - kantoLha) / (puf2Kek - m2m2) if puf2Kek > m2m2 else (1.0 - pal6) * 2.0, 0.0, 1.0)
 		_kf2KubaK2f(tazu, kantoSoza, lha - kantoSoza - kantoLha, iitbePal6 * iitbePal6)
 		if not xez:
-			var qaqun2Kek: float = minf(float(Weh2.QAQUN2[&"qaqun2_sost2"]), kekLha / 4)
-			_kf2KekHat(tazu, raqa, raqa + kekSaxeni + qaqun2Kek if kekSaxeni > 0.0 else saxeni, raqa + kekNekant2 - qaqun2Kek if kekNekant2 < lha else nekant2, tlakakCsara)
+			var sost2Kek: float = float(Weh2.QAQUN2[&"qaqun2_sost2"])
+			var qaqun2Hat: float = kekLha / 4
+			var sozaKek: float = raqa + kekSaxeni + minf(_kf2IitbeQaqun2(tazu, sost2Kek, kekSaxeni, false), qaqun2Hat) if kekSaxeni > 0.0 else saxeni
+			var psazKek: float = raqa + kekNekant2 - minf(_kf2IitbeQaqun2(tazu, sost2Kek, lha - kekNekant2, true), qaqun2Hat) if kekNekant2 < lha else nekant2
+			_kf2KekHat(tazu, raqa, sozaKek, psazKek, tlakakCsara)
 
 	func _kf2KubaK2f(tazu: Control, saxeni: float, nekant2: float, pal6: float) -> void:
 		var hate: Dictionary = Weh2.iitbeVepabok.get(tazu.get_instance_id(), {})
@@ -150,6 +219,7 @@ const CAN2K_WAK: float = 7
 const CAN2K_L6DA: float = 2
 const CAN2K_PET: float = 2
 const CAN2K_IITBE: float = 1
+const CA12NA_PAL6: float = 56.0
 const KEF_PAL6: Dictionary = { &"ksaka": 48, &"kp6te": 40, &"ksakap2sa": 30, &"ksakat2xa": 21, &"kef": 16, &"niitanu": 12 }
 const K2F_S2YOT2BA: Dictionary = { &"ca12na": 0.96875, &"flak": 0.9375, &"saxe": 0.875, &"vem2": 1.25 }
 const K2F_FKABE: Array[float] = [0.25,0.1,0.25,1]
@@ -180,6 +250,7 @@ const IITBE: Dictionary = {
 	&"iitbe": [ 0.5, 0.25, 3, 1 ],
 	&"iitbe_c2q": [ 0.5, 0.5, 6, 6 ],
 	&"sukf2qu_thala": [ 0.5, 0.5, 3, 3 ],
+	&"iitbe_flak": [ 0.5, 0.375, 3.5, 1.5 ],
 }
 
 const QAQUN2: Dictionary = {
@@ -462,6 +533,33 @@ const HAC0ZANI: Dictionary = {
 		&"sefak": &"center",
 		&"t2l2": true,
 	},
+	&"ksakaN2tase": {
+		&"ksakaLa3os": &"ksakaN2tase",
+		&"weh2": &"tanek_c2c2he",
+		&"weh2Saxeni": &"",
+		&"weh2C2x": &"",
+		&"kefWeh2": &"kp6te_sweweh2",
+		&"kefWeh2C2x": &"",
+		&"kefSost2Weh2": &"",
+		&"catu5ek": &"catu5ek_xaqa",
+		&"catu5ekC2x": &"",
+		&"iitbe": &"iitbe_c2q",
+		&"iitbeC2x": &"",
+		&"qaqun2SakSaxeni": &"qaqun2_puf2",
+		&"qaqun2SakTlakak": &"qaqun2_puf2",
+		&"qaqun2S2banaSaxeni": &"qaqun2_x2x2q",
+		&"qaqun2S2banaTlakak": &"qaqun2_x2x2q",
+		&"qaqun2": &"qaqun2_x2x2q",
+		&"pal6Sak": &"",
+		&"pal6S2bana": &"",
+		&"pal6M2m2Sak": &"",
+		&"pal6M2m2S2bana": &"",
+		&"ch2ni": &"ch2ni",
+		&"ch2niWeh2": &"",
+		&"kanto": &"row",
+		&"sefak": &"center",
+		&"t2l2": true,
+	},
 	&"sak": {
 		&"ksakaLa3os": &"sak",
 		&"weh2": &"kp6te_sost2",
@@ -499,8 +597,8 @@ const HAC0ZANI: Dictionary = {
 		&"kefSost2Weh2": &"",
 		&"catu5ek": &"catu5ek_xaqa",
 		&"catu5ekC2x": &"",
-		&"iitbe": &"iitbe",
-		&"iitbeC2x": &"",
+		&"iitbe": &"iitbe_flak",
+		&"iitbeC2x": &"iitbe_c2q",
 		&"qaqun2SakSaxeni": &"qaqun2_x2x2q",
 		&"qaqun2SakTlakak": &"qaqun2_x2x2q",
 		&"qaqun2S2banaSaxeni": &"qaqun2_x2x2q",
@@ -860,6 +958,8 @@ static func kf2KantoK2fKanta(kanta: Node, c2w2q: StringName) -> void:
 		kanta.move_child(kek, kek.get_index() % sefini)
 
 static func kf2KantoK2fKuba(malaaxema: Node, c2w2q: StringName) -> void:
+	if malaaxema is Ariiba:
+		malaaxema.kantoK2f = kf2KantoK2f(c2w2q)
 	if malaaxema is VBoxContainer or malaaxema is GridContainer:
 		kf2KantoK2fKanta(malaaxema, c2w2q)
 	for hac0zaniKek in malaaxema.get_children():
@@ -1175,14 +1275,13 @@ static func kf2KantoSozanuCafas(pete: Callable) -> Control:
 	)
 	return cafas
 
-static func kf2KantoSozanuSaxe(kanto: StringName, rupa: bool, csara: Array, ksaka: Control = null) -> PanelContainer:
+static func kf2SozanuKek(csara: Array) -> PanelContainer:
 	var kantoSozanu: PanelContainer = PanelContainer.new()
 	var kuba: StyleBoxFlat = kf2ThalaN2taseKuba(false, kantoSozanu)
 	_kf2Qaqun2K2f(kuba, _kf2Hac0zaniQaqun2(HAC0ZANI[&"sozanu"], kf2KantoSiihaba(c2w2qSaxe, s2banaSaxe)))
 	kantoSozanu.add_theme_stylebox_override(&"panel", kuba)
 	kantoSozanu.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	kf2SozanuCh2niK2f(kantoSozanu)
-	kantoSozanu.visible = false
 	var kanta: BoxContainer = kf2Kanta(VBoxContainer.new(), csara)
 	kanta.name = "kanta"
 	kanta.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1190,49 +1289,47 @@ static func kf2KantoSozanuSaxe(kanto: StringName, rupa: bool, csara: Array, ksak
 	var siraq: ScrollContainer = kf2Siraq(kanta)
 	siraq.name = "siraq"
 	siraq.layout_direction = Control.LAYOUT_DIRECTION_RTL if s2banaSaxe == &"rtl" else Control.LAYOUT_DIRECTION_LTR
-	kantoSozanu.add_child(siraq if ksaka == null else kf2Kanta(VBoxContainer.new(), [siraq, ksaka] if kf2KantoK2f(c2w2qSaxe) else [ksaka, siraq]))
+	kantoSozanu.add_child(siraq)
 	kf2SiraqKantoK2f(siraq)
+	return kantoSozanu
+
+static func kf2KantoSozanuSaxe(kanto: StringName, rupa: bool, csara: Array) -> PanelContainer:
+	var kantoSozanu: PanelContainer = kf2SozanuKek(csara)
+	kantoSozanu.visible = false
+	var kanta: Control = kantoSozanu.get_node("siraq/kanta") as Control
 	var sefakK2f: Callable = func() -> void: kf2KantoSozanuSefakK2f(kantoSozanu, kanto, rupa)
 	kanta.minimum_size_changed.connect(sefakK2f, CONNECT_DEFERRED)
 	kantoSozanu.tree_entered.connect(func() -> void: kantoSozanu.get_parent().resized.connect(sefakK2f))
 	kantoSozanu.visibility_changed.connect(sefakK2f)
 	return kantoSozanu
 
-static func kf2Er2ha(k61e: String, pete: Callable, csara: Array) -> PanelContainer:
+static func kf2Er2ha(k61e: String, pete: Callable, csara: Array) -> BoxContainer:
 	var kobe: Button = kf2Ca12na("ɔ", pete, &"ksakaKek")
 	kobe.autowrap_mode = TextServer.AUTOWRAP_OFF
 	kobe.custom_minimum_size.x = kobe.custom_minimum_size.y
 	var kef: Label = kf2Kef(k61e)
 	kef.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	return kf2KantoSozanuSaxe(&"er2ha", true, csara, kf2KubaKek(&"ksaka", kf2Kanta(HBoxContainer.new(), [kobe, kef])))
+	var ksaka: PanelContainer = kf2KubaKek(&"ksakaN2tase", kf2Kanta(HBoxContainer.new(), [kobe, kef]))
+	kf2SozanuCh2niK2f(ksaka)
+	var sozanu: PanelContainer = kf2SozanuKek(csara)
+	sozanu.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var er2ha: BoxContainer = kf2Kanta(VBoxContainer.new(), [sozanu, ksaka] if kf2KantoK2f(c2w2qSaxe) else [ksaka, sozanu])
+	var puf2: float = kf2KantoSozanuQaqun2()
+	_kf2RaqaK2f(er2ha, Vector2.ZERO, Vector2.ONE, Rect2(puf2, puf2, puf2 * -2.0, puf2 * -2.0))
+	er2ha.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	er2ha.visible = false
+	return er2ha
 
-static func kf2Ariiba(csara: Array) -> GridContainer:
-	var ariiba: GridContainer = GridContainer.new()
-	var qaqun2: float = float(QAQUN2[&"qaqun2_sost2"])
+static func kf2Ariiba(csara: Array) -> Ariiba:
+	var ariiba: Ariiba = Ariiba.new()
+	ariiba.qaqun2 = float(QAQUN2[&"qaqun2_sost2"])
+	ariiba.kantoK2f = kf2KantoK2f(c2w2qSaxe)
 	ariiba.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for kanto in [&"h_separation", &"v_separation"]:
-		ariiba.add_theme_constant_override(kanto, int(qaqun2))
 	for kek in csara:
-		kek.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		kek.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		ariiba.add_child(kek)
-	ariiba.resized.connect(func() -> void:
-		var kantaPal6: int = clampi(int((ariiba.size.x + qaqun2) / (304.0 + qaqun2)), 1, maxi(1, csara.size()))
-		if ariiba.columns != kantaPal6:
-			var kantoK2f: bool = bool(ariiba.get_meta(&"kantoK2f", false))
-			kf2KantoK2fKanta(ariiba, &"horizontal-tb")
-			ariiba.columns = kantaPal6
-			if kantoK2f:
-				kf2KantoK2fKanta(ariiba, &"horizontal-bt")
-	)
 	return ariiba
-
 static func kf2KantoSozanuSefakK2f(kantoSozanu: PanelContainer, kanto: StringName, rupa: bool) -> void:
 	if not is_instance_valid(kantoSozanu) or not kantoSozanu.is_visible_in_tree():
-		return
-	if kanto == &"er2ha":
-		var puf2: float = kf2KantoSozanuQaqun2()
-		_kf2RaqaK2f(kantoSozanu, Vector2.ZERO, Vector2.ONE, Rect2(puf2, puf2, puf2 * -2.0, puf2 * -2.0))
 		return
 	var raqa: Vector2 = (kantoSozanu.get_parent() as Control).size
 	var caxema: Vector2 = kantoSozanu.get_viewport_rect().size
@@ -1519,6 +1616,48 @@ static func kf2FlakHateK2f(flakHate: Control, saxeni: bool) -> void:
 	var l6da: float = (flakHate.get_child(0) as Control).get_combined_minimum_size().y + float(QAQUN2[&"qaqun2_x2x2q"]) if saxeni else 0.0
 	kf2K2f(flakHate, &"pse12_sost2", [["custom_minimum_size:y", l6da], ["modulate:a", float(saxeni)]], func() -> void: flakHate.visible = saxeni)
 
+static func kf2PeteK2f(tazu: Control, pete: Callable, c2xK2f: Callable = Callable()) -> void:
+	tazu.gui_input.connect(func(qucal: InputEvent) -> void:
+		if not (qucal is InputEventScreenTouch or qucal is InputEventMouseButton and qucal.button_index == MOUSE_BUTTON_LEFT and qucal.device != -1):
+			return
+		if c2xK2f.is_valid():
+			c2xK2f.call(qucal.pressed)
+		var raqa: Vector2 = tazu.get_global_transform_with_canvas() * qucal.position
+		if qucal.pressed:
+			tazu.set_meta(&"raqa", raqa)
+		elif raqa.distance_to(tazu.get_meta(&"raqa", Vector2.INF)) < float(QAQUN2[&"qaqun2_puf2"]) * 1.5:
+			pete.call()
+	)
+
+static func kf2Flak(k61e: String, csara: Array) -> PanelContainer:
+	var kef: PanelContainer = PanelContainer.new()
+	kef.custom_minimum_size = Vector2(0, float(QAQUN2[&"qaqun2_puf2"]) * 3.0)
+	kef.add_child(kf2Kef(k61e))
+	var hate: Control = kf2FlakHate(kf2Thala(csara))
+	var kanta: BoxContainer = kf2Kanta(VBoxContainer.new(), [kef, hate])
+	kanta.add_theme_constant_override(&"separation", 0)
+	var flak: PanelContainer = kf2KubaKek(&"flak", kanta)
+	var thaweni: Dictionary = { &"saxeni": false, &"vasaxe": false, &"c2x": false }
+	var k2f: Callable = func(ksaka: StringName, saxe: bool) -> void:
+		if thaweni[ksaka] == saxe:
+			return
+		thaweni[ksaka] = saxe
+		var c2x: bool = thaweni[&"c2x"]
+		kf2KubaK2f(kef, kf2FlakKefKekKuba(false, kef, kef.size, true in thaweni.values(), c2x), &"pse12_m2m2")
+		if ksaka != &"vasaxe":
+			kf2KubaK2f(flak, kf2Hac0zaniKuba(HAC0ZANI[&"flak"], false, &"c2x" if c2x and not thaweni[&"saxeni"] else &"", flak, flak.size), &"pse12_m2m2")
+	kef.add_theme_stylebox_override(&"panel", kf2FlakKefKekKuba(false, kef))
+	kf2PeteK2f(kef, func() -> void:
+		k2f.call(&"saxeni", not thaweni[&"saxeni"])
+		kf2FlakHateK2f(hate, thaweni[&"saxeni"])
+	, func(c2x: bool) -> void:
+		kf2C2xPal6K2f(kef, c2x, &"flak")
+		k2f.call(&"c2x", c2x)
+	)
+	flak.mouse_entered.connect(k2f.bind(&"vasaxe", true))
+	flak.mouse_exited.connect(k2f.bind(&"vasaxe", false))
+	return flak
+
 static func kf2Vem2K2f(vem2: HSlider) -> HSlider:
 	var kek: TextureRect = TextureRect.new()
 	kek.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1561,7 +1700,7 @@ static func kf2Ca12na(k61e: String, pete: Callable = Callable(), ksaka: StringNa
 	var ca12na: Button = Button.new()
 	ca12na.text = kf2Tbo(k61e)
 	ca12na.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ca12na.custom_minimum_size = Vector2(0, 56)
+	ca12na.custom_minimum_size = Vector2(0, CA12NA_PAL6)
 	if pete.is_valid():
 		ca12na.pressed.connect(pete)
 	return kf2Ca12naK2f(ca12na, ksaka, rupa)
@@ -1576,7 +1715,7 @@ static func kf2Cat2ba(k61e: String) -> LineEdit:
 	var cat2ba: LineEdit = LineEdit.new()
 	cat2ba.placeholder_text = kf2Tbo(k61e)
 	cat2ba.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cat2ba.custom_minimum_size = Vector2(0, 56)
+	cat2ba.custom_minimum_size = Vector2(0, CA12NA_PAL6)
 	cat2ba.add_theme_stylebox_override(&"normal", kf2Cat2baKuba(false, &"", cat2ba))
 	cat2ba.add_theme_stylebox_override(&"focus", kf2Cat2baKuba(false, &"saxeni", cat2ba))
 	return cat2ba
@@ -1682,6 +1821,8 @@ static func kf2SakKuba(tsijesai: bool, k2fKek: Control = null, hac0zaniPal6: Vec
 	return kf2Hac0zaniKuba(HAC0ZANI[&"sak"], tsijesai, &"", k2fKek, hac0zaniPal6)
 static func kf2ThalaN2taseKuba(tsijesai: bool, k2fKek: Control = null, hac0zaniPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
 	return kf2Hac0zaniKuba(HAC0ZANI[&"thalaN2tase"], tsijesai, &"", k2fKek, hac0zaniPal6)
+static func kf2KsakaN2taseKuba(tsijesai: bool, k2fKek: Control = null, hac0zaniPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
+	return kf2Hac0zaniKuba(HAC0ZANI[&"ksakaN2tase"], tsijesai, &"", k2fKek, hac0zaniPal6)
 static func kf2RupaThalaKuba(tsijesai: bool, k2fKek: Control = null, hac0zaniPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
 	return kf2Hac0zaniKuba(HAC0ZANI[&"thala"], tsijesai, &"", k2fKek, hac0zaniPal6, true)
 static func kf2RupaCa12naKuba(tsijesai: bool, kefSefak: StringName = &"", k2fKek: Control = null, hac0zaniPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
@@ -1694,9 +1835,9 @@ static func kf2RupaThalaN2taseKuba(tsijesai: bool, k2fKek: Control = null, hac0z
 static func kf2RupaHac0zaniKuba(hac0zani: Dictionary, tsijesai: bool, kefSefak: StringName = &"", k2fKek: Control = null, hac0zaniPal6: Vector2 = Vector2.ZERO) -> StyleBoxFlat:
 	return kf2Hac0zaniKuba(hac0zani, tsijesai, kefSefak, k2fKek, hac0zaniPal6, true)
 
-static func kf2FlakKefKekKuba(tsijesai: bool, k2fKek: Control = null, hac0zaniPal6: Vector2 = Vector2.ZERO, saxeni: bool = false) -> StyleBoxFlat:
+static func kf2FlakKefKekKuba(tsijesai: bool, k2fKek: Control = null, hac0zaniPal6: Vector2 = Vector2.ZERO, saxeni: bool = false, c2x: bool = false) -> StyleBoxFlat:
 	var skexa: Dictionary = TSIJE if tsijesai else HUNANI
-	var iitbeKsaka: StringName = HAC0ZANI[&"flak"][&"iitbe"]
+	var iitbeKsaka: StringName = &"iitbe_c2q" if c2x else &"iitbe"
 	var kuba: StyleBoxFlat = _kf2Qun2Kuba(Color.TRANSPARENT, skexa[&"tanek_3ohe"] if saxeni else skexa[&"tanek_sost2"], 2, 0.0)
 	kf2IitbeK2f(kuba, kf2IitbeHat(iitbeKsaka, hac0zaniPal6))
 	kf2IitbeSiigawe(k2fKek, kuba, iitbeKsaka, false)

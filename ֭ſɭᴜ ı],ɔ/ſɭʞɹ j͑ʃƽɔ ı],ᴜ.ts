@@ -233,6 +233,7 @@ function b6tem2IitbeCsara(): Skexa[] {
 		[ "iitbe", "1/2 1/4", [ 0o3, 0o1 ] ],
 		[ "iitbe_c2q", "1/2 1/2", [ 0o6, 0o6 ] ],
 		[ "sukf2qu_thala", "1/2 1/2", [ 0o3, 0o3 ] ],
+		[ "iitbe_flak", "1/2 3/8", [ 0o34 / 0o10, 0o14 / 0o10 ] ],
 	];
 	return csara.map(([ ksakaLa3os, hunani, vakokala ]) => ({
 		ksakaLa3os,

@@ -1,6 +1,6 @@
 // ⟪ ſɭʞɹ ʌ ɭ(ᴜͷ̗ ſɭɹ ⟅ 🎮 ⟫
 
-import { ARIIBA_M2M2, CA12NA_KANTO_PAL6, CAN2K, kf2Hac0zaniK2fe } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
+import { ARIIBA_M2M2, CA12NA_KANTO_PAL6, CA12NA_PAL6, CAN2K, kf2Hac0zaniK2fe } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
 
 const puf2 = kf2Hac0zaniK2fe("qaqun2_puf2");
 const sost2 = kf2Hac0zaniK2fe("qaqun2_sost2");
@@ -13,9 +13,10 @@ const iitbe = kf2Hac0zaniK2fe("iitbe");
 const pse12 = kf2Hac0zaniK2fe("pse12_sost2");
 const pse12Puf2 = kf2Hac0zaniK2fe("pse12_puf2");
 
-export const RAQA_PAL6 = "calc(" + puf2 + " * " + CA12NA_KANTO_PAL6 + " + " + x2x2q + ")";
-const RAQA_QAQUN2 = "(" + puf2 + " * " + CA12NA_KANTO_PAL6 + " + " + x2x2q + " * 2)";
+export const RAQA_PAL6 = CA12NA_PAL6 + "px";
+const RAQA_QAQUN2 = "(" + RAQA_PAL6 + " + " + x2x2q + ")";
 const THALA_RAQA = ":is(.sozanu, .thalaLaqazi)";
+export const KAMAKUBA_KANTA = "kamakuba > img ~ maxema";
 export const KANTO_HAT = { soza: "top", psaz: "bottom", ctama: "left", ptama: "right" } as const;
 export type Kanto = keyof typeof KANTO_HAT;
 export const KANTO_CSARA = Object.keys(KANTO_HAT) as Kanto[];
@@ -46,7 +47,7 @@ export function kf2RaqaQaqun2Css(): string[] {
 function kf2RaqaHate(s2bana: string, kanto: Kanto, qaqun2: string): string[] {
 	const kf2Hate = (s2banaKek: string, kantoKek: Kanto): string[] => [
 		s2banaKek + " {",
-		"\t" + KANTO_HAT[kantoKek] + ": " + qaqun2.replaceAll("KANTO", "var(--sozanu_" + kantoKek + ")") + ";",
+		"\t" + KANTO_HAT[kantoKek] + ": " + qaqun2.replace(/KANTO/g, "var(--sozanu_" + kantoKek + ")") + ";",
 		"\t" + KANTO_HAT[KANTO_NEK2[kantoKek]] + ": auto;",
 		"}",
 	];
@@ -139,7 +140,7 @@ function kf2KamakubaCss(): string[] {
 		"body > :is(kamakuba, hunanu) {",
 		"\tposition: fixed;",
 		"}",
-		":is(body, kamakuba, ciihii, cac2w2q) > canvas, kamakuba > img {",
+		":is(body, kamakuba, body > ciihii, cac2w2q) > canvas, kamakuba > img {",
 		"\tposition: absolute;",
 		"\tinset: 0;",
 		"\tinline-size: 100%;",
@@ -151,15 +152,15 @@ function kf2KamakubaCss(): string[] {
 		"body > canvas {",
 		"\tposition: fixed;",
 		"}",
-		":is(body, kamakuba, ciihii) > canvas {",
+		":is(body, kamakuba, body > ciihii) > canvas {",
 		"\ttouch-action: none;",
 		"\tpointer-events: auto;",
 		"\tcursor: grab;",
 		"}",
-		":is(body, kamakuba, ciihii) > canvas:active {",
+		":is(body, kamakuba, body > ciihii) > canvas:active {",
 		"\tcursor: grabbing;",
 		"}",
-		"ciihii:has(> :is(canvas, kamakuba)) {",
+		"ciihii:has(> kamakuba), body > ciihii:has(> canvas) {",
 		"\tposition: relative;",
 		"\tflex: 1 1 0;",
 		"\tmin-block-size: calc(" + puf2 + " * 8);",
@@ -205,7 +206,10 @@ function kf2KamakubaCss(): string[] {
 		"\tjustify-content: safe center;",
 		"\tpadding: " + puf2 + ";",
 		"}",
-		":where(thala) > canvas {",
+		KAMAKUBA_KANTA + " {",
+		"\tbackground: " + kf2Hac0zaniK2fe("ch2ni_weh2") + ";",
+		"}",
+		":where(thala, ciihii) > canvas {",
 		"\talign-self: center;",
 		"\twidth: min(calc(" + puf2 + " * 27), 64vw);",
 		"\theight: auto;",
@@ -383,13 +387,6 @@ function kf2ThalaLaqaziCss(): string[] {
 		"\topacity: 1;",
 		"\tpointer-events: auto;",
 		"}",
-		".thalaLaqazi > ksaka {",
-		"\tbackground: none;",
-		"\tborder: none;",
-		"\tpadding: 0;",
-		"\t-webkit-backdrop-filter: none;",
-		"\tbackdrop-filter: none;",
-		"}",
 		".thalaLaqazi.x2pa {",
 		"\tdisplay: block;",
 		"\tinline-size: max-content;",
@@ -532,7 +529,7 @@ function kf2Sax2zCss(): string[] {
 	position: absolute;
 }
 #sax2zKuba > [data-raqa] {
-${kf2SozanuQaqun2().join("\n").replaceAll(/ \+ var\(--tsel2sai_[a-z0-9]+, 0px\)/g, "")}
+${kf2SozanuQaqun2().join("\n").replace(/ \+ var\(--tsel2sai_[a-z0-9]+, 0px\)/g, "")}
 }
 @media (orientation: portrait) {
 	#sax2zKuba {
