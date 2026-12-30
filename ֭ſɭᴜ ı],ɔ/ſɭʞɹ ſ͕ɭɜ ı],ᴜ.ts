@@ -113,6 +113,7 @@ export const K61E_SIIHABA = {
 export const CA12NA_KANTO_PAL6 = 3;
 export const CA12NA_PAL6 = 0o70;
 export const SOZANU_WELA_KEK = 32;
+export const KANTO_SOZANU_QAQUN2 = "qaqun2_sost2";
 export const ARIIBA_M2M2 = 0o460;
 
 export const SIRAQ_KANTO = {
@@ -307,6 +308,7 @@ export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 		iitbe: "iitbe_c2q",
 		pal6Sak: "32px",
 		pal6S2bana: "4px",
+		css: [ "box-sizing: border-box;" ],
 	},
 	{
 		ksakaLa3os: "flak",
@@ -320,12 +322,9 @@ export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 	},
 	{
 		ksakaLa3os: "sozanu",
-		...THALA_KUBA_HAC0ZANI,
-		...X2X2Q_HAC0ZANI,
+		...THALA_WEH2_HAC0ZANI,
 		ch2ni: "ch2ni",
 		s2bana: [ ".sozanu" ],
-		kanto: "column",
-		sefak: "stretch",
 	},
 	{
 		ksakaLa3os: "cakaxa",
@@ -393,26 +392,6 @@ export const HAC0ZANI_CSARA: ReadonlyArray<Hac0zani> = [
 		s2bana: [ "thala.n2tase" ],
 		ch2ni: "ch2ni",
 	},
-];
-
-export const HAC0ZANI_KUBA_CSARA: ReadonlyArray<readonly [ string, string ]> = [
-	[ "Thala", "thala" ],
-	[ "Sukf2quThala", "sukf2qu_thala" ],
-	[ "Ca12na", "ca12na" ],
-	[ "Ca12naNetanek", "ca12naNetanek" ],
-	[ "Cat2ba", "cat2ba" ],
-	[ "Ksaka", "ksaka" ],
-	[ "Flak", "flak" ],
-	[ "Sukf2qani", "sukf2qani" ],
-	[ "Weh2", "weh2" ],
-	[ "Cab6tem2", "cab6tem2" ],
-	[ "Cab6tem2Kek", "cab6tem2Kek" ],
-	[ "Cakaxa", "cakaxa" ],
-	[ "Sozanu", "sozanu" ],
-	[ "C2w2qkuba", "c2w2qkuba" ],
-	[ "Sak", "sak" ],
-	[ "ThalaN2tase", "thalaN2tase" ],
-	[ "KsakaN2tase", "ksakaN2tase" ],
 ];
 
 export const HAC0ZANI_HAT: ReadonlyMap<string, Hac0zani> = new Map(

@@ -4,7 +4,7 @@ import { b6tem2SakCsara, b6tem2Pse12SakPal6, b6tem2ArgbWeh2,
 	b6tem2Catu5ekWeh2, b6tem2Catu5ekPal6, b6tem2SkexaCsara, b6tem2SkexaHunani,
 	b6tem2Ch2niPal6, IITBE_CSARA, TBO_CSARA } from "../ſɭʞɹ j͑ʃƽɔ ı],ᴜ.ts";
 import { kf2C2w2qSiihabaCsara } from "../ſɭʞɹ ſɟɹ ᶅſɹȝ.ts";
-import { CH2NI_S2YOT2BA, HAC0ZANI_CSARA, CAN2K, K61E_SIIHABA, KEF_PAL6, K2F_FKABE, K2F_S2YOT2BA, CA12NA_PAL6, SOZANU_WELA_KEK, ARIIBA_M2M2, SIRAQ_KANTO, kf2FlakQaqun2, kf2FlakKefKekPal6, kf2FlakKefKekQaqun2, kf2FlakKefKekWeh2, kf2Hac0zani, kf2Hac0zaniPal6, kf2Hac0zaniQaqun2Csara, kf2Hac0zaniT2l2 } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
+import { CH2NI_S2YOT2BA, HAC0ZANI_CSARA, CAN2K, K61E_SIIHABA, KEF_PAL6, K2F_FKABE, K2F_S2YOT2BA, CA12NA_PAL6, SOZANU_WELA_KEK, KANTO_SOZANU_QAQUN2, ARIIBA_M2M2, SIRAQ_KANTO, kf2FlakQaqun2, kf2FlakKefKekPal6, kf2FlakKefKekQaqun2, kf2FlakKefKekWeh2, kf2Hac0zani, kf2Hac0zaniPal6, kf2Hac0zaniQaqun2Csara, kf2Hac0zaniT2l2 } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
 
 function k2fFlutterDartCsara(sakP2sa: string): string[] {
 	return sakP2sa.replace(/\r/g, "").replace(/^\n/, "").split("\n");
@@ -20,22 +20,6 @@ function k2fFlutterWeh2Csara(tsijesai: boolean): string[] {
 
 function k2fFlutterSiihabaCsara(): string[] {
 	return kf2C2w2qSiihabaCsara((c2w2q) => c2w2q.replace(/-./, (k61eKek) => k61eKek.charAt(0o1).toUpperCase()), ": ").map((siihaba) => "\t" + siihaba);
-}
-
-function k2fFlutterHaba(ksakaLa3os: string, ksaka: string): string[] {
-	const hac0zani = kf2Hac0zani(ksakaLa3os);
-	const catu5ekWeh2 = b6tem2Catu5ekWeh2(hac0zani.catu5ek);
-	const catu5ekPal6 = b6tem2Catu5ekPal6(hac0zani.catu5ek);
-	return [
-		"\tstatic BoxDecoration " + ksaka + "(bool tsijesai, double sefini, double l6da, {bool rupa = false" + ( hac0zani.iitbeC2x ? ", bool c2x = false" : "" ) + "}) {",
-		"\t\tfinal skexa = Weh2.kf2Skexa(tsijesai);",
-		"\t\treturn Haba(",
-		"\t\t\tcolor: " + (hac0zani.ch2niWeh2 ? "Weh2.kf2Ch2niWeh2(tsijesai)" : "skexa['" + hac0zani.weh2 + "']") + ",",
-		"\t\t\tborder: Border.all(color: skexa['" + catu5ekWeh2 + "']!, width: " + catu5ekPal6 + "),",
-		"\t\t\tborderRadius: Weh2.kf2IitbeCatu5ek(" + ( hac0zani.iitbeC2x ? "c2x ? '" + hac0zani.iitbeC2x + "' : " : "" ) + "'" + hac0zani.iitbe + "', sefini, l6da, rupa: rupa),",
-		"\t\t);",
-		"\t}",
-	];
 }
 
 function k2fFlutterFlakKefHaba(): string[] {
@@ -628,7 +612,6 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"\tstatic const double can2kW2d2 = " + CAN2K.w2d2 + ";",
 		"\tstatic const double can2kSefini = " + CAN2K.wak + ";",
 		"\tstatic const double can2kL6da = " + CAN2K.l6da + ";",
-		"\tstatic const double can2kPet = " + CAN2K.pet + ";",
 		"\tstatic const double can2kIitbe = " + CAN2K.iitbe + ";",
 		"\tstatic const double ca12naPal6 = " + CA12NA_PAL6 + ";",
 		"\tstatic const Map<String, double> kefPal6 = <String, double>{ " + Object.entries(KEF_PAL6).map(([ ksaka, pal6 ]) => "'" + ksaka + "': " + pal6).join(", ") + " };",
@@ -648,7 +631,7 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\tstatic KantoSiihaba kf2KantoSiihabaC2x() => Weh2.kf2KantoSiihaba(Weh2.c2w2qSaxe, Weh2.s2banaSaxe);",
 		"",
-		"\tstatic double kf2KantoSozanuQaqun2() => Weh2.qaqun2['qaqun2_puf2']!;",
+		"\tstatic double kf2KantoSozanuQaqun2() => Weh2.qaqun2['" + KANTO_SOZANU_QAQUN2 + "']!;",
 		"\tstatic double kf2KantoSozanuWelaKek() => Weh2.qaqun2['qaqun2_puf2']! * " + SOZANU_WELA_KEK + ";",
 		"",
 		...k2fFlutterDartCsara(`
@@ -661,7 +644,7 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 			child: Weh2.kf2Siraq(sozanu: true, kek: Weh2.kf2Kanta(csara)),
 		);
 		return Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-			final BoxDecoration haba = Weh2.kf2ThalaN2taseHaba(false, pal6.width, pal6.height);
+			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('thalaN2tase', false, pal6.width, pal6.height);
 			return Weh2.kf2T2l2Kuba(
 				hac0zani: 'thalaN2tase',
 				haba: haba,
@@ -755,20 +738,6 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"\t\t);",
 		"\t}",
 		"",
-		"\tstatic Soza kf2KantoSiihabaKek(KantoSiihaba kantoSiihaba, KantoKek kanto, Sefak saxeni) {",
-		"\t\tif (kanto == KantoKek.sak) {",
-		"\t\t\treturn saxeni == Sefak.saxeni ? kantoSiihaba.sakSaxeni : kantoSiihaba.sakTlakak;",
-		"\t\t}",
-		"\t\treturn saxeni == Sefak.saxeni ? kantoSiihaba.s2banaSaxeni : kantoSiihaba.s2banaTlakak;",
-		"\t}",
-		"",
-		"\tstatic Size kf2Pal6(KantoSiihaba kantoSiihaba, double sakPal6, double s2banaPal6) {",
-		"\t\tif (kantoSiihaba.sakKanto == Kanto.tapu) {",
-		"\t\t\treturn Size(sakPal6, s2banaPal6);",
-		"\t\t}",
-		"\t\treturn Size(s2banaPal6, sakPal6);",
-		"\t}",
-		"",
 		"\tstatic Map<Soza, double> kf2Hac0zaniSoza(KantoSiihaba kantoSiihaba, double sakSaxeni, double sakTlakak, double s2banaSaxeni, double s2banaTlakak) {",
 		"\t\tfinal qaqun2 = <Soza, double>{ Soza.soza: 0, Soza.psaz: 0, Soza.ctamasai: 0, Soza.ptamasai: 0 };",
 		"\t\tqaqun2[kantoSiihaba.sakSaxeni] = sakSaxeni;",
@@ -793,10 +762,6 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\tstatic EdgeInsets kf2FlakKefKekQaqun2Kek(KantoSiihaba kantoSiihaba) {",
 		"\t\treturn Weh2.kf2Hac0zaniQaqun2Hat(kantoSiihaba, " + kf2FlakKefKekQaqun2() + ", " + kf2FlakKefKekQaqun2() + ", " + kf2FlakKefKekQaqun2() + ", " + kf2FlakKefKekQaqun2() + ");",
-		"\t}",
-		"",
-		"\tstatic EdgeInsetsDirectional kf2Hac0zaniQaqun2HatKanto(double sakSaxeni, double sakTlakak, double s2banaSaxeni, double s2banaTlakak) {",
-		"\t\treturn EdgeInsetsDirectional.fromSTEB(sakSaxeni, s2banaSaxeni, sakTlakak, s2banaTlakak);",
 		"\t}",
 		"",
 		"\tstatic Alignment kf2Sefak(KantoSiihaba kantoSiihaba, Sefak sakSefak, Sefak s2banaSefak) {",
@@ -834,21 +799,6 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"\t\t);",
 		"\t}",
 		"",
-		"\tstatic Tsel2saiKantoSiihaba kf2Tsel2saiSoza(BuildContext qaroxema, KantoSiihaba kantoSiihaba) {",
-		"\t\treturn Weh2.kf2Tsel2saiKantoSiihaba(kantoSiihaba, MediaQuery.paddingOf(qaroxema));",
-		"\t}",
-		"",
-		"\tstatic EdgeInsets kf2Tsel2saiQaqun2(BuildContext qaroxema) {",
-		"\t\tfinal qaqun2Kek = MediaQuery.paddingOf(qaroxema);",
-		"\t\treturn EdgeInsets.fromLTRB(qaqun2Kek.left, qaqun2Kek.top, qaqun2Kek.right, qaqun2Kek.bottom);",
-		"\t}",
-		"",
-		"\tstatic Widget kf2K2fC2w2q({required Widget kek, required C2w2q c2w2q, C2w2qS2bana s2bana = C2w2qS2bana.ltr}) {",
-		"\t\tfinal siihaba = Weh2.kf2C2w2qSiihaba(c2w2q);",
-		"\t\tfinal s2saboniKekKuba = RotatedBox(quarterTurns: siihaba.s2saboni ~/ 90, child: kek);",
-		"\t\treturn Directionality(textDirection: Weh2.kf2C2w2qS2banaK2f(c2w2q, s2bana) ? TextDirection.rtl : TextDirection.ltr, child: s2saboniKekKuba);",
-		"\t}",
-		"",
 		"\tstatic final RegExp qun2K61e = RegExp(r'\\s+');",
 		"",
 		"\tstatic List<String> kf2XezCsara(String k61e) => k61e.split(qun2K61e).where((String xez) => xez.isNotEmpty).toList();",
@@ -874,12 +824,6 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"\tstatic bool kf2C2w2qPsaz(C2w2q c2w2q) => c2w2q == C2w2q.sidewaysRl || c2w2q == C2w2q.sidewaysLr || c2w2q == C2w2q.horizontalBt;",
 		"",
 		"\tstatic bool kf2C2w2qS2banaK2f(C2w2q c2w2q, C2w2qS2bana s2bana) => Weh2.kf2C2w2qCepu(c2w2q) ? Weh2.kf2C2w2qRl(c2w2q) : s2bana == C2w2qS2bana.rtl;",
-		"",
-		"\tstatic String kf2C2w2qVacepuK2f(String k61e, C2w2q c2w2q, C2w2qS2bana s2bana) {",
-		"\t\tfinal List<String> csara = Weh2.kf2Vacepu(k61e);",
-		"\t\tfinal List<String> kekCsara = Weh2.kf2C2w2qS2banaK2f(c2w2q, s2bana) ? csara.reversed.toList() : csara;",
-		"\t\treturn kekCsara.join(Weh2.kf2C2w2qCepu(c2w2q) ? '\\n' : ' ');",
-		"\t}",
 		"",
 		"\tstatic Widget kf2C2w2qKantoSiihaba({required Widget kek, required C2w2q c2w2q, required C2w2qS2bana s2bana}) {",
 		"\t\tfinal int siihabaPal6 = c2w2q == C2w2q.sidewaysLr ? 3 : (Weh2.kf2C2w2qCepu(c2w2q) ? 1 : 0);",
@@ -1177,10 +1121,6 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"\t\t);",
 		"\t}",
 		"",
-		"\tstatic BorderRadius kf2RupaIitbeCatu5ek(String ksaka, double sefini, double l6da) {",
-		"\t\treturn Weh2.kf2IitbeCatu5ek(ksaka, sefini, l6da, rupa: true);",
-		"\t}",
-		"",
 		"\tstatic BorderRadius kf2Cat2baIitbe(double sefini, double l6da) {",
 		"\t\treturn Weh2.kf2IitbeCatu5ek('" + cat2ba.iitbe + "', sefini, l6da);",
 		"\t}",
@@ -1199,34 +1139,20 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"\t\treturn BorderSide(width: catu5ek.pal6, color: skexa[catu5ek.weh2]!);",
 		"\t}",
 		"",
-		...k2fFlutterHaba("thala", "kf2ThalaHaba"),
-		...k2fFlutterHaba("sukf2qu_thala", "kf2Sukf2quThalaHaba"),
+		"\tstatic const Map<String, ({ String weh2, String catu5ek, String iitbe, String iitbeC2x })> hac0zani = {",
+		...HAC0ZANI_CSARA.map((hac0zani) => "\t\t'" + hac0zani.ksakaLa3os + "': ( weh2: '" + (hac0zani.ch2niWeh2 ? "" : hac0zani.weh2) + "', catu5ek: '" + hac0zani.catu5ek + "', iitbe: '" + hac0zani.iitbe + "', iitbeC2x: '" + (hac0zani.iitbeC2x ?? hac0zani.iitbe) + "' ),"),
+		"\t};",
 		"",
-		...k2fFlutterHaba("ca12na", "kf2Ca12naHaba"),
-		"",
-		...k2fFlutterHaba("flak", "kf2FlakHaba"),
+		"\tstatic BoxDecoration kf2Hac0zaniHaba(String ksaka, bool tsijesai, double sefini, double l6da, {bool rupa = false, bool c2x = false}) {",
+		"\t\tfinal kuba = Weh2.hac0zani[ksaka]!;",
+		"\t\treturn Haba(",
+		"\t\t\tcolor: kuba.weh2.isEmpty ? Weh2.kf2Ch2niWeh2(tsijesai) : Weh2.kf2Skexa(tsijesai)[kuba.weh2],",
+		"\t\t\tborder: Border.fromBorderSide(Weh2.kf2Catu5ekKek(kuba.catu5ek, tsijesai)),",
+		"\t\t\tborderRadius: Weh2.kf2IitbeCatu5ek(c2x ? kuba.iitbeC2x : kuba.iitbe, sefini, l6da, rupa: rupa),",
+		"\t\t);",
+		"\t}",
 		"",
 		...k2fFlutterFlakKefHaba(),
-		"",
-		...k2fFlutterHaba("sozanu", "kf2SozanuHaba"),
-		"",
-		...k2fFlutterHaba("cakaxa", "kf2CakaxaHaba"),
-		"",
-		...k2fFlutterHaba("ksaka", "kf2KsakaHaba"),
-		"",
-		...k2fFlutterHaba("c2w2qkuba", "kf2C2w2qkubaHaba"),
-		"",
-		...k2fFlutterHaba("sak", "kf2SakHaba"),
-		"",
-		...k2fFlutterHaba("vem2", "kf2Vem2Haba"),
-		"",
-		...k2fFlutterHaba("weh2", "kf2Weh2Haba"),
-		"",
-		...k2fFlutterHaba("cab6tem2", "kf2Cab6tem2Haba"),
-		"",
-		...k2fFlutterHaba("cab6tem2Kek", "kf2Cab6tem2KekHaba"),
-		"",
-		...k2fFlutterHaba("thalaN2tase", "kf2ThalaN2taseHaba"),
 		"",
 		...k2fFlutterDartCsara(`
 	static ButtonStyle kf2Hac0zaniCa12naSiihaba(bool tsijesai, double sefini, double l6da, {required bool rupa, required bool sukfiiq, required String weh2, required String saxeni, required String c2x, required String kef, required String kefC2x, required String catu5ek, required String catu5ekC2x, required String iitbe, required String iitbeC2x, required EdgeInsetsGeometry qaqun2Kek, required Size m2m2}) {
@@ -1281,8 +1207,6 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		...k2fFlutterCa12na("ksakaKek", "kf2KsakaKek", ksakaKekPal6Sak + ", " + CA12NA_PAL6),
 		"",
 		...k2fFlutterCat2baHaba("cat2ba", "kf2Cat2baHaba"),
-		"",
-		...k2fFlutterCat2baHaba("sukf2qani", "kf2Hac0zaniS2banaHaba"),
 		"",
 		"\tstatic BoxDecoration kf2K2feS2banaKekHaba(bool tsijesai, bool sukfiiq, double sefini, double l6da) {",
 		"\t\tfinal skexa = Weh2.kf2Skexa(tsijesai);",
@@ -1344,7 +1268,7 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 	static Widget kf2Cab6tem2({required double vem2Kek, bool tsijesai = false}) {
 		final skexa = Weh2.kf2Skexa(tsijesai);
 		return Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-			final BoxDecoration haba = Weh2.kf2Cab6tem2Haba(tsijesai, pal6.width, pal6.height);
+			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('cab6tem2', tsijesai, pal6.width, pal6.height);
 			final Catu5ek cab6tem2KekCatu5ek = Weh2.catu5ek['catu5ek_w2d2']!;
 			final double cab6tem2KekLha = ${cab6tem2KekPal6} + ${cab6tem2Qaqun2[2]} + ${cab6tem2Qaqun2[3]} + cab6tem2KekCatu5ek.pal6 * 2;
 			return Weh2.kf2T2l2Kuba(
@@ -1404,7 +1328,7 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\tstatic Widget kf2Thala(List<Widget> csara, { bool tsijesai = false }) {",
 		"\t\treturn Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {",
-		"\t\t\tfinal BoxDecoration haba = Weh2.kf2ThalaHaba(tsijesai, pal6.width, pal6.height);",
+		"\t\t\tfinal BoxDecoration haba = Weh2.kf2Hac0zaniHaba('thala', tsijesai, pal6.width, pal6.height);",
 		"\t\t\treturn Weh2.kf2T2l2Kuba(",
 		"\t\t\t\thac0zani: 'thala',",
 		"\t\t\t\thaba: haba,",
@@ -1483,7 +1407,7 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		...k2fFlutterDartCsara(`
 	static Widget kf2Ksaka({required Widget kek, bool tsijesai = false, bool rupa = false, String hac0zani = 'ksaka'}) {
 		return Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-			final BoxDecoration haba = Weh2.kf2KsakaHaba(tsijesai, pal6.width, pal6.height, rupa: rupa);
+			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('ksaka', tsijesai, pal6.width, pal6.height, rupa: rupa);
 			return Weh2.kf2T2l2Kuba(
 				hac0zani: hac0zani,
 				haba: haba,
@@ -1803,7 +1727,7 @@ class _T2l2T2l2Kuba extends StatelessWidget {
 		"",
 		"\t@override",
 		"\tWidget build(BuildContext qaroxema) => Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {",
-		"\t\tfinal BoxDecoration haba = Weh2.kf2FlakHaba(widget.tsijesai, pal6.width, pal6.height, c2x: c2x && !saxeni);",
+		"\t\tfinal BoxDecoration haba = Weh2.kf2Hac0zaniHaba('flak', widget.tsijesai, pal6.width, pal6.height, c2x: c2x && !saxeni);",
 		"\t\treturn Weh2.kf2T2l2Kuba(hac0zani: 'flak', haba: haba, child: MouseRegion(",
 		"\t\t\tonEnter: (_) => setState(() { vasaxe = true; }),",
 		"\t\t\tonExit: (_) => setState(() { vasaxe = false; }),",

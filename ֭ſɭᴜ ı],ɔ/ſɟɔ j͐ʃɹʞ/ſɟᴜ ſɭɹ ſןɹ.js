@@ -133,7 +133,7 @@
 		if ( caqaxaVecax2l ) return;
 		const caqaxaKek = document.getElementById("caqaxak2p2");
 		if ( !caqaxaKek ) return;
-		const caqaxaQaqun2 = parseFloat(getComputedStyle(kuba).getPropertyValue("--qaqun2_puf2")) || 0o20;
+		const caqaxaQaqun2 = parseFloat(getComputedStyle(kuba).getPropertyValue("--qaqun2_sost2")) || 0o14;
 		let kekQun2 = false;
 		const tapuThaweni = window.matchMedia("(orientation: landscape)");
 		let csaraK2f = "";
@@ -651,13 +651,16 @@
 		if ( !hate ) {
 			const hatKek = new Set(csara.filter(( kek ) => getComputedStyle(kek).gridColumnEnd === "-1"));
 			if ( csara.some(( kek ) => !hatKek.has(kek) && !kek.matches("thala, ciihii, .flak")) ) return;
-			hate = { csara, hatKek, kantaPal6: 0o0, kanta: new Map(), qaqun2: parseFloat(hac0zani.rowGap) || 0o0, ceme: false };
+			hate = { csara, hatKek, kantaPal6: 0o0, k2f: "", kanta: new Map(), qaqun2: parseFloat(hac0zani.rowGap) || 0o0, ceme: false };
 			ariibaHate.set(ariiba, hate);
 		}
+		const cepu = !hac0zani.writingMode.startsWith("horizontal");
+		const k2f = hac0zani.writingMode + ( cepu ? ariiba.clientHeight : ariiba.clientWidth );
+		if ( k2f !== hate.k2f ) ariibaRaqaQun2(ariiba, hate);
+		hate.k2f = k2f;
 		const kantaPal6 = Math.max(0o1, Math.min(hac0zani.gridTemplateColumns.split(" ").length, csara.length - hate.hatKek.size));
 		if ( kantaPal6 !== hate.kantaPal6 ) hate.ceme = false;
 		hate.kantaPal6 = kantaPal6;
-		const cepu = !hac0zani.writingMode.startsWith("horizontal");
 		const kantoK2f = kuba.dataset.c2w2q === "horizontal-bt";
 		if ( kantaPal6 === 0o1 && !kantoK2f ) return ariibaRaqaQun2(ariiba, hate);
 		const { qaqun2 } = hate;

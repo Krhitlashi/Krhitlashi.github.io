@@ -1,20 +1,16 @@
 package com.example.haxes2bana
 
 // ⟪ ſ͕ɭɜ ı],ᴜ 🧩 ⟫
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.TweenSpec
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -34,22 +30,22 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
@@ -62,18 +58,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
@@ -81,7 +81,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.translate
 import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -91,6 +90,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -100,10 +100,20 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.node.GlobalPositionAwareModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.TraversableNode
+import androidx.compose.ui.node.findNearestAncestor
+import androidx.compose.ui.node.requireDensity
+import androidx.compose.ui.node.requireLayoutCoordinates
+import androidx.compose.ui.node.traverseAncestors
+import androidx.compose.ui.platform.InspectorInfo
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
@@ -114,10 +124,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.toSize
 
 private val HAGA_KEK = "liga, clig, dlig, hlig, calt"
 private val K2F_FKABE = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
@@ -218,13 +230,151 @@ fun kf2KefWeh2(ksaka: String, c2x: Boolean = false): Color {
 }
 
 @Composable
-fun Modifier.kf2Hac0zaniK2fe(ksaka: String, c2x: Boolean = false, n2tase: Boolean = false, iitbe: Shape = kf2Iitbe(ksaka, c2x)): Modifier {
+fun Modifier.kf2Hac0zaniK2fe(ksaka: String, c2x: Boolean = false, n2tase: Boolean = false, iitbe: Shape = kf2Iitbe(ksaka, c2x), kek: Boolean = false): Modifier {
 	val hac0zani = Weh2.HAC0ZANI.getValue(ksaka)
 	val weh2 by animateColorAsState(kf2Weh2((if (c2x) hac0zani.weh2C2x else "").ifEmpty { hac0zani.weh2 }), kf2Pse12("pse12_m2m2"), label = "weh2")
 	val catu5ek = Weh2.CATU5EK.getValue((if (c2x) hac0zani.catu5ekC2x else "").ifEmpty { hac0zani.catu5ek })
-	val kuba = clip(iitbe).then(if (n2tase) Modifier.kf2Ch2ni() else Modifier)
-	return kuba.drawBehind { drawRect(weh2) }.border(BorderStroke(catu5ek.pal6.dp, kf2Weh2(catu5ek.weh2)), iitbe)
+	return kf2IitbeK2fe(ksaka, iitbe, catu5ek.pal6.dp, kf2Weh2(catu5ek.weh2), kek).then(if (n2tase) Modifier.kf2Ch2ni() else Modifier).drawBehind { drawRect(weh2) }
 }
+
+@Composable
+private fun Modifier.kf2IitbeK2fe(ksaka: String, iitbe: Shape, catu5ekPal6: Dp, catu5ekWeh2: Color, kek: Boolean): Modifier {
+	val sak = remember(ksaka, kek) { SiraqSak(null, ksaka, kek) }
+	return kf2SiraqSefak(sak).drawWithCache {
+		val iitbeKek = sak.iitbeK2f(iitbe.createOutline(size, layoutDirection, this), size)
+		val pal6 = catu5ekPal6.toPx()
+		val tahaq = Path().apply { addRoundRect(iitbeKek) }
+		val catu5ek = Path().apply { addRoundRect(iitbeKek.kf2Qun2(pal6 / 2)) }
+		onDrawWithContent {
+			clipPath(tahaq) { this@onDrawWithContent.drawContent() }
+			if (pal6 > 0f) drawPath(catu5ek, catu5ekWeh2, style = Stroke(pal6))
+		}
+	}
+}
+
+private fun RoundRect.kf2Qun2(qaqun2: Float): RoundRect {
+	fun iitbe(iitbeKek: CornerRadius) = CornerRadius((iitbeKek.x - qaqun2).coerceAtLeast(0f))
+	return RoundRect(left + qaqun2, top + qaqun2, right - qaqun2, bottom - qaqun2, iitbe(topLeftCornerRadius), iitbe(topRightCornerRadius), iitbe(bottomRightCornerRadius), iitbe(bottomLeftCornerRadius))
+}
+
+// ⟨ ſɭᴜ ſ̀ȷᴜ 📜 ⟩
+private class SiraqSak(val siraqTapu: Boolean?, private val ksaka: String, private val kek: Boolean, val tapuKek: Boolean = false) {
+	var hat by mutableStateOf<SiraqSak?>(null)
+	var kubani by mutableFloatStateOf(1f)
+	var raqa by mutableStateOf(Offset.Zero)
+	var sefini by mutableStateOf(Size.Zero)
+	val tapu: Boolean get() = siraqTapu ?: hat?.tapu ?: false
+
+	private fun lha(tapu: Boolean) = if (tapu) sefini.width else sefini.height
+	private fun soza(tapu: Boolean) = if (tapu) raqa.x else raqa.y
+	private fun qaqun2(tapu: Boolean, psaz: Boolean): Float {
+		val hac0zani = Weh2.HAC0ZANI[ksaka] ?: return 0f
+		return kubani * Weh2.kf2Qaqun2Skexa(if (tapu) { if (psaz) hac0zani.qaqun2SakTlakak else hac0zani.qaqun2SakSaxeni } else if (psaz) hac0zani.qaqun2S2banaTlakak else hac0zani.qaqun2S2banaSaxeni)
+	}
+
+	val kanto: Weh2.SiraqKantoPal6? by derivedStateOf {
+		val tapu = hat?.tapu ?: false
+		val lha = lha(tapu)
+		val soza = soza(tapu)
+		val siihaba = hat?.siihaba
+		if (siihaba == null || lha <= 0f || siraqTapu == tapu || !Weh2.SiraqKantoPal6.kf2SaxeK2f(soza, lha, siihaba.first, siihaba.second)) null
+		else Weh2.SiraqKantoPal6(soza, lha, siihaba.first, siihaba.second, kubani * Weh2.kf2Qaqun2Skexa("qaqun2_puf2"), tapuKek || ksaka.isNotEmpty(), if (tapuKek) 0f else if (kek && ksaka.isNotEmpty()) qaqun2(tapu, false) + qaqun2(tapu, true) else -1f)
+	}
+
+	private val siihaba: Pair<Float, Float>? by derivedStateOf {
+		val kanto = kanto
+		if (kek) null
+		else if (siraqTapu != null) {
+			var hatKek = hat
+			var soza = soza(siraqTapu)
+			while (hatKek?.siraqTapu == !siraqTapu) {
+				soza += hatKek.soza(siraqTapu)
+				hatKek = hatKek.hat
+			}
+			val siihabaHat = hatKek?.takeIf { it.tapu == siraqTapu }?.siihaba
+			val lha = lha(siraqTapu)
+			if (siihabaHat == null) 0f to lha else (siihabaHat.first - soza).coerceIn(0f, lha) to (siihabaHat.second - soza).coerceIn(0f, lha)
+		}
+		else if (kanto == null || ksaka.isEmpty()) null
+		else {
+			val tapu = tapu
+			val csara = Weh2.kf2IitbeCsara(Weh2.HAC0ZANI.getValue(ksaka).iitbe, sefini.width, sefini.height, kubani)
+			val iitbe = floatArrayOf(csara[0], csara[2], csara[4], csara[6])
+			kanto.tsiizoSaxeni(iitbe, tapu, qaqun2(tapu, false)) - soza(tapu) to kanto.tsiizoNekant2(iitbe, tapu, qaqun2(tapu, true)) - soza(tapu)
+		}
+	}
+
+	fun iitbeK2f(outline: Outline, sefini: Size): RoundRect {
+		val iitbe = (outline as? Outline.Rounded)?.roundRect ?: RoundRect(outline.bounds)
+		val kanto = kanto ?: return iitbe
+		val tapu = hat?.tapu ?: false
+		val csara = FloatArray(8)
+		kanto.iitbeK2f(floatArrayOf(iitbe.topLeftCornerRadius.x, iitbe.topRightCornerRadius.x, iitbe.bottomRightCornerRadius.x, iitbe.bottomLeftCornerRadius.x), tapu, if (tapu) sefini.height else sefini.width, csara)
+		val tahaq = if (tapu) Rect(kanto.kantoSoza, 0f, kanto.kantoSoza + kanto.kantoLha, sefini.height) else Rect(0f, kanto.kantoSoza, sefini.width, kanto.kantoSoza + kanto.kantoLha)
+		return RoundRect(tahaq, CornerRadius(csara[0]), CornerRadius(csara[2]), CornerRadius(csara[4]), CornerRadius(csara[6]))
+	}
+}
+
+private class SiraqTazu(var sak: SiraqSak) : Modifier.Node(), TraversableNode, GlobalPositionAwareModifierNode {
+	private var hat: SiraqTazu? = null
+	override val traverseKey: Any get() = if (sak.tapuKek) SiraqTazuK2fe else SiraqTazu
+
+	override fun onAttach() {
+		hat = null
+		if (sak.tapuKek) traverseAncestors(SiraqTazu) { tazu ->
+			if ((tazu as SiraqTazu).sak.siraqTapu == true) hat = tazu
+			hat == null
+		} else hat = findNearestAncestor()
+		sak.hat = hat?.sak
+		sak.kubani = requireDensity().density
+	}
+	override fun onDetach() {
+		hat = null
+		sak.hat = null
+	}
+	override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
+		sak.sefini = coordinates.size.toSize()
+		val hat = hat ?: return
+		if (hat.isAttached) sak.raqa = hat.requireLayoutCoordinates().localPositionOf(coordinates.parentCoordinates ?: coordinates, Offset.Zero)
+	}
+
+	companion object
+}
+
+private data class SiraqTazuK2fe(private val sak: SiraqSak) : ModifierNodeElement<SiraqTazu>() {
+	override fun create() = SiraqTazu(sak)
+	override fun update(node: SiraqTazu) {
+		node.sak = sak
+		node.onAttach()
+	}
+	override fun InspectorInfo.inspectableProperties() {
+		name = "siraq"
+	}
+
+	companion object
+}
+
+private fun Modifier.kf2SiraqSefak(sak: SiraqSak): Modifier = graphicsLayer {
+	val kanto = sak.kanto ?: return@graphicsLayer
+	val tapu = sak.hat?.tapu ?: false
+	transformOrigin = if (tapu) TransformOrigin(0f, 0.5f) else TransformOrigin(0.5f, 0f)
+	scaleX = kanto.pal6
+	scaleY = kanto.pal6
+	alpha = kanto.pal6
+	if (tapu) translationX = kanto.raqa else translationY = kanto.raqa
+}.then(SiraqTazuK2fe(sak))
+
+@Composable
+fun Modifier.kf2SiraqKek(tapu: Boolean = false): Modifier = kf2SiraqSefak(remember(tapu) { SiraqSak(null, "", true, tapu) })
+
+@Composable
+fun Modifier.kf2SiraqTahaq(ksaka: String = "thala"): Modifier = kf2IitbeK2fe(ksaka, kf2Iitbe(ksaka), 0.dp, Color.Transparent, false)
+
+@Composable
+fun Modifier.kf2Siraq(tapu: Boolean = false): Modifier = kf2SiraqSefak(remember(tapu) { SiraqSak(tapu, "", false) })
+
+@Composable
+fun Modifier.kf2SiraqCepu(siraqSaxe: ScrollState = rememberScrollState()): Modifier = kf2Siraq().verticalScroll(siraqSaxe)
 
 @Composable
 fun CaxemaKanta(modifier: Modifier = Modifier, kanta: @Composable BoxScope.() -> Unit, sozanu: @Composable BoxScope.() -> Unit) {
@@ -280,7 +430,7 @@ fun Kef(
 ) {
 	Text(
 		text = k61e,
-		modifier = modifier,
+		modifier = modifier.kf2SiraqKek(),
 		color = weh2.takeIf { it != Color.Unspecified } ?: LocalContentColor.current,
 		fontSize = Weh2.KEF_PAL6.getValue(ksaka).sp,
 		lineHeight = 1.25.em,
@@ -300,7 +450,7 @@ fun KefHate(k61e: String, k61eSost2: String, modifier: Modifier = Modifier, kant
 
 @Composable
 fun SakKek(modifier: Modifier = Modifier) {
-	Box(modifier.size(kf2Qaqun2("qaqun2_puf2") * 2, kf2Qaqun2("qaqun2_m2m2")).kf2Hac0zaniK2fe("sak"))
+	Box(modifier.size(kf2Qaqun2("qaqun2_puf2") * 2, kf2Qaqun2("qaqun2_m2m2")).kf2Hac0zaniK2fe("sak", kek = true))
 }
 
 // ⟨ ſɟᴜ ſᶘɹ }ʃᴜ 🔘 ⟩
@@ -321,7 +471,7 @@ fun Ca12na(
 		modifier
 			.kf2C2xPal6(c2xSaxe)
 			.alpha(if (pete == null) 0.5f else 1f)
-			.kf2Hac0zaniK2fe(ksaka, c2x, n2tase)
+			.kf2Hac0zaniK2fe(ksaka, c2x, n2tase, kek = true)
 			.selectable(sukfiiq, saxeCsara, null, pete != null, Role.Button) { pete?.invoke() }
 			.defaultMinSize(hac0zani.pal6Sak.removeSuffix("px").toFloatOrNull()?.dp ?: Weh2.CA12NA_PAL6.dp, Weh2.CA12NA_PAL6.dp)
 			.padding(kf2Hac0zaniQaqun2(ksaka)),
@@ -372,7 +522,7 @@ fun Cat2ba(
 	BasicTextField(
 		value = k61e,
 		onValueChange = saxe,
-		modifier = modifier.kf2Hac0zaniK2fe("cat2ba", c2x, n2tase).defaultMinSize(minHeight = Weh2.CA12NA_PAL6.dp),
+		modifier = modifier.kf2Hac0zaniK2fe("cat2ba", c2x, n2tase, kek = true).defaultMinSize(minHeight = Weh2.CA12NA_PAL6.dp),
 		interactionSource = saxeCsara,
 		keyboardOptions = kobeHate,
 		keyboardActions = kobePete,
@@ -431,26 +581,7 @@ fun CakaxaKek(modifier: Modifier = Modifier, kanta: @Composable RowScope.() -> U
 
 @Composable
 fun SiraqTapu(modifier: Modifier = Modifier, kanta: @Composable RowScope.() -> Unit) {
-	Row(modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(kf2Qaqun2("qaqun2_x2x2q")), Alignment.CenterVertically, kanta)
-}
-
-private fun Modifier.kf2SiraqIitbe(siraqSaxe: LazyListState, psaz: Boolean): Modifier = drawWithContent {
-	val tahaq = siraqSaxe.layoutInfo
-	val iitbe = Path()
-	for (kek in tahaq.visibleItemsInfo) {
-		val raqa = (kek.offset - tahaq.viewportStartOffset).toFloat()
-		val saxeni = if (psaz) size.height - raqa - kek.size else raqa
-		val soza = saxeni.coerceAtLeast(0f)
-		val lha = (saxeni + kek.size).coerceAtMost(size.height) - soza
-		if (lha <= 0f) continue
-		if (lha >= kek.size) iitbe.addRect(Rect(0f, soza, size.width, soza + lha))
-		else {
-			val saxe = ((1f - lha / kek.size) * 2f).coerceAtMost(1f)
-			val outline = IitbeK2fe("iitbe", "iitbe_c2q", saxe).createOutline(Size(size.width, lha), layoutDirection, this)
-			iitbe.addRoundRect((outline as Outline.Rounded).roundRect.translate(Offset(0f, soza)))
-		}
-	}
-	clipPath(iitbe) { this@drawWithContent.drawContent() }
+	Row(modifier.kf2Siraq(true).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(kf2Qaqun2("qaqun2_x2x2q")), Alignment.CenterVertically, kanta)
 }
 
 @Composable
@@ -463,7 +594,7 @@ fun SiraqKanta(
 	kanta: LazyListScope.() -> Unit,
 ) {
 	LazyColumn(
-		modifier.clip(iitbe).kf2SiraqIitbe(siraqSaxe, psaz),
+		modifier.clip(iitbe).kf2Siraq(),
 		state = siraqSaxe,
 		contentPadding = qaqun2,
 		reverseLayout = psaz,
@@ -479,6 +610,26 @@ val CA12NA_IITBE: Shape = Weh2.IITBE.getValue("iitbe").let {
 
 // ⟨ }ʃɹ ɭʃᴜ }ʃw 🪟 ⟩
 @Composable
+fun SozanuK2f(saxe: Boolean, modifier: Modifier = Modifier, kanto: Alignment = Alignment.BottomCenter, kanta: @Composable () -> Unit) {
+	val pal6 = remember { Animatable(0f) }
+	var kantaSaxe by remember { mutableStateOf(false) }
+	LaunchedEffect(saxe) {
+		if (saxe) kantaSaxe = true
+		withFrameNanos { }
+		pal6.animateTo(if (saxe) 1f else 0f, kf2Pse12("pse12_sost2"))
+		kantaSaxe = saxe
+	}
+	if (!saxe && !kantaSaxe) return
+	val sefak = kanto.align(IntSize.Zero, IntSize(2, 2), LocalLayoutDirection.current).let { TransformOrigin(it.x / 2f, it.y / 2f) }
+	Box(modifier.graphicsLayer {
+		transformOrigin = sefak
+		scaleX = pal6.value
+		scaleY = pal6.value
+		alpha = pal6.value
+	}) { kanta() }
+}
+
+@Composable
 fun Sozanu(
 	saxe: Boolean,
 	qun2: () -> Unit,
@@ -487,16 +638,9 @@ fun Sozanu(
 	kanto: Alignment = Alignment.BottomCenter,
 	kanta: @Composable ColumnScope.() -> Unit,
 ) {
-	val thaweni = remember { MutableTransitionState(false) }
-	LaunchedEffect(saxe) { thaweni.targetState = saxe }
-	val sefak = TransformOrigin(0.5f, when (kanto) { Alignment.TopCenter -> 0f; Alignment.BottomCenter -> 1f; else -> 0.5f })
-	AnimatedVisibility(
-		visibleState = thaweni,
-		enter = scaleIn(kf2Pse12("pse12_sost2"), 0f, sefak) + fadeIn(kf2Pse12("pse12_sost2")),
-		exit = scaleOut(kf2Pse12("pse12_sost2"), 0f, sefak) + fadeOut(kf2Pse12("pse12_sost2")),
-	) {
+	SozanuK2f(saxe, kanto = kanto) {
 		Box(
-			Modifier.fillMaxSize().pointerInput(qun2) { detectTapGestures { qun2() } }.systemBarsPadding().imePadding().padding(kf2Qaqun2("qaqun2_puf2")),
+			Modifier.fillMaxSize().pointerInput(qun2) { detectTapGestures { qun2() } }.safeDrawingPadding().padding(Weh2.kf2KantoSozanuQaqun2(1f).dp),
 			contentAlignment = kanto,
 		) {
 			Column(
@@ -530,8 +674,7 @@ fun Flak(k61e: String, modifier: Modifier = Modifier, saxeni: Boolean = false, k
 			Modifier
 				.fillMaxWidth()
 				.kf2C2xPal6(c2x, 0.9375f, "pse12_sost2")
-				.clip(iitbe)
-				.border(BorderStroke(2.dp, sakWeh2), iitbe)
+				.kf2IitbeK2fe("ca12na", iitbe, 2.dp, sakWeh2, true)
 				.toggleable(saxe, saxeCsara, null, role = Role.Button) { saxe = it }
 				.defaultMinSize(minHeight = kf2Qaqun2("qaqun2_puf2") * 3)
 				.padding(kf2Qaqun2("qaqun2_sost2")),
@@ -552,7 +695,7 @@ fun Vem2(pal6: Float, saxe: (Float) -> Unit, modifier: Modifier = Modifier, tlak
 		modifier
 			.fillMaxWidth()
 			.height(lha)
-			.kf2Hac0zaniK2fe("vem2")
+			.kf2Hac0zaniK2fe("vem2", kek = true)
 			.semantics {
 				progressBarRangeInfo = ProgressBarRangeInfo(pal6, 0f..1f)
 				setProgress { saxeK2f(it.coerceIn(0f, 1f)); tlakakK2f(); true }
@@ -582,7 +725,7 @@ private fun kf2Vem2Pal6(raqa: Float, sefini: Int, lha: Int): Float = ((raqa - lh
 @Composable
 fun Cab6tem2(pal6: Float, modifier: Modifier = Modifier) {
 	val saxe by animateFloatAsState(pal6.coerceIn(0f, 1f), kf2Pse12("pse12_puf2"), label = "cab6tem2")
-	Box(modifier.fillMaxWidth().kf2Hac0zaniK2fe("cab6tem2").padding(kf2Hac0zaniQaqun2("cab6tem2"))) {
+	Box(modifier.fillMaxWidth().kf2Hac0zaniK2fe("cab6tem2", kek = true).padding(kf2Hac0zaniQaqun2("cab6tem2"))) {
 		Box(Modifier.fillMaxWidth(saxe).height(12.dp).kf2Hac0zaniK2fe("cab6tem2Kek"))
 	}
 }
@@ -595,7 +738,7 @@ fun SukfiiqKek(saxe: Boolean, sukf2q: Boolean = false, modifier: Modifier = Modi
 	val sakWeh2 by animateColorAsState(kf2Weh2(if (saxe) "kp6te_sweweh2" else "tanek_sost2"), kf2Pse12("pse12_sost2"), label = "sak")
 	val s2saboni by animateFloatAsState(if (saxe) 90f else 0f, kf2Pse12("pse12_puf2"), label = "s2saboni")
 	val kef = kf2Weh2("kp6te_sweweh2")
-	Box(modifier.padding(5.dp).size(24.dp), contentAlignment = Alignment.Center) {
+	Box(modifier.kf2SiraqKek().padding(5.dp).size(24.dp), contentAlignment = Alignment.Center) {
 		Box(Modifier.matchParentSize().rotate(45f).clip(iitbe).drawBehind { drawRect(weh2) }.border(BorderStroke(1.dp, sakWeh2), iitbe))
 		if (sukf2q) {
 			if (saxe) Box(Modifier.size(8.dp).rotate(45f).clip(RoundedCornerShape(2.dp)).drawBehind { drawRect(kef) })
@@ -604,9 +747,9 @@ fun SukfiiqKek(saxe: Boolean, sukf2q: Boolean = false, modifier: Modifier = Modi
 }
 
 @Composable
-fun AriibaKanta(modifier: Modifier = Modifier, m2m2: Dp = 304.dp, kanta: @Composable () -> Unit) {
+fun AriibaKanta(modifier: Modifier = Modifier, m2m2: Dp = 304.dp, qaqun2Kek: String = "qaqun2_sost2", kanta: @Composable () -> Unit) {
 	Layout(kanta, modifier) { csara, sefiniHat ->
-		val qaqun2 = kf2Qaqun2("qaqun2_sost2").roundToPx()
+		val qaqun2 = kf2Qaqun2(qaqun2Kek).roundToPx()
 		val kantaPal6 = ((sefiniHat.maxWidth + qaqun2) / (m2m2.roundToPx() + qaqun2)).coerceIn(1, csara.size.coerceAtLeast(1))
 		val wela = (sefiniHat.maxWidth - qaqun2 * (kantaPal6 - 1)) / kantaPal6
 		val lhaCsara = IntArray(kantaPal6)

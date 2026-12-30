@@ -556,7 +556,6 @@ class Weh2 {
 	static const double can2kW2d2 = 0.4375;
 	static const double can2kSefini = 7;
 	static const double can2kL6da = 2;
-	static const double can2kPet = 2;
 	static const double can2kIitbe = 1;
 	static const double ca12naPal6 = 56;
 	static const Map<String, double> kefPal6 = <String, double>{ 'ksaka': 48, 'kp6te': 40, 'ksakap2sa': 30, 'ksakat2xa': 21, 'kef': 16, 'niitanu': 12 };
@@ -576,7 +575,7 @@ class Weh2 {
 
 	static KantoSiihaba kf2KantoSiihabaC2x() => Weh2.kf2KantoSiihaba(Weh2.c2w2qSaxe, Weh2.s2banaSaxe);
 
-	static double kf2KantoSozanuQaqun2() => Weh2.qaqun2['qaqun2_puf2']!;
+	static double kf2KantoSozanuQaqun2() => Weh2.qaqun2['qaqun2_sost2']!;
 	static double kf2KantoSozanuWelaKek() => Weh2.qaqun2['qaqun2_puf2']! * 32;
 
 	static Widget kf2SozanuKek(List<Widget> csara) {
@@ -588,13 +587,13 @@ class Weh2 {
 			child: Weh2.kf2Siraq(sozanu: true, kek: Weh2.kf2Kanta(csara)),
 		);
 		return Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-			final BoxDecoration haba = Weh2.kf2ThalaN2taseHaba(false, pal6.width, pal6.height);
+			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('thalaN2tase', false, pal6.width, pal6.height);
 			return Weh2.kf2T2l2Kuba(
 				hac0zani: 'thalaN2tase',
 				haba: haba,
 				child: Container(
 					decoration: haba,
-					padding: Weh2.kf2Hac0zaniQaqun2Hat(Weh2.kf2KantoSiihabaC2x(), 8, 8, 8, 8),
+					padding: Weh2.kf2Hac0zaniQaqun2Hat(Weh2.kf2KantoSiihabaC2x(), 12, 12, 12, 12),
 					child: siraq,
 				),
 			);
@@ -682,20 +681,6 @@ class Weh2 {
 		);
 	}
 
-	static Soza kf2KantoSiihabaKek(KantoSiihaba kantoSiihaba, KantoKek kanto, Sefak saxeni) {
-		if (kanto == KantoKek.sak) {
-			return saxeni == Sefak.saxeni ? kantoSiihaba.sakSaxeni : kantoSiihaba.sakTlakak;
-		}
-		return saxeni == Sefak.saxeni ? kantoSiihaba.s2banaSaxeni : kantoSiihaba.s2banaTlakak;
-	}
-
-	static Size kf2Pal6(KantoSiihaba kantoSiihaba, double sakPal6, double s2banaPal6) {
-		if (kantoSiihaba.sakKanto == Kanto.tapu) {
-			return Size(sakPal6, s2banaPal6);
-		}
-		return Size(s2banaPal6, sakPal6);
-	}
-
 	static Map<Soza, double> kf2Hac0zaniSoza(KantoSiihaba kantoSiihaba, double sakSaxeni, double sakTlakak, double s2banaSaxeni, double s2banaTlakak) {
 		final qaqun2 = <Soza, double>{ Soza.soza: 0, Soza.psaz: 0, Soza.ctamasai: 0, Soza.ptamasai: 0 };
 		qaqun2[kantoSiihaba.sakSaxeni] = sakSaxeni;
@@ -720,10 +705,6 @@ class Weh2 {
 
 	static EdgeInsets kf2FlakKefKekQaqun2Kek(KantoSiihaba kantoSiihaba) {
 		return Weh2.kf2Hac0zaniQaqun2Hat(kantoSiihaba, 12, 12, 12, 12);
-	}
-
-	static EdgeInsetsDirectional kf2Hac0zaniQaqun2HatKanto(double sakSaxeni, double sakTlakak, double s2banaSaxeni, double s2banaTlakak) {
-		return EdgeInsetsDirectional.fromSTEB(sakSaxeni, s2banaSaxeni, sakTlakak, s2banaTlakak);
 	}
 
 	static Alignment kf2Sefak(KantoSiihaba kantoSiihaba, Sefak sakSefak, Sefak s2banaSefak) {
@@ -761,21 +742,6 @@ class Weh2 {
 		);
 	}
 
-	static Tsel2saiKantoSiihaba kf2Tsel2saiSoza(BuildContext qaroxema, KantoSiihaba kantoSiihaba) {
-		return Weh2.kf2Tsel2saiKantoSiihaba(kantoSiihaba, MediaQuery.paddingOf(qaroxema));
-	}
-
-	static EdgeInsets kf2Tsel2saiQaqun2(BuildContext qaroxema) {
-		final qaqun2Kek = MediaQuery.paddingOf(qaroxema);
-		return EdgeInsets.fromLTRB(qaqun2Kek.left, qaqun2Kek.top, qaqun2Kek.right, qaqun2Kek.bottom);
-	}
-
-	static Widget kf2K2fC2w2q({required Widget kek, required C2w2q c2w2q, C2w2qS2bana s2bana = C2w2qS2bana.ltr}) {
-		final siihaba = Weh2.kf2C2w2qSiihaba(c2w2q);
-		final s2saboniKekKuba = RotatedBox(quarterTurns: siihaba.s2saboni ~/ 90, child: kek);
-		return Directionality(textDirection: Weh2.kf2C2w2qS2banaK2f(c2w2q, s2bana) ? TextDirection.rtl : TextDirection.ltr, child: s2saboniKekKuba);
-	}
-
 	static final RegExp qun2K61e = RegExp(r'\s+');
 
 	static List<String> kf2XezCsara(String k61e) => k61e.split(qun2K61e).where((String xez) => xez.isNotEmpty).toList();
@@ -801,12 +767,6 @@ class Weh2 {
 	static bool kf2C2w2qPsaz(C2w2q c2w2q) => c2w2q == C2w2q.sidewaysRl || c2w2q == C2w2q.sidewaysLr || c2w2q == C2w2q.horizontalBt;
 
 	static bool kf2C2w2qS2banaK2f(C2w2q c2w2q, C2w2qS2bana s2bana) => Weh2.kf2C2w2qCepu(c2w2q) ? Weh2.kf2C2w2qRl(c2w2q) : s2bana == C2w2qS2bana.rtl;
-
-	static String kf2C2w2qVacepuK2f(String k61e, C2w2q c2w2q, C2w2qS2bana s2bana) {
-		final List<String> csara = Weh2.kf2Vacepu(k61e);
-		final List<String> kekCsara = Weh2.kf2C2w2qS2banaK2f(c2w2q, s2bana) ? csara.reversed.toList() : csara;
-		return kekCsara.join(Weh2.kf2C2w2qCepu(c2w2q) ? '\n' : ' ');
-	}
 
 	static Widget kf2C2w2qKantoSiihaba({required Widget kek, required C2w2q c2w2q, required C2w2qS2bana s2bana}) {
 		final int siihabaPal6 = c2w2q == C2w2q.sidewaysLr ? 3 : (Weh2.kf2C2w2qCepu(c2w2q) ? 1 : 0);
@@ -1104,10 +1064,6 @@ class Weh2 {
 		);
 	}
 
-	static BorderRadius kf2RupaIitbeCatu5ek(String ksaka, double sefini, double l6da) {
-		return Weh2.kf2IitbeCatu5ek(ksaka, sefini, l6da, rupa: true);
-	}
-
 	static BorderRadius kf2Cat2baIitbe(double sefini, double l6da) {
 		return Weh2.kf2IitbeCatu5ek('iitbe', sefini, l6da);
 	}
@@ -1126,38 +1082,34 @@ class Weh2 {
 		return BorderSide(width: catu5ek.pal6, color: skexa[catu5ek.weh2]!);
 	}
 
-	static BoxDecoration kf2ThalaHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_c2c2he'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe', sefini, l6da, rupa: rupa),
-		);
-	}
-	static BoxDecoration kf2Sukf2quThalaHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_3ohe'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('sukf2qu_thala', sefini, l6da, rupa: rupa),
-		);
-	}
+	static const Map<String, ({ String weh2, String catu5ek, String iitbe, String iitbeC2x })> hac0zani = {
+		'thala': ( weh2: 'tanek_c2c2he', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe' ),
+		'sukf2qu_thala': ( weh2: 'tanek_3ohe', catu5ek: 'catu5ek_xaqa', iitbe: 'sukf2qu_thala', iitbeC2x: 'sukf2qu_thala' ),
+		'ca12na': ( weh2: 'tanek_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe_c2q' ),
+		'ca12naNetanek': ( weh2: 'tanek_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe_c2q' ),
+		'cat2ba': ( weh2: 'tanek_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe' ),
+		'ksaka': ( weh2: 'tanek_c2c2he', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe_c2q', iitbeC2x: 'iitbe_c2q' ),
+		'ksakaKek': ( weh2: 'tanek_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe_c2q' ),
+		'ksakaN2tase': ( weh2: 'tanek_c2c2he', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe_c2q', iitbeC2x: 'iitbe_c2q' ),
+		'sak': ( weh2: 'kp6te_sost2', catu5ek: 'catu5ek_w2d2', iitbe: 'iitbe_c2q', iitbeC2x: 'iitbe_c2q' ),
+		'flak': ( weh2: 'tanek_c2c2he', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe_flak', iitbeC2x: 'iitbe_c2q' ),
+		'sozanu': ( weh2: 'tanek_c2c2he', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe' ),
+		'cakaxa': ( weh2: 'tanek_c2c2he', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe' ),
+		'vem2': ( weh2: 'tanek_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe_c2q', iitbeC2x: 'iitbe_c2q' ),
+		'sukf2qani': ( weh2: 'tanek_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe' ),
+		'weh2': ( weh2: 'tanek_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe' ),
+		'cab6tem2': ( weh2: 'tanek_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe_c2q', iitbeC2x: 'iitbe_c2q' ),
+		'cab6tem2Kek': ( weh2: 'kp6te_sweweh2', catu5ek: 'catu5ek_w2d2', iitbe: 'iitbe_c2q', iitbeC2x: 'iitbe_c2q' ),
+		'c2w2qkuba': ( weh2: 'tanek_c2c2he', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe' ),
+		'thalaN2tase': ( weh2: 'tanek_c2c2he', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', iitbeC2x: 'iitbe' ),
+	};
 
-	static BoxDecoration kf2Ca12naHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false, bool c2x = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
+	static BoxDecoration kf2Hac0zaniHaba(String ksaka, bool tsijesai, double sefini, double l6da, {bool rupa = false, bool c2x = false}) {
+		final kuba = Weh2.hac0zani[ksaka]!;
 		return Haba(
-			color: skexa['tanek_sost2'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek(c2x ? 'iitbe_c2q' : 'iitbe', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2FlakHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false, bool c2x = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_c2c2he'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek(c2x ? 'iitbe_c2q' : 'iitbe_flak', sefini, l6da, rupa: rupa),
+			color: kuba.weh2.isEmpty ? Weh2.kf2Ch2niWeh2(tsijesai) : Weh2.kf2Skexa(tsijesai)[kuba.weh2],
+			border: Border.fromBorderSide(Weh2.kf2Catu5ekKek(kuba.catu5ek, tsijesai)),
+			borderRadius: Weh2.kf2IitbeCatu5ek(c2x ? kuba.iitbeC2x : kuba.iitbe, sefini, l6da, rupa: rupa),
 		);
 	}
 
@@ -1168,96 +1120,6 @@ class Weh2 {
 			color: const Color(0x00000000),
 			border: Border.all(color: skexa[saxeni ? 'tanek_3ohe' : 'tanek_sost2']!, width: 2),
 			borderRadius: Weh2.kf2IitbeCatu5ek(c2x ? 'iitbe_c2q' : 'iitbe', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2SozanuHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_c2c2he'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2CakaxaHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_c2c2he'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2KsakaHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_c2c2he'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe_c2q', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2C2w2qkubaHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_c2c2he'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2SakHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['kp6te_sost2'],
-			border: Border.all(color: skexa['t2l2_w2d2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe_c2q', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2Vem2Haba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_sost2'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe_c2q', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2Weh2Haba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_sost2'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2Cab6tem2Haba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_sost2'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe_c2q', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2Cab6tem2KekHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['kp6te_sweweh2'],
-			border: Border.all(color: skexa['t2l2_w2d2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe_c2q', sefini, l6da, rupa: rupa),
-		);
-	}
-
-	static BoxDecoration kf2ThalaN2taseHaba(bool tsijesai, double sefini, double l6da, {bool rupa = false}) {
-		final skexa = Weh2.kf2Skexa(tsijesai);
-		return Haba(
-			color: skexa['tanek_c2c2he'],
-			border: Border.all(color: skexa['tanek_sost2']!, width: 1),
-			borderRadius: Weh2.kf2IitbeCatu5ek('iitbe', sefini, l6da, rupa: rupa),
 		);
 	}
 
@@ -1322,10 +1184,6 @@ class Weh2 {
 		return Weh2.kf2Hac0zaniCat2baHaba(tsijesai, sefini, l6da, weh2: 'tanek_sost2', kefSost2: 'kp6te_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', qaqun2Kek: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 16));
 	}
 
-	static InputDecoration kf2Hac0zaniS2banaHaba(bool tsijesai, double sefini, double l6da) {
-		return Weh2.kf2Hac0zaniCat2baHaba(tsijesai, sefini, l6da, weh2: 'tanek_sost2', kefSost2: 'kp6te_sost2', catu5ek: 'catu5ek_xaqa', iitbe: 'iitbe', qaqun2Kek: const EdgeInsetsDirectional.fromSTEB(8, 8, 8, 8));
-	}
-
 	static BoxDecoration kf2K2feS2banaKekHaba(bool tsijesai, bool sukfiiq, double sefini, double l6da) {
 		final skexa = Weh2.kf2Skexa(tsijesai);
 		return Haba(
@@ -1384,7 +1242,7 @@ class Weh2 {
 	static Widget kf2Cab6tem2({required double vem2Kek, bool tsijesai = false}) {
 		final skexa = Weh2.kf2Skexa(tsijesai);
 		return Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-			final BoxDecoration haba = Weh2.kf2Cab6tem2Haba(tsijesai, pal6.width, pal6.height);
+			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('cab6tem2', tsijesai, pal6.width, pal6.height);
 			final Catu5ek cab6tem2KekCatu5ek = Weh2.catu5ek['catu5ek_w2d2']!;
 			final double cab6tem2KekLha = 12 + 4 + 4 + cab6tem2KekCatu5ek.pal6 * 2;
 			return Weh2.kf2T2l2Kuba(
@@ -1443,7 +1301,7 @@ class Weh2 {
 
 	static Widget kf2Thala(List<Widget> csara, { bool tsijesai = false }) {
 		return Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-			final BoxDecoration haba = Weh2.kf2ThalaHaba(tsijesai, pal6.width, pal6.height);
+			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('thala', tsijesai, pal6.width, pal6.height);
 			return Weh2.kf2T2l2Kuba(
 				hac0zani: 'thala',
 				haba: haba,
@@ -1520,7 +1378,7 @@ class Weh2 {
 	}
 	static Widget kf2Ksaka({required Widget kek, bool tsijesai = false, bool rupa = false, String hac0zani = 'ksaka'}) {
 		return Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-			final BoxDecoration haba = Weh2.kf2KsakaHaba(tsijesai, pal6.width, pal6.height, rupa: rupa);
+			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('ksaka', tsijesai, pal6.width, pal6.height, rupa: rupa);
 			return Weh2.kf2T2l2Kuba(
 				hac0zani: hac0zani,
 				haba: haba,
@@ -1849,7 +1707,7 @@ class _FlakThaweni extends State<Flak> {
 
 	@override
 	Widget build(BuildContext qaroxema) => Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-		final BoxDecoration haba = Weh2.kf2FlakHaba(widget.tsijesai, pal6.width, pal6.height, c2x: c2x && !saxeni);
+		final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('flak', widget.tsijesai, pal6.width, pal6.height, c2x: c2x && !saxeni);
 		return Weh2.kf2T2l2Kuba(hac0zani: 'flak', haba: haba, child: MouseRegion(
 			onEnter: (_) => setState(() { vasaxe = true; }),
 			onExit: (_) => setState(() { vasaxe = false; }),

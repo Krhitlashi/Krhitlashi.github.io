@@ -1,7 +1,7 @@
 // ⟪ ſɭʞɹ ʌ j͑ʃ'w j͐ʃᴜ ſןᴜȝ ꞁȷ̀ᴜꞇ ⟅ 🖥️ ⟫
 
 import { ARIIBA_M2M2, CA12NA_KANTO_PAL6, kf2Hac0zaniK2fe } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
-import { KANTO_CSARA, KANTO_HAT, KANTO_NEK2, type Kanto } from "./ſɭʞɹ ɭ(ᴜͷ̗ ſɭɹ.ts";
+import { KANTO_CSARA, KANTO_HAT, KANTO_NEK2, kantoSozanuQaqun2, type Kanto } from "./ſɭʞɹ ɭ(ᴜͷ̗ ſɭɹ.ts";
 
 const puf2 = kf2Hac0zaniK2fe("qaqun2_puf2");
 const x2x2q = kf2Hac0zaniK2fe("qaqun2_x2x2q");
@@ -30,14 +30,14 @@ const KUBA_INSET = ([ "soza", "ptama", "psaz", "ctama" ] as const).map(kf2KubaQa
 
 function kf2KubaCss(): string {
 	return `cak2p2kuba {
-	${KANTO_CSARA.map((kanto) => "--kuba-qaqun2-" + kanto + ": " + puf2 + ";").join("\n\t")}
+	${KANTO_CSARA.map((kanto) => "--kuba-qaqun2-" + kanto + ": " + kantoSozanuQaqun2 + ";").join("\n\t")}
 	position: fixed;
 	inset: 0;
 	overflow: hidden;
 	background: #808080 center / cover no-repeat;
 }
 ${KANTO_CSARA.map((kanto) => `${kf2Vabalaq(kanto)} {
-	--kuba-qaqun2-${kanto}: calc(${QAVEK2P2NI_PAL6} + ${puf2} * 2);
+	--kuba-qaqun2-${kanto}: calc(${QAVEK2P2NI_PAL6} + ${kantoSozanuQaqun2} * 2);
 }`).join("\n")}
 cak2p2kuba > :is(div, thala):first-of-type {
 	position: absolute;
@@ -71,7 +71,7 @@ cak2p2kuba svg {
 function kf2Qavek2p2niCss(): string {
 	return `${QAVEK2P2NI} {
 	position: absolute;
-	inset: ${puf2};
+	inset: ${kantoSozanuQaqun2};
 	z-index: 3;
 	max-width: none;
 	max-height: none;
@@ -345,7 +345,7 @@ function kf2Vek2p2niKekCss(): string {
 }
 .vula-vacemeni-ha {
 	position: fixed;
-	right: ${puf2};
+	right: ${kantoSozanuQaqun2};
 	top: 50%;
 	translate: 0 -50%;
 	display: flex;

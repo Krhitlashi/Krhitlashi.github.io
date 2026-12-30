@@ -166,17 +166,6 @@ export function kf2KantoSiihaba(c2w2q: C2w2q, s2bana: C2w2qS2bana = "ltr"): Kant
 	};
 }
 
-export function kf2KantoSiihabaKek(
-	kantoSiihaba: KantoSiihaba,
-	kanto: KantoKek,
-	saxeni: SaxeniTlakak,
-): Soza {
-	if ( kanto === "sak" ) {
-		return saxeni === "saxeni" ? kantoSiihaba.sakSaxeni : kantoSiihaba.sakTlakak;
-	}
-	return saxeni === "saxeni" ? kantoSiihaba.s2banaSaxeni : kantoSiihaba.s2banaTlakak;
-}
-
 export function kf2Pal6(kantoSiihaba: KantoSiihaba, sakPal6: number, s2banaPal6: number): Pal6 {
 	if ( kantoSiihaba.sakKanto === "tapu" ) {
 		return { sefini: sakPal6, l6da: s2banaPal6 };
@@ -214,10 +203,6 @@ export function kf2Sefak(
 		return sefak === "saxeni" ? "tlakak" : "saxeni";
 	};
 	return { sakSefak: vfok(sakSefak), s2banaSefak };
-}
-
-export function kf2Tsel2saiK2fe(soza: Soza): string {
-	return TSEL2SAI_K2FE[soza];
 }
 
 export function kf2Tsel2saiKantoSiihaba(

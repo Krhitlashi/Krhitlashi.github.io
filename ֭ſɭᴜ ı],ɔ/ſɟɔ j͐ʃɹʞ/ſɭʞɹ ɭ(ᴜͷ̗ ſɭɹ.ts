@@ -1,9 +1,10 @@
 // ⟪ ſɭʞɹ ʌ ɭ(ᴜͷ̗ ſɭɹ ⟅ 🎮 ⟫
 
-import { ARIIBA_M2M2, CA12NA_KANTO_PAL6, CA12NA_PAL6, CAN2K, kf2Hac0zaniK2fe } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
+import { ARIIBA_M2M2, CA12NA_KANTO_PAL6, CA12NA_PAL6, CAN2K, KANTO_SOZANU_QAQUN2, kf2Hac0zaniK2fe } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
 
 const puf2 = kf2Hac0zaniK2fe("qaqun2_puf2");
 const sost2 = kf2Hac0zaniK2fe("qaqun2_sost2");
+export const kantoSozanuQaqun2 = kf2Hac0zaniK2fe(KANTO_SOZANU_QAQUN2);
 const x2x2q = kf2Hac0zaniK2fe("qaqun2_x2x2q");
 const tanek = kf2Hac0zaniK2fe("tanek_sost2");
 const tanek3ohe = kf2Hac0zaniK2fe("tanek_3ohe");
@@ -23,7 +24,7 @@ export const KANTO_CSARA = Object.keys(KANTO_HAT) as Kanto[];
 export const KANTO_NEK2: Record<Kanto, Kanto> = { soza: "psaz", psaz: "soza", ctama: "ptama", ptama: "ctama" };
 
 export function kf2SozanuQaqun2(): string[] {
-	return [ "soza", "ptamasai", "psaz", "ctamasai" ].map((kanto) => "\t--sozanu_" + kanto.replace("sai", "") + ": calc(" + puf2 + " + var(--tsel2sai_" + kanto + ", 0px));");
+	return [ "soza", "ptamasai", "psaz", "ctamasai" ].map((kanto) => "\t--sozanu_" + kanto.replace("sai", "") + ": calc(" + kantoSozanuQaqun2 + " + var(--tsel2sai_" + kanto + ", 0px));");
 }
 
 export function kf2RaqaQaqun2Css(): string[] {
@@ -33,12 +34,12 @@ export function kf2RaqaQaqun2Css(): string[] {
 		"}",
 		"@media (orientation: portrait) {",
 		"\t.sozanu, [data-raqa] {",
-		"\t\t--sozanu_psaz: calc(" + puf2 + " + var(--tsel2sai_psaz, 0px) + var(--caqaxak2p2Qaqun2, 0px));",
+		"\t\t--sozanu_psaz: calc(" + kantoSozanuQaqun2 + " + var(--tsel2sai_psaz, 0px) + var(--caqaxak2p2Qaqun2, 0px));",
 		"\t}",
 		"}",
 		"@media (orientation: landscape) {",
 		"\t.sozanu, [data-raqa] {",
-		"\t\t--sozanu_ctama: calc(" + puf2 + " + var(--tsel2sai_ctamasai, 0px) + var(--caqaxak2p2Qaqun2, 0px));",
+		"\t\t--sozanu_ctama: calc(" + kantoSozanuQaqun2 + " + var(--tsel2sai_ctamasai, 0px) + var(--caqaxak2p2Qaqun2, 0px));",
 		"\t}",
 		"}",
 	];
@@ -70,8 +71,8 @@ function kf2RaqaCss(): string[] {
 		"\tz-index: 5;",
 		"\tbox-sizing: border-box;",
 		"\tjustify-content: safe center;",
-		"\tmax-width: calc(100% - " + puf2 + " * 2);",
-		"\tmax-height: calc(100% - " + puf2 + " * 2);",
+		"\tmax-width: calc(100% - " + kantoSozanuQaqun2 + " * 2);",
+		"\tmax-height: calc(100% - " + kantoSozanuQaqun2 + " * 2);",
 		"\toverflow: auto;",
 		"}",
 		"thala[data-raqa] > button {",
@@ -204,7 +205,7 @@ function kf2KamakubaCss(): string[] {
 		"\tposition: relative;",
 		"\tbox-sizing: border-box;",
 		"\tjustify-content: safe center;",
-		"\tpadding: " + puf2 + ";",
+		"\tpadding: " + kantoSozanuQaqun2 + ";",
 		"}",
 		KAMAKUBA_KANTA + " {",
 		"\tbackground: " + kf2Hac0zaniK2fe("ch2ni_weh2") + ";",
@@ -230,7 +231,7 @@ function kf2KamakubaCss(): string[] {
 		"body > canvas ~ ariiba {",
 		"\tposition: fixed;",
 		"\tz-index: 3;",
-		"\tinset: " + puf2 + ";",
+		"\tinset: " + kantoSozanuQaqun2 + ";",
 		"\tpointer-events: none;",
 		"}",
 		"body:has(> :is(kofa, kamakuba)) {",
@@ -369,12 +370,11 @@ body:not(.ts2na) > [data-ts2na] {
 }
 
 function kf2ThalaLaqaziCss(): string[] {
-	const x2paC2w2q = [ "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr" ];
 	return [
 		".thalaLaqazi {",
 		"\tz-index: 3;",
 		"\tbox-sizing: border-box;",
-		"\tinline-size: min(" + ARIIBA_M2M2 + "px, calc(100% - " + RAQA_QAQUN2 + " - " + puf2 + " * 2));",
+		"\tinline-size: min(" + ARIIBA_M2M2 + "px, calc(100% - " + RAQA_QAQUN2 + " - " + kantoSozanuQaqun2 + " * 2));",
 		"\tmax-block-size: 44%;",
 		"\toverflow: auto;",
 		"\tscale: 0;",
@@ -396,11 +396,6 @@ function kf2ThalaLaqaziCss(): string[] {
 		"\toverflow-wrap: anywhere;",
 		"\tcursor: pointer;",
 		"}",
-		...x2paC2w2q.flatMap((c2w2q) => [
-			"html[data-c2w2q=\"" + c2w2q + "\"] .x2pa {",
-			"\twriting-mode: " + c2w2q + ";",
-			"}",
-		]),
 		":is(.cepufal, html[lang=\"ja\"], html[data-c2w2q]:not([data-c2w2q^=\"horizontal\"])) .thalaLaqazi.x2pa {",
 		"\tmax-inline-size: calc(" + puf2 + " * 8);",
 		"\tmax-block-size: calc(100% - " + puf2 + " * 4);",
@@ -446,16 +441,16 @@ kofa.er2ha canvas {
 n2tasenusakama {
 	position: fixed;
 	z-index: 8;
-	left: calc(${puf2} + var(--tsel2sai_ctamasai, 0px));
-	bottom: calc(${puf2} + var(--tsel2sai_psaz, 0px));
+	left: calc(${kantoSozanuQaqun2} + var(--tsel2sai_ctamasai, 0px));
+	bottom: calc(${kantoSozanuQaqun2} + var(--tsel2sai_psaz, 0px));
 	display: flex;
 	align-items: flex-start;
 	pointer-events: none;
 }
 n2tasenusakama, n2tasenusakama > * {
 	box-sizing: border-box;
-	max-width: calc(100vw - ${puf2} * 2);
-	max-height: calc(100vh - ${puf2} * 2);
+	max-width: calc(100vw - ${kantoSozanuQaqun2} * 2);
+	max-height: calc(100vh - ${kantoSozanuQaqun2} * 2);
 }
 n2tasenusakama > * {
 	flex: none;
@@ -483,7 +478,7 @@ n2tasenusakama > .scace:not(.a3e), .scace.m2m2 > :not(.a3e) {
 }
 .scace.m2m2 > .a3e {
 	box-sizing: border-box;
-	min-inline-size: min(${ARIIBA_M2M2}px, calc(100vw - ${RAQA_QAQUN2} * 2 - ${puf2} * 3));
+	min-inline-size: min(${ARIIBA_M2M2}px, calc(100vw - ${RAQA_QAQUN2} * 2 - ${kantoSozanuQaqun2} * 3));
 	animation: saxe ${pse12} ease;
 }
 .scace.m2m2 > .a3e > :is(sabosuc2w2q, ariiba) {
@@ -533,12 +528,12 @@ ${kf2SozanuQaqun2().join("\n").replace(/ \+ var\(--tsel2sai_[a-z0-9]+, 0px\)/g, 
 }
 @media (orientation: portrait) {
 	#sax2zKuba {
-		inset-block-end: calc(${puf2} + var(--caqaxak2p2Qaqun2, 0px) + var(--tsel2sai_psaz, 0px));
+		inset-block-end: calc(var(--caqaxak2p2Qaqun2, 0px) + var(--tsel2sai_psaz, 0px));
 	}
 }
 @media (orientation: landscape) {
 	#sax2zKuba {
-		inset-inline-start: calc(${puf2} + var(--caqaxak2p2Qaqun2, 0px) + var(--tsel2sai_ctamasai, 0px));
+		inset-inline-start: calc(var(--caqaxak2p2Qaqun2, 0px) + var(--tsel2sai_ctamasai, 0px));
 	}
 }
 #sax2zQaxem2 {

@@ -18,6 +18,7 @@ import {
 	HAC0ZANI_CSARA,
 	K61E_SIIHABA,
 	CA12NA_KANTO_PAL6,
+	CA12NA_PAL6,
 	SOZANU_WELA_KEK,
 	KEF_HAGA_CSARA,
 	KEF_HAGA_TAPU,
@@ -33,7 +34,7 @@ import {
 	kf2Hac0zaniS2bana,
 	kf2Hac0zaniT2l2,
 } from "../ſɭʞɹ ſ͕ɭɜ ı],ᴜ.ts";
-import { KAMAKUBA_KANTA, kf2CssQaxem2, kf2RaqaQaqun2Css, kf2SozanuQaqun2 } from "./ſɭʞɹ ɭ(ᴜͷ̗ ſɭɹ.ts";
+import { KAMAKUBA_KANTA, kf2CssQaxem2, kf2RaqaQaqun2Css, kantoSozanuQaqun2, kf2SozanuQaqun2 } from "./ſɭʞɹ ɭ(ᴜͷ̗ ſɭɹ.ts";
 import { kf2CssVulapaqai } from "./ſɭʞɹ j͑ʃ'w j͐ʃᴜ ſןᴜȝ ꞁȷ̀ᴜꞇ.ts";
 
 const ca12naS2bana = kf2Hac0zaniS2bana(kf2Hac0zani("ca12na"));
@@ -157,11 +158,11 @@ function kf2FlakaiCss(kanto: string, saxeni: string, tlakak: string, s2bana: str
 	return [
 		"@media (" + kanto + "-viewport-segments: 2) {",
 		"\t:is(" + s2bana + ") ariiba {",
-		"\t\tgrid-template-columns: calc(" + tlakakKek + " - " + qaqun2Sost2 + " * 2 - " + niitanu + ") 1fr;",
-		"\t\tcolumn-gap: calc(" + saxeniKek + " - " + tlakakKek + " + " + qaqun2Sost2 + " * 2);",
+		"\t\tgrid-template-columns: calc(" + tlakakKek + " - " + kantoSozanuQaqun2 + " * 2 - " + niitanu + ") 1fr;",
+		"\t\tcolumn-gap: calc(" + saxeniKek + " - " + tlakakKek + " + " + kantoSozanuQaqun2 + " * 2);",
 		"\t}",
 		"\t.sozanu:not(.er2ha) {",
-		"\t\t--sozanu_" + ( kanto === "horizontal" ? "ctama" : "soza" ) + ": calc(" + saxeniKek + " + " + qaqun2Puf2 + ");",
+		"\t\t--sozanu_" + ( kanto === "horizontal" ? "ctama" : "soza" ) + ": calc(" + saxeniKek + " + " + kantoSozanuQaqun2 + ");",
 		"\t}",
 		"}",
 	];
@@ -206,10 +207,10 @@ function kf2CssSaxeni(): string[] {
 		"\tbox-sizing: border-box;",
 		"}",
 		"html[data-caqaxak2p2=\"portrait\"] body {",
-		"\tpadding-bottom: calc(" + qaqun2Puf2 + " + var(--caqaxak2p2Qaqun2, 0px));",
+		"\tpadding-bottom: calc(" + kantoSozanuQaqun2 + " + var(--caqaxak2p2Qaqun2, 0px));",
 		"}",
 		"html[data-caqaxak2p2=\"landscape\"] body {",
-		"\tpadding-left: calc(" + qaqun2Puf2 + " + var(--caqaxak2p2Qaqun2, 0px));",
+		"\tpadding-left: calc(" + kantoSozanuQaqun2 + " + var(--caqaxak2p2Qaqun2, 0px));",
 		"}",
 		"sak {",
 		"\tdisplay: flex;",
@@ -259,7 +260,7 @@ function kf2CssKef(): string[] {
 		".cepufal {",
 		"\tmin-block-size: 100%;",
 		"\tblock-size: auto;",
-		"\tpadding: " + qaqun2Puf2 + ";",
+		"\tpadding: " + kantoSozanuQaqun2 + ";",
 		"\twriting-mode: sideways-lr;",
 		"\tdisplay: flex;",
 		"\tflex-direction: column;",
@@ -300,7 +301,7 @@ function kf2CssKef(): string[] {
 		".tapufal {",
 		"\tflex-direction: column;",
 		"\talign-items: stretch;",
-		"\tpadding: " + qaqun2Puf2 + ";",
+		"\tpadding: " + kantoSozanuQaqun2 + ";",
 		"\twriting-mode: horizontal-tb;",
 		"}",
 		"html[lang=\"ja\"] .tapufal {",
@@ -445,8 +446,8 @@ function kf2CssSozanu(): string[] {
 		"\ttransition: scale " + pse12 + " ease, opacity " + pse12 + " ease, visibility " + pse12 + " ease;",
 		"}",
 		".scace {",
-		"\tinset-inline-start: " + qaqun2Puf2 + ";",
-		"\tinset-block: " + qaqun2Puf2 + ";",
+		"\tinset-inline-start: " + kantoSozanuQaqun2 + ";",
+		"\tinset-block: " + kantoSozanuQaqun2 + ";",
 		"\toverflow: auto;",
 		"}",
 		...kf2SozanuKanto(".soza, .rsoza", "soza", "ptama", "", "ctama"),
@@ -479,7 +480,7 @@ function kf2CssSozanu(): string[] {
 		"\toverflow: auto;",
 		"}",
 		".sozanu.er2ha > :not(ksaka, .cakaxa) {",
-		"\tpadding: " + qaqun2 + ";",
+		"\tpadding: " + qaqun2Sost2 + ";",
 		"\tborder: " + sakpo + ";",
 		"\tborder-radius: " + iitbe + ";",
 		"}",
@@ -1087,14 +1088,15 @@ function kf2CssThaweni(): string[] {
 }
 
 function kf2CssNiitanu(): string[] {
+	const cepuS2bana = "html:not([data-c2w2q^=\"horizontal\"], :has(:is(#sax2zKuba, cak2p2kuba))) #caqaxak2p2 > :has(.cepufalxez)";
 	return [
 		"#caqaxak2p2 {",
 		"\tposition: fixed;",
 		"\tz-index: 8;",
 		"\tbox-sizing: border-box;",
 		"\twriting-mode: horizontal-tb;",
-		"\tleft: calc(" + qaqun2Puf2 + " + var(--tsel2sai_ctamasai));",
-		"\tbottom: calc(" + qaqun2Puf2 + " + var(--tsel2sai_psaz));",
+		"\tleft: calc(" + kantoSozanuQaqun2 + " + var(--tsel2sai_ctamasai));",
+		"\tbottom: calc(" + kantoSozanuQaqun2 + " + var(--tsel2sai_psaz));",
 		"\tdisplay: flex;",
 		"\tflex-wrap: nowrap;",
 		"\tjustify-content: stretch;",
@@ -1129,12 +1131,12 @@ function kf2CssNiitanu(): string[] {
 		"}",
 		"@media (orientation: portrait) {",
 		"\t#caqaxak2p2 {",
-		"\t\tright: calc(" + qaqun2Puf2 + " + var(--tsel2sai_ptamasai));",
+		"\t\tright: calc(" + kantoSozanuQaqun2 + " + var(--tsel2sai_ptamasai));",
 		"\t\tflex-direction: row;",
 		"\t}",
-		"\thtml:not([data-c2w2q^=\"horizontal\"], :has(:is(#sax2zKuba, cak2p2kuba))) #caqaxak2p2 > :has(.cepufalxez) {",
+		"\t" + cepuS2bana + " {",
 		"\t\tmax-inline-size: calc(" + KEF_PAL6.niitanu + "px * " + K61E_SIIHABA.kutsuqS2yot2ba + " * 2 + " + qaqun2Sost2 + " * 2);",
-		"\t\tpadding-block: calc(" + kf2Hac0zaniK2fe("qaqun2_x2x2q") + " / 2);",
+		"\t\tpadding-block: calc(" + qaqun2 + " / 2);",
 		"\t}",
 		"\thtml[data-c2w2q=\"vertical-rl\"] #caqaxak2p2 > :has(.cepufalxez) {",
 		"\t\tdirection: ltr;",
@@ -1142,12 +1144,17 @@ function kf2CssNiitanu(): string[] {
 		"}",
 		"@media (orientation: landscape) {",
 		"\t#caqaxak2p2 {",
-		"\t\ttop: calc(" + qaqun2Puf2 + " + var(--tsel2sai_soza));",
+		"\t\ttop: calc(" + kantoSozanuQaqun2 + " + var(--tsel2sai_soza));",
 		"\t\tflex-direction: column;",
+		"\t}",
+		"\t" + cepuS2bana + " {",
+		"\t\tmin-block-size: " + CA12NA_PAL6 + "px;",
+		"\t\tpadding-block: calc(" + qaqun2 + " / 2);",
+		"\t\tpadding-inline: " + qaqun2 + ";",
 		"\t}",
 		"}",
 		...[ "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr" ].flatMap((c2w2q) => [
-			"html[data-c2w2q=\"" + c2w2q + "\"] #caqaxak2p2 > * {",
+			"html[data-c2w2q=\"" + c2w2q + "\"] #caqaxak2p2 > *, html[data-c2w2q=\"" + c2w2q + "\"] .x2pa {",
 			"\twriting-mode: " + c2w2q + ";",
 			"}",
 		]),
@@ -1302,18 +1309,8 @@ function kf2T2l2Css(): string {
 }
 
 function kf2CssK2f(): string {
-	const qaqun2Sost2 = kf2Hac0zaniK2fe("qaqun2_sost2");
 	const qaqun2X2x2q = kf2Hac0zaniK2fe("qaqun2_x2x2q");
 	const hac0zaniCsara = [
-		"body:has(> #caqaxak2p2) {",
-		"\tpadding: " + qaqun2Sost2 + ";",
-		"}",
-		"html[data-caqaxak2p2=\"portrait\"] body:has(> #caqaxak2p2) {",
-		"\tpadding-bottom: calc(" + qaqun2Sost2 + " + var(--caqaxak2p2Qaqun2, 0px));",
-		"}",
-		"html[data-caqaxak2p2=\"landscape\"] body:has(> #caqaxak2p2) {",
-		"\tpadding-left: calc(" + qaqun2Sost2 + " + var(--caqaxak2p2Qaqun2, 0px));",
-		"}",
 		"body:has(> #caqaxak2p2) > h1 {",
 		"\tmargin: 0;",
 		"}",
