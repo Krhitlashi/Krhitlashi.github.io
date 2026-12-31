@@ -553,7 +553,38 @@
 	const iitbeSefakHate = [ "Top", "Right", "Bottom", "Left" ];
 	const iitbeRaqaK2f = ( p2saSefak, sefak ) => [ sefak.top - p2saSefak.top, p2saSefak.right - sefak.right, p2saSefak.bottom - sefak.bottom, sefak.left - p2saSefak.left ];
 	const iitbePxK2f = ( csara ) => csara.map(( hat ) => hat + "px").join(" ");
+	const iitbeKekHate = new WeakMap();
+	const iitbeK2fHate = new Map();
+	const sukfiiqHate = new Map();
+	const k2fVam2m2 = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const iitbeHac0zani = ( kek ) => {
+		const { backgroundColor, borderColor, borderRadius } = getComputedStyle(kek);
+		return { backgroundColor, borderColor, borderRadius };
+	};
+	const sukfiiqSaxe = ( kek ) => {
+		if ( !iitbeKekHate.has(kek) || sukfiiqHate.has(kek) ) return;
+		const hac0zani = iitbeHac0zani(kek);
+		sukfiiqHate.set(kek, iitbeK2fHate.has(kek) ? hac0zani : { ...hac0zani, borderRadius: iitbeKekHate.get(kek) });
+	};
+	const iitbeK2fSaxe = () => {
+		for ( const [ kek, k2f ] of iitbeK2fHate ) {
+			sukfiiqSaxe(kek);
+			k2f.cancel();
+		}
+		iitbeK2fHate.clear();
+	};
+	const iitbeK2f = ( hac0zaniCsara ) => {
+		const duration = parseFloat(getComputedStyle(kuba).getPropertyValue("--pse12_puf2")) * 0o1750 || 0o0;
+		for ( const [ kek, saxeniKek, tlakakKek ] of hac0zaniCsara ) {
+			const k2f = kek.animate([ saxeniKek, tlakakKek ], { duration, easing: "ease" });
+			iitbeK2fHate.set(kek, k2f);
+			k2f.onfinish = () => {
+				if ( iitbeK2fHate.get(kek) === k2f ) iitbeK2fHate.delete(kek);
+			};
+		}
+	};
 	const iitbeVecax2l = () => {
+		iitbeK2fSaxe();
 		pse12Kek.disabled = false;
 		siraqQun2();
 		const hac0zaniCsara = new Map();
@@ -612,8 +643,17 @@
 			for ( const ksakaKek of ksakaCsara ) saxeCsara.push([ kek, ksakaKek, iitbePxK2f(k2fIitbe) ]);
 		}
 		for ( const saxe of saxeCsara ) iitbeSaxeKek(...saxe);
+		for ( const xezHate of csara ) iitbeKekHate.set(xezHate.kek, iitbePxK2f(xezHate.iitbeHate));
 		siraqSaxe();
+		const iitbeK2fCsara = [];
+		for ( const [ kek, saxeniKek ] of k2fVam2m2.matches ? [] : sukfiiqHate ) {
+			if ( !kek.isConnected || kek.style.borderRadius ) continue;
+			const tlakakKek = { ...iitbeHac0zani(kek), borderRadius: iitbeKekHate.get(kek) };
+			if ( Object.keys(tlakakKek).some(( ksaka ) => tlakakKek[ksaka] !== saxeniKek[ksaka]) ) iitbeK2fCsara.push([ kek, saxeniKek, tlakakKek ]);
+		}
+		sukfiiqHate.clear();
 		pse12Kek.disabled = true;
+		iitbeK2f(iitbeK2fCsara);
 	};
 	let iitbeQun2 = false;
 	const iitbeSaxe = () => {
@@ -721,7 +761,9 @@
 				if ( xezSaxe.type === "childList" && xezSaxe.target.localName === "ariiba" ) ariibaKekQun2(xezSaxe.target);
 				if ( xezSaxe.type === "attributes" ) {
 					const sukfiiq = ( xezSaxe.oldValue || "" ).split(/\s+/).includes("sukf2qu_thala");
-					if ( sukfiiq !== xezSaxe.target.classList.contains("sukf2qu_thala") ) saxeIitbe = true;
+					if ( sukfiiq === xezSaxe.target.classList.contains("sukf2qu_thala") ) continue;
+					saxeIitbe = true;
+					[ xezSaxe.target, ...xezSaxe.target.querySelectorAll("*") ].forEach(sukfiiqSaxe);
 				}
 				for ( const xez of xezSaxe.addedNodes ) {
 					if ( xez.nodeType !== 0o1 ) continue;

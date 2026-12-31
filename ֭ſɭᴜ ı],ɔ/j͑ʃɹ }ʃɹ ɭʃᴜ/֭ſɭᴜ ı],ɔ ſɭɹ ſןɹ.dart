@@ -1,5 +1,5 @@
 // ſɭɹ ſᶘɔ ʌ ſɟᴜ ſɭɹ ſןɹ ⟅
-import 'dart:math' show max, min, sqrt;
+import 'dart:math' show max, min, pi, sqrt;
 import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType, ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -9,7 +9,6 @@ enum C2w2qS2bana { ltr, rtl }
 enum T2l2 { qun2, tahaq, tahaqt2l2sai }
 enum T2l2S2yot2ba { t2l2, kek }
 enum Kanto { tapu, cepu }
-enum KantoKek { sak, s2bana }
 enum Soza { soza, psaz, ctamasai, ptamasai }
 enum Sefak { saxeni, sost2, tlakak }
 
@@ -36,14 +35,6 @@ class KantoSiihaba {
 	final Soza s2banaSaxeni;
 	final Soza s2banaTlakak;
 	final int s2saboni;
-}
-
-class Tsel2saiKantoSiihaba {
-	const Tsel2saiKantoSiihaba({required this.sakSaxeni, required this.sakTlakak, required this.s2banaSaxeni, required this.s2banaTlakak});
-	final double sakSaxeni;
-	final double sakTlakak;
-	final double s2banaSaxeni;
-	final double s2banaTlakak;
 }
 
 const Map<C2w2q, C2w2qSiihaba> c2w2qSiihaba = <C2w2q, C2w2qSiihaba>{
@@ -727,21 +718,6 @@ class Weh2 {
 		return Alignment(wela, lha);
 	}
 
-	static Tsel2saiKantoSiihaba kf2Tsel2saiKantoSiihaba(KantoSiihaba kantoSiihaba, EdgeInsets qaqun2Kek) {
-		final tsel2sai = <Soza, double>{
-			Soza.soza: qaqun2Kek.top,
-			Soza.psaz: qaqun2Kek.bottom,
-			Soza.ctamasai: qaqun2Kek.left,
-			Soza.ptamasai: qaqun2Kek.right,
-		};
-		return Tsel2saiKantoSiihaba(
-			sakSaxeni: tsel2sai[kantoSiihaba.sakSaxeni]!,
-			sakTlakak: tsel2sai[kantoSiihaba.sakTlakak]!,
-			s2banaSaxeni: tsel2sai[kantoSiihaba.s2banaSaxeni]!,
-			s2banaTlakak: tsel2sai[kantoSiihaba.s2banaTlakak]!,
-		);
-	}
-
 	static final RegExp qun2K61e = RegExp(r'\s+');
 
 	static List<String> kf2XezCsara(String k61e) => k61e.split(qun2K61e).where((String xez) => xez.isNotEmpty).toList();
@@ -1299,17 +1275,20 @@ class Weh2 {
 	}
 	static Widget kf2Kef(String k61e, [String ksaka = 'kef']) => Weh2.kf2K61e(k61e, textAlign: TextAlign.center, katakano: TextStyle(fontSize: Weh2.kefPal6[ksaka]));
 
-	static Widget kf2Thala(List<Widget> csara, { bool tsijesai = false }) {
-		return Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
-			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba('thala', tsijesai, pal6.width, pal6.height);
-			return Weh2.kf2T2l2Kuba(
-				hac0zani: 'thala',
-				haba: haba,
-				child: Container(decoration: haba, padding: EdgeInsets.all(Weh2.qaqun2['qaqun2_sost2']!), child: Weh2.kf2Kanta(csara)),
-			);
-		});
-	}
+	static Widget kf2Thala(List<Widget> csara, { bool tsijesai = false, bool sukfiiq = false, VoidCallback? pete, EdgeInsets? qaqun2 }) => Thala(csara: csara, tsijesai: tsijesai, sukfiiq: sukfiiq, pete: pete, qaqun2: qaqun2);
 
+	static Widget kf2SukfiiqKek(String k61e, { required bool sukfiiq, bool sukf2q = false, VoidCallback? pete }) {
+		final Duration sost2 = Weh2.kf2Pse12('pse12_sost2');
+		Widget kf2Sak(double sefini, double lha) => Container(width: sefini, height: lha, decoration: Weh2.kf2N2kHaba(false));
+		return GestureDetector(onTap: pete, behavior: HitTestBehavior.opaque, child: Weh2.kf2KantaTapu(<Widget>[
+			SiraqKek(child: SizedBox.square(dimension: 24, child: Stack(alignment: Alignment.center, children: <Widget>[
+				Transform.rotate(angle: pi / 4, child: Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) => AnimatedContainer(duration: sost2, curve: Weh2.k2fIitbe, width: 24, height: 24, decoration: Weh2.kf2K2feS2banaKekHaba(false, sukfiiq, pal6.width, pal6.height)))),
+				if (sukf2q) AnimatedOpacity(opacity: sukfiiq ? 1 : 0, duration: sost2, curve: Weh2.k2fIitbe, child: Transform.rotate(angle: pi / 4, child: kf2Sak(8, 8)))
+				else AnimatedRotation(turns: sukfiiq ? 0.25 : 0, duration: Weh2.kf2Pse12('pse12_puf2'), curve: Weh2.k2fIitbe, child: kf2Sak(12, 3)),
+			]))),
+			Flexible(child: Weh2.kf2K61e(k61e)),
+		]));
+	}
 	static Widget kf2ThalaHate(List<Widget> csara) {
 		return IntrinsicHeight(child: Row(
 			crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1678,6 +1657,43 @@ class _C2xK2fThaweni extends State<C2xK2f> {
 	);
 }
 
+class Thala extends StatefulWidget {
+	const Thala({ super.key, required this.csara, this.tsijesai = false, this.sukfiiq = false, this.pete, this.qaqun2 });
+	final List<Widget> csara;
+	final bool tsijesai;
+	final bool sukfiiq;
+	final VoidCallback? pete;
+	final EdgeInsets? qaqun2;
+	@override
+	State<Thala> createState() => _ThalaThaweni();
+}
+
+class _ThalaThaweni extends State<Thala> {
+	Duration pse12 = Duration.zero;
+
+	@override
+	void didUpdateWidget(Thala saxeni) {
+		super.didUpdateWidget(saxeni);
+		if (saxeni.sukfiiq != widget.sukfiiq) pse12 = Weh2.kf2Pse12('pse12_puf2');
+	}
+
+	@override
+	Widget build(BuildContext qaroxema) {
+		final String hac0zani = widget.sukfiiq ? 'sukf2qu_thala' : 'thala';
+		final Widget thala = Pal6K2f(k2fKek: (BuildContext qaroxema, Size pal6) {
+			final BoxDecoration haba = Weh2.kf2Hac0zaniHaba(hac0zani, widget.tsijesai, pal6.width, pal6.height);
+			return Weh2.kf2T2l2Kuba(hac0zani: hac0zani, haba: haba, child: AnimatedContainer(
+				duration: pse12,
+				curve: Weh2.k2fIitbe,
+				onEnd: () => pse12 = Duration.zero,
+				decoration: haba,
+				padding: widget.qaqun2 ?? EdgeInsets.all(Weh2.qaqun2['qaqun2_sost2']!),
+				child: Weh2.kf2Kanta(widget.csara),
+			));
+		});
+		return widget.pete == null ? thala : C2xK2f(kek: GestureDetector(onTap: widget.pete, behavior: HitTestBehavior.opaque, child: thala));
+	}
+}
 class Flak extends StatefulWidget {
 	const Flak({ super.key, required this.k61e, required this.csara, this.tsijesai = false });
 	final String k61e;

@@ -23,6 +23,10 @@ export type Kanto = keyof typeof KANTO_HAT;
 export const KANTO_CSARA = Object.keys(KANTO_HAT) as Kanto[];
 export const KANTO_NEK2: Record<Kanto, Kanto> = { soza: "psaz", psaz: "soza", ctama: "ptama", ptama: "ctama" };
 
+export function kf2K2fCss(...csara: string[][]): string {
+	return "\ttransition: " + csara.flatMap(( [ pse12Kek, ...ksakaCsara ] ) => ksakaCsara.map(( ksaka ) => ksaka + " " + pse12Kek + " ease")).join(", ") + ";";
+}
+
 export function kf2SozanuQaqun2(): string[] {
 	return [ "soza", "ptamasai", "psaz", "ctamasai" ].map((kanto) => "\t--sozanu_" + kanto.replace("sai", "") + ": calc(" + kantoSozanuQaqun2 + " + var(--tsel2sai_" + kanto + ", 0px));");
 }
@@ -100,7 +104,7 @@ function kf2RaqaCss(): string[] {
 		"}",
 		...([ "ctama", "ptama" ] as const).flatMap((kanto) => [
 			...kf2RaqaHate(ca12naKek(kanto) + THALA_RAQA + "[data-raqa=\"" + kanto + "\"]", kanto, nek2Qaqun2),
-			...kf2RaqaHate(":has(> button[data-raqa=\"psaz " + kanto + "\"]) > sabosuc2w2q[data-raqa=\"psaz " + kanto + "\"]", kanto, nek2Qaqun2),
+			...[ "soza ", "psaz " ].flatMap((raqa) => kf2RaqaHate(":has(> button[data-raqa=\"" + raqa + kanto + "\"]) > sabosuc2w2q[data-raqa=\"" + raqa + kanto + "\"]", kanto, nek2Qaqun2)),
 		]),
 		".sozanu[data-raqa] {",
 		"\tinline-size: min(calc(100% - var(--sozanu_ctama) - var(--sozanu_ptama)), calc(" + ARIIBA_M2M2 + "px + " + puf2 + " * 2));",
@@ -123,6 +127,10 @@ function kf2RaqaCss(): string[] {
 		"\twriting-mode: horizontal-tb;",
 		"\tflex-flow: column nowrap;",
 		"\tpointer-events: none;",
+		"}",
+		"sabosuc2w2q[data-raqa~=\"soza\"] {",
+		"\tflex-direction: row;",
+		"\tinline-size: auto;",
 		"}",
 		"sabosuc2w2q[data-raqa] > button {",
 		"\tpointer-events: auto;",
@@ -171,7 +179,7 @@ function kf2KamakubaCss(): string[] {
 		"hunanu {",
 		"\tz-index: 2;",
 		"\tbox-shadow: inset 0 0 calc(" + puf2 + " * 16) " + kf2Hac0zaniK2fe("netanek") + ";",
-		"\ttransition: opacity " + pse12Puf2 + " ease;",
+		kf2K2fCss([ pse12Puf2, "opacity" ]),
 		"}",
 		"kamakuba[data-raqa] {",
 		"\tz-index: 4;",
@@ -190,7 +198,7 @@ function kf2KamakubaCss(): string[] {
 		"\tjustify-content: center;",
 		"\topacity: 0;",
 		"\tvisibility: hidden;",
-		"\ttransition: opacity " + pse12Puf2 + " ease, visibility " + pse12Puf2 + " ease;",
+		kf2K2fCss([ pse12Puf2, "opacity", "visibility" ]),
 		"}",
 		"kamakuba.n2tase.laqazi {",
 		"\topacity: 1;",
@@ -335,9 +343,16 @@ cac2w2q span {
 	-webkit-text-stroke: 2px ${kf2Hac0zaniK2fe("t2l2_geles")};
 	paint-order: stroke fill;
 }
-ciihii > cac2w2q[data-raqa] {
-	position: absolute;
+kamakuba > cac2w2q[data-raqa] {
+	inline-size: calc(${puf2} * 5);
+	block-size: calc(${puf2} * 5);
+	margin: ${x2x2q};
+	border-radius: calc(${puf2} * 1.5);
+	rotate: 45deg;
 	pointer-events: none;
+}
+kamakuba > cac2w2q[data-raqa] > canvas {
+	rotate: -45deg;
 }
 caqaxema {
 	display: block;
@@ -380,7 +395,7 @@ function kf2ThalaLaqaziCss(): string[] {
 		"\tscale: 0;",
 		"\topacity: 0;",
 		"\tpointer-events: none;",
-		"\ttransition: scale " + pse12 + " ease, opacity " + pse12 + " ease;",
+		kf2K2fCss([ pse12, "scale", "opacity" ]),
 		"}",
 		".thalaLaqazi.laqazi {",
 		"\tscale: 1;",
