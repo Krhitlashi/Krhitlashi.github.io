@@ -75,7 +75,7 @@ const cutaHac0zani = {
 
         if ( eskek.isDirectory() ) {
           b6n2baPaqki(cakavop2K6h6, k6h6Ca1ara);
-        } else if ( eskek.isFile() && ( eskek.name.endsWith(".js") || eskek.name.endsWith(".json") || eskek.name.endsWith(".png") || eskek.name.endsWith(".txt") || eskek.name.endsWith(".xlsx") || eskek.name.endsWith(".kt") || eskek.name.endsWith(".dart") || eskek.name.endsWith(".gd") || ( eskek.name.endsWith(".xml") && cakavop2K6h6.includes("ſȷᴜ ȏŋᷠᴜ ɭl̀ɹ") ) ) ) {
+        } else if ( eskek.isFile() && ( eskek.name.endsWith(".js") || eskek.name.endsWith(".json") || eskek.name.endsWith(".png") || eskek.name.endsWith(".jpg") || eskek.name.endsWith(".txt") || eskek.name.endsWith(".xlsx") || eskek.name.endsWith(".kt") || eskek.name.endsWith(".dart") || eskek.name.endsWith(".gd") || ( eskek.name.endsWith(".xml") && cakavop2K6h6.includes("ſȷᴜ ȏŋᷠᴜ ɭl̀ɹ") ) ) ) {
           k6h6Ca1ara.push(cakavop2K6h6);
         }
       }
